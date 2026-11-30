@@ -5286,18 +5286,18 @@ l.addEventListener('click',tog);l.addEventListener('keydown',function(e){if(e.ke
 /* 1) Panel: Seite sperren, Stelle halten */
 var H=document.documentElement,y0=0,lk=false;
 function sync(){var o=document.body.classList.contains('noscroll');
- if(o&&!lk){y0=window.scrollY;lk=true;H.classList.add('j74lock');}
- else if(!o&&lk){lk=false;H.classList.remove('j74lock');go(y0);requestAnimationFrame(function(){go(y0);});}}
+ if(o&&!lk){y0=window.scrollY;lk=true;H.classList.add('j74lock');hook(true);}
+ else if(!o&&lk){lk=false;H.classList.remove('j74lock');hook(false);go(y0);requestAnimationFrame(function(){go(y0);});}}
 new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
 function inDb(t){var d=t&&t.closest&&t.closest('.drawer.open .db');return d;}
-document.addEventListener('wheel',function(e){if(lk&&!inDb(e.target))e.preventDefault();},{passive:false});
-document.addEventListener('touchmove',function(e){if(lk&&!inDb(e.target))e.preventDefault();},{passive:false});
+function blk(e){if(lk&&!inDb(e.target))e.preventDefault();}
+function hook(on){var m=on?'addEventListener':'removeEventListener';document[m]('wheel',blk,{passive:false});document[m]('touchmove',blk,{passive:false});}
 /* 3) Drehen: gleicher Block */
 var A=null,W=innerWidth,Hh=innerHeight,busy=0;
 function mark(){if(busy)return;if(scrollY<8){A={top:1};return;}var ss=document.querySelectorAll('main>section,main>*>section,header+*,footer');var best=null;
  [].forEach.call(document.querySelectorAll('main section'),function(s){if(best||s.parentElement.closest('section'))return;var r=s.getBoundingClientRect();if(r.height>0&&r.bottom>innerHeight*0.25)best=s;});
  if(best){var r=best.getBoundingClientRect();A={el:best,f:(-r.top+innerHeight*0.25)/Math.max(1,r.height)};}}
-addEventListener('scroll',function(){if(!busy)mark();},{passive:true});
+var mq=false;addEventListener('scroll',function(){if(busy||mq)return;mq=true;requestAnimationFrame(function(){mq=false;if(!busy)mark();});},{passive:true});
 function go(y){try{window.scrollTo({top:y,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,y);}}
 function back(){if(!A)return;if(A.top){go(0);return;}var r=A.el.getBoundingClientRect();var y=scrollY+r.top+A.f*r.height-innerHeight*0.25;go(Math.max(0,y));}
 function rot(){var w=innerWidth,h=innerHeight;if(Math.abs(w-W)<40&&Math.abs(h-Hh)<120){W=w;Hh=h;return;}W=w;Hh=h;busy++;
