@@ -970,14 +970,17 @@ body{color:var(--v-text);-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 .h2{font-size:clamp(2.1rem,3.6vw,2.9rem)!important;line-height:1.12!important;color:var(--v-navy)!important;margin-bottom:34px}
 .h2::after{width:44px!important;height:2px!important;border-radius:0!important;background:var(--v-coral)!important;margin-top:18px!important}
 .lead,.contact-sub{color:var(--v-muted)}
-section{padding:108px 0;border-top:0!important}
-@media (max-width:860px){section{padding:72px 0}.h2{font-size:clamp(1.9rem,8vw,2.3rem)!important;margin-bottom:26px}}
+section{padding:64px 0;border-top:0!important}
+@media (max-width:860px){section{padding:48px 0}.h2{font-size:clamp(1.9rem,8vw,2.3rem)!important;margin-bottom:26px}}
 .hero h1,.h2,h2,h3{text-wrap:balance!important}
 p,li,.wotd-mean,figcaption{text-wrap:pretty}
 
 /* section rhythm: white / porcelain mist / deep navy */
 .hero,.results,#about,.certs,.reviews,.contact,.final{background:#fff!important}
 #why,#services,#books{background:var(--v-mist)!important}
+/* soft light-to-light seams: white neighbours fade into mist */
+#why,#services,#books{background:linear-gradient(180deg,#fff 0,var(--v-mist) 64px,var(--v-mist) calc(100% - 64px),#fff 100%)!important}
+@media (max-width:860px){#why,#services,#books{background:linear-gradient(180deg,#fff 0,var(--v-mist) 48px,var(--v-mist) calc(100% - 48px),#fff 100%)!important}}
 .results::before,#about::before,#services::before,.reviews::before,.contact::before,
 .results::after,#why::after,.certs::after,#books::after,.reviews .h2::before,.msg::after,
 .final-card::before,.final-card::after{display:none!important}
@@ -1047,7 +1050,7 @@ html body .visual .cut img{position:absolute!important;inset:0!important;width:1
 .ribbonrun i{width:6px!important;height:6px!important;flex-basis:6px!important;border-radius:0!important;transform:rotate(45deg);background:var(--v-coral)!important}
 
 /* ---------- level test + word of the day: deep navy band, white cards ---------- */
-.ltsec{background:var(--v-deep)!important;padding:100px 0}
+.ltsec{background:var(--v-deep)!important;padding:72px 0}
 .lt-grid{gap:28px!important;align-items:stretch!important}
 .wotd{background:#fff!important;border:0!important;border-top:4px solid var(--v-coral)!important;box-shadow:none!important;border-radius:20px!important;padding:36px 34px 32px!important;margin-top:0!important;color:var(--v-navy)}
 .wotd-h{font:700 .82rem/1 var(--body),sans-serif!important;letter-spacing:.16em!important;color:var(--v-coral-ink)!important}
@@ -1079,7 +1082,7 @@ html body .wotd-next{min-height:46px;padding:0 22px}
 .lt-book:hover{border-color:var(--v-navy)!important}
 .lt-book b{font:500 1.15rem/1.25 var(--serif)!important;color:var(--v-navy)!important}
 .lt-again{color:var(--v-navy)!important;text-decoration-color:var(--v-coral)!important}
-@media (max-width:860px){.ltsec{padding:60px 0}.wotd{padding:28px 22px 24px!important}.lt{padding:28px 20px}.lt-grid{gap:18px!important}}
+@media (max-width:860px){.ltsec{padding:48px 0}.wotd{padding:28px 22px 24px!important}.lt{padding:28px 20px}.lt-grid{gap:18px!important}}
 
 /* ---------- cards: white, hairline, soft shadow ---------- */
 html body .res-card,html body .why-card,html body #services .acc-item,html body .msg,html body .how-item,html body .cbtn,html body .book,html body .thumb{
@@ -1182,7 +1185,8 @@ html body .final .btn{background:var(--v-coral)!important;color:var(--v-navy)!im
 @media (max-width:860px){html body .final .wrap{margin:0 16px!important;border-radius:22px!important}.final-card{padding:40px 22px!important}}
 
 /* contact */
-.contact{padding-top:80px!important}
+.contact{padding-top:48px!important}
+@media (max-width:860px){.contact{padding-top:32px!important}}
 html body .cbtn{border-radius:16px!important;color:var(--v-navy)!important}
 .cbtn .ic{background:var(--v-mist)!important}
 @media (hover:hover){html body .cbtn:hover .ic{background:var(--v-coral-soft)!important}}
