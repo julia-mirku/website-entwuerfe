@@ -559,7 +559,7 @@ section>.wrap{position:relative;z-index:1}
 .about-text{grid-column:2;grid-row:1/span 2}
 .about-pic{grid-column:1;grid-row:2;position:relative;width:230px;aspect-ratio:1;margin:14px 0 24px 8px}
 .about-pic .ring{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:6px solid var(--coral);background:#fff;z-index:1}
-.about-pic img{position:absolute;max-width:none;width:143.8%;height:auto;left:-21.9%;top:1.5%}
+.about-pic img{position:absolute;max-width:none;width:100%;height:auto;left:0;top:0}
 .about-pic::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--navy);transform:translate(14px,12px);z-index:0}
 .about-pic::after{content:"";position:absolute;right:-22px;top:-14px;width:64px;height:64px;border-radius:0 0 0 64px;background:var(--coral);z-index:2}
 @media (max-width:860px){.about-grid>.h2,.about-text,.about-pic{grid-column:1;grid-row:auto}.about-pic{width:170px;margin:4px 0 30px 6px}.about-pic::after{width:48px;height:48px;right:-16px;top:-10px}
@@ -1028,17 +1028,15 @@ html body .hero-sub span::before{background:var(--v-coral)!important;width:5px!i
 .mybooks .shelf img{box-shadow:0 12px 18px -12px rgba(27,42,74,.5)!important}
 .mb-link{text-decoration-color:var(--v-coral)!important}
 
-/* portrait: whole head and shoulders (cut-out photo) in a porcelain arch with a coral hairline */
-html body .visual .cut{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:999px 999px 22px 22px;
- background:linear-gradient(180deg,#EEF1F7 0%,#E3E8F1 100%);outline:1.5px solid var(--v-coral);outline-offset:10px}
-html body .visual .cut img{position:absolute!important;left:50%!important;bottom:0!important;top:auto!important;right:auto!important;
- width:116%!important;height:auto!important;max-width:none!important;transform:translateX(-50%);object-fit:contain!important;mix-blend-mode:normal}
+/* portrait: original photo from the live site, whole, uncropped */
+html body .visual .cut{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:22px;background:#fff}
+html body .visual .cut img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;transform:none!important;object-fit:contain!important;mix-blend-mode:normal}
 @media (min-width:861px){
  html body .visual .cut{position:absolute!important;top:44px!important;right:12px!important;left:auto!important;bottom:auto!important;height:auto!important;
-  width:min(420px,calc(100cqw - 24px),calc((100cqh - 70px) * .8))!important}
+  width:min(460px,calc(100cqw - 24px),calc(100cqh - 70px))!important}
 }
 @media (max-width:860px){
- html body .visual{width:min(100%,250px)!important;margin:22px auto 8px!important;justify-self:center!important}
+ html body .visual{width:min(100%,280px)!important;margin:22px auto 8px!important;justify-self:center!important}
  html body .visual .cut{position:relative!important;top:auto!important;right:auto!important;left:auto!important;width:100%!important;height:auto!important}
 }
 @media (max-width:860px) and (orientation:portrait) and (max-height:700px){html body .visual{width:min(100%,170px)!important}}
@@ -1220,7 +1218,7 @@ html body .cbtn{border-radius:16px!important;color:var(--v-navy)!important}
     </div>
     <ul class="facts"><li><b data-i18n="f1b">14+ years</b><span data-i18n="f1t"> of teaching</span></li><li><b data-i18n="f2b">50-minute</b><span data-i18n="f2t"> lessons</span></li><li><span data-i18n="f3t">Reply </span><b data-i18n="f3b">within a day</b></li></ul>
   </div>
-  <div class="visual"><div class="cut"><img src="img/julia_cutout.webp" width="860" height="860" alt="Julia Mirku"></div></div>
+  <div class="visual"><div class="cut"><img src="img/portrait.png" width="860" height="860" alt="Julia Mirku"></div></div>
 </div></section>
 <div class="ribbonrun" aria-hidden="true"><div class="ribbonrun-track"><span data-i18n="svc_be_t">Business English</span><i></i><span data-i18n="svc_cae_t">Cambridge Exam Preparation</span><i></i><span data-i18n="svc_ge_t">General English and speaking fluency</span><i></i><span data-i18n="rib_own">My own workbooks and stories</span><i></i><span data-i18n="svc_be_t">Business English</span><i></i><span data-i18n="svc_cae_t">Cambridge Exam Preparation</span><i></i><span data-i18n="svc_ge_t">General English and speaking fluency</span><i></i><span data-i18n="rib_own">My own workbooks and stories</span><i></i><span data-i18n="svc_be_t">Business English</span><i></i><span data-i18n="svc_cae_t">Cambridge Exam Preparation</span><i></i><span data-i18n="svc_ge_t">General English and speaking fluency</span><i></i><span data-i18n="rib_own">My own workbooks and stories</span><i></i><span data-i18n="svc_be_t">Business English</span><i></i><span data-i18n="svc_cae_t">Cambridge Exam Preparation</span><i></i><span data-i18n="svc_ge_t">General English and speaking fluency</span><i></i><span data-i18n="rib_own">My own workbooks and stories</span><i></i></div></div>
 <section id="level-test" class="ltsec"><div class="wrap lt-grid">
@@ -1278,7 +1276,6 @@ html body .cbtn{border-radius:16px!important;color:var(--v-navy)!important}
     <h2 class="h2" data-i18n="certs_heading">Qualifications and certificates</h2>
     <div class="cert-grid" id="certGrid">
       <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="https://juliamirkuenglish.com/img/i_01de58861c.jpg" loading="lazy" decoding="async" alt="TESOL Certificate, Arizona State University · 2021"></button><figcaption><b>TESOL Certificate</b>Arizona State University · 2021</figcaption></figure>
-      <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="https://juliamirkuenglish.com/img/i_94c7a44bd5.jpg" loading="lazy" decoding="async" alt="How to Teach Cambridge English: Advanced (CAE), Cambridge · 2017"></button><figcaption><b>How to Teach Cambridge English: Advanced (CAE)</b>Cambridge · 2017</figcaption></figure>
       <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="https://juliamirkuenglish.com/img/i_81235ee2d7.jpg" loading="lazy" decoding="async" alt="The Pronunciation of American English, UC Irvine · 2022"></button><figcaption><b>The Pronunciation of American English</b>UC Irvine · 2022</figcaption></figure>
       <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="https://juliamirkuenglish.com/img/i_a760ebf689.jpg" loading="lazy" decoding="async" alt="Educational Neuroscience, Central Queensland University · 2017"></button><figcaption><b>Educational Neuroscience</b>Central Queensland University · 2017</figcaption></figure>
       <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="https://juliamirkuenglish.com/img/i_08e438336d.jpg" loading="lazy" decoding="async" alt="Economics &amp; International Business, IBMI Berlin · 2020"></button><figcaption><b>Economics &amp; International Business</b>IBMI Berlin · 2020</figcaption></figure>
@@ -1287,6 +1284,7 @@ html body .cbtn{border-radius:16px!important;color:var(--v-navy)!important}
       <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="https://juliamirkuenglish.com/img/i_2dee6774d1.jpg" loading="lazy" decoding="async" alt="TOEFL Intensive (100+), LinguaTrip · 2022"></button><figcaption><b>TOEFL Intensive (100+)</b>LinguaTrip · 2022</figcaption></figure>
       <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="https://juliamirkuenglish.com/img/cert_futurelearn_2026.jpg" alt="Innovative Teaching: Engaging Adult Learners with Active Learning, University of Padova and University of Georgia · 2026"></button><figcaption><b>Innovative Teaching: Engaging Adult Learners with Active Learning</b>University of Padova and University of Georgia · 2026</figcaption></figure>
       <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="https://juliamirkuenglish.com/img/i_dc59239d38.jpg" loading="lazy" decoding="async" alt="BA in Linguistics (English Translation), Rostov Institute of Foreign Languages · 2014"></button><figcaption><b>BA in Linguistics (English Translation)</b>Rostov Institute of Foreign Languages · 2014</figcaption></figure>
+      <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="https://juliamirkuenglish.com/img/i_94c7a44bd5.jpg" loading="lazy" decoding="async" alt="How to Teach Cambridge English: Advanced (CAE), Cambridge · 2017"></button><figcaption><b>How to Teach Cambridge English: Advanced (CAE)</b>Cambridge · 2017</figcaption></figure>
     </div>
     <p class="certs-note" data-i18n="certs_note">All my certificates were issued under my maiden name, Yulia Gnatok.</p>
   </div>
