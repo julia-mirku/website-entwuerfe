@@ -3867,8 +3867,9 @@ new MutationObserver(function(){setTimeout(fit,30);}).observe(R,{attributes:true
 
   
 
-  <section class="ww-s ww-ly" id="angaben" aria-labelledby="ww-h-q"><div class="wrap">
-    <div><div class="eyebrow-line"></div><h2 class="ww-h2 ww-h2q" id="ww-h-q" data-t="j121_q2">Woher haben Sie die Angaben für meinen Entwurf?</h2><p class="ww-txt" data-t="j121_a2">Wir bauen Gratis-Entwürfe aus dem, was über einen Betrieb öffentlich zu finden ist, etwa auf Google oder auf der bisherigen Website. So können wir Ihnen zeigen, was wir machen würden, statt es nur zu versprechen. Den Entwurf sieht nur, wer den Link hat. Nach 30&nbsp;Tagen löschen wir ihn. Möchten Sie das früher, schreiben Sie uns&nbsp;kurz.</p></div>
+  <section class="ww-s ww-ly" id="angaben" aria-labelledby="ww-h-q"><div class="wrap ww-qg">
+    <span class="ww-qi"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></svg></span>
+    <div><h2 class="ww-h2 ww-h2q" id="ww-h-q" data-t="j121_q2">Woher haben Sie die Angaben für meinen Entwurf?</h2><p class="ww-txt" data-t="j121_a2">Wir bauen Gratis-Entwürfe aus dem, was über einen Betrieb öffentlich zu finden ist, etwa auf Google oder auf der bisherigen Website. So können wir Ihnen zeigen, was wir machen würden, statt es nur zu versprechen. Den Entwurf sieht nur, wer den Link hat. Nach 30&nbsp;Tagen löschen wir ihn. Möchten Sie das früher, schreiben Sie uns&nbsp;kurz.</p></div>
   </div></section>
 
   <section class="ww-s ww-green ww-fin" id="los" aria-labelledby="ww-h-fin"><div class="wrap">
@@ -5892,7 +5893,7 @@ html body main.ww>section,html body main.ww>div>section{margin:0!important}
 html body main.ww .ww-s:not(#zz){padding:96px 0!important}
 html body main.ww .ww-paper{background:var(--pp)}
 html body main.ww .ww-green{background:var(--g);color:#fff}
-html body main.ww .ww-ly{background:linear-gradient(180deg,var(--pp) 0,var(--ly) 140px,var(--ly) 100%)}
+html body main.ww .ww-ly{background:var(--ly)}
 html body main.ww .eyebrow-line{width:56px;height:8px;border-radius:8px;background:var(--y);margin:0 0 22px}
 html body main.ww h2.ww-h2:not(#zz){font:800 50px/1.08 var(--head,Sora,sans-serif);letter-spacing:-.015em;margin:0 0 48px;color:var(--k);max-width:900px}
 html body main.ww .ww-green h2.ww-h2:not(#zz){color:#fff}
@@ -5965,11 +5966,11 @@ html body main.ww .ww-own li{display:grid;grid-template-columns:56px minmax(0,1f
 html body main.ww .ww-own li>svg{width:56px;height:56px;color:var(--y)}
 
 /* 5 Kosten */
-html body main.ww .ww-kg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);gap:56px;align-items:start}
+html body main.ww .ww-kg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:start}
 html body main.ww .ww-rc{margin:0;background:#fff;border:2px solid var(--k);border-radius:20px;padding:8px 28px}
 html body main.ww .ww-rc>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;padding:18px 0;border-bottom:2px dashed #E2DED3}
 html body main.ww .ww-rc>div:last-child{border-bottom:0}
-html body main.ww .ww-rc dt{font-weight:700;font-size:18px;color:var(--k);white-space:nowrap}
+html body main.ww .ww-rc dt{font-weight:700;font-size:18px;color:var(--k)}
 html body main.ww .ww-rc dd{margin:0;font-weight:700;font-size:18px;color:var(--g);text-align:right}
 html body main.ww .ww-ck{font-weight:700;font-size:18px;color:var(--k2)}
 html body main.ww .ww-big{display:block;font:800 104px/1 var(--head,Sora,sans-serif);letter-spacing:-.04em;color:var(--g);margin:8px 0 20px}
@@ -5980,7 +5981,7 @@ html body main.ww .ww-more:not(#zz){margin-top:24px;display:inline-flex}
 html body main.ww .ww-qg{display:grid;grid-template-columns:120px minmax(0,1fr);gap:40px;align-items:start}
 html body main.ww .ww-qi svg{width:96px;height:96px;color:var(--k);display:block}
 html body main.ww h2.ww-h2q:not(#zz){margin-bottom:20px}
-html body main.ww #angaben .ww-txt{max-width:760px}
+html body main.ww .ww-qg .ww-txt{max-width:760px}
 
 /* 7 Schluss */
 html body main.ww .ww-fin{text-align:center}
@@ -5991,8 +5992,6 @@ html body main.ww .ww-av img+img{margin-left:-14px}
 html body main.ww .ww-fin .ww-txt{font-size:20px}
 
 @media (max-width:1100px){
- html body main.ww .ww-kg{grid-template-columns:minmax(0,1fr);gap:48px}
- html body main.ww .ww-rc{max-width:820px}
  html body main.ww .ww-hero h1:not(#zz){font-size:60px}
  html body main.ww .ww-domain{font-size:64px}html body main.ww .ww-domain .ww-key{width:64px;height:64px}
  html body main.ww .ww-addr{font-size:32px}
@@ -6034,7 +6033,7 @@ html body main.ww .ww-fin .ww-txt{font-size:20px}
  html body main.ww .ww-kg{grid-template-columns:1fr;gap:40px}
  html body main.ww .ww-rc{padding:4px 18px}
  html body main.ww .ww-rc>div{flex-direction:column;align-items:flex-start;gap:4px;padding:14px 0}
- html body main.ww .ww-rc dt,html body main.ww .ww-rc dd{font-size:17px;text-align:left;white-space:normal}
+ html body main.ww .ww-rc dt,html body main.ww .ww-rc dd{font-size:17px;text-align:left}
  html body main.ww .ww-big{font-size:72px}
  html body main.ww .ww-more:not(#zz){margin-top:20px}
  html body main.ww .ww-qg{grid-template-columns:1fr;gap:20px}
