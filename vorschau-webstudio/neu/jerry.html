@@ -3803,6 +3803,17 @@ html body .j122ki .kib-a{min-width:0 !important;max-width:100%}
 body.aip-open .chatw{display:none}
 .aip-f button.aip-mic{background:#FFC81A;border:2px solid #1F2328;box-sizing:border-box}.aip-f button.aip-mic[hidden]{display:none}.aip-f button.aip-mic.rec{background:#E5484D;animation:aipm 1.2s infinite}.aip-f button.aip-mic svg{width:20px;height:20px}@keyframes aipm{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}50%{box-shadow:0 0 0 6px rgba(229,72,77,0)}}@media (prefers-reduced-motion:reduce){.aip-f button.aip-mic.rec{animation:none}}
 </style>
+<style id="ask-row-05-12">/* Юля 05.12: «Frage stellen / Ask a question» в одну строку с надписью, при наведении жёлтая со стрелкой */
+html body #fragen .ask:not(#zz){flex-wrap:nowrap!important;min-width:0;max-width:100%}
+html body #fragen .ask:not(#zz)>b{flex:1 1 auto;min-width:0}
+html body #fragen .ask .btn:not(#zz){flex:none;white-space:nowrap;background:var(--sun)!important;color:var(--ink)!important}
+html body #fragen .ask .btn:not(#zz)::after{content:"→";margin-left:2px;transition:transform .15s ease}
+html body #fragen .ask .btn:is(:hover,:focus-visible,:active):not(#zz){background:var(--sun)!important;color:var(--ink)!important;transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)!important}
+html body #fragen .ask .btn:is(:hover,:focus-visible):not(#zz)::after{transform:translateX(3px)}
+html body #fragen .ask .btn:not(#zz) svg{color:var(--ink)!important}
+html body #fragen .ask .btn:not(#zz) svg path{fill:#fff!important}
+@media (max-width:480px){html body #fragen .ask:not(#zz){gap:10px;padding-left:16px!important;padding-right:12px!important}html body #fragen .ask:not(#zz)>b{font-size:16px;line-height:1.25}html body #fragen .ask .btn:not(#zz){padding:0 12px;font-size:15px;gap:6px}html body #fragen .ask .btn:not(#zz) svg{display:none}html body #fragen .ask:not(#zz){flex-wrap:wrap!important}html body #fragen .ask:not(#zz)>b{flex:1 1 120px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">Zum Inhalt</a>
@@ -6384,7 +6395,7 @@ html body #leistungen .svpay .svcards svg:not(#zz):not(#zy){width:22px;height:14
 <style id="iconrow-04-12">/* Юля 04.12: значки соцсетей и оплаты по одному рядом; Special blocks – шестерёнка как в ценах; ключ с чёрным контуром */html body #leistungen .svi.svrow:not(#zz):not(#zy){width:auto;height:auto;border:0;background:none;border-radius:0;display:flex;gap:8px;padding:0}html body #leistungen .svrow .svone{width:64px;height:64px;box-sizing:border-box;border:2px solid var(--ink,#1F2328);border-radius:16px;background:#fff;display:grid;place-items:center}html body #leistungen .svrow .svone svg:not(#zz):not(#zy){width:34px;height:34px;display:block}html body #leistungen .svrow .svone svg.svvisa:not(#zz):not(#zy){width:42px;height:27px}html body #leistungen .svrow .svtw img:not(#zz){width:50px;height:auto;display:block;border-radius:4px}@media (max-width:1199px){html body #leistungen .svi.svrow:not(#zz):not(#zy){gap:6px}html body #leistungen .svrow .svone{width:52px;height:52px;border-radius:14px}html body #leistungen .svrow .svone svg:not(#zz):not(#zy){width:28px;height:28px}html body #leistungen .svrow .svtw img:not(#zz){width:42px}}@media (max-width:1199px){html body #leistungen .sv:has(.svrow):not(#zz):not(#zy){grid-template-columns:auto minmax(0,1fr)}}@media (max-width:560px){html body #leistungen .svrow .svone{width:42px;height:42px;border-radius:12px}html body #leistungen .svrow .svone svg:not(#zz):not(#zy){width:22px;height:22px}html body #leistungen .svrow .svone svg.svvisa:not(#zz):not(#zy){width:30px;height:20px}html body #leistungen .svrow .svtw img:not(#zz){width:34px}html body #leistungen .svi.svrow:not(#zz):not(#zy){gap:5px}}</style>
 <style id="avail-up-04-12">/* Юля 04.12: Available поднять наверх, вровень с заголовком «One sentence is enough», чтобы не висел ниже */@media (min-width:901px){html body #kontakt .cut04ct:not(#zz):not(#zy){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(320px,400px);column-gap:40px;row-gap:0;align-items:start}html body #kontakt .cut04ct>.cut04bar:not(#zz){grid-column:1;grid-row:1}html body #kontakt .cut04ct>h2:not(#zz){grid-column:1;grid-row:2;text-wrap:balance}html body #kontakt .cut04cg:not(#zz):not(#zy){display:contents!important}html body #kontakt .cut04cg>.gform:not(#zz):not(#zy){grid-column:1;grid-row:3;margin-top:24px!important}html body #kontakt .cut04cg>.cut04side:not(#zz):not(#zy){grid-column:2;grid-row:1 / span 3;align-self:start}html body #kontakt .cut04ct>.cut04foot:not(#zz){grid-column:1 / -1;grid-row:4}}</style>
 <style id="uwhy-04-12">/* Юля 04.12: из блока с сердечком ссылка на Why us, внизу под плашками */html body section.us .uwhy:not(#zz){display:inline-block;margin-top:22px;text-decoration:none;color:inherit}.cut04foot .cpriv+.cpriv{margin-top:6px !important}</style>
-<style id="lou-type-05-12">#aip-log{overflow-anchor:none}#aip-log .aip-sp{flex:none;pointer-events:none}#aip .aim.wr::after{content:"";display:inline-block;width:.5em;height:1em;margin-left:2px;vertical-align:-2px;background:currentColor;opacity:.55;animation:louc 1s steps(1) infinite}@keyframes louc{50%{opacity:0}}@media (prefers-reduced-motion:reduce){#aip .aim.wr::after{animation:none}}</style>
+<style id="lou-type-05-12">#aip .aim.jfade::after{display:none}#aip .aim .jf{opacity:0;animation:jfin .42s ease-out forwards}@keyframes jfin{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:none}}#aip-log{overflow-anchor:none}#aip-log .aip-sp{flex:none;pointer-events:none}#aip .aim.wr::after{content:"";display:inline-block;width:.5em;height:1em;margin-left:2px;vertical-align:-2px;background:currentColor;opacity:.55;animation:louc 1s steps(1) infinite}@keyframes louc{50%{opacity:0}}@media (prefers-reduced-motion:reduce){#aip .aim.wr::after{animation:none}}</style>
 <script id="aidemo-js-04-12">(function(){
 var p=document.getElementById('aip'),btn=document.getElementById('aid-btn'),log=document.getElementById('aip-log'),f=document.getElementById('aip-f'),inp=document.getElementById('aip-in'),send=document.getElementById('aip-send'),x=document.getElementById('aip-x');
 if(!p||!btn)return;var URL_=p.getAttribute('data-url')||'',hist=[],busy=false,WA='https://wa.me/41774705928';
@@ -6400,9 +6411,10 @@ function say(t,cb){unsp();var d=document.createElement('div');d.className='aim t
  log.scrollTop=Math.max(0,d.getBoundingClientRect().top-log.getBoundingClientRect().top+log.scrollTop-10);
  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(RM||t.length<2||window.JERRY_INSTANT){d.textContent=t;d.classList.remove('wr');fit();cb&&cb();return d;}
- var n=0,st=Math.max(3,Math.ceil(t.length/90));
- (function go(){n=Math.min(t.length,n+st);var sp=t.indexOf(' ',n);if(sp>0&&sp-n<12)n=sp;d.textContent=t.slice(0,n);fit();
-  if(n<t.length)setTimeout(go,28);else{d.classList.remove('wr');cb&&cb();}})();
+ var n=0,st=Math.max(4,Math.ceil(t.length/70));
+ d.classList.add('jfade');var p0=0;
+ (function go(){n=Math.min(t.length,n+st);var sp=t.indexOf(' ',n);if(sp>0&&sp-n<12)n=sp;var c=document.createElement('span');c.className='jf';c.textContent=t.slice(p0,n);p0=n;d.appendChild(c);fit();
+  if(n<t.length)setTimeout(go,45);else{d.classList.remove('wr');setTimeout(function(){d.textContent=t;d.classList.remove('jfade');fit();},450);cb&&cb();}})();
  return d;}
 var LT={de:'Per WhatsApp an Julia senden',en:'Send to Julia on WhatsApp',fr:'Envoyer à Julia sur WhatsApp'};
 var LF={de:'Oder ins Formular unten übernehmen',en:'Or fill in the form below',fr:'Ou remplir le formulaire en bas'};
