@@ -6389,6 +6389,8 @@ if(!p||!btn)return;var URL_=p.getAttribute('data-url')||'',hist=[],busy=false,WA
 function lang(){var l=(document.documentElement.lang||'de').slice(0,2);return(l==='en'||l==='fr')?l:'de';}
 function tx(k){var L=window.__LD||{},l=lang(),v=(L[l]&&L[l][k]!=null)?L[l][k]:(L.de?L.de[k]:'');var d=document.createElement('div');d.innerHTML=v||'';return d.textContent.trim();}
 function add(t,c){var d=document.createElement('div');d.className='aim '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+var LT={de:'Per WhatsApp an Julia senden',en:'Send to Julia on WhatsApp',fr:'Envoyer à Julia sur WhatsApp'};
+function lead(sum){var d=document.createElement('div');d.className='aim them lead';var a=document.createElement('a');a.href=WA+'?text='+encodeURIComponent(sum);a.target='_blank';a.rel='noopener';a.textContent=LT[lang()]+' →';d.appendChild(a);log.appendChild(d);log.scrollTop=log.scrollHeight;}
 function wa(){var a=document.createElement('a');a.href=WA;a.target='_blank';a.rel='noopener';a.textContent=tx('aip_wa')+' →';var d=document.createElement('div');d.className='aim them';d.appendChild(a);log.appendChild(d);log.scrollTop=log.scrollHeight;}
 function open(){p.hidden=false;document.body.classList.add('aip-open');btn.setAttribute('aria-expanded','true');setTimeout(function(){inp.focus();},40);}
 function close(){p.hidden=true;document.body.classList.remove('aip-open');btn.setAttribute('aria-expanded','false');btn.focus();}
@@ -6404,7 +6406,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var q=inp.value.trim(
  var ctl=('AbortController' in window)?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},30000);
  fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q,history:hist.slice(-20)}),signal:ctl?ctl.signal:undefined})
  .then(function(r){return r.json().then(function(j){return{s:r.status,j:j};});})
- .then(function(o){t.remove();if(o.s===200&&o.j&&o.j.a){add(o.j.a,'them');hist.push({role:'user',text:q},{role:'assistant',text:o.j.a});}
+ .then(function(o){t.remove();if(o.s===200&&o.j&&o.j.a){var A=o.j.a,k=A.indexOf('[[ANFRAGE]]');if(k>=0){var m1=A.slice(0,k).trim(),sm=A.slice(k+11).trim();if(m1)add(m1,'them');if(sm)lead(sm);}else add(A,'them');hist.push({role:'user',text:q},{role:'assistant',text:A});}
    else if(o.s===429){add(tx('aip_lim'),'them');wa();}else if(o.s===503){add(tx('aip_off'),'them');wa();}else{add(tx('aip_err'),'them');wa();}})
  .catch(function(){t.remove();add(tx('aip_err'),'them');wa();})
  .then(function(){clearTimeout(tm);busy=false;send.disabled=false;inp.focus();});
@@ -6473,5 +6475,6 @@ html body #leistungen a[href="preise.html#extras"]:not(.svb) .svi .svx:not(#zz):
 <style id="uwhy-btn-04-12">/* Юля 04.12: Get to know us убран (есть More about us на сердечке), Why us кнопкой */html body section.us a.btn.uwhy:not(#zz):not(#zy){display:inline-flex;align-items:center;gap:8px;margin-top:24px;min-height:44px;font-size:16px;padding:0 18px;box-shadow:0 3px 0 var(--ink);text-decoration:none;color:var(--ink)}@media (hover:hover){html body section.us a.btn.uwhy:not(#zz):not(#zy):hover{box-shadow:0 5px 0 var(--ink)}}</style>
 <style id="fuss-abstand-04-12">/* Юля 04.12: расстояние от последнего блока до нижних ссылок и место под футером — вдвое меньше */html body section#kontakt:not(#zz):not(#zy){padding-bottom:24px!important}html body footer:not(#zz):not(#zy){padding-top:14px!important;padding-bottom:37px!important}</style>
 <style id="adressen-breit-04-12">/* Юля 04.12: абзац адресов на всю ширину, без узкой колонки */html body #kontakt .cut04foot .cpriv:not(#zz):not(#zy){max-width:none!important;text-wrap:wrap}</style>
+<style id="lou-lead-05-12">.aim.them.lead a{font-weight:700}</style>
 </body>
 </html>
