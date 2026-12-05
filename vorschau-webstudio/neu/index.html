@@ -6414,24 +6414,58 @@ f.addEventListener('submit',function(e){e.preventDefault();var q=inp.value.trim(
  .then(function(){clearTimeout(tm);busy=false;send.disabled=false;inp.focus();});
 });
 })();</script>
-<script id="aidemo-mic-04-12">/* Lou 04.12: Mikrofon schickt nicht selbst ab; keine Sprachausgabe */
+<script id="aidemo-mic-04-12">/* Lou 05.12: Mikrofon – Browser-Erkennung sofort in der Seitensprache, parallel Aufnahme -> Whisper (/stt) erkennt die Sprache; spricht man eine andere Sprache, ersetzt Whisper den Text. Enter beendet die Aufnahme, zweites Enter sendet. */
 (function(){
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=document.getElementById('aip-mic'),inp=document.getElementById('aip-in'),f=document.getElementById('aip-f');
-if(!inp||!f||!SR||!m)return;
-function site(){var l=(document.documentElement.lang||'de').slice(0,2);return l==='en'?'en-GB':(l==='fr'?'fr-FR':'de-DE');}
-m.hidden=false;var r=null,on=false;
-var PH={de:'Ich höre zu … Enter beendet die Aufnahme',en:'Listening … press Enter to stop',fr:'J’écoute … Entrée pour arrêter'},ph0='';
-function off(){on=false;m.classList.remove('rec');inp.classList.remove('rec');if(ph0)inp.placeholder=ph0;m.setAttribute('aria-pressed','false');}
-function stop(abort){if(!r)return;var rr=r;if(abort){rr.onresult=null;}try{abort?rr.abort():rr.stop();}catch(e){}}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=document.getElementById('aip-mic'),inp=document.getElementById('aip-in'),f=document.getElementById('aip-f'),p=document.getElementById('aip');
+var MR=!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+if(!inp||!f||!m||(!SR&&!MR))return;
+var URL_=(p&&p.getAttribute('data-url'))||'';var STT=URL_?URL_.replace(/\/?$/,'/')+'stt':'';if(!STT&&!SR)return;
+function pl(){return(document.documentElement.lang||'de').slice(0,2);}
+function site(){var l=pl();return l==='en'?'en-GB':(l==='fr'?'fr-FR':'de-DE');}
+var PH={de:'Ich höre zu … Enter beendet die Aufnahme',en:'Listening … press Enter to stop',fr:'J’écoute … Entrée pour arrêter'},PW={de:'Einen Moment …',en:'One moment …',fr:'Un instant …'};
+m.hidden=false;var r=null,rec=null,stream=null,chunks=[],on=false,wait=false,sendAfter=false,base='',ph0='';
+function setv(t){inp.value=((base?base+' ':'')+t).replace(/\s+/g,' ').trim();inp.dispatchEvent(new Event('input'));}
+function ui(state){m.classList.toggle('rec',state==='rec');inp.classList.toggle('rec',state==='rec');m.setAttribute('aria-pressed',state==='rec'?'true':'false');
+ if(!ph0)ph0=inp.placeholder;inp.placeholder=state==='rec'?(PH[pl()]||PH.de):(state==='wait'?(PW[pl()]||PW.de):ph0);}
+function done(){wait=false;ui('idle');try{inp.focus();var v=inp.value.length;inp.setSelectionRange(v,v);}catch(e){}if(sendAfter){sendAfter=false;f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}));}}
+function release(){if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}}
+function finish(){ // Aufnahme beenden
+ if(!on)return;on=false;
+ if(r){try{r.stop();}catch(e){}}
+ if(rec&&rec.state!=='inactive'){wait=true;ui('wait');try{rec.stop();}catch(e){release();done();}}else{release();done();}
+}
+function whisper(blob){
+ if(!STT||!blob||blob.size<800){done();return;}
+ var ctl=('AbortController' in window)?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},12000);
+ fetch(STT,{method:'POST',headers:{'Content-Type':blob.type||'application/octet-stream'},body:blob,signal:ctl?ctl.signal:undefined})
+ .then(function(x){return x.ok?x.json():null;})
+ .then(function(j){if(j&&j.t){var l=String(j.l||'').slice(0,2);if(!SR||(l&&l!==pl()))setv(j.t);}})
+ .catch(function(){}).then(function(){clearTimeout(tm);done();});
+}
+function startRec(){
+ if(!MR||!STT)return;
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+  if(!on){s.getTracks().forEach(function(t){t.stop();});return;}
+  stream=s;chunks=[];try{rec=new MediaRecorder(s);}catch(e){release();rec=null;return;}
+  rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+  rec.onstop=function(){var b=new Blob(chunks,{type:(rec&&rec.mimeType)||'audio/webm'});release();whisper(b);};
+  rec.start();
+ }).catch(function(){rec=null;if(!SR){on=false;ui('idle');}});
+}
 m.addEventListener('click',function(){
- if(on){stop(false);return;}
- var base=inp.value.trim();r=new SR();r.lang=site();r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
- r.onresult=function(e){var fin='',t='';for(var i=0;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+' ';else t+=e.results[i][0].transcript;}inp.value=((base?base+' ':'')+fin+t).replace(/\s+/g,' ').trim();inp.dispatchEvent(new Event('input'));};
- r.onerror=function(){off();};
- r.onend=function(){off();try{inp.focus();var v=inp.value.length;inp.setSelectionRange(v,v);}catch(e){}};
- try{r.start();on=true;m.classList.add('rec');inp.classList.add('rec');ph0=inp.placeholder;var L=(document.documentElement.lang||'de').slice(0,2);inp.placeholder=PH[L]||PH.de;m.setAttribute('aria-pressed','true');}catch(e){off();}
+ if(wait)return;if(on){finish();return;}
+ base=inp.value.trim();on=true;rec=null;ui('rec');
+ if(SR){r=new SR();r.lang=site();r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
+  r.onresult=function(e){var fin='',t='';for(var i=0;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+' ';else t+=e.results[i][0].transcript;}setv(fin+t);};
+  r.onerror=function(){};
+  r.onend=function(){if(on&&!rec)finish();};
+  try{r.start();}catch(e){}}
+ startRec();
 });
-f.addEventListener('submit',function(e){if(!on)return;if(!e.submitter){e.preventDefault();e.stopImmediatePropagation();stop(false);off();return;}stop(true);off();},true);
+f.addEventListener('submit',function(e){
+ if(wait){e.preventDefault();e.stopImmediatePropagation();if(e.submitter)sendAfter=true;return;}
+ if(!on)return;e.preventDefault();e.stopImmediatePropagation();if(e.submitter)sendAfter=true;finish();
+},true);
 })();</script>
 
 <style id="hz-klein-04-12">
