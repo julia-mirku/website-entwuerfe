@@ -6398,7 +6398,7 @@ function open(){p.hidden=false;document.body.classList.add('aip-open');btn.setAt
 function close(){p.hidden=true;document.body.classList.remove('aip-open');btn.setAttribute('aria-expanded','false');btn.focus();}
 btn.addEventListener('click',function(){p.hidden?open():close();});x.addEventListener('click',close);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)close();});
-function grow(){inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,120)+'px';}
+function grow(){inp.style.height='auto';var h=inp.scrollHeight+(inp.offsetHeight-inp.clientHeight);inp.style.height=Math.min(h,120)+'px';inp.style.overflowY=h>120?'auto':'hidden';}
 inp.addEventListener('input',grow);
 inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}));}});
 f.addEventListener('submit',function(e){e.preventDefault();var q=inp.value.trim();if(!q||busy)return;
@@ -6406,7 +6406,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var q=inp.value.trim(
  if(!URL_){add(tx('aip_off'),'them');wa();return;}
  busy=true;send.disabled=true;var t=document.createElement('div');t.className='aim them typ';t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);log.scrollTop=log.scrollHeight;
  var ctl=('AbortController' in window)?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},30000);
- fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q,history:hist.slice(-20)}),signal:ctl?ctl.signal:undefined})
+ fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q,history:hist.slice(-20),lang:lang()}),signal:ctl?ctl.signal:undefined})
  .then(function(r){return r.json().then(function(j){return{s:r.status,j:j};});})
  .then(function(o){t.remove();if(o.s===200&&o.j&&o.j.a){var A=o.j.a,k=A.indexOf('[[ANFRAGE]]');if(k>=0){var m1=A.slice(0,k).trim(),sm=A.slice(k+11).trim();var fd='',j2=sm.indexOf('[[FORMULAR]]');if(j2>=0){fd=sm.slice(j2+12).trim();sm=sm.slice(0,j2).trim();}if(m1)add(m1,'them');if(sm)lead(sm,fd);}else add(A,'them');hist.push({role:'user',text:q},{role:'assistant',text:A});}
    else if(o.s===429){add(tx('aip_lim'),'them');wa();}else if(o.s===503){add(tx('aip_off'),'them');wa();}else{add(tx('aip_err'),'them');wa();}})
@@ -6420,7 +6420,8 @@ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=document.getEl
 if(!inp||!f||!SR||!m)return;
 function site(){var l=(document.documentElement.lang||'de').slice(0,2);return l==='en'?'en-GB':(l==='fr'?'fr-FR':'de-DE');}
 m.hidden=false;var r=null,on=false;
-function off(){on=false;m.classList.remove('rec');m.setAttribute('aria-pressed','false');}
+var PH={de:'Ich höre zu … Enter beendet die Aufnahme',en:'Listening … press Enter to stop',fr:'J’écoute … Entrée pour arrêter'},ph0='';
+function off(){on=false;m.classList.remove('rec');inp.classList.remove('rec');if(ph0)inp.placeholder=ph0;m.setAttribute('aria-pressed','false');}
 function stop(abort){if(!r)return;var rr=r;if(abort){rr.onresult=null;}try{abort?rr.abort():rr.stop();}catch(e){}}
 m.addEventListener('click',function(){
  if(on){stop(false);return;}
@@ -6428,9 +6429,9 @@ m.addEventListener('click',function(){
  r.onresult=function(e){var fin='',t='';for(var i=0;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+' ';else t+=e.results[i][0].transcript;}inp.value=((base?base+' ':'')+fin+t).replace(/\s+/g,' ').trim();inp.dispatchEvent(new Event('input'));};
  r.onerror=function(){off();};
  r.onend=function(){off();try{inp.focus();var v=inp.value.length;inp.setSelectionRange(v,v);}catch(e){}};
- try{r.start();on=true;m.classList.add('rec');m.setAttribute('aria-pressed','true');}catch(e){off();}
+ try{r.start();on=true;m.classList.add('rec');inp.classList.add('rec');ph0=inp.placeholder;var L=(document.documentElement.lang||'de').slice(0,2);inp.placeholder=PH[L]||PH.de;m.setAttribute('aria-pressed','true');}catch(e){off();}
 });
-f.addEventListener('submit',function(){if(on){stop(true);off();}},true);
+f.addEventListener('submit',function(e){if(!on)return;if(!e.submitter){e.preventDefault();e.stopImmediatePropagation();stop(false);off();return;}stop(true);off();},true);
 })();</script>
 
 <style id="hz-klein-04-12">
@@ -6478,5 +6479,6 @@ html body #leistungen a[href="preise.html#extras"]:not(.svb) .svi .svx:not(#zz):
 <style id="fuss-abstand-04-12">/* Юля 04.12: расстояние от последнего блока до нижних ссылок и место под футером — вдвое меньше */html body section#kontakt:not(#zz):not(#zy){padding-bottom:24px!important}html body footer:not(#zz):not(#zy){padding-top:14px!important;padding-bottom:37px!important}</style>
 <style id="adressen-breit-04-12">/* Юля 04.12: абзац адресов на всю ширину, без узкой колонки */html body #kontakt .cut04foot .cpriv:not(#zz):not(#zy){max-width:none!important;text-wrap:wrap}</style>
 <style id="lou-lead-05-12">.aim.them.lead a{font-weight:700}</style>
+<style id="lou-ux-05-12">#aip-in{overflow-y:hidden}#aip-in.rec{border-color:#1E5E3F;box-shadow:0 0 0 3px #1E5E3F}</style>
 </body>
 </html>
