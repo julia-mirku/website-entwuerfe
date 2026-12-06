@@ -869,8 +869,8 @@ html.ptr :focus,html.ptr :focus-visible{outline:none!important}
 .cta .trial2::before{content:"";flex:0 0 9px;width:9px;height:9px;margin-right:10px;border-radius:50%;background:#2BB673;box-shadow:0 0 0 2px #fff}
 .cta .trial2{display:inline-flex;align-items:center}
 </style><style>.hero .cta{align-items:flex-start}.cta .trialcol{display:flex;flex-direction:column;align-items:center}.cta .trialcol .small{margin:8px 0 0}@media (max-width:420px){.cta .trialcol{flex:1 1 100%;align-items:stretch}.cta .trialcol .small{text-align:center}}</style><style>/* only hero "See my books" navy (Julia 28.11) */
-html body .hero .cta a.btn[href="#books"]{background:#2B4272!important;border-color:#2B4272!important;color:#fff!important;box-shadow:0 6px 0 #1B2A4A!important}
-@media (hover:hover){html body .hero .cta a.btn[href="#books"]:hover{background:#3D5A94!important;box-shadow:0 9px 0 #1B2A4A,0 0 0 5px rgba(111,143,196,.28)!important}}
+html body .hero .cta a.btn[href$="#books"]{background:#2B4272!important;border-color:#2B4272!important;color:#fff!important;box-shadow:0 6px 0 #1B2A4A!important}
+@media (hover:hover){html body .hero .cta a.btn[href$="#books"]:hover{background:#3D5A94!important;box-shadow:0 9px 0 #1B2A4A,0 0 0 5px rgba(111,143,196,.28)!important}}
 </style><style>/* level test + Word of the Day (03.12) */
 .ltsec{background:#fff}
 .lt-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
@@ -935,7 +935,7 @@ html body .hero .cta a.btn[href="#books"]{background:#2B4272!important;border-co
  .lt-badge{min-width:68px;height:68px;font-size:1.3rem}
 }
 /* 1001–1199px: six menu items do not fit on one line in every language, so the extra item shows from 1200px up and in the phone menu */
-@media (min-width:1001px) and (max-width:1199px){#mainnav a[href="#level-test"]{display:none}}
+@media (min-width:1001px) and (max-width:1199px){#mainnav a[href$="#level-test"]{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -986,97 +986,29 @@ html body .hero .cta a.btn[href="#books"]{background:#2B4272!important;border-co
 }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="juliamirkuenglish.com"></script>
+<style>/* two pages: books first (Julia 06.12) */
+.teachlink{padding:56px 0}
+.tl-card{display:flex;align-items:center;gap:36px;background:#fff;border:2px solid var(--navy);border-radius:24px;box-shadow:8px 8px 0 var(--coral);padding:30px 36px}
+.tl-pic{flex:0 0 170px;position:relative;width:170px;aspect-ratio:1;margin:6px 14px 18px 4px}
+.tl-pic .ring{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:6px solid var(--coral);background:#fff;z-index:1}
+.tl-pic img{position:absolute;max-width:none;width:143.8%;height:auto;left:-21.9%;top:1.5%}
+.tl-pic::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--navy);transform:translate(12px,10px);z-index:0}
+.tl-text .h2{margin:0 0 10px}
+.tl-text .hero-line{margin:0 0 20px}
+.tl-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.tl-cta .trial2{display:inline-flex;align-items:center}
+.tl-cta .trial2::before{content:"";flex:0 0 9px;width:9px;height:9px;margin-right:10px;border-radius:50%;background:#2BB673;box-shadow:0 0 0 2px #fff}
+@media (max-width:700px){.tl-card{flex-direction:column;align-items:flex-start;padding:26px 20px;gap:14px}.tl-pic{flex-basis:auto;width:130px}.tl-cta a{flex:1 1 100%;justify-content:center}}
+</style>
 </head>
 <body id="top">
 <header><div class="wrap">
   <a class="brand" href="#top">Julia Mirku</a>
-  <nav aria-label="Main" id="mainnav"><a href="#about" data-i18n="nav_about">About</a><a href="#books" data-i18n="nav_books">Books</a><a href="#services" data-i18n="nav_services">Services</a><a href="#reviews" data-i18n="nav_reviews">Reviews</a><a href="#level-test" data-i18n="nav_test">Level test</a><a href="#contact" data-i18n="nav_contact">Contact</a></nav>
+  <nav aria-label="Main" id="mainnav"><a href="#books" data-i18n="nav_books">Books</a><a href="teaching.html#about" data-i18n="nav_about">About</a><a href="teaching.html#services" data-i18n="nav_services">Services</a><a href="teaching.html#reviews" data-i18n="nav_reviews">Reviews</a><a href="teaching.html#level-test" data-i18n="nav_test">Level test</a><a href="#contact" data-i18n="nav_contact">Contact</a></nav>
   <a class="hbtn" href="#contact" data-i18n="hdr_cta">Book a free trial</a><button class="mnav-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
   <div class="langs" id="langs" role="group" aria-label="Language"><button data-lang="en" class="on">EN</button><button data-lang="de">DE</button><button data-lang="fr">FR</button><button data-lang="es">ES</button><button data-lang="it">IT</button><button data-lang="ru">RU</button></div>
 </div></header>
 <main>
-<section class="hero"><div class="wrap">
-  <div class="hero-text">
-    <h1 data-i18n="hero_title">English Language Trainer</h1>
-    <p class="hero-sub" data-i18n="hero_sub"><span>Business English</span><span>Cambridge exams</span><span>General English</span><span>Speaking fluency</span></p>
-    <p class="hero-line" data-i18n="hero_line">Online one-to-one lessons for adults, wherever you live.</p>
-    <div class="cta"><a class="btn" href="#books" data-i18n="hero_books">See my books</a><div class="trialcol"><a class="btn2 trial2" href="#contact" data-i18n="hero_cta">Book a free trial lesson</a><p class="small" data-i18n="hero_small">30 minutes · free</p></div></div>
-    <div class="mybooks">
-      <div class="shelf"><a href="#books" data-code="rKWIM" tabindex="-1" aria-hidden="true"><img src="covers/rKWIM.jpg" alt=""></a><a href="#books" data-code="5LyWR" tabindex="-1" aria-hidden="true"><img src="covers/5LyWR.jpg" alt=""></a><a href="#books" data-code="8ApEs" tabindex="-1" aria-hidden="true"><img src="covers/8ApEs.jpg" alt=""></a><a href="#books" data-code="uE0n6" tabindex="-1" aria-hidden="true"><img src="covers/uE0n6.jpg" alt=""></a><a href="#books" data-code="XUs3I" tabindex="-1" aria-hidden="true"><img src="covers/XUs3I.jpg" alt=""></a><a href="#books" data-code="2dAgE" tabindex="-1" aria-hidden="true"><img src="covers/2dAgE.jpg" alt=""></a><a href="#books" data-code="6f5Ah" tabindex="-1" aria-hidden="true"><img src="covers/6f5Ah.jpg" alt=""></a></div>
-    </div>
-    <ul class="facts"><li><b data-i18n="f1b">14+ years</b><span data-i18n="f1t"> of teaching</span></li><li><b data-i18n="f2b">50-minute</b><span data-i18n="f2t"> lessons</span></li><li><span data-i18n="f3t">Reply </span><b data-i18n="f3b">within a day</b></li></ul>
-  </div>
-  <div class="visual"><div class="cut"><img src="img/portrait.png" alt="Julia Mirku"></div></div>
-</div></section>
-<div class="ribbonrun" aria-hidden="true"><div class="ribbonrun-track"><span data-i18n="svc_be_t">Business English</span><i></i><span data-i18n="svc_cae_t">Cambridge Exam Preparation</span><i></i><span data-i18n="svc_ge_t">General English and speaking fluency</span><i></i><span data-i18n="rib_own">My own workbooks and stories</span><i></i><span data-i18n="svc_be_t">Business English</span><i></i><span data-i18n="svc_cae_t">Cambridge Exam Preparation</span><i></i><span data-i18n="svc_ge_t">General English and speaking fluency</span><i></i><span data-i18n="rib_own">My own workbooks and stories</span><i></i><span data-i18n="svc_be_t">Business English</span><i></i><span data-i18n="svc_cae_t">Cambridge Exam Preparation</span><i></i><span data-i18n="svc_ge_t">General English and speaking fluency</span><i></i><span data-i18n="rib_own">My own workbooks and stories</span><i></i><span data-i18n="svc_be_t">Business English</span><i></i><span data-i18n="svc_cae_t">Cambridge Exam Preparation</span><i></i><span data-i18n="svc_ge_t">General English and speaking fluency</span><i></i><span data-i18n="rib_own">My own workbooks and stories</span><i></i></div></div>
-<section id="level-test" class="ltsec"><div class="wrap lt-grid">
-  <aside class="wotd" id="wotd" aria-labelledby="wotd-h">
-    <p class="wotd-h" id="wotd-h">Word of the Day</p>
-    <div class="wotd-body" aria-live="polite"><p class="wotd-word">cosy</p></div>
-    <button type="button" class="wotd-next">Next word <span aria-hidden="true">→</span></button>
-  </aside>
-  <div class="lt" id="lt">
-    <h2 class="h2">What’s your level of English?</h2>
-    <div class="lt-stage"><p class="lt-intro">Eight quick questions, from beginner to advanced.</p></div>
-  </div>
-</div></section>
-<section class="results">
-  <div class="wrap">
-    <h2 class="h2" data-i18n="results_heading">My students have</h2>
-    <div class="res-grid">
-      <div class="res-card">
-        <p data-i18n="results_1">Found jobs at international companies and kept moving up in their careers.</p>
-      </div>
-      <div class="res-card">
-        <p data-i18n="results_2">Moved abroad and settled into a new life without the language holding them back.</p>
-      </div>
-      <div class="res-card">
-        <p data-i18n="results_3">Reached the level they were aiming for, which let them pass exams, travel freely and enjoy films and books in the original.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="why">
-  <div class="wrap">
-    <h2 class="h2" data-i18n="why_heading">Why study with me</h2>
-    <div class="why-grid">
-      <div class="why-card"><div class="why-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6.5 20v-4M11.5 20v-7M16.5 20v-9"/><path class="a" d="M5 10.5l5-4 4 2 5-5"/><path class="a" d="M15.5 3.5H19V7"/></svg></div><h3 data-i18n="why_1t">Progress you can see</h3><p data-i18n="why_1b">Regular checks during the course show you clearly how far you’ve come.</p></div>
-      <div class="why-card"><div class="why-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v4h4"/><circle class="a" cx="12.5" cy="12" r="2"/><path class="a" d="M9 18c.4-2 1.8-3 3.5-3s3.1 1 3.5 3"/></svg></div><h3 data-i18n="why_2t">A programme built around you</h3><p data-i18n="why_2b">All materials are chosen for your goals and your current level.</p></div>
-      <div class="why-card"><div class="why-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path class="a" d="M8.5 10.5l2.5 2.5 4.5-5"/></svg></div><h3 data-i18n="why_3t">Support between lessons</h3><p data-i18n="why_3b">I check your homework and answer your questions by messenger, so you don’t have to wait until the next lesson.</p></div>
-      <div class="why-card"><div class="why-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4c.6 4 2.4 5.8 6.5 6.5-4.1.7-5.9 2.5-6.5 6.5-.6-4-2.4-5.8-6.5-6.5C8.6 9.8 10.4 8 11 4z"/><path class="a" d="M18.5 15v5M16 17.5h5"/></svg></div><h3 data-i18n="why_4t">Motivation that lasts</h3><p data-i18n="why_4b">English can be enjoyable and effective at the same time. Come to a free trial lesson and see for yourself.</p></div>
-    </div>
-  </div>
-</section>
-<section id="about">
-  <div class="wrap about-grid">
-    
-    <h2 class="h2" data-i18n="about_heading">About me</h2>
-    <div class="about-pic" aria-hidden="true"><div class="ring"><img src="img/portrait.png" alt="" loading="lazy" width="860" height="860"></div></div>
-    <div class="about-text">
-      <p data-i18n="about_p1">Hello, I’m Julia, a degree-qualified translator and English teacher with more than 14 years of teaching experience. I teach adults one-to-one online, all over the world. Some need English for work, some for an exam or a move abroad, and others simply want to speak with confidence.</p>
-      <p data-i18n="about_p2">I keep learning too. I’m currently preparing for Cambridge Delta Module One, and I follow new developments in language teaching, bringing what works into my lessons.</p>
-      <p data-i18n="about_p3">I use a communicative approach: we work on pronunciation, grammar, speaking, listening and vocabulary together, in English, so you start using new language straight away. We even message in English between lessons. Your individual programme has clear goals and timelines, so you always know where you are and when you’ll reach the next level.</p>
-    </div>
-  </div>
-</section>
-<section class="certs">
-  <div class="wrap">
-    <h2 class="h2" data-i18n="certs_heading">Qualifications and certificates</h2>
-    <div class="cert-grid" id="certGrid">
-      <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="img/i_01de58861c.jpg" loading="lazy" decoding="async" alt="TESOL Certificate, Arizona State University · 2021"></button><figcaption><b>TESOL Certificate</b>Arizona State University · 2021</figcaption></figure>
-      <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="img/i_dc59239d38.jpg" loading="lazy" decoding="async" alt="BA in Linguistics (English Translation), Rostov Institute of Foreign Languages · 2014"></button><figcaption><b>BA in Linguistics (English Translation)</b>Rostov Institute of Foreign Languages · 2014</figcaption></figure>
-      <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="img/cert_futurelearn_2026.jpg" alt="Innovative Teaching: Engaging Adult Learners with Active Learning, University of Padova and University of Georgia · 2026"></button><figcaption><b>Innovative Teaching: Engaging Adult Learners with Active Learning</b>University of Padova and University of Georgia · 2026</figcaption></figure>
-      <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="img/i_81235ee2d7.jpg" loading="lazy" decoding="async" alt="The Pronunciation of American English, UC Irvine · 2022"></button><figcaption><b>The Pronunciation of American English</b>UC Irvine · 2022</figcaption></figure>
-      <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="img/i_08e438336d.jpg" loading="lazy" decoding="async" alt="Economics &amp; International Business, IBMI Berlin · 2020"></button><figcaption><b>Economics &amp; International Business</b>IBMI Berlin · 2020</figcaption></figure>
-      <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="img/i_94c7a44bd5.jpg" loading="lazy" decoding="async" alt="How to Teach Cambridge English: Advanced (CAE), Cambridge · 2017"></button><figcaption><b>How to Teach Cambridge English: Advanced (CAE)</b>Cambridge · 2017</figcaption></figure>
-      <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="img/i_2dee6774d1.jpg" loading="lazy" decoding="async" alt="TOEFL Intensive (100+), LinguaTrip · 2022"></button><figcaption><b>TOEFL Intensive (100+)</b>LinguaTrip · 2022</figcaption></figure>
-      <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="img/i_a760ebf689.jpg" loading="lazy" decoding="async" alt="Educational Neuroscience, Central Queensland University · 2017"></button><figcaption><b>Educational Neuroscience</b>Central Queensland University · 2017</figcaption></figure>
-      <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="img/i_a55a36e5f8.jpg" loading="lazy" decoding="async" alt="English Teacher Language Competencies (B2–C1), Foxford · 2019"></button><figcaption><b>English Teacher Language Competencies (B2–C1)</b>Foxford · 2019</figcaption></figure>
-      <figure class="cert"><button type="button" class="thumb" aria-label="Open certificate"><img src="img/i_cf185eda7b.jpg" loading="lazy" decoding="async" alt="Preparing Students for International Exams, Foxford · 2020"></button><figcaption><b>Preparing Students for International Exams</b>Foxford · 2020</figcaption></figure>
-    </div>
-    <p class="certs-note" data-i18n="certs_note">All my certificates were issued under my maiden name, Yulia Gnatok.</p>
-  </div>
-</section>
 <section id="books"><div class="wrap">
   <h2 class="h2" data-i18n="books_heading">Workbooks and graded readers for adult learners</h2>
   <p class="lead" id="leadSrc" data-i18n="books_lead">PDFs are emailed to you straight after payment. Paperbacks are printed and delivered by Amazon: please check the price there, as delivery is charged on top.</p>
@@ -1627,61 +1559,14 @@ html body .hero .cta a.btn[href="#books"]{background:#2B4272!important;border-co
     </a>
   </li></ul></div>
 </div></section>
-<section id="services">
-  <div class="wrap">
-    <h2 class="h2" data-i18n="services_heading">Services</h2>
-    <p class="lead" data-i18n="services_intro">One-to-one online lessons. Choose one area or combine several.</p>
-    <div class="acc" id="acc">
-      <div class="acc-item">
-        <button type="button" class="acc-head"><span class="acc-num">01</span><span data-i18n="svc_be_t">Business English</span><span class="plus"></span></button>
-        <div class="acc-panel"><div class="acc-clip"><div class="acc-panel-inner"><div class="acc-illus"><svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="200" height="160" rx="16" fill="#EEF2FA"/><circle cx="48" cy="42" r="22" fill="#FFC857"/><circle cx="48" cy="42" r="30" fill="none" stroke="#FFC857" stroke-width="3" stroke-dasharray="3 7" opacity=".7"/><path d="M80 74v-9a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v9" fill="none" stroke="#17303A" stroke-width="5" stroke-linecap="round"/><rect x="40" y="74" width="120" height="64" rx="12" fill="#FB8671"/><path d="M40 100h120" stroke="#FFD9C7" stroke-width="4"/><rect x="90" y="92" width="20" height="17" rx="4" fill="#fff" stroke="#17303A" stroke-width="3"/><path d="M128 18h38a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10h-20l-13 12V58h-5a10 10 0 0 1-10-10V28a10 10 0 0 1 10-10z" fill="#5B7BC0"/><path d="M130 33h30M130 44h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="170" cy="120" r="6" fill="#FFB59F"/><circle cx="24" cy="112" r="4" fill="#B9A7F0"/></svg></div><div class="acc-copy"><p data-i18n="svc_be_b">English for the work you actually do: meetings, negotiations, presentations, interviews and everyday emails. We work with material from your own field and build the language your role needs, so you can handle work situations in English with ease.</p></div></div></div></div>
-      </div>
-      <div class="acc-item">
-        <button type="button" class="acc-head"><span class="acc-num">02</span><span data-i18n="svc_cae_t">Cambridge Exam Preparation</span><span class="plus"></span></button>
-        <div class="acc-panel"><div class="acc-clip"><div class="acc-panel-inner"><div class="acc-illus"><svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="200" height="160" rx="16" fill="#FFF3E6"/><path d="M84 92l-16 50 22-12 13 10z" fill="#5B7BC0"/><path d="M116 92l16 50-22-12-13 10z" fill="#FB8671"/><circle cx="100" cy="62" r="40" fill="#FFC857"/><circle cx="100" cy="62" r="40" fill="none" stroke="#F4A93A" stroke-width="4" stroke-dasharray="6 6"/><circle cx="100" cy="62" r="28" fill="#fff"/><path d="M87 62l9 10 18-20" fill="none" stroke="#17303A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 40l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#B9A7F0"/><path d="M164 96l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#5B7BC0"/><circle cx="160" cy="34" r="6" fill="#FFB59F"/><circle cx="40" cy="112" r="5" fill="#FB8671"/></svg></div><div class="acc-copy"><p data-i18n="svc_cae_b">One-to-one preparation for Cambridge English exams: C1 Advanced (CAE), B2 First (FCE), B1 Preliminary (PET) and A2 Key (KET). You’ll learn how each paper works and how to approach every task, and your general English will improve along the way. We’ll choose your exam together and agree a realistic timeline.</p></div></div></div></div>
-      </div>
-      <div class="acc-item">
-        <button type="button" class="acc-head"><span class="acc-num">03</span><span data-i18n="svc_ge_t">General English and speaking fluency</span><span class="plus"></span></button>
-        <div class="acc-panel"><div class="acc-clip"><div class="acc-panel-inner"><div class="acc-illus"><svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="200" height="160" rx="16" fill="#FFF3EE"/><rect x="24" y="26" width="100" height="62" rx="16" fill="#5B7BC0"/><path d="M46 86v18l20-18z" fill="#5B7BC0"/><path d="M44 49h62" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M44 65h40" stroke="#DCE4F5" stroke-width="5" stroke-linecap="round"/><path d="M100 76h60a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14h-8v15l-17-15h-35a14 14 0 0 1-14-14V90a14 14 0 0 1 14-14z" fill="#FB8671"/><path d="M104 97h52" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M104 111h34" stroke="#FFD9C7" stroke-width="5" stroke-linecap="round"/><path d="M160 26l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#FFC857"/><circle cx="30" cy="128" r="7" fill="#FFB59F"/><circle cx="52" cy="136" r="4" fill="#B9A7F0"/></svg></div><div class="acc-copy"><p data-i18n="svc_ge_b">General English for adults on a flexible schedule. A typical pace is about three hours a week, which usually means one level in around nine months. We practise all the skills through topics that interest you, and your materials arrive digitally. In the free trial lesson we’ll check your level and choose a schedule that suits you.</p></div></div></div></div>
-      </div>
-      <div class="acc-item">
-        <button type="button" class="acc-head"><span class="acc-num">04</span><span data-i18n="svc_add_t">Also available</span><span class="plus"></span></button>
-        <div class="acc-panel"><div class="acc-clip"><div class="acc-panel-inner"><div class="acc-illus"><svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="200" height="160" rx="16" fill="#F3EEFC"/><rect x="128" y="22" width="44" height="56" rx="6" fill="#fff" stroke="#B9A7F0" stroke-width="3"/><path d="M137 38h26M137 49h26M137 60h16" stroke="#B9A7F0" stroke-width="4" stroke-linecap="round"/><rect x="50" y="80" width="88" height="58" rx="8" fill="#FFB59F"/><rect x="44" y="62" width="100" height="22" rx="7" fill="#5B7BC0"/><rect x="86" y="62" width="16" height="76" fill="#FB8671"/><path d="M94 62c-20 0-32-26-9-26 10 0 10 17 9 26zM94 62c20 0 32-26 9-26-10 0-10 17-9 26z" fill="#FB8671"/><circle cx="94" cy="60" r="5" fill="#FFC857"/><path d="M30 40l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#FFC857"/><circle cx="168" cy="118" r="6" fill="#FFC857"/><circle cx="32" cy="120" r="5" fill="#FB8671"/></svg></div><div class="acc-copy"><p data-i18n="svc_add_b1">CV help: I can write or translate your CV. Tell me about your experience and the job you’re applying for, and I’ll shape it for that role.</p><p data-i18n="svc_add_b2">Gift certificates: English lessons as a present for someone close to you. Any amount, for whichever lessons or course they choose. Message me and I’ll help you arrange it.</p></div></div></div></div>
-      </div>
-    </div>
+<section id="lessons" class="teachlink"><div class="wrap"><div class="tl-card">
+  <div class="tl-pic" aria-hidden="true"><div class="ring"><img src="img/portrait.png" alt="" loading="lazy" width="860" height="860"></div></div>
+  <div class="tl-text">
+    <h2 class="h2" data-i18n="hero_title">English Language Trainer</h2>
+    <p class="hero-line" data-i18n="hero_line">Online one-to-one lessons for adults, wherever you live.</p>
+    <div class="tl-cta"><a class="btn" href="teaching.html" data-i18n="teach_cta">Lessons and services</a><a class="btn2 trial2" href="teaching.html#contact" data-i18n="hero_cta">Book a free trial lesson</a></div>
   </div>
-</section>
-<section id="reviews" class="reviews">
-  <div class="wrap">
-    <span class="eyebrow" data-i18n="nav_reviews">Reviews</span>
-    <h2 class="h2" data-i18n="reviews_heading">What students say</h2>
-    <div class="chat">
-      <div class="msg">
-        <img class="avatar" src="img/i_e032e86a6a.jpg" loading="lazy" decoding="async" alt="Ilya">
-        <div class="bubble">
-          <div class="who">Ilya, Rostov-on-Don</div>
-          <div class="course" data-i18n="rev2_course">Cambridge B1 preparation</div>
-          <p data-i18n="rev2_text">Julia prepared me for the Cambridge B1 exam. Even though the format was tough for me, the lessons were really interesting. I picked up a lot of new words without much effort and learned all the tricks for passing well, which helped me get a great score. I’d been afraid I wouldn’t pass, so I’m really grateful for her work. If I sit another exam, it’ll be with Julia.</p>
-        </div>
-      </div>
-      <div class="msg">
-        <img class="avatar" src="img/i_e7a68a396b.jpg" loading="lazy" decoding="async" alt="Polina">
-        <div class="bubble">
-          <div class="who">Polina, St Petersburg</div>
-          <div class="course" data-i18n="rev1_course">General English course</div>
-          <p data-i18n="rev1_text">Incredibly personalised lessons. Everything we used was chosen specifically for me — my level, my interests, the way I take things in. Julia is a wonderful and genuinely warm teacher, and I feel the progress every single time. The teaching is built around active, spoken English, and grammar is explained really clearly. Lessons are varied and easy to absorb — discussions, dialogues, listening and more. I’ve become confident I’ll be able to speak good English this way.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="final">
-  <div class="wrap"><div class="final-card">
-    <h2 class="h2" data-i18n="final_heading">Ready to start?</h2>
-    <p data-i18n="final_body">In a free 30-minute trial lesson we’ll find your level, talk about your goals and answer your questions, and you’ll see how I teach. There’s no obligation to continue.</p>
-    <a href="#contact" class="btn btn-coral" data-i18n="final_cta">Book a free trial lesson</a>
-  </div></div>
-</section>
+</div></div></section>
 <section id="contact" class="contact">
   <div class="wrap">
     <span class="eyebrow" data-i18n="nav_contact">Contact</span>
@@ -1886,6 +1771,8 @@ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:redu
 const tt=document.querySelector('.to-top');
 if(tt){tt.hidden=false;const tog=()=>tt.classList.toggle('on',scrollY>innerHeight);addEventListener('scroll',tog,{passive:true});tog();}
 </script>
+<script>(function(){var T={"en":"Lessons and services","de":"Unterricht und Angebot","fr":"Cours et services","es":"Clases y servicios","it":"Lezioni e servizi","ru":"Уроки и услуги"};try{for(var l in T){if(typeof I18N!=="undefined"&&I18N[l])I18N[l].teach_cta=T[l];}}catch(e){}})();</script>
+
 <script>
 const PREVIEW = {"1DcEd":[7,1.2941],"2dAgE":[8,1.2952],"3wrg0":[7,1.2941],"5LyWR":[8,1.2941],"5pksS":[7,1.2952],"6K3SX":[8,1.2941],"6f5Ah":[7,1.2941],"7YHCD":[7,1.2952],"8ApEs":[8,1.2941],"FLCYX":[7,1.2941],"ImCs2":[8,1.2941],"N9Sx6":[7,1.2941],"QCi49":[7,1.2952],"ROpsF":[6,1.415],"SsREa":[7,1.2941],"Vyoln":[7,1.2941],"Wn5Pd":[7,1.2952],"Wz9NU":[6,1.2952],"XNA67":[7,1.2952],"XUs3I":[7,1.2952],"gS4kI":[7,1.2952],"nD87s":[7,1.2941],"pGuYQ":[7,1.2941],"qApw4":[7,1.2952],"rKWIM":[9,1.2941],"s8IAV":[8,1.2941],"uE0n6":[7,1.2941],"wbt7v":[7,1.2941]};
 const COVER_AR = {"coQEW":0.625,"lH9Pk":0.625,"lostfound":0.5459,"5pksS":0.7725,"bw92R":1.0,"gS4kI":0.7725,"QnCWf":0.7053,"SsREa":0.7728,"tPKDU":0.7732,"LNzoe":1.0,"gZ3OM":0.7725,"s8IAV":0.7725,"speaking":0.7732,"05N4L":0.7725,"mi8ek":0.7725,"6K3SX":0.7048,"3wrg0":0.7732,"ayA8P":1.0,"5LyWR":0.7053,"FLCYX":0.7732,"Wn5Pd":0.7725,"RNXO4":0.7732,"qApw4":0.7725,"7YHCD":0.7725,"2dAgE":0.7725,"QCi49":0.7725,"wbt7v":0.7732,"pGuYQ":0.7725,"rKWIM":0.7048,"6f5Ah":0.7732,"Sohy4":0.7725,"XUs3I":0.7725,"ROpsF":0.707,"sQjEx":1.0,"bAGPY":0.7725,"8oLFO":1.0,"27eNz":1.0,"N9Sx6":0.7725,"nD87s":0.7732,"u158F":1.0,"Wz9NU":0.7725,"2c51O":0.7053,"ImCs2":0.7053,"8ApEs":0.7042,"Ff6ob":0.7048,"uE0n6":0.7732,"XNA67":0.7725,"jz2P9":1.0,"FyNEO":1.0,"1DcEd":0.7725,"amAQN":0.7048,"jYhSH":0.7732,"Vyoln":0.7725,"tmjLY":1.0,"E9tAf":1.0};
