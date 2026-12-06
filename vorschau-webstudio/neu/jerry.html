@@ -6556,5 +6556,14 @@ html body #leistungen a[href="preise.html#extras"]:not(.svb) .svi .svx:not(#zz):
 <script id="ba-hover-06-12">/* Vorher/Nachher: mit der Maus folgt der Regler schon beim Drüberfahren (ohne Klick) */
 (function(){var tw=document.querySelector('.tphone-wrap');if(!tw||!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
 tw.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||e.buttons)return;var ba=e.target.closest&&e.target.closest('.tsite .ba');if(!ba)return;var r=ba.getBoundingClientRect();if(!r.width)return;var p=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100));ba.style.setProperty('--p',p+'%');ba._user=true;tw.classList.add('j122dr');},{passive:true});})();</script>
+<style id="tteam-pick-06-12">.tsite .tteam .ther{cursor:pointer}</style>
+<script id="tteam-pick-06-12-js">/* Physio im Mini-Handy: Person aus der Liste wählen (Maus und Finger) */
+document.addEventListener('click',function(e){var it=e.target.closest&&e.target.closest('.tsite .tteam .ther');if(!it)return;var tm=it.parentNode;if(!tm.classList.contains('open'))return;
+var row=tm.previousElementSibling;while(row&&!(row.classList.contains('ther')&&row.querySelector(':scope>.tmore')))row=row.previousElementSibling;if(!row)return;
+e.preventDefault();e.stopPropagation();
+var a1=row.querySelector(':scope>.tav'),a2=it.querySelector(':scope>.tav');if(!a1||!a2)return;var t1=a1.nextElementSibling,t2=a2.nextElementSibling;
+var st=a1.getAttribute('style'),h=a1.innerHTML;a1.setAttribute('style',a2.getAttribute('style'));a1.innerHTML=a2.innerHTML;a2.setAttribute('style',st);a2.innerHTML=h;
+var x=t1.innerHTML;t1.innerHTML=t2.innerHTML;t2.innerHTML=x;
+tm.classList.remove('open');row.classList.remove('open');},true);</script>
 </body>
 </html>
