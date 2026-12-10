@@ -774,6 +774,7 @@ html.anim .steps.rvl.in .step:nth-child(1) .sprig{animation-delay:.55s}html.anim
 .cnote.dsl a{color:var(--muted);text-decoration-color:var(--lime);text-underline-offset:3px;transition:color .2s}
 @media (hover:hover){.cnote.dsl a:hover{color:var(--dt);text-decoration-color:var(--apri)}}
 </style>
+<style id="jr-drawer-fix-10-12">html.anim .dbody .reveal,html.anim .dbody .rv,.dbody .reveal,.dbody .rv{pointer-events:auto!important}</style>
 </head>
 <body>
 
@@ -1299,34 +1300,32 @@ window.amSeed=function(btn){if(matchMedia('(prefers-reduced-motion: reduce)').ma
 </style>
 <div id="fx-panel" translate="no">
  <button class="fx-x" title="Свернуть" aria-label="Свернуть">×</button>
- <div class="fx-row"><span class="fx-l">Фактура:</span>
-  <button data-t="none">Сейчас</button><button data-t="baumwolle">1 · Хлопок</button><button data-t="kalkputz">4 · Штукатурка</button></div>
- <div class="fx-row"><span class="fx-l">Сила:</span>
-  <button data-k="50">50%</button><button data-k="100">100%</button><button data-k="150">150%</button><button data-k="200">200%</button><button data-k="300">300%</button></div>
+ <div class="fx-row"><button data-t="none">Сейчас</button><button data-t="baumwolle">Хлопок 50%</button></div>
 </div>
 <button id="fx-mini">Фактура</button>
 <script>
 (function(){
-var B="https://julia-mirku.github.io/website-entwuerfe/andrea-fakturen/",W={baumwolle:880,kalkputz:1024},st={t:"baumwolle",k:100},els=[];
+var B="https://julia-mirku.github.io/website-entwuerfe/andrea-fakturen/",W={baumwolle:880},st={t:"baumwolle",k:50},els=[];
+var FADE="linear-gradient(to bottom,rgb(246,248,239) 0,rgba(246,248,239,.85) 50px,rgba(246,248,239,0) 180px)";
 function base(e){if(e.__fxb===undefined){var cs=getComputedStyle(e);e.__fxb={i:e.style.backgroundImage,s:e.style.backgroundSize,r:e.style.backgroundRepeat,m:e.style.backgroundBlendMode,p:e.style.backgroundPosition,ci:cs.backgroundImage==="none"?"":cs.backgroundImage}}return e.__fxb}
 function apply(){
  els=[].slice.call(document.querySelectorAll("section,footer"));
+ var hero=document.querySelector("main > section"),next=hero?hero.nextElementSibling:null;
  els.forEach(function(e){var b=base(e);
   e.style.backgroundImage=b.i;e.style.backgroundSize=b.s;e.style.backgroundRepeat=b.r;e.style.backgroundBlendMode=b.m;e.style.backgroundPosition=b.p;
   if(st.t==="none")return;
-  var u="url("+B+st.t+"_"+st.k+".jpg)",w=W[st.t],bi=b.ci,t=Math.round(e.getBoundingClientRect().top+scrollY);
-  e.style.backgroundImage=u+(bi?","+bi:"");
-  e.style.backgroundSize=w+"px "+w+"px"+(bi?",auto":"");
-  e.style.backgroundRepeat="repeat"+(bi?",no-repeat":"");
-  e.style.backgroundBlendMode="multiply"+(bi?",normal":"");
-  e.style.backgroundPosition="0 "+(-t)+"px"+(bi?",0 0":"");
+  var u="url("+B+st.t+"_"+st.k+".jpg)",w=W[st.t],bi=b.ci,t=Math.round(e.getBoundingClientRect().top+scrollY),f=(e===next);
+  e.style.backgroundImage=(f?FADE+",":"")+u+(bi?","+bi:"");
+  e.style.backgroundSize=(f?"100% 180px,":"")+w+"px "+w+"px"+(bi?",auto":"");
+  e.style.backgroundRepeat=(f?"no-repeat,":"")+"repeat"+(bi?",no-repeat":"");
+  e.style.backgroundBlendMode=(f?"normal,":"")+"multiply"+(bi?",normal":"");
+  e.style.backgroundPosition=(f?"0 0,":"")+"0 "+(-t)+"px"+(bi?",0 0":"");
  });
  [].forEach.call(document.querySelectorAll("#fx-panel [data-t]"),function(b){b.classList.toggle("on",b.dataset.t===st.t)});
- [].forEach.call(document.querySelectorAll("#fx-panel [data-k]"),function(b){b.classList.toggle("on",st.t!=="none"&&+b.dataset.k===st.k);b.disabled=st.t==="none"});
 }
 document.getElementById("fx-panel").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;
  if(b.classList.contains("fx-x")){this.style.display="none";document.getElementById("fx-mini").style.display="block";return}
- if(b.dataset.t)st.t=b.dataset.t;if(b.dataset.k)st.k=+b.dataset.k;apply()});
+ if(b.dataset.t)st.t=b.dataset.t;apply()});
 document.getElementById("fx-mini").addEventListener("click",function(){this.style.display="none";document.getElementById("fx-panel").style.display="block"});
 var rt;function later(){clearTimeout(rt);rt=setTimeout(apply,150)}
 addEventListener("resize",later);addEventListener("load",apply);
