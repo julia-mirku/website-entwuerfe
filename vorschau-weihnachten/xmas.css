@@ -241,3 +241,11 @@ html.xmas .j122kpg .kpc,html.xmas .pcard,html.xmas .pkc{box-shadow:inset 0 7px 0
   html.xmas body #kontakt .cut04ct>h2:not(#zz){grid-column:1 / -1;white-space:nowrap;text-wrap:nowrap}
   html.xmas body #kontakt .cut04cg>.cut04side:not(#zz):not(#zy){grid-row:3;margin-top:14px}
 }
+
+/* ---------- Adventskalender: Tipp über die ganze Breite in einer Zeile, Schneekugel unten neben den Türchen (Юля 11.12) ---------- */
+.xadv-g{row-gap:0}
+.xadv-g>.xdoor-out{grid-column:1 / -1;margin-top:22px;min-height:0}
+@media (min-width:901px){.xadv-g>.xglobe-col{align-self:end}}
+@media (max-width:900px){.xadv-g>.xglobe-col{order:3;margin-top:40px}.xadv-g>.xdoor-out{order:2}}
+.xdoor-out .xtbr{display:none}
+@media (max-width:640px){.xdoor-out .xtbr{display:inline}}

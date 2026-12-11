@@ -516,8 +516,9 @@ function advent() {
     return '<button type="button" class="xdoor ' + st + '" data-d="' + n + '"><span class="xd-in">' + star + '</span><span class="xd-f">' + n + (st === 'today' ? '<small data-xt="a_today"></small>' : '') + '</span></button>';
   }).join('');
   var s = el('<section class="xadv" id="advent" aria-labelledby="xadv-h"><div class="wrap"><div class="xadv-g">' +
-    '<div class="xadv-cal"><div class="eyebrow-line"></div><h2 id="xadv-h" data-xt="a_h"></h2><p class="lead" data-xh="a_l"></p><div class="xdoors">' + doors + '</div><div class="xdoor-out" hidden aria-live="polite"></div></div>' +
+    '<div class="xadv-cal"><div class="eyebrow-line"></div><h2 id="xadv-h" data-xt="a_h"></h2><p class="lead" data-xh="a_l"></p><div class="xdoors">' + doors + '</div></div>' +
     '<div class="xglobe-col"><h3 data-xt="sg_h"></h3><div class="xglobe-wrap"><div class="xglobe" role="button" tabindex="0" data-xl="sg_l"><div class="xgl-mk">J<i>&amp;</i>R</div><canvas></canvas><div class="xgl-gl"></div></div><div class="xglobe-base">Julia &amp; Robin</div></div>' + (RM ? '' : '<p class="xg-hint" data-xt="sg_hint"></p>') + '</div>' +
+    '<div class="xdoor-out" hidden aria-live="polite"></div>' +
     '</div></div></section>');
   before.parentNode.insertBefore(s, before);
   applyT(s);
@@ -525,7 +526,7 @@ function advent() {
   function render() {
     if (!shown) return;
     var n = shown, d = dayName(n);
-    if (n === today) out.innerHTML = '<b>' + d + '</b>' + T[L()].tips[n - 1].replace(/([.?!]) (?=[A-ZÄÖÜÉ<])/g, '$1<br>');
+    if (n === today) out.innerHTML = '<b>' + d + '</b>' + T[L()].tips[n - 1].replace(/([.?!]) (?=[A-ZÄÖÜÉ<])/g, '$1 <br class="xtbr">');
     else out.innerHTML = '<b>' + t('a_door') + ' ' + n + '</b>' + (n > today ? t('a_fut') : t('a_past')).replace('{d}', d);
   }
   [].forEach.call(s.querySelectorAll('.xdoor'), function (b) {
