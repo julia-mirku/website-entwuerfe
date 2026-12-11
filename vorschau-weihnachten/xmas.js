@@ -442,12 +442,12 @@ function treeAndGifts() {
     '<div class="xtree-col"><p class="xhint" data-xt="tree_hint"></p><div class="xtree">' + treeSvg() + balls + '</div></div>' +
     '<div class="xgifts" id="geschenk"><h3 data-xt="g_h"></h3><p class="xg-l" data-xt="g_l"></p>' +
       '<label class="xg-f"><span data-xt="g_f"></span><input type="text" class="xg-name" maxlength="80" autocomplete="organization" data-xp="g_ph"></label>' +
-      '<p class="xg-err" role="alert" hidden data-xt="g_err"></p>' +
-      '<div class="xboxes">' + [1, 2, 3].map(function (n) { return '<button type="button" class="xbox xbox-' + n + '" data-xl="g_box"><span class="xb-body"></span><span class="xb-lid"><i class="xb-bow"></i></span></button>'; }).join('') + '</div>' +
+      '<div class="xg-stage"><div class="xg-pick"><p class="xg-err" role="alert" hidden data-xt="g_err"></p>' +
+      '<div class="xboxes">' + [1, 2, 3].map(function (n) { return '<button type="button" class="xbox xbox-' + n + '" data-xl="g_box"><span class="xb-body"></span><span class="xb-lid"><i class="xb-bow"></i></span></button>'; }).join('') + '</div></div>' +
       '<div class="xprize" hidden aria-live="polite"><p class="xp-k" data-xt="p_k"></p><p class="xp-v"></p><p class="xp-d"></p>' +
         '<div class="xp-row"><span class="xp-code"><span data-xt="p_code"></span>: <b></b></span><span class="xp-for"><span data-xt="p_for"></span>: <b></b></span></div>' +
         '<label class="xg-f"><span data-xh="p_ref"></span><input type="text" class="xg-ref" maxlength="80" autocomplete="off"></label>' +
-        '<div class="xp-btns"><a class="btn xp-wa" target="_blank" rel="noopener" href="#"><span data-xt="p_save"></span></a><a class="xp-mail" href="#" data-xt="p_mail"></a></div></div>' +
+        '<div class="xp-btns"><a class="btn xp-wa" target="_blank" rel="noopener" href="#"><span data-xt="p_save"></span></a><a class="xp-mail" href="#" data-xt="p_mail"></a></div></div></div>' +
       '<p class="xg-small"></p>' +
     '</div></div>');
   function small() { var sm = wrap.querySelector('.xg-small'); sm.innerHTML = ''; (t('small1') + ' ' + t('small2')).replace(/\. (?=[A-ZÄÖÜÉ])/g, '.\n').split('\n').forEach(function (x) { var sp = document.createElement('span'); sp.textContent = x; sm.appendChild(sp); }); }
@@ -499,6 +499,21 @@ function treeAndGifts() {
   wa.addEventListener('click', function () { if (cur) track('xmas-gift-send', { via: 'whatsapp', prize: PRIZE_DE[cur.prize], betrieb: cur.name.slice(0, 80), code: cur.code }); });
   ml.addEventListener('click', function () { if (cur) track('xmas-gift-send', { via: 'email', prize: PRIZE_DE[cur.prize], betrieb: cur.name.slice(0, 80), code: cur.code }); });
   small(); onLang.push(show); onLang.push(small);
+  /* Platz für den größten Gewinn vorab reservieren, damit die Karte beim Klicken gleich groß bleibt */
+  var stage = wrap.querySelector('.xg-stage');
+  function fit() {
+    var v = pz.querySelector('.xp-v'), d = pz.querySelector('.xp-d'), cb = pz.querySelector('.xp-code b'), fb = pz.querySelector('.xp-for b'),
+        keep = [v.textContent, d.textContent, cb.textContent, fb.textContent], mx = 0;
+    stage.style.minHeight = '';
+    ['p5', 'p10', 'google', 'spezial'].forEach(function (p) {
+      v.textContent = prizeName(p); d.textContent = prizeDesc(p); cb.textContent = 'XMAS-0000'; fb.textContent = 'Musterbetrieb Beispiel GmbH';
+      mx = Math.max(mx, pz.offsetHeight);
+    });
+    v.textContent = keep[0]; d.textContent = keep[1]; cb.textContent = keep[2]; fb.textContent = keep[3];
+    stage.style.minHeight = mx + 'px';
+  }
+  fit(); onLang.push(fit); window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 }
 
 /* ---------- 6. Adventskalender + Schneekugel ---------- */
@@ -517,7 +532,7 @@ function advent() {
   }).join('');
   var s = el('<section class="xadv" id="advent" aria-labelledby="xadv-h"><div class="wrap"><div class="xadv-g">' +
     '<div class="xadv-cal"><div class="eyebrow-line"></div><h2 id="xadv-h" data-xt="a_h"></h2><p class="lead" data-xh="a_l"></p><div class="xdoors">' + doors + '</div></div>' +
-    '<div class="xglobe-col"><h3 data-xt="sg_h"></h3><div class="xglobe-wrap"><div class="xglobe" role="button" tabindex="0" data-xl="sg_l"><div class="xgl-mk">J<i>&amp;</i>R</div><canvas></canvas><div class="xgl-gl"></div></div><div class="xglobe-base">Julia &amp; Robin</div></div>' + (RM ? '' : '<p class="xg-hint" data-xt="sg_hint"></p>') + '</div>' +
+    '<div class="xglobe-col"><h3 data-xt="sg_h"></h3><div class="xglobe-wrap"><div class="xglobe" role="button" tabindex="0" data-xl="sg_l"><div class="xgl-mk">J<i>&amp;</i>R</div><canvas></canvas><div class="xgl-gl"></div></div><div class="xglobe-base">Webstudio Mirku</div></div>' + (RM ? '' : '<p class="xg-hint" data-xt="sg_hint"></p>') + '</div>' +
     '<div class="xdoor-out" hidden aria-live="polite"></div>' +
     '</div></div></section>');
   before.parentNode.insertBefore(s, before);
@@ -527,6 +542,9 @@ function advent() {
     if (!shown) return;
     var n = shown, d = dayName(n);
     if (n === today) out.innerHTML = '<b>' + d + '</b>' + T[L()].tips[n - 1].replace(/([.?!]) (?=[A-ZÄÖÜÉ<])/g, '$1 <br class="xtbr">');
+    out.classList.remove('split');
+    if (out.querySelector('.xtbr')) { var lh = parseFloat(getComputedStyle(out).lineHeight) || 26, b0 = out.querySelector('b');
+      if (out.clientHeight - b0.offsetHeight - 30 > lh * 1.5) out.classList.add('split'); }
     else out.innerHTML = '<b>' + t('a_door') + ' ' + n + '</b>' + (n > today ? t('a_fut') : t('a_past')).replace('{d}', d);
   }
   [].forEach.call(s.querySelectorAll('.xdoor'), function (b) {
@@ -542,12 +560,12 @@ function advent() {
 }
 function snowGlobe(g) {
   if (!g) return;
-  var c = g.querySelector('canvas'), x = c.getContext('2d'), S = 0, R = 0, cx = 0, cy = 0, P = [], raf = 0, last = 0, N = 120;
+  var c = g.querySelector('canvas'), x = c.getContext('2d'), S = 0, R = 0, cx = 0, cy = 0, P = [], raf = 0, last = 0, N = 230;
   function size() {
     var s = g.clientWidth; if (!s || s === S) return; var old = S; S = s;
     var dpr = Math.min(2, window.devicePixelRatio || 1); c.width = Math.round(S * dpr); c.height = Math.round(S * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0);
     R = S / 2 - 3; cx = S / 2; cy = S / 2;
-    if (!P.length) { for (var i = 0; i < N; i++) P.push({ x: cx + (Math.random() - 0.5) * R, y: cy + (Math.random() - 0.5) * R, vx: 0, vy: 0, r: 1 + Math.random() * 2, rest: false }); settle(); }
+    if (!P.length) { for (var i = 0; i < N; i++) { var gold = Math.random() < 0.16; P.push({ x: cx + (Math.random() - 0.5) * R, y: cy + (Math.random() - 0.5) * R, vx: 0, vy: 0, r: gold ? 0.9 + Math.random() * 1.3 : 0.8 + Math.random() * 2.2, gold: gold, ph: Math.random() * 6.28, rest: false }); } settle(); }
     else if (old) { var k = S / old; P.forEach(function (p) { p.x *= k; p.y *= k; }); }
     paint();
   }
@@ -555,21 +573,50 @@ function snowGlobe(g) {
     var moving = 0;
     for (var i = 0; i < P.length; i++) {
       var p = P[i]; if (p.rest) continue;
-      p.vy += 34 * dt; var dr = Math.exp(-1.7 * dt); p.vx *= dr; p.vy *= dr;
+      p.vy += 16 * dt; var dr = Math.exp(-2.1 * dt); p.vx *= dr; p.vy *= dr;
       p.x += p.vx * dt; p.y += p.vy * dt;
       var dx = p.x - cx, dy = p.y - cy, d = Math.sqrt(dx * dx + dy * dy), lim = R - p.r - 1;
       if (d > lim) { p.x = cx + dx / d * lim; p.y = cy + dy / d * lim; var nx = dx / d, ny = dy / d, vn = p.vx * nx + p.vy * ny; if (vn > 0) { p.vx -= vn * nx * 1.3; p.vy -= vn * ny * 1.3; } p.vx *= 0.9; p.vy *= 0.9;
-        if (ny > 0.55 && p.vx * p.vx + p.vy * p.vy < 9) p.rest = true; }
+        if (ny > 0.55 && p.vx * p.vx + p.vy * p.vy < 6) p.rest = true; }
       if (!p.rest) moving++;
     }
     return moving;
   }
   function settle() { for (var i = 0; i < 900; i++) if (!step(0.03)) break; P.forEach(function (p) { p.rest = true; p.vx = p.vy = 0; }); }
-  function paint() {
-    x.clearRect(0, 0, S, S); x.fillStyle = '#fff';
-    for (var i = 0; i < P.length; i++) { var p = P[i]; x.globalAlpha = 0.85; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.2832); x.fill(); }
+  function fir(px, by, h, col) { var w = h * 0.62; x.fillStyle = col; for (var k = 0; k < 3; k++) { var t = by - h * k * 0.27, ww = w * (1 - k * 0.24); x.beginPath(); x.moveTo(px - ww / 2, t); x.lineTo(px + ww / 2, t); x.lineTo(px, t - h * 0.46); x.closePath(); x.fill(); }
+    x.fillStyle = '#fff'; x.globalAlpha = 0.9; x.beginPath(); x.moveTo(px - w * 0.12, by - h * 0.62); x.lineTo(px + w * 0.12, by - h * 0.62); x.lineTo(px, by - h * 0.8); x.closePath(); x.fill(); x.globalAlpha = 1; }
+  function scene() {
+    var u = S / 100;
+    /* Sterne/Lichter im Hintergrund */
+    x.fillStyle = '#FFC81A';
+    [[24, 30], [74, 24], [82, 44], [18, 52], [62, 14]].forEach(function (s, i) { x.globalAlpha = 0.35 + 0.35 * Math.abs(Math.sin(tw + i * 1.7)); x.beginPath(); x.arc(s[0] * u, s[1] * u, 1.3 * u * 0.9, 0, 6.2832); x.fill(); });
     x.globalAlpha = 1;
+    /* Tannen links und rechts */
+    fir(22 * u, 84 * u, 20 * u, '#2F7A55'); fir(31 * u, 86 * u, 14 * u, '#3E8F68');
+    fir(84 * u, 85 * u, 16 * u, '#2F7A55');
+    /* Häuschen mit Licht */
+    var hx = 71 * u, hy = 83.5 * u, hw = 11 * u, hh = 7.5 * u;
+    x.fillStyle = '#F4E6C8'; x.fillRect(hx - hw / 2, hy - hh, hw, hh);
+    x.fillStyle = '#0F3523'; x.beginPath(); x.moveTo(hx - hw * 0.62, hy - hh); x.lineTo(hx + hw * 0.62, hy - hh); x.lineTo(hx, hy - hh - 4.5 * u); x.closePath(); x.fill();
+    x.fillStyle = '#fff'; x.beginPath(); x.moveTo(hx - hw * 0.62, hy - hh); x.lineTo(hx + hw * 0.62, hy - hh); x.lineTo(hx + hw * 0.4, hy - hh - 1.6 * u); x.lineTo(hx - hw * 0.4, hy - hh - 1.6 * u); x.closePath(); x.fill();
+    x.fillStyle = '#FFC81A'; x.shadowColor = 'rgba(255,200,26,.9)'; x.shadowBlur = 6 * u * 0.6; x.fillRect(hx - 1.6 * u, hy - hh * 0.72, 3.2 * u, 3.2 * u); x.shadowBlur = 0;
+    /* Schneehügel */
+    x.fillStyle = '#EAF2EC'; x.beginPath(); x.ellipse(50 * u, 96 * u, 52 * u, 14 * u, 0, 0, 6.2832); x.fill();
+    x.fillStyle = '#fff'; x.beginPath(); x.ellipse(40 * u, 98 * u, 40 * u, 11 * u, 0, 0, 6.2832); x.fill();
   }
+  var tw = 0;
+  function paint() {
+    x.clearRect(0, 0, S, S); x.save(); x.beginPath(); x.arc(cx, cy, R, 0, 6.2832); x.clip(); scene();
+    for (var i = 0; i < P.length; i++) { var p = P[i];
+      if (p.gold) { x.fillStyle = '#FFD84D'; x.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(tw * 2 + p.ph)); }
+      else { x.fillStyle = '#fff'; x.globalAlpha = 0.88; }
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.2832); x.fill(); }
+    x.globalAlpha = 1; x.restore();
+  }
+  /* sanftes Funkeln, nur wenn sichtbar */
+  var twRaf = 0, vis = false;
+  var twLast = 0; function twinkle(ts) { twRaf = 0; if (!vis || RM) return; tw = ts / 600; if (!raf && ts - twLast > 60) { twLast = ts; paint(); } twRaf = requestAnimationFrame(twinkle); }
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis && !twRaf && !RM) twRaf = requestAnimationFrame(twinkle); }).observe(g);
   function loop(ts) { raf = 0; var dt = last ? Math.min(0.04, (ts - last) / 1000) : 0.016; last = ts; var m = step(dt); paint(); if (m) raf = requestAnimationFrame(loop); }
   function go() { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }
   function swirl(px, py, power) {
@@ -579,7 +626,7 @@ function snowGlobe(g) {
       var near = px == null ? 1 : Math.max(0.35, 1 - Math.hypot(p.x - px, p.y - py) / (R * 1.6));
       p.rest = false;
       p.vx += (-dy / dist * 120 + (Math.random() - 0.5) * 120) * power * near;
-      p.vy += (dx / dist * 120 - 110 - Math.random() * 90) * power * near;
+      p.vy += (dx / dist * 120 - 170 - Math.random() * 110) * power * near;
     });
     go();
   }

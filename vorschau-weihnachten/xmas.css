@@ -251,3 +251,19 @@ html.xmas .j122kpg .kpc,html.xmas .pcard,html.xmas .pkc{box-shadow:inset 0 7px 0
 @media (max-width:640px){.xdoor-out .xtbr{display:inline}}
 /* ---------- Geschenk-Karte oben auf Höhe der Tannenspitze, nicht unten (Юля 11.12: «обрезается блок») ---------- */
 @media (min-width:901px){.xtg>.xgifts{align-self:start;margin-top:33px}}
+
+/* ---------- Geschenk-Karte: Größe bleibt beim Klicken gleich (Юля 11.12) ---------- */
+.xg-stage{display:grid;margin-top:20px}
+.xg-stage>.xg-pick,.xg-stage>.xprize{grid-area:1 / 1}
+.xg-pick{position:relative;align-self:center;padding-top:30px}
+.xg-pick .xboxes{margin-top:0}
+.xg-pick .xg-err{position:absolute;top:0;left:0;right:0;margin:0}
+.xg-pick .xg-err[hidden]{display:block;visibility:hidden}
+.xg-stage>.xprize{margin-top:0;position:relative;z-index:2}
+.xg-stage>.xprize[hidden]{display:block;visibility:hidden}
+/* ---------- Advent: Tipp nur unter den Türchen, so breit wie der Text (Юля 11.12) ---------- */
+.xadv-g>.xdoor-out{grid-column:1;justify-self:start;width:fit-content;max-width:100%}
+.xdoor-out.split .xtbr{display:inline}
+/* ---------- Anhänger: Faden geht durch das Loch (Юля 11.12) ---------- */
+html.xmas .j122kpg .kpc>b:after,html.xmas .pcard .pv:after,html.xmas .pkc:not(.pk0) .pkp:after{left:11px;bottom:50%;margin-bottom:-1px;height:26px;width:2.4px;border-radius:2px;background:var(--xi);z-index:2}
+html.xmas .j122kpg .kpc>b:before,html.xmas .pcard .pv:before,html.xmas .pkc:not(.pk0) .pkp:before{z-index:1;background:var(--xc);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.06)}
