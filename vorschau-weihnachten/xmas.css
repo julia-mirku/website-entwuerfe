@@ -65,7 +65,7 @@ html.xmas #muster .mbox{display:none}
 .xtree-col{display:flex;flex-direction:column;align-items:center}
 .xhint{margin:0 0 6px;font-weight:700;font-size:17px;color:var(--xg);display:flex;align-items:center;gap:8px}
 .xhint:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--xy);border:2px solid var(--xi)}
-.xtree{position:relative;width:min(100%,480px);aspect-ratio:400/470;--bs:62px}
+.xtree{position:relative;width:min(100%,480px);aspect-ratio:400/500;--bs:62px}
 .xtree>svg{position:absolute;inset:0;width:100%;height:100%}
 .xball{position:absolute;width:var(--bs);height:calc(var(--bs) + 16px);margin-left:calc(var(--bs) / -2);margin-top:calc(var(--bs) / -2 - 16px);text-decoration:none;z-index:1;-webkit-tap-highlight-color:transparent}
 .xball:hover,.xball:focus-visible{z-index:3}
@@ -130,15 +130,15 @@ html.xmas #muster .mbox{display:none}
 .xadv h2,.xadv h3{color:#fff}
 .xadv .lead{color:#E2EEE7}
 .xadv-g{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:56px;align-items:start}
-.xdoors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:28px}
-.xdoor{position:relative;aspect-ratio:1/1;border:2px solid #0F3523;border-radius:14px;background:var(--xg2);color:var(--xy);font:800 26px/1 Sora,'Albert Sans',sans-serif;cursor:pointer;padding:0;perspective:500px;-webkit-tap-highlight-color:transparent}
+.xdoors{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:24px}
+.xdoor{position:relative;aspect-ratio:1/1;border:2px solid #0F3523;border-radius:14px;background:var(--xg2);color:var(--xy);font:800 22px/1 Sora,'Albert Sans',sans-serif;cursor:pointer;padding:0;perspective:500px;-webkit-tap-highlight-color:transparent}
 .xdoor .xd-f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--xg2);transform-origin:0 50%;transition:transform .6s ease;backface-visibility:hidden;z-index:1}
 .xdoor .xd-in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--xc)}
 .xdoor .xd-in svg{width:42%;height:42%;fill:var(--xy);stroke:var(--xi);stroke-width:1.4}
 .xdoor.past{opacity:.5}
 .xdoor.today{border-color:var(--xi);box-shadow:0 0 0 3px var(--xy)}
 .xdoor.today .xd-f{background:var(--xy);color:var(--xi)}
-.xdoor.today .xd-f small{position:absolute;left:0;right:0;bottom:9%;font:700 11px/1 'Albert Sans',sans-serif;letter-spacing:.02em}
+.xdoor.today .xd-f small{position:absolute;left:0;right:0;bottom:7%;font:700 10px/1 'Albert Sans',sans-serif;letter-spacing:.02em}
 @media (prefers-reduced-motion:no-preference){.xdoor.today:not(.open){animation:xglow 2.2s ease-in-out infinite}}
 @keyframes xglow{0%,100%{box-shadow:0 0 0 3px var(--xy)}50%{box-shadow:0 0 0 3px var(--xy),0 0 18px 4px rgba(255,200,26,.55)}}
 .xdoor.open .xd-f{transform:rotateY(-105deg)}
@@ -150,19 +150,28 @@ html.xmas #muster .mbox{display:none}
 .xglobe-col{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:8px}
 .xglobe-col h3{font-size:26px}
 .xglobe-wrap{position:relative;width:min(100%,270px);margin-top:18px}
-.xglobe{position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;border:3px solid var(--xi);background:#123D29;overflow:hidden;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;z-index:1}
+.xglobe{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:1/1;border-radius:50%;border:3px solid var(--xi);background:#123D29;overflow:hidden;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;z-index:1}
 .xglobe:focus-visible{outline:3px solid var(--xy);outline-offset:4px}
 .xglobe canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 .xglobe .xgl-mk{position:absolute;left:50%;top:54%;width:36%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:24%;background:var(--xy);border:3px solid var(--xi);box-shadow:0 5px 0 var(--xi);display:flex;align-items:center;justify-content:center;font:800 clamp(22px,3vw,34px)/1 Sora,'Albert Sans',sans-serif;color:var(--xi);letter-spacing:-1px;z-index:1}
 .xglobe .xgl-mk i{font-style:normal;color:var(--xg);font-size:.8em;margin:0 1px}
 .xglobe .xgl-gl{position:absolute;left:16%;top:9%;width:34%;height:22%;border-radius:50%;background:rgba(255,255,255,.16);transform:rotate(-30deg);z-index:3;pointer-events:none}
-.xglobe-base{position:relative;width:74%;height:46px;margin:-10px auto 0;background:var(--xy);border:3px solid var(--xi);border-radius:10px 10px 16px 16px;box-shadow:0 5px 0 var(--xi);display:flex;align-items:center;justify-content:center;font:800 14px/1 Sora,'Albert Sans',sans-serif;color:var(--xi);padding-top:6px}
+.xglobe-base{position:relative;width:74%;max-width:222px;height:46px;margin:-10px auto 0;background:var(--xy);border:3px solid var(--xi);border-radius:10px 10px 16px 16px;box-shadow:0 5px 0 var(--xi);display:flex;align-items:center;justify-content:center;font:800 14px/1 Sora,'Albert Sans',sans-serif;color:var(--xi);padding-top:6px}
 .xg-hint{margin-top:16px;color:#E2EEE7;font-size:16px}
 
 /* ---------- Über uns: Kugel am Zweig ---------- */
 html.xmas .usart .heart{display:none}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.j122us .usw:hover .xorn-b{animation:xsw 1.4s ease-in-out infinite}}
 .xorn-b{transform-box:view-box;transform-origin:170px 118px}
+.xorn-c{transition:fill .35s ease}
+.xorn-b.pop{animation:xpop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes xpop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.xt-l{animation:xtw 2.4s ease-in-out infinite}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.3}}
+.xt-glow{transform-box:fill-box;transform-origin:50% 50%;animation:xgl 3s ease-in-out infinite}
+@keyframes xgl{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+.xt-rays{transform-box:view-box;transform-origin:200px 33px;animation:xry 3s ease-in-out infinite}
+@keyframes xry{0%,100%{opacity:.35}50%{opacity:1}}
 
 /* ---------- Wunschzettel ---------- */
 html.xmas form.gform.xwish>h3{display:none}
@@ -203,8 +212,9 @@ html.xmas .j122kpg .kpc,html.xmas .pcard,html.xmas .pkc{box-shadow:inset 0 7px 0
 @media (max-width:640px){
   .xtree{width:100%;--bs:54px}
   .xb-n{font-size:13px}
-  .xdoors{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-  .xdoor{font-size:22px}
+  .xdoors{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .xdoor{font-size:18px;border-radius:10px}
+  .xdoor.today .xd-f small{font-size:9px}
   .xgifts{padding:20px 16px 18px}
   .xgifts h3{font-size:22px}
   .xp-v{font-size:26px}
@@ -216,6 +226,6 @@ html.xmas .j122kpg .kpc,html.xmas .pcard,html.xmas .pkc{box-shadow:inset 0 7px 0
 
 /* ---------- Ohne Bewegung ---------- */
 @media (prefers-reduced-motion:reduce){
-  #xload,#xload *,.xg *,.xstar,.xshoot,.xtoast,.xball *,.xbox *,.xprize,.xdoor,.xdoor *,.xsl *,.xsl i:after,.xorn-b,
+  #xload,#xload *,.xg *,.xstar,.xshoot,.xtoast,.xball *,.xbox *,.xt-l,.xt-glow,.xt-rays,.xorn-b.pop,.xprize,.xdoor,.xdoor *,.xsl *,.xsl i:after,.xorn-b,
   html.xmas .j122kpg .kpc>b,html.xmas .pcard .pv,html.xmas .pkc:not(.pk0) .pkp{animation:none!important;transition:none!important}
 }

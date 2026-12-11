@@ -387,23 +387,51 @@ function snowCaps() {
 
 /* ---------- 5. Muster als Weihnachtsbaum + Geschenke ---------- */
 function treeSvg() {
-  var tiers = [[200, 44, 150, 72], [200, 98, 246, 116], [200, 170, 340, 160], [200, 248, 424, 198]];
-  var s = '<svg viewBox="0 0 400 470" aria-hidden="true">';
-  s += '<rect x="181" y="418" width="38" height="40" rx="4" fill="#7A5634" stroke="#1F2328" stroke-width="3"/>';
+  var tiers = [[200, 44, 150, 72], [200, 98, 246, 116], [200, 170, 340, 160], [200, 248, 424, 198]], ink = '#1F2328';
+  var s = '<svg viewBox="0 0 400 500" aria-hidden="true">';
+  s += '<defs><radialGradient id="xtglow"><stop offset="0" stop-color="#FFE27A" stop-opacity=".9"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs>';
+  /* Schnee am Boden */
+  s += '<ellipse cx="200" cy="482" rx="170" ry="16" fill="#E6EFE9"/>';
+  s += '<rect x="181" y="418" width="38" height="52" rx="4" fill="#7A5634" stroke="' + ink + '" stroke-width="3"/>';
+  s += '<path d="M190 430v32M206 426v38" stroke="#5E4127" stroke-width="2.5" stroke-linecap="round"/>';
+  /* kleine Päckchen unter dem Baum */
+  s += '<g stroke="' + ink + '" stroke-width="3" stroke-linejoin="round"><rect x="118" y="446" width="44" height="34" rx="4" fill="#FFC81A"/><path d="M140 446v34" stroke="#1E5E3F" stroke-width="7"/><path d="M140 446c-10-12-22-8-16-1c3 3 10 2 16 1c6 1 13 2 16-1c6-7-6-11-16 1z" fill="#1E5E3F"/>' +
+       '<rect x="236" y="452" width="50" height="28" rx="4" fill="#1E5E3F"/><path d="M261 452v28" stroke="#FFC81A" stroke-width="7"/><path d="M261 452c-10-12-22-8-16-1c3 3 10 2 16 1c6 1 13 2 16-1c6-7-6-11-16 1z" fill="#FFC81A"/></g>';
+  var garl = '', snow = '', lights = '', li = 0;
   tiers.forEach(function (tr, i) {
     var cx = tr[0], ay = tr[1], by = tr[2], hw = tr[3], n = 4 + i * 2, step = hw * 2 / n, d = 'M' + cx + ' ' + ay + ' L' + (cx + hw) + ' ' + by;
     for (var k = n - 1; k >= 0; k--) { var x1 = cx - hw + k * step; d += ' Q' + (x1 + step / 2) + ' ' + (by + 13) + ' ' + x1 + ' ' + by; }
     d += ' Z';
-    s += '<path d="' + d + '" fill="' + (i % 2 ? '#22694A' : '#1E5E3F') + '" stroke="#1F2328" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<path d="' + d + '" fill="' + (i % 2 ? '#22694A' : '#1E5E3F') + '" stroke="' + ink + '" stroke-width="3" stroke-linejoin="round"/>';
+    /* Schatten rechts, Licht links */
+    s += '<path d="M' + cx + ' ' + (ay + 6) + ' L' + (cx + hw - 8) + ' ' + (by - 2) + ' L' + (cx + hw * .35) + ' ' + (by + 4) + ' Z" fill="#0F3523" opacity=".22"/>';
+    s += '<path d="M' + (cx - 4) + ' ' + (ay + 14) + ' L' + (cx - hw * .62) + ' ' + (by - 10) + '" stroke="#3E8F68" stroke-width="5" stroke-linecap="round" opacity=".55"/>';
+    /* Schnee auf den Zweigspitzen */
+    for (var k2 = 0; k2 < 7 + i * 3; k2++) { var fy = ay + 18 + ((k2 * 53 + i * 17) % 100) / 100 * (by - ay - 26), fw = hw * (fy - ay) / (by - ay) - 10, fx = cx - fw + ((k2 * 37 + i * 29) % 100) / 100 * fw * 2; snow += '<circle cx="' + fx.toFixed(1) + '" cy="' + fy.toFixed(1) + '" r="' + (1.6 + (k2 % 3) * .6).toFixed(1) + '" fill="#fff" opacity=".8"/>'; }
+    /* Lichterkette als Girlande */
+    var y1 = ay + (by - ay) * .5, y2 = ay + (by - ay) * .82, xl = cx - hw * (y1 - ay) / (by - ay) + 6, xr = cx + hw * (y2 - ay) / (by - ay) - 6;
+    if (i % 2) { var tx = xl; xl = 2 * cx - xr; xr = 2 * cx - tx; var ty = y1; y1 = y2; y2 = ty; }
+    var mx = (xl + xr) / 2, my = (y1 + y2) / 2 + 22;
+    garl += '<path d="M' + xl.toFixed(1) + ' ' + y1.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + xr.toFixed(1) + ' ' + y2.toFixed(1) + '" fill="none" stroke="#0F3523" stroke-width="2.4"/>';
+    var nb = 4 + i * 2;
+    for (var b = 1; b < nb; b++) {
+      var t = b / nb, u = 1 - t, px = u * u * xl + 2 * u * t * mx + t * t * xr, py = u * u * y1 + 2 * u * t * my + t * t * y2;
+      lights += '<g class="xt-l" style="animation-delay:' + ((li * 0.37) % 2.4).toFixed(2) + 's"><circle cx="' + px.toFixed(1) + '" cy="' + (py + 6).toFixed(1) + '" r="9" fill="url(#xtglow)"/><ellipse cx="' + px.toFixed(1) + '" cy="' + (py + 6).toFixed(1) + '" rx="3.6" ry="5" fill="' + (li % 3 === 1 ? '#FFF6DA' : '#FFC81A') + '" stroke="' + ink + '" stroke-width="1.4"/></g>';
+      li++;
+    }
   });
-  s += '<path d="M200 10l7.6 16.4 17.9 2-13.4 12 3.8 17.6L200 49l-15.9 9 3.8-17.6-13.4-12 17.9-2z" fill="#FFC81A" stroke="#1F2328" stroke-width="3" stroke-linejoin="round"/>';
+  s += snow + garl + lights;
+  /* Stern mit Schein */
+  s += '<circle class="xt-glow" cx="200" cy="33" r="40" fill="url(#xtglow)"/>';
+  s += '<g class="xt-rays" stroke="#FFC81A" stroke-width="3" stroke-linecap="round"><path d="M200 -2v8M164 33h8M228 33h8M175 8l5 5M225 8l-5 5M175 58l5-5M225 58l-5-5"/></g>';
+  s += '<path d="M200 10l7.6 16.4 17.9 2-13.4 12 3.8 17.6L200 49l-15.9 9 3.8-17.6-13.4-12 17.9-2z" fill="#FFC81A" stroke="' + ink + '" stroke-width="3" stroke-linejoin="round"/>';
   return s + '</svg>';
 }
 function treeAndGifts() {
   var sec = document.getElementById('muster'); if (!sec) return;
   var cards = [].slice.call(sec.querySelectorAll('a.mcard')); if (!cards.length) return;
   var items = cards.map(function (a) { var im = a.querySelector('img'), nm = a.querySelector('.mbody strong'); return { href: a.getAttribute('href'), name: nm ? nm.textContent : '', img: im ? im.getAttribute('src') : '' }; });
-  var rowsY = [27, 43, 58, 73, 87.5], perRow = [1, 2, 3, 4, 5], balls = '', k = 0;
+  var rowsY = [25.4, 40.4, 54.6, 68.6, 81.4], perRow = [1, 2, 3, 4, 5], balls = '', k = 0;
   for (var r = 0; r < rowsY.length && k < items.length; r++) {
     for (var j = 0; j < perRow[r] && k < items.length; j++, k++) {
       var it = items[k], xp = 50 + (j - (perRow[r] - 1) / 2) * 17;
@@ -580,10 +608,16 @@ function aboutOrnament() {
     '<path d="M112 118l-6-9M126 115l-4-10M142 113l-2-10M198 113l3-10M214 115l5-9M230 118l7-8M118 121l-8 5M136 117l-6 7M204 116l6 7M222 119l7 6" stroke="#2E8A5C" stroke-width="3.2" stroke-linecap="round"/>' +
     '<g class="xorn-b"><path d="M170 117v18" stroke="#1F2328" stroke-width="2.5"/>' +
     '<rect x="162" y="133" width="16" height="10" rx="2.5" fill="#E9A800" stroke="#1F2328" stroke-width="3"/>' +
-    '<circle cx="170" cy="170" r="27" fill="#FFC81A" stroke="#1F2328" stroke-width="4"/>' +
+    '<circle class="xorn-c" cx="170" cy="170" r="27" fill="#FFC81A" stroke="#1F2328" stroke-width="4"/>' +
     '<path d="M145 166q25 11 50 0" fill="none" stroke="#1E5E3F" stroke-width="3.5" stroke-linecap="round"/>' +
     '<ellipse cx="159" cy="157" rx="5.5" ry="8.5" fill="#fff" opacity=".7" transform="rotate(32 159 157)"/></g>';
   var cur = svg.querySelector('.cursor'); svg.insertBefore(g, cur || null);
+  var heart = svg.querySelector('.heart'), ball = g.querySelector('.xorn-c'), bg = g.querySelector('.xorn-b');
+  new MutationObserver(function () {
+    var f = heart.style.fill; if (!f) return;
+    ball.style.fill = f;
+    bg.classList.remove('pop'); void bg.getBBox(); bg.classList.add('pop');
+  }).observe(heart, { attributes: true, attributeFilter: ['style'] });
 }
 
 /* ---------- 8. Wunschzettel statt Formular ---------- */
