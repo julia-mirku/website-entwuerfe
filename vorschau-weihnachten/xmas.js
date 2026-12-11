@@ -431,7 +431,7 @@ function treeSvg() {
   return s + '</svg>';
 }
 /* schöner runder Ausschnitt pro Muster: [Mitte x, Mitte y, Kantenlänge in Bildhöhe] (Юля 11.12) */
-var XCROP = {'kiku':[0.34,0.64,0.58],'lindengarten':[0.747,0.43,0.5],'linea9':[0.31,0.5,1],'vernis':[0.31,0.5,1],'chaesi_karte':[0.31,0.5,1],'lirelle':[0.31,0.5,1],'talon':[0.31,0.5,1],'bunstube':[0.36,0.5,1],'bubblecut':[0.31,0.5,1],'kardelen':[0.4,0.5,1],'narhof':[0.4,0.5,1],'sonnenberg':[0.31,0.5,1],'kumo':[0.633,0.51,0.58]};
+var XCROP = {'kiku':[0.34,0.64,0.58],'lindengarten':[0.7497,0.4567,0.47],'linea9':[0.31,0.5,1],'vernis':[0.31,0.5,1],'chaesi_karte':[0.31,0.5,1],'lirelle':[0.31,0.5,1],'talon':[0.31,0.5,1],'bunstube':[0.36,0.5,1],'bubblecut':[0.31,0.5,1],'kardelen':[0.4,0.5,1],'narhof':[0.4,0.5,1],'sonnenberg':[0.31,0.5,1],'kumo':[0.633,0.51,0.58]};
 function crop(src) {
   var m = /([\w-]+)\.jpg/.exec(src || ''), c = m && XCROP[m[1]]; if (!c) return '';
   var a = 1.6, s = c[2], W = a / s, H = 1 / s;
