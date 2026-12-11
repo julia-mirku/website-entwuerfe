@@ -4,6 +4,12 @@ html.xmas{--xg:#1E5E3F;--xg2:#174B32;--xg3:#2A7A52;--xy:#FFC81A;--xy2:#E9A800;--
 /* ---------- Ladebildschirm ---------- */
 #xload{position:fixed;inset:0;z-index:1000;background:var(--xg);display:grid;place-items:center;transition:opacity .35s ease,visibility .35s;cursor:pointer}
 #xload.out{opacity:0;visibility:hidden}
+#xload{overflow:hidden}
+#xload .xl-in{position:relative;z-index:2}
+#xload .xl-snow{position:absolute;inset:0;pointer-events:none;z-index:1}
+#xload .xl-snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:xlfall linear infinite;will-change:transform}
+@keyframes xlfall{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(10px,52vh,0)}100%{transform:translate3d(-4px,104vh,0)}}
+#xload .xl-drift{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(70px,15vh,150px);z-index:1;pointer-events:none}
 #xload .xl-in{display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px;text-align:center}
 #xload .xl-ring{position:relative;width:190px;height:190px}
 #xload .xl-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
