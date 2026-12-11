@@ -427,6 +427,14 @@ function treeSvg() {
   s += '<path d="M200 10l7.6 16.4 17.9 2-13.4 12 3.8 17.6L200 49l-15.9 9 3.8-17.6-13.4-12 17.9-2z" fill="#FFC81A" stroke="' + ink + '" stroke-width="3" stroke-linejoin="round"/>';
   return s + '</svg>';
 }
+/* schöner runder Ausschnitt pro Muster: [Mitte x, Mitte y, Kantenlänge in Bildhöhe] (Юля 11.12) */
+var XCROP = {'uferlicht':[0.5,0.6,0.5],'kiku':[0.33,0.68,0.38],'lindengarten':[0.79,0.44,0.2],'linea9':[0.76,0.6,0.55],'vernis':[0.62,0.33,0.5],'chaesi_karte':[0.72,0.45,0.45],'lirelle':[0.72,0.55,0.45],'talon':[0.2,0.33,0.55],'bunstube':[0.69,0.41,0.42],'bubblecut':[0.72,0.6,0.55],'kardelen':[0.73,0.58,0.42],'narhof':[0.66,0.5,0.5],'sonnenberg':[0.62,0.4,0.3],'kumo':[0.64,0.45,0.62]};
+function crop(src) {
+  var m = /([\w-]+)\.jpg/.exec(src || ''), c = m && XCROP[m[1]]; if (!c) return '';
+  var a = 1.6, s = c[2], W = a / s, H = 1 / s;
+  var px = W > 1 ? Math.max(0, Math.min(1, (c[0] * W - 0.5) / (W - 1))) : 0.5, py = H > 1 ? Math.max(0, Math.min(1, (c[1] * H - 0.5) / (H - 1))) : 0.5;
+  return 'background-size:' + (W * 100).toFixed(1) + '% ' + (H * 100).toFixed(1) + '%;background-position:' + (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%';
+}
 function treeAndGifts() {
   var sec = document.getElementById('muster'); if (!sec) return;
   var cards = [].slice.call(sec.querySelectorAll('a.mcard')); if (!cards.length) return;
@@ -435,7 +443,7 @@ function treeAndGifts() {
   for (var r = 0; r < rowsY.length && k < items.length; r++) {
     for (var j = 0; j < perRow[r] && k < items.length; j++, k++) {
       var it = items[k], xp = 50 + (j - (perRow[r] - 1) / 2) * 17;
-      balls += '<a class="xball" href="' + it.href + '" target="_blank" rel="noopener" style="left:' + xp.toFixed(1) + '%;top:' + rowsY[r] + '%" aria-label="' + it.name.replace(/"/g, '&quot;') + '"><span class="xb-sw"><i class="xb-s"></i><span class="xb-g" style="background-image:url(\'' + it.img + '\')"></span><span class="xb-c"></span></span><em class="xb-n">' + it.name + '</em></a>';
+      balls += '<a class="xball" href="' + it.href + '" target="_blank" rel="noopener" style="left:' + xp.toFixed(1) + '%;top:' + rowsY[r] + '%" aria-label="' + it.name.replace(/"/g, '&quot;') + '"><span class="xb-sw"><i class="xb-s"></i><span class="xb-g" style="background-image:url(\'' + it.img + '\');' + crop(it.img) + '"></span><span class="xb-c"></span></span><em class="xb-n">' + it.name + '</em></a>';
     }
   }
   var wrap = el('<div class="xtg">' +
