@@ -267,3 +267,38 @@ html.xmas .j122kpg .kpc,html.xmas .pcard,html.xmas .pkc{box-shadow:inset 0 7px 0
 /* ---------- Anhänger: Faden geht durch das Loch (Юля 11.12) ---------- */
 html.xmas .j122kpg .kpc>b:after,html.xmas .pcard .pv:after,html.xmas .pkc:not(.pk0) .pkp:after{left:11px;bottom:50%;margin-bottom:-1px;height:26px;width:2.4px;border-radius:2px;background:var(--xi);z-index:2}
 html.xmas .j122kpg .kpc>b:before,html.xmas .pcard .pv:before,html.xmas .pkc:not(.pk0) .pkp:before{z-index:1;background:var(--xc);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.06)}
+
+/* ---------- Geschenk-Karte v20: kein Leerraum; Gewinn liegt über Kisten + Kleingedrucktem (Юля 11.12) ---------- */
+.xgifts>.xg-err{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.xgifts{position:relative}
+.xg-pick{padding-top:0;align-self:start}
+.xg-pick .xg-small{margin-top:16px}
+.xg-stage>.xprize{align-self:stretch}
+.xg-f input.bad{border-color:#C0392B}
+.xg-f input.bad::placeholder{color:#B03A2E;opacity:1}
+.xg-stage>.xprize{padding:12px 14px 12px}
+.xg-stage>.xprize .xp-k{font-size:13px}
+.xg-stage>.xprize .xp-v{font-size:22px}
+.xg-stage>.xprize .xp-d{font-size:14.5px;line-height:1.4;margin-top:2px}
+.xg-stage>.xprize .xp-row{margin-top:6px;font-size:14.5px}
+.xg-stage>.xprize .xg-f{margin-top:8px;font-size:14px}
+.xg-stage>.xprize .xg-f input{min-height:40px;margin-top:4px}
+.xg-stage>.xprize .xp-btns{margin-top:10px}
+.xg-stage>.xprize .xp-btns .btn{min-height:44px}
+@media (min-width:641px){
+  .xg-stage>.xprize{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-content:start}
+  .xg-stage>.xprize>.xp-k,.xg-stage>.xprize>.xp-v,.xg-stage>.xprize>.xp-d,.xg-stage>.xprize>.xp-row{grid-column:1 / -1}
+  .xg-stage>.xprize>.xg-f{grid-column:1}
+  .xg-stage>.xprize>.xp-btns{grid-column:2;align-self:end;flex-direction:column;align-items:center;gap:4px;margin-top:8px}
+  .xg-stage>.xprize .xp-btns .btn{min-height:40px;padding-left:16px;padding-right:16px}
+  .xg-stage>.xprize .xp-mail{font-size:13.5px;text-underline-offset:3px;text-decoration-thickness:2px}
+}
+.xg-pick{align-self:center}
+@media (min-width:641px){.xg-stage>.xprize[hidden]{display:grid}}
+/* ---------- Über uns: «Warum wir» in einer Reihe mit den Chips (Юля 11.12) ---------- */
+html.xmas .uchips{display:inline-flex!important;flex-wrap:wrap;vertical-align:middle;margin-right:6px!important}
+html.xmas .uwhy{vertical-align:middle;margin-top:0!important;min-height:0;padding-top:7px;padding-bottom:7px;font-size:15px}
+html.xmas .uchips{vertical-align:top;margin-right:8px!important}
+html.xmas .uwhy{vertical-align:top;margin-top:14px!important;height:41px;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center}
+@media (max-width:640px){html.xmas .uwhy{margin-top:8px!important}}
+html.xmas .uwhy{min-height:0!important;height:41px!important;box-sizing:border-box}
