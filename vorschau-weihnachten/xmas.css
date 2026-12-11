@@ -249,3 +249,5 @@ html.xmas .j122kpg .kpc,html.xmas .pcard,html.xmas .pkc{box-shadow:inset 0 7px 0
 @media (max-width:900px){.xadv-g>.xglobe-col{order:3;margin-top:40px}.xadv-g>.xdoor-out{order:2}}
 .xdoor-out .xtbr{display:none}
 @media (max-width:640px){.xdoor-out .xtbr{display:inline}}
+/* ---------- Geschenk-Karte oben auf Höhe der Tannenspitze, nicht unten (Юля 11.12: «обрезается блок») ---------- */
+@media (min-width:901px){.xtg>.xgifts{align-self:start;margin-top:33px}}
