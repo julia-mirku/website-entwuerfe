@@ -560,20 +560,20 @@ function advent() {
 }
 function snowGlobe(g) {
   if (!g) return;
-  var c = g.querySelector('canvas'), x = c.getContext('2d'), S = 0, R = 0, cx = 0, cy = 0, P = [], raf = 0, last = 0, N = 230;
+  var c = g.querySelector('canvas'), x = c.getContext('2d'), S = 0, R = 0, cx = 0, cy = 0, P = [], raf = 0, last = 0, N = 380, T = 0;
   function size() {
     var s = g.clientWidth; if (!s || s === S) return; var old = S; S = s;
     var dpr = Math.min(2, window.devicePixelRatio || 1); c.width = Math.round(S * dpr); c.height = Math.round(S * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0);
     R = S / 2 - 3; cx = S / 2; cy = S / 2;
-    if (!P.length) { for (var i = 0; i < N; i++) { var gold = Math.random() < 0.16; P.push({ x: cx + (Math.random() - 0.5) * R, y: cy + (Math.random() - 0.5) * R, vx: 0, vy: 0, r: gold ? 0.9 + Math.random() * 1.3 : 0.8 + Math.random() * 2.2, gold: gold, ph: Math.random() * 6.28, rest: false }); } settle(); }
+    if (!P.length) { for (var i = 0; i < N; i++) { var gold = Math.random() < 0.16; P.push({ x: cx + (Math.random() - 0.5) * R, y: cy + (Math.random() - 0.5) * R, vx: 0, vy: 0, r: gold ? 0.9 + Math.random() * 1.3 : 0.8 + Math.random() * 2.2, gold: gold, ph: Math.random() * 6.28, fs: 0.55 + Math.random() * 0.9, rest: false }); } settle(); }
     else if (old) { var k = S / old; P.forEach(function (p) { p.x *= k; p.y *= k; }); }
     paint();
   }
   function step(dt) {
-    var moving = 0;
+    var moving = 0; T += dt;
     for (var i = 0; i < P.length; i++) {
       var p = P[i]; if (p.rest) continue;
-      p.vy += 16 * dt; var dr = Math.exp(-2.1 * dt); p.vx *= dr; p.vy *= dr;
+      p.vy += 16 * (p.fs || 1) * dt; p.vx += Math.sin(T * 1.3 + p.ph) * 7 * dt; var dr = Math.exp(-2.1 * dt); p.vx *= dr; p.vy *= dr;
       p.x += p.vx * dt; p.y += p.vy * dt;
       var dx = p.x - cx, dy = p.y - cy, d = Math.sqrt(dx * dx + dy * dy), lim = R - p.r - 1;
       if (d > lim) { p.x = cx + dx / d * lim; p.y = cy + dy / d * lim; var nx = dx / d, ny = dy / d, vn = p.vx * nx + p.vy * ny; if (vn > 0) { p.vx -= vn * nx * 1.3; p.vy -= vn * ny * 1.3; } p.vx *= 0.9; p.vy *= 0.9;
@@ -650,8 +650,11 @@ function snowGlobe(g) {
       var dx = p.x - cx, dy = p.y - cy, dist = Math.sqrt(dx * dx + dy * dy) || 1;
       var near = px == null ? 1 : Math.max(0.35, 1 - Math.hypot(p.x - px, p.y - py) / (R * 1.6));
       p.rest = false;
-      p.vx += (-dy / dist * 120 + (Math.random() - 0.5) * 120) * power * near;
-      p.vy += (dx / dist * 120 - 170 - Math.random() * 110) * power * near;
+      /* rassypchato: jede Flocke fliegt zu einem eigenen zufälligen Punkt im ganzen Glas */
+      var a = Math.random() * 6.2832, rr = Math.sqrt(Math.random()) * R * 0.88, tx = cx + Math.cos(a) * rr, ty = cy - R * 0.12 + Math.sin(a) * rr * 0.85;
+      var k = 2.1;
+      p.vx = (tx - p.x) * k + (Math.random() - 0.5) * 30 + (-dy / dist) * 25;
+      p.vy = (ty - p.y) * k - 10 + (Math.random() - 0.5) * 30 + (dx / dist) * 25;
     });
     go();
   }

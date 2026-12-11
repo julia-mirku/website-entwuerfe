@@ -302,3 +302,5 @@ html.xmas .uchips{vertical-align:top;margin-right:8px!important}
 html.xmas .uwhy{vertical-align:top;margin-top:14px!important;height:41px;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center}
 @media (max-width:640px){html.xmas .uwhy{margin-top:8px!important}}
 html.xmas .uwhy{min-height:0!important;height:41px!important;box-sizing:border-box}
+/* «Why us»: Hover/Klick gelb statt schwarz (Юля 11.12) */
+html.xmas .uwhy:hover,html.xmas .uwhy:focus-visible,html.xmas .uwhy:active{background:#FFC81A!important;color:#1B1F1D!important;border-color:#1B1F1D!important}
