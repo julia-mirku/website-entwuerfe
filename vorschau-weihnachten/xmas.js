@@ -578,11 +578,12 @@ function advent() {
   function render() {
     if (!shown) return;
     var n = shown, d = dayName(n);
-    if (n === today) out.innerHTML = '<b>' + d + '</b>' + T[L()].tips[n - 1].replace(/([.?!]) (?=[A-ZÄÖÜÉ<])/g, '$1 <br class="xtbr">');
     out.classList.remove('split');
+    if (n > today) { out.innerHTML = '<b>' + t('a_door') + ' ' + n + '</b>' + t('a_fut').replace('{d}', d); return; }
+    /* heute und vergangene Türchen: Tipp zeigen (Юля 11.12) */
+    out.innerHTML = '<b>' + d + '</b>' + T[L()].tips[n - 1].replace(/([.?!]) (?=[A-ZÄÖÜÉ<])/g, '$1 <br class="xtbr">');
     if (out.querySelector('.xtbr')) { var lh = parseFloat(getComputedStyle(out).lineHeight) || 26, b0 = out.querySelector('b');
       if (out.clientHeight - b0.offsetHeight - 30 > lh * 1.5) out.classList.add('split'); }
-    else out.innerHTML = '<b>' + t('a_door') + ' ' + n + '</b>' + (n > today ? t('a_fut') : t('a_past')).replace('{d}', d);
   }
   [].forEach.call(s.querySelectorAll('.xdoor'), function (b) {
     var n = +b.getAttribute('data-d');
