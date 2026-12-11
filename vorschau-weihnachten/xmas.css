@@ -304,3 +304,14 @@ html.xmas .uwhy{vertical-align:top;margin-top:14px!important;height:41px;padding
 html.xmas .uwhy{min-height:0!important;height:41px!important;box-sizing:border-box}
 /* «Why us»: Hover/Klick gelb statt schwarz (Юля 11.12) */
 html.xmas .uwhy:hover,html.xmas .uwhy:focus-visible,html.xmas .uwhy:active{background:#FFC81A!important;color:#1B1F1D!important;border-color:#1B1F1D!important}
+
+/* ---------- Geschenk: «Claim» aktiviert den Code statt WhatsApp (Юля 11.12) ---------- */
+.xprize .xp-k2,.xprize .xp-until,.xprize .xp-s2{display:none}
+.xprize.claimed .xp-k1,.xprize.claimed .xp-s1,.xprize.claimed>.xg-f{display:none}
+.xprize.claimed .xp-k2{display:inline;color:var(--xg,#1F5C3F);font-weight:700}
+.xprize.claimed .xp-k2 i{font-style:normal}
+.xprize.claimed .xp-s2{display:inline}
+.xprize.claimed .xp-until{display:block;grid-column:1 / -1;margin:8px 0 0;font-size:14px;line-height:1.45}
+.xprize.claimed .xp-code b{font-size:1.12em}
+.xp-wa.copied{background:#1F5C3F!important;color:#fff!important}
+@media (min-width:641px){.xg-stage>.xprize.claimed>.xp-btns{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}}

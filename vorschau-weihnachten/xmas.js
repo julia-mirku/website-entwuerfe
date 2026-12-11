@@ -19,6 +19,7 @@ de: {
   g_f: 'Für welchen Betrieb?', g_ph: 'Name des Betriebs', g_err: 'Bitte zuerst den Namen Ihres Betriebs eintragen.', g_box: 'Päckchen öffnen',
   p_k: 'Ihr Geschenk', p_code: 'Code', p_for: 'Betrieb', p_ref: 'Empfohlen von <i>(freiwillig)</i>',
   p_save: 'Geschenk sichern', p_mail: 'oder per E-Mail senden',
+  c_ok: 'Code aktiviert', c_until: 'Gültig bis 31.01.2027. Nennen Sie den Code einfach, wenn Sie Ihre Website bestellen.', c_keep: 'Der Code bleibt auf dieser Seite für Sie gespeichert.', c_copy: 'Code kopieren', c_copied: 'Kopiert', c_other: 'Anderer Betrieb',
   pr_5: '5' + NB + '% Rabatt', pr_5d: 'auf Ihre Website',
   pr_10: '10' + NB + '% Rabatt', pr_10d: 'auf Ihre Website',
   pr_g: 'Google-Profil gratis', pr_gd: 'Wir richten Ihr Google-Profil ein, ohne Kosten.',
@@ -66,6 +67,7 @@ en: {
   g_f: 'Which business is it for?', g_ph: 'Name of your business', g_err: 'Please enter the name of your business first.', g_box: 'Open the present',
   p_k: 'Your gift', p_code: 'Code', p_for: 'Business', p_ref: 'Recommended by <i>(optional)</i>',
   p_save: 'Claim your gift', p_mail: 'or send it by email',
+  c_ok: 'Code activated', c_until: 'Valid until 31 January 2027. Just mention the code when you order your website.', c_keep: 'The code stays saved on this page for you.', c_copy: 'Copy code', c_copied: 'Copied', c_other: 'Another business',
   pr_5: '5' + NB + '% off', pr_5d: 'your website',
   pr_10: '10' + NB + '% off', pr_10d: 'your website',
   pr_g: 'Free Google profile', pr_gd: 'We set up your Google profile at no cost.',
@@ -113,6 +115,7 @@ fr: {
   g_f: 'Pour quelle entreprise ?', g_ph: 'Nom de l’entreprise', g_err: 'Veuillez d’abord indiquer le nom de votre entreprise.', g_box: 'Ouvrir le paquet',
   p_k: 'Votre cadeau', p_code: 'Code', p_for: 'Entreprise', p_ref: 'Recommandé par <i>(facultatif)</i>',
   p_save: 'Réserver mon cadeau', p_mail: 'ou l’envoyer par e‑mail',
+  c_ok: 'Code activé', c_until: 'Valable jusqu’au 31.01.2027. Indiquez simplement le code lors de votre commande.', c_keep: 'Le code reste enregistré pour vous sur cette page.', c_copy: 'Copier le code', c_copied: 'Copié', c_other: 'Autre entreprise',
   pr_5: '5' + NB + '% de rabais', pr_5d: 'sur votre site web',
   pr_10: '10' + NB + '% de rabais', pr_10d: 'sur votre site web',
   pr_g: 'Profil Google offert', pr_gd: 'Nous configurons votre profil Google gratuitement.',
@@ -428,7 +431,7 @@ function treeSvg() {
   return s + '</svg>';
 }
 /* schöner runder Ausschnitt pro Muster: [Mitte x, Mitte y, Kantenlänge in Bildhöhe] (Юля 11.12) */
-var XCROP = {'kiku':[0.34,0.64,0.58],'lindengarten':[0.745,0.43,0.62],'linea9':[0.76,0.6,0.55],'vernis':[0.62,0.33,0.5],'chaesi_karte':[0.72,0.45,0.45],'lirelle':[0.72,0.55,0.45],'talon':[0.2,0.33,0.55],'bunstube':[0.706,0.43,0.47],'bubblecut':[0.72,0.6,0.55],'kardelen':[0.73,0.58,0.42],'narhof':[0.71,0.5,0.46],'sonnenberg':[0.62,0.4,0.3],'kumo':[0.633,0.51,0.58]};
+var XCROP = {'kiku':[0.34,0.64,0.58],'lindengarten':[0.747,0.43,0.5],'linea9':[0.31,0.5,1],'vernis':[0.31,0.5,1],'chaesi_karte':[0.31,0.5,1],'lirelle':[0.31,0.5,1],'talon':[0.31,0.5,1],'bunstube':[0.36,0.5,1],'bubblecut':[0.31,0.5,1],'kardelen':[0.4,0.5,1],'narhof':[0.4,0.5,1],'sonnenberg':[0.31,0.5,1],'kumo':[0.633,0.51,0.58]};
 function crop(src) {
   var m = /([\w-]+)\.jpg/.exec(src || ''), c = m && XCROP[m[1]]; if (!c) return '';
   var a = 1.6, s = c[2], W = a / s, H = 1 / s;
@@ -453,10 +456,11 @@ function treeAndGifts() {
       '<p class="xg-err" role="alert" hidden data-xt="g_err"></p>' +
       '<div class="xg-stage"><div class="xg-pick">' +
       '<div class="xboxes">' + [1, 2, 3].map(function (n) { return '<button type="button" class="xbox xbox-' + n + '" data-xl="g_box"><span class="xb-body"></span><span class="xb-lid"><i class="xb-bow"></i></span></button>'; }).join('') + '</div><p class="xg-small"></p></div>' +
-      '<div class="xprize" hidden aria-live="polite"><p class="xp-k" data-xt="p_k"></p><p class="xp-v"></p><p class="xp-d"></p>' +
+      '<div class="xprize" hidden aria-live="polite"><p class="xp-k"><span class="xp-k1" data-xt="p_k"></span><span class="xp-k2"><i aria-hidden="true">✓</i> <span data-xt="c_ok"></span></span></p><p class="xp-v"></p><p class="xp-d"></p>' +
         '<div class="xp-row"><span class="xp-code"><span data-xt="p_code"></span>: <b></b></span><span class="xp-for"><span data-xt="p_for"></span>: <b></b></span></div>' +
         '<label class="xg-f"><span data-xh="p_ref"></span><input type="text" class="xg-ref" maxlength="80" autocomplete="off"></label>' +
-        '<div class="xp-btns"><a class="btn xp-wa" target="_blank" rel="noopener" href="#"><span data-xt="p_save"></span></a><a class="xp-mail" href="#" data-xt="p_mail"></a></div></div></div>' +
+        '<p class="xp-until"><span data-xt="c_until"></span> <span data-xt="c_keep"></span></p>' +
+        '<div class="xp-btns"><button type="button" class="btn xp-wa"><span class="xp-s1" data-xt="p_save"></span><span class="xp-s2" data-xt="c_copy"></span></button><a class="xp-mail" href="#" data-xt="p_mail"></a></div></div></div>' +
     '</div></div>');
   function small() { var sm = wrap.querySelector('.xg-small'); sm.innerHTML = ''; (t('small1') + ' ' + t('small2')).replace(/\. (?=[A-ZÄÖÜÉ])/g, '.\n').split('\n').forEach(function (x) { var sp = document.createElement('span'); sp.textContent = x; sm.appendChild(sp); }); }
   var mbox = sec.querySelector('.mbox'); (mbox ? mbox.parentNode : sec.querySelector('.wrap')).insertBefore(wrap, mbox ? mbox.nextSibling : null);
@@ -465,6 +469,7 @@ function treeAndGifts() {
   var inp = wrap.querySelector('.xg-name'), err = wrap.querySelector('.xg-err'), bx = wrap.querySelector('.xboxes'),
       pz = wrap.querySelector('.xprize'), ref = wrap.querySelector('.xg-ref'), wa = wrap.querySelector('.xp-wa'), ml = wrap.querySelector('.xp-mail'), cur = null;
   try { var saved = localStorage.getItem('jr-xmas-gift'); if (saved) inp.value = saved; } catch (e) {}
+  var claimed = null; try { claimed = JSON.parse(localStorage.getItem('jr-xmas-claim') || 'null'); } catch (e) {}
   function msg() {
     if (!cur) return '';
     var x = [t('m_gift') + ': ' + prizeName(cur.prize), t('m_code') + ': ' + cur.code, t('m_b') + ': ' + cur.name];
@@ -473,7 +478,6 @@ function treeAndGifts() {
   }
   function links() {
     var m = msg();
-    wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m);
     ml.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(t('m_subj')) + '&body=' + encodeURIComponent(m);
   }
   function show() {
@@ -485,7 +489,7 @@ function treeAndGifts() {
     links();
   }
   function reset() {
-    cur = null; pz.hidden = true; bx.classList.remove('done');
+    cur = null; pz.hidden = true; pz.classList.remove('claimed'); claimed = null; try { localStorage.removeItem('jr-xmas-claim'); } catch (e) {} bx.classList.remove('done');
     [].forEach.call(bx.children, function (b) { b.classList.remove('open'); b.disabled = false; });
   }
   [].forEach.call(bx.children, function (b) {
@@ -504,7 +508,29 @@ function treeAndGifts() {
   inp.addEventListener('input', function () { err.hidden = true; inp.classList.remove('bad'); inp.setAttribute('placeholder', t('g_ph')); if (cur && inp.value.replace(/\s+/g, ' ').trim() !== cur.name) reset(); });
   inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); bx.children[0].click(); } });
   ref.addEventListener('input', links);
-  wa.addEventListener('click', function () { if (cur) track('xmas-gift-send', { via: 'whatsapp', prize: PRIZE_DE[cur.prize], betrieb: cur.name.slice(0, 80), code: cur.code }); });
+  function claim() {
+    pz.classList.add('claimed'); ref.disabled = true;
+    try { localStorage.setItem('jr-xmas-claim', JSON.stringify({ name: cur.name, prize: cur.prize, code: cur.code, ref: ref.value.trim() })); } catch (e) {}
+  }
+  wa.addEventListener('click', function () {
+    if (!cur) return;
+    if (!pz.classList.contains('claimed')) {
+      claim(); track('xmas-gift-claim', { prize: PRIZE_DE[cur.prize], betrieb: cur.name.slice(0, 80), code: cur.code, ref: ref.value.trim().slice(0, 80) });
+      return;
+    }
+    var s2 = wa.querySelector('.xp-s2'), done = function () { s2.textContent = t('c_copied'); wa.classList.add('copied'); setTimeout(function () { s2.textContent = t('c_copy'); wa.classList.remove('copied'); }, 1800); };
+    try { navigator.clipboard.writeText(cur.code).then(done, function () { done(); }); } catch (e) { done(); }
+    track('xmas-gift-copy', { code: cur.code });
+  });
+  /* bereits aktivierter Code: beim nächsten Besuch gleich anzeigen */
+  if (claimed && claimed.code && claimed.name) {
+    var g0 = giftFor(claimed.name);
+    if (g0 && g0.code === claimed.code) {
+      inp.value = claimed.name; cur = { name: claimed.name, prize: g0.prize, code: g0.code }; ref.value = claimed.ref || '';
+      bx.classList.add('done'); [].forEach.call(bx.children, function (o) { o.disabled = true; }); bx.children[0].classList.add('open');
+      show(); pz.hidden = false; pz.classList.add('claimed'); ref.disabled = true;
+    }
+  }
   ml.addEventListener('click', function () { if (cur) track('xmas-gift-send', { via: 'email', prize: PRIZE_DE[cur.prize], betrieb: cur.name.slice(0, 80), code: cur.code }); });
   small(); onLang.push(show); onLang.push(small);
   /* Platz für den größten Gewinn vorab reservieren, damit die Karte beim Klicken gleich groß bleibt */
@@ -515,7 +541,10 @@ function treeAndGifts() {
     stage.style.minHeight = ''; pz.style.alignSelf = 'start';
     ['p5', 'p10', 'google', 'spezial'].forEach(function (p) {
       v.textContent = prizeName(p); d.textContent = prizeDesc(p); cb.textContent = 'XMAS-0000'; fb.textContent = 'Musterbetrieb Beispiel GmbH';
-      mx = Math.max(mx, pz.offsetHeight);
+      var wasC = pz.classList.contains('claimed');
+      pz.classList.remove('claimed'); mx = Math.max(mx, pz.offsetHeight);
+      pz.classList.add('claimed'); mx = Math.max(mx, pz.offsetHeight);
+      if (!wasC) pz.classList.remove('claimed');
     });
     v.textContent = keep[0]; d.textContent = keep[1]; cb.textContent = keep[2]; fb.textContent = keep[3];
     pz.style.alignSelf = ''; stage.style.minHeight = Math.max(mx, wrap.querySelector('.xg-pick').offsetHeight) + 'px';
