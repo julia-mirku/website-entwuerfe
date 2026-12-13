@@ -773,6 +773,70 @@ html.anim .steps.rvl.in .step:nth-child(1) .sprig{animation-delay:.55s}html.anim
 @media (hover:hover){.cnote.dsl a:hover{color:var(--dt);text-decoration-color:var(--apri)}}
 </style>
 <style id="jr-drawer-fix-10-12">html.anim .dbody .reveal,html.anim .dbody .rv,.dbody .reveal,.dbody .rv{pointer-events:auto!important}</style>
+<style id="platz-13-12">
+/* 13.12 Computer: Startblock und Kontakt passen je auf einen Bildschirm, Breite besser genutzt */
+@media (min-width:981px){
+ html body .hero{padding:clamp(18px,3vh,44px) 0 clamp(22px,4vh,56px)}
+ html body .hero .wrap{grid-template-columns:minmax(0,1.78fr) minmax(0,1fr);gap:clamp(28px,3.2vw,46px)}
+ html body .hero h1{font-size:clamp(38px,min(4.75vw,10vh),68px);line-height:1.04}
+ html body .hero h1 em{display:block;line-height:1.12}
+ html body .hero .eyebrow{margin-bottom:6px}
+ html body .hero .lead{margin-top:clamp(8px,1.6vh,18px);margin-bottom:clamp(12px,2.4vh,26px);max-width:none}
+ html body .hero .act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+ html body .hero .act .note{margin:0;display:block}
+ html body .hero .act .btn{padding-left:22px;padding-right:22px}
+ html body .hero .wk-d{min-width:32px;padding:6px 5px}
+ html body .hero .act{gap:14px 16px}
+ html body .hero .sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:clamp(10px,2vh,20px)}
+ html body .hero .sub .haddr{margin:0}
+ html body .hero .scale{max-width:none;margin-top:clamp(10px,2.2vh,24px)}
+ html body .hero .scale .lbl{margin-top:8px}
+ html body .hero .leafframe{max-width:min(100%,calc((100vh - var(--hdr,79px) - 76px) * .92));justify-self:end}
+ html body .hero .leafframe img{aspect-ratio:auto;height:min(calc(100vh - var(--hdr,79px) - 76px),600px);object-position:50% 24%}
+
+ html body #kontakt.contact{padding:clamp(26px,4vh,56px) 0 clamp(30px,4vh,48px)}
+ html body #kontakt .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);grid-template-rows:auto 1fr;gap:18px 40px;align-items:stretch}
+ html body #kontakt .wrap>div:first-child{grid-column:1;grid-row:1}
+ html body #kontakt .cbox{grid-column:1;grid-row:2;padding:18px 22px;border-radius:22px;box-shadow:0 24px 46px -34px rgba(60,70,20,.45)}
+ html body #kontakt .cform{grid-column:2;grid-row:1/3;padding:22px 26px;border-radius:22px;display:flex;flex-direction:column}
+ html body #kontakt .eyebrow{margin-bottom:4px}
+ html body #kontakt h2{font-size:clamp(26px,2.55vw,34px);margin-bottom:6px;white-space:nowrap}
+ html body #kontakt .wrap>div:first-child p{margin:0;font-size:16.5px}
+ html body #kontakt .bigtel{margin:4px 0 8px;font-size:clamp(28px,2.9vw,38px);padding-bottom:4px}
+ html body #kontakt .sign{display:none}
+ html body #kontakt .cbox .mark{display:none}
+ html body #kontakt .cbox dl{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px 22px;align-content:space-between;height:100%}
+ html body #kontakt .cbox dl>div:nth-child(2){grid-column:1/-1;grid-row:2}
+ html body #kontakt .cbox dt{margin:0;font-size:13px}
+ html body #kontakt .cbox dd{font-size:16px;line-height:1.45}
+ html body #kontakt .cbox dd.hrs-dd.on{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:8px}
+ html body #kontakt .wk-r{flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:7px 2px;max-width:none;border-color:var(--line);text-align:center}
+ html body #kontakt .wk-r[aria-pressed="true"]{border-color:var(--dt)}
+ html body #kontakt .wk-r .lg,html body #kontakt .wk-r small{display:none}
+ html body #kontakt .cbox dd.hrs-dd .wk-r span{font-size:15px;font-weight:800}
+ html body #kontakt .wk-r i{font-size:12.5px;line-height:1.25;white-space:normal;letter-spacing:0;font-weight:600}
+ html body #kontakt .wk-r.off i{font-size:11.5px;letter-spacing:-.01em}
+ html body #kontakt .cform h3{font-size:22px;margin-bottom:10px}
+ html body #kontakt .cgrid{grid-template-columns:146px minmax(0,1fr) minmax(0,1fr);gap:10px 14px;flex:1;grid-template-rows:auto minmax(0,1fr) auto}
+ html body #kontakt .cform input:not([type=checkbox]):not([type=radio]),html body #kontakt .cform select{min-height:42px;padding:8px 12px;font-size:16px;width:100%}
+ html body #kontakt .cform textarea{min-height:104px;flex:1;font-size:16px;padding:10px 12px}
+ html body #kontakt .cform select{height:42px;padding-left:12px;padding-right:26px;appearance:none;-webkit-appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239a4a00' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 10px center/11px no-repeat}
+ html body #kontakt .cbf{grid-template-columns:minmax(0,1fr);gap:8px}
+ html body #kontakt .cbf .when{flex-wrap:nowrap;gap:6px}
+ html body #kontakt .cbf .when legend{margin-bottom:4px}
+ html body #kontakt .cbf .when label{font-size:14px;padding:6px 10px;gap:6px;white-space:nowrap}
+ html body #kontakt .cbf .when input{width:16px!important;height:16px!important;min-height:0}
+ html body #kontakt .cform:has(.cbf:not([hidden])) textarea{min-height:58px}
+ html body #kontakt .cform .cb{gap:6px}
+ html body #kontakt .cfoot{margin-top:10px;gap:8px 16px}
+ html body #kontakt .cnote{font-size:13px;line-height:1.4}
+}
+@media (min-width:981px) and (max-width:1200px){html body #kontakt .wrap{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:16px 22px}html body #kontakt .cbox{padding:16px}html body #kontakt .cbox dd.hrs-dd.on{gap:3px}html body #kontakt .wk-r{padding:7px 0}html body #kontakt .wk-r.off i{font-size:11px}html body #kontakt .cform select{font-size:15px!important;padding-left:9px!important;padding-right:21px!important;background-position:right 7px center!important}html body #kontakt .cgrid{grid-template-columns:128px minmax(0,1fr) minmax(0,1fr);gap:10px}html body #kontakt .wrap>div:first-child p{font-size:16px}}
+@media not all and (min-width:981px){.hero .act,.hero .sub{display:contents}}
+#kontakt .wk-r .sh{display:none}
+@media not all and (min-width:981px){.hero .sub .hnote{display:block;margin-top:8px}#kontakt .cbox dl>div+div dt{margin-top:18px}}
+@media (min-width:981px){#kontakt .wk-r .sh{display:inline}}
+</style>
 </head>
 <body>
 
@@ -806,11 +870,12 @@ html.anim .steps.rvl.in .step:nth-child(1) .sprig{animation-delay:.55s}html.anim
       <div class="eyebrow"><span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Gesundheitsberaterin in Weingarten</div>
       <h1>Vitalstoffe, Ernährung <em>&amp; Basenkur</em></h1>
       <p class="lead"><b class="k">Ganzheitliche Beratung</b> und Entspannung – bei Andrea&nbsp;Mirku,<br><mark class="hl">ärztlich geprüfter Diplom-Gesundheitsberaterin</mark><span class="acad">Europäische Akademie für Naturheilverfahren und Umweltmedizin</span></p>
-      <a class="btn" href="tel:+4915167212085">
+      <div class="act"><a class="btn" href="tel:+4915167212085">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
         Termin telefonisch vereinbaren</a>
-      <p class="note"><span class="hrs wk" data-wk="hero" role="group" aria-label="Telefonische Erreichbarkeit"><small>Telefonisch:</small><b>Mo–Fr</b><span>07:00–20:00 Uhr</span></span><span class="hnote">Beratung nur nach Terminvereinbarung</span></p>
-      <p class="haddr"><a href="https://www.google.com/maps/search/?api=1&amp;query=Doggenriedstra%C3%9Fe+43+88250+Weingarten" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Doggenriedstraße 43, Weingarten</a></p>
+      <p class="note"><span class="hrs wk" data-wk="hero" role="group" aria-label="Telefonische Erreichbarkeit"><small>Telefonisch:</small><b>Mo–Fr</b><span>07:00–20:00 Uhr</span></span></p></div>
+      <div class="sub"><span class="hnote">Beratung nur nach Terminvereinbarung</span><p class="haddr"><a href="https://www.google.com/maps/search/?api=1&amp;query=Doggenriedstra%C3%9Fe+43+88250+Weingarten" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Doggenriedstraße 43, Weingarten</a></p>
+      </div>
       <div class="scale" aria-hidden="true"><div class="bar"></div><div class="lbl"><span>sauer</span><span>basisch</span></div></div>
     </div>
     <div class="leafframe">
@@ -997,12 +1062,12 @@ html.anim .steps.rvl.in .step:nth-child(1) .sprig{animation-delay:.55s}html.anim
     <div class="cbox">
       <img class="mark" src="andrea_logo_mark.png" alt="" width="52" height="52">
       <dl>
-        <dt>Praxis</dt>
+        <div><dt>Praxis</dt>
         <dd>Andrea Mirku Gesundheitsberaterin<br><a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=Doggenriedstra%C3%9Fe+43+88250+Weingarten" target="_blank" rel="noopener">Doggenriedstraße 43<br>88250 Weingarten</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Doggenriedstra%C3%9Fe+43+88250+Weingarten" target="_blank" rel="noopener">Route planen</a></dd>
-        <dt>Telefonisch erreichbar</dt>
+        </div><div><dt>Telefonisch erreichbar</dt>
         <dd class="hrs-dd" data-wk="box"><b>Montag bis Freitag</b><span>07:00–20:00 Uhr</span></dd>
-        <dt>E-Mail</dt>
-        <dd><a href="mailto:info@andrea-mirku.de">info@andrea-mirku.de</a></dd>
+        </div><div><dt>E-Mail</dt>
+        <dd><a href="mailto:info@andrea-mirku.de">info@andrea-mirku.de</a></dd></div>
       </dl>
     </div>
 
@@ -1255,7 +1320,7 @@ html.anim .steps.rvl.in .step:nth-child(1) .sprig{animation-delay:.55s}html.anim
       out.innerHTML='<b></b><span></span>'+(sel===today?'<em></em>':'');
       out.children[0].textContent=t.l[sel];out.children[1].textContent=off(sel)?t.x:t.h;if(sel===today)out.children[2].textContent=t.t}
     if(box){box.setAttribute('aria-label',t.g);
-      rb.forEach(function(r,d){r.innerHTML='<span></span><i></i>';r.children[0].textContent=t.l[d];r.children[1].textContent=off(d)?t.x:t.h;
+      rb.forEach(function(r,d){r.innerHTML='<span><span class="sh"></span><span class="lg"></span></span><i></i>';r.querySelector('.sh').textContent=t.s[d];r.querySelector('.lg').textContent=t.l[d];r.setAttribute('aria-label',t.l[d]+' '+(off(d)?t.x:t.h));r.children[1].textContent=off(d)?t.x:t.h;
         if(d===today){var m=document.createElement('small');m.textContent=t.t;r.children[0].appendChild(m)}
         r.setAttribute('aria-pressed',d===sel?'true':'false')})}
   }
