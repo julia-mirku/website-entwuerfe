@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de" translate="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate"><meta name="robots" content="noindex,nofollow">
+<title>Platin Eventlocation Köln</title>
+<meta name="description" content="Backsteinsaal mit Kristall-Kronleuchter für Hochzeiten und Feste in Köln.">
+<link rel="preload" href="marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Marcellus;src:url(marcellus.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--nacht:#14100d;--pult:#1d1713;--rille:#0c0908;--linie:#3a2e26;--creme:#f4eadd;--sand:#bfae9c;--glut:#f58a3c;--licht:#ffb163;--saal:#ff9a4a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--nacht);color:var(--creme);font:400 17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus:not(:focus-visible){outline:none}:focus-visible{outline:2px solid var(--glut);outline-offset:3px;border-radius:6px}
+h1,h2{font-family:Marcellus,serif;font-weight:400;letter-spacing:-.012em;line-height:1.06}
+.entwurf{background:#0c0908;color:var(--sand);font-size:13px;text-align:center;padding:6px 16px}
+.entwurf a{text-decoration:underline;text-underline-offset:2px}
+
+.buehne{position:relative;height:calc(100svh - 32px);min-height:640px;max-height:1000px;display:grid;grid-template-rows:1fr auto}
+.saal{position:relative;overflow:hidden;background:#060404;min-height:0}
+.saal canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kopf{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:34px;padding:18px 40px;background:linear-gradient(#0c0908d9,#0c090800)}
+.logo{display:block;width:150px}.logo svg{display:block;width:100%;height:auto;overflow:visible}
+.kopf nav{margin-left:auto;display:flex;gap:30px;font-weight:500;font-size:16px;align-items:center}
+.kopf nav a{position:relative;padding:6px 0}.kopf nav a:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--licht);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.ruf{display:inline-flex;align-items:center;gap:9px;background:var(--creme);color:#1a1410;font-weight:600;border-radius:999px;padding:11px 20px;transition:box-shadow .2s,background .2s;white-space:nowrap}
+.ruf svg{width:17px;height:17px}
+
+.punkt{position:absolute;z-index:2;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;display:grid;place-items:center}
+.punkt i{width:15px;height:15px;border-radius:50%;background:var(--creme);box-shadow:0 0 0 5px #14100d73,0 0 0 6.5px var(--creme);transition:transform .25s,background .25s}
+.punkt[aria-pressed=false] i{background:#14100d}
+.punkt span{position:absolute;top:50px;left:50%;transform:translate(-50%,-4px);white-space:nowrap;background:#14100de0;border-radius:8px;padding:5px 11px;font-size:14px;font-weight:500;opacity:0;transition:.2s;pointer-events:none}
+
+.pult{position:relative;z-index:2;background:var(--pult);border-top:1px solid #4a3a2f;box-shadow:0 -18px 50px -10px color-mix(in srgb,var(--licht) 34%,transparent);display:grid;grid-template-columns:minmax(370px,1fr) auto;gap:20px 56px;padding:28px 40px 30px;align-items:center;transition:box-shadow .6s}
+.pult h1{font-size:clamp(38px,3.7vw,56px)}
+.pult p{color:var(--sand);margin-top:12px;max-width:430px}
+.fakt{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;font-size:15px;color:var(--creme)}
+.fakt b{font-weight:600}.fakt svg{width:15px;height:15px;vertical-align:-2px;fill:var(--licht)}
+.desk{display:flex;gap:34px;align-items:stretch}
+.szenen{display:grid;gap:8px;width:196px}
+.sz{display:flex;align-items:center;gap:13px;border-radius:10px;background:#2a211b;padding:0 15px;min-height:40px;font-weight:500;text-align:left;box-shadow:inset 0 1px 0 #ffffff12,0 2px 0 #0c0908;transition:background .2s,transform .12s}
+.sz i{width:11px;height:11px;border-radius:50%;background:var(--c);opacity:.38;transition:.3s}
+.sz[aria-pressed=true]{background:#43342a}.sz[aria-pressed=true] i{opacity:1;box-shadow:0 0 12px 2px var(--c)}
+.sz:active{transform:translateY(2px)}
+.regler{display:flex;gap:10px}
+.fd{width:92px;display:flex;flex-direction:column;align-items:center;gap:9px;font-size:14px;font-weight:500;color:var(--sand);text-align:center}
+.bahn{position:relative;width:60px;height:148px;cursor:grab;touch-action:pan-x}
+.bahn:before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:8px;margin-left:-4px;border-radius:5px;background:var(--rille);box-shadow:inset 0 1px 3px #000,0 0 0 1px #ffffff0f}
+.bahn .fl{position:absolute;left:50%;bottom:4px;width:8px;margin-left:-4px;border-radius:5px;background:var(--fc,var(--licht));box-shadow:0 0 14px color-mix(in srgb,var(--fc,var(--licht)) 70%,transparent)}
+.bahn.ton:before{background:linear-gradient(to top,#ffb054,#ff6a4d,#f04f9a,#9a55ff,#4f7dff,#3fd0c9)}.bahn.ton .fl{display:none}
+.bahn .kn{position:absolute;left:50%;width:46px;height:24px;margin:-12px 0 0 -23px;border-radius:6px;background:linear-gradient(#f7ede0,#cbbba8 46%,#8f8071 50%,#e2d3c1 56%,#b9a996);box-shadow:0 4px 9px #000a;transition:filter .2s}
+.bahn:active{cursor:grabbing}
+
+.gaeste{background:var(--nacht)}
+.gi{max-width:1240px;margin:auto;display:grid;grid-template-columns:400px 1fr;gap:64px;align-items:center}
+.gaeste h2{font-size:clamp(34px,3.6vw,50px)}
+.zahl{font-family:Marcellus,serif;font-size:118px;line-height:1;margin:24px 0 2px;color:var(--licht);font-variant-numeric:tabular-nums;transition:color .6s}
+.zahl small{font-size:30px;color:var(--creme);margin-left:12px}
+.quer{position:relative;height:52px;cursor:grab;touch-action:pan-y}
+.quer:before{content:"";position:absolute;left:0;right:0;top:50%;height:8px;margin-top:-4px;border-radius:5px;background:#2c231d}
+.quer .fl{position:absolute;left:0;top:50%;height:8px;margin-top:-4px;border-radius:5px;background:var(--licht)}
+.quer .kn{position:absolute;top:50%;width:28px;height:44px;margin:-22px 0 0 -14px;border-radius:7px;background:linear-gradient(90deg,#f7ede0,#cbbba8 46%,#8f8071 50%,#e2d3c1 56%,#b9a996);box-shadow:0 4px 10px #000a}
+.sk{display:flex;justify-content:space-between;color:var(--sand);font-size:14px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:24px 0}
+.form button{display:flex;gap:11px;align-items:center;justify-content:center;border-radius:10px;background:#2a211b;min-height:48px;font-weight:500;box-shadow:inset 0 1px 0 #ffffff12,0 2px 0 #0c0908;transition:background .2s}
+.form button[aria-pressed=true]{background:var(--creme);color:#1a1410}
+.form i{border:2px solid currentColor;width:17px;height:17px;border-radius:50%}.form button+button i{width:26px;height:10px;border-radius:3px}
+.erg{border-top:1px solid var(--linie);padding-top:20px;display:grid;gap:4px;margin-bottom:22px}
+.erg b{font-size:20px;font-weight:600}.erg span{color:var(--sand)}
+.plan{position:relative}.plan svg{display:block;width:100%;height:auto;overflow:visible}
+.plan figcaption,.note{font-size:14px;color:var(--sand);margin-top:12px}
+.tisch{transition:opacity .28s,transform .38s cubic-bezier(.2,1.3,.5,1);transform-box:fill-box;transform-origin:center}
+.platz{transition:transform .5s cubic-bezier(.3,.8,.3,1)}.tisch.weg{opacity:0;transform:scale(.4)}
+@media(hover:hover){.kopf nav a:hover:after{transform:scaleX(1)}.ruf:hover{box-shadow:0 0 0 4px color-mix(in srgb,var(--licht) 45%,transparent)}.sz:hover{background:#3a2d24}.form button[aria-pressed=false]:hover{background:#3a2d24}.punkt:hover i{transform:scale(1.2)}.punkt:hover span{opacity:1;transform:translate(-50%,0)}.bahn:hover .kn,.quer:hover .kn{filter:brightness(1.12)}.tisch:hover .tp{filter:brightness(1.15)}}
+
+@media(max-width:1180px){.pult{grid-template-columns:1fr;padding:22px 28px}.pult p{max-width:none}.desk{justify-content:space-between}.buehne{height:auto;max-height:none;grid-template-rows:56vw auto}.bahn{height:120px}.gi{grid-template-columns:1fr;gap:44px}}
+@media(max-width:760px){
+ .entwurf{font-size:12px}
+ .kopf{padding:14px 18px}.kopf nav{display:none}.logo{width:118px}.ruf{margin-left:auto;padding:10px 16px}
+ .buehne{min-height:0;grid-template-rows:min(46svh,430px) auto}
+ .pult{padding:18px 18px 26px;gap:14px}.pult h1{font-size:min(7.35vw,34px);white-space:nowrap}.pult p{font-size:16px}
+ .pult>div:first-child{display:contents}.pult h1{order:1}.fakt{order:2;margin:-6px 0 0;font-size:14.500px;justify-content:space-between}.desk{order:3}.pult p{order:4;margin:0}
+ .desk{flex-direction:column;gap:14px}
+ .szenen{grid-template-columns:1fr 1fr;width:auto}.sz{min-height:46px}
+ .regler{flex-direction:column;gap:2px}
+ .fd{width:auto;flex-direction:row;gap:6px;text-align:left}.fd span{width:92px;flex:none;font-size:15px;order:-1}
+ .bahn{flex:1;width:auto;height:42px;margin:0 12px;touch-action:pan-y}.quer{margin-right:14px}.pult{grid-template-columns:minmax(0,1fr)}.sz{padding:0 12px;gap:10px}.form button{font-size:16px;gap:8px;white-space:nowrap}
+ .bahn:before{left:0;right:0;top:50%;bottom:auto;width:auto;height:8px;margin:-4px 0 0}
+ .bahn.ton:before{background:linear-gradient(to right,#ffb054,#ff6a4d,#f04f9a,#9a55ff,#4f7dff,#3fd0c9)}
+ .bahn .fl{left:0;bottom:auto;top:50%;height:8px;margin:-4px 0 0}
+ .bahn .kn{top:50%!important;width:24px;height:36px;margin:-18px 0 0 -12px;background:linear-gradient(90deg,#f7ede0,#cbbba8 46%,#8f8071 50%,#e2d3c1 56%,#b9a996)}
+ .punkt span{display:none}
+ .gaeste h2{font-size:min(7.35vw,34px);white-space:nowrap}.gi{gap:34px}.zahl{font-size:92px;margin-top:16px}.zahl small{font-size:24px}
+}
+
+/* ===== weitere Bloecke ===== */
+.entwurf+.buehne{scroll-margin-top:40px}.bl,.gaeste{padding:84px 40px}.bl{position:relative}.in{max-width:1240px;margin:auto}section{scroll-margin-top:0}
+.bl h2,.gaeste h2{font-size:clamp(34px,3.6vw,50px);text-wrap:balance}.lead{color:var(--sand);font-size:18px;max-width:520px;margin-top:14px;text-wrap:pretty}
+.pult p,.erg b{text-wrap:balance}
+.warm{background:linear-gradient(var(--nacht),#1b1511 22%,#1b1511 78%,var(--nacht))}
+.fb{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#f4eadd1f;transition:.2s}.fb svg{width:19px;height:19px;fill:currentColor}
+.menu{display:none}
+/* Der Abend */
+.ag{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:56px;align-items:stretch;margin-top:44px}
+.ab{position:relative;width:100%;align-self:start;height:min(52.800vw - 73px,524px);border-radius:16px;overflow:hidden;background:#0c0908}.ab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s,transform 1.4s cubic-bezier(.2,.7,.2,1);transform:scale(1.05)}.ab img.an{opacity:1;transform:none}
+.al{display:grid;grid-template-rows:repeat(4,1fr);gap:10px}
+.al button{display:grid;grid-template-columns:14px 1fr;gap:3px 18px;align-content:center;align-items:center;text-align:left;border-radius:14px;padding:14px 24px;transition:background .3s;min-height:92px}
+.al i{width:12px;height:12px;border-radius:50%;background:var(--c);opacity:.4;transition:.3s}.al b{font:400 26px/1.15 Marcellus,serif}.al span{grid-column:2;color:var(--sand);line-height:1.42;text-wrap:pretty}
+.al button[aria-pressed=true]{background:#2a211b}.al button[aria-pressed=true] i{opacity:1;box-shadow:0 0 14px 3px var(--c)}
+.zeigen{position:absolute;right:18px;bottom:18px;background:#14100dd9;border-radius:999px;padding:11px 20px;font-weight:600;font-size:16px;transition:.2s}
+/* Kueche */
+.kg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:64px;align-items:stretch}.kt{display:flex;flex-direction:column}
+.kb{border-radius:16px;overflow:hidden;min-height:540px;position:relative}.kb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gang{list-style:none;padding:0;margin:auto 0 0;padding-top:34px}.gang li{border-top:1px solid var(--linie);padding:20px 0}.gang li:last-child{padding-bottom:0}.gang b{display:block;font:400 25px/1.2 Marcellus,serif;transition:color .25s}.gang span{color:var(--sand);display:block;text-wrap:balance}
+/* Tische */
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:44px;align-items:start}.tg button{display:block;width:100%;padding:0;text-align:left}.tg .r{display:block;height:min(38vw - 45px,495px);border-radius:16px;overflow:hidden}.tg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.tg em{display:block;text-wrap:balance;font-style:normal;font-weight:500;margin-top:14px}
+/* Stimmen */
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;margin-top:40px}.sg figure{display:flex;flex-direction:column;border-top:1px solid var(--linie);padding-top:26px}.sg blockquote{font:400 25px/1.32 Marcellus,serif;text-wrap:balance}.sg figcaption{margin-top:auto;padding-top:22px;color:var(--sand)}.sg figcaption b{color:var(--creme);font-weight:600;display:block}
+.sterne{display:flex;gap:3px;margin-bottom:16px}.sterne svg{width:17px;height:17px;fill:#ffb163}
+.text{display:inline-block;margin-top:38px;font-weight:600;background:linear-gradient(var(--glut),var(--glut)) 0 100%/100% 2px no-repeat;padding-bottom:4px;transition:background-size .25s}
+/* Kontakt */
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:stretch}.ok{display:flex;flex-direction:column}
+.karte{position:relative;border-radius:16px;overflow:hidden;min-height:560px;display:flex;align-items:flex-end;background:#0c0908}.karte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.adr{position:relative;margin:18px;flex:1;background:#14100de8;border-radius:12px;padding:20px 22px;display:flex;align-items:center;gap:20px}.adr div{flex:1;line-height:1.4}.adr b{display:block;font:400 23px/1.25 Marcellus,serif}.adr span{color:var(--sand)}
+.zeit{width:100%;border-collapse:collapse;margin:26px 0 0}.zeit td{padding:10px 14px;border-top:1px solid var(--linie)}.zeit td:last-child{text-align:right;font-variant-numeric:tabular-nums}.zeit tr.heute td{background:#2a211b;color:var(--licht0,#ffb163);font-weight:600;border-color:#2a211b}.zeit tr.heute td:first-child{border-radius:10px 0 0 10px}.zeit tr.heute td:last-child{border-radius:0 10px 10px 0}.zeit tr.heute+tr td{border-color:#0000}
+.gut{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--sand);margin-top:22px}.gut span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--glut);margin-right:10px;vertical-align:1px}
+.tun{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:28px}.hell{box-shadow:inset 0 0 0 1.500px #f4eadd66;background:none;color:var(--creme)}
+footer{background:#0c0908;color:var(--sand);padding:20px 40px;font-size:15px}footer .in{display:flex;align-items:center;gap:28px}footer .logo{width:108px;color:var(--creme)}footer nav{margin-left:auto;display:flex;gap:26px}footer button,footer a{transition:color .2s;padding:6px 0}
+dialog{border:0;padding:0;margin:auto;color:var(--creme);background:none;max-width:none;max-height:none}dialog::backdrop{background:#0c0908ee}
+.gross{width:min(96vw,1000px)}.gross .b{display:flex;align-items:center;justify-content:center;gap:24px}.gross img{height:min(80vh,900px);max-width:min(74vw,760px);object-fit:contain;border-radius:14px;display:block}.gross p{text-align:center;margin-top:14px;font-weight:500}
+.pf,.zu{width:52px;height:52px;flex:none;border-radius:50%;background:#2a211b;display:grid;place-items:center;transition:background .2s}.pf svg,.zu svg{width:20px;height:20px}.zu{position:fixed;right:20px;top:20px;z-index:2}
+.blatt{background:var(--pult);border-radius:16px;padding:34px 36px;width:min(92vw,520px)}.blatt h2{font-size:30px;margin-bottom:12px}.blatt p{color:var(--sand)}.blatt button{margin-top:22px}
+.mn{position:fixed;inset:0;width:100vw;height:100dvh;background:var(--nacht);padding:96px 24px 30px}.mn a:not(.ruf){display:block;font:400 34px/1.2 Marcellus,serif;padding:13px 0;border-top:1px solid var(--linie)}.mn .ruf{margin-top:26px;justify-content:center;width:100%}
+@media(hover:hover){.fb:hover{background:var(--creme);color:#1a1410}.al button[aria-pressed=false]:hover{background:#211a15}.zeigen:hover{background:var(--creme);color:#1a1410}.kb:hover img,.karte:hover img,.tg button:hover img{transform:scale(1.04)}.gang li:hover b{color:#ffb163}.text:hover{background-size:38% 2px}.hell:hover{background:#f4eadd1f}footer a:hover,footer button:hover{color:var(--creme)}.pf:hover,.zu:hover{background:#43342a}.sg figure{transition:border-color .25s}.sg figure:hover{border-color:var(--glut)}.zeit tr:not(.heute):hover td{color:#ffb163}}
+@media(min-width:761px) and (max-width:1180px){.bl,.gaeste{padding:70px 28px}.ag{gap:26px}.al button{padding:10px 16px;min-height:0}.al b{font-size:22px}.al span{font-size:15.500px;line-height:1.35}.kg,.og{gap:34px}.sg{gap:30px}.sg blockquote{font-size:21px}.adr{flex-direction:column;align-items:flex-start}.kopf nav{gap:20px}.kopf{padding:16px 28px;gap:20px}}
+@media(min-width:761px) and (max-width:960px){.ag{grid-template-columns:1fr}.ab{height:calc(75vw - 42px)}.al{grid-template-columns:1fr 1fr;grid-template-rows:auto}.al button{padding:18px}.kopf nav a:not(.fb){display:none}.menu{display:inline-flex}}
+@media(max-width:760px){
+ .bl,.gaeste{padding:54px 18px}.lead{font-size:17px}.bl h2{font-size:33px}
+ .kopf{gap:8px}.kopf .fb{display:none}.menu{display:inline-flex}.ruf.menu{margin-left:0;padding:10px 13px}.kopf .ruf svg{display:none}
+ .ag{grid-template-columns:1fr;gap:14px;margin-top:26px}.ab{width:calc(100% + 12px);margin:0 -6px;height:calc(75vw - 18px)}.al{grid-template-rows:none;gap:6px}.al button{padding:14px 16px;min-height:0}.al button[aria-pressed=false] span{display:none}.al b{font-size:23px}.zeigen{right:12px;bottom:12px;font-size:15px;padding:10px 16px}
+ .kg,.og{grid-template-columns:1fr;gap:30px}.kb{min-height:0;width:calc(100% + 12px);height:calc(75vw - 18px);margin:0 -6px;order:-1}.gang{padding-top:24px}
+ .tg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:26px -18px 0;padding:0 18px;scrollbar-width:none;scroll-padding:18px}.tg::-webkit-scrollbar{display:none}.tg button{flex:0 0 86%;scroll-snap-align:start}.tg .r{height:calc((100vw - 36px)*1.06)}
+ .sg{grid-template-columns:1fr;gap:30px;margin-top:26px}.sg blockquote{font-size:23px}.text{margin-top:30px}
+ .karte{min-height:0;width:calc(100% + 12px);height:calc(104vw - 24px);margin:0 -6px}.adr{margin:12px;padding:16px 18px;flex-wrap:wrap;gap:12px}.adr b{font-size:20px}.adr div{flex:1 1 100%}.tun .ruf{flex:1;justify-content:center}
+ footer{padding:18px}footer .in{flex-wrap:wrap;gap:8px 22px}footer nav{gap:20px}footer .logo{width:92px}
+ .gross .b{display:block}.gross .pf{display:none}.gross img{width:94vw;max-width:none;height:auto;max-height:78vh;margin:auto}
+}
+@media(max-width:360px){.logo{width:96px}.kopf .ruf{padding:10px 12px;font-size:15px}.bl h2,.gaeste h2{font-size:28px;white-space:normal}.tun{flex-direction:column}.tun .ruf{margin:0;flex:none}.text{font-size:16px}}
+@media(max-width:960px) and (orientation:landscape) and (max-height:520px){.buehne{grid-template-rows:74svh auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="entwurf">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</div>
+<section class="buehne" id="licht">
+  <div class="saal">
+    <canvas id="c" role="img" aria-label="Der Saal der Platin Eventlocation mit Kronleuchter, Schriftzug und gedeckten Tischen"></canvas>
+    <header class="kopf">
+      <a class="logo" href="#licht" aria-label="Platin Eventlocation"><svg viewBox="0 0 300 52" fill="none" stroke="currentColor" stroke-width="6"><path d="M3 49V3h34a12 12 0 0 1 0 25H14M67 3v46h30M112 49l22-45 22 45M160 6h44M182 6v43M222 3v46M245 49V5l44 42V3"/></svg></a>
+      <nav><a href="#licht">Lichtpult</a><a href="#abend">Der Abend</a><a href="#gaeste">Tischplan</a><a href="#kueche">Küche</a><a href="#kontakt">Kontakt</a></nav><a class="fb" href="https://www.facebook.com/platineventlocation/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 22v-8.500h3l.5-3.700H14V7.500c0-1.100.4-1.800 1.900-1.800h1.800V2.300A24 24 0 0 0 15 2.200c-2.800 0-4.700 1.700-4.700 4.800v2.800H7.200v3.700h3.100V22z"/></svg></a>
+      <a class="ruf" href="tel:+491739297293"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.6 1.8a12 12 0 0 0 5.800 5.800L16 13l5 2v4a2 2 0 0 1-2.200 2A17 17 0 0 1 3 5.200 2 2 0 0 1 5 3z"/></svg>0173 9297293</a><button class="ruf menu" data-auf="mn" aria-label="Menü öffnen">Menü</button>
+    </header>
+    <button class="punkt" data-k="c" data-x=".491" data-y=".198" aria-pressed="true"><i></i><span>Kronleuchter</span></button>
+    <button class="punkt" data-k="l" data-x=".655" data-y=".257" aria-pressed="true"><i></i><span>Schriftzug</span></button>
+    <button class="punkt" data-k="k" data-x=".80" data-y=".262" aria-pressed="true"><i></i><span>Glühlampen</span></button>
+  </div>
+  <div class="pult">
+    <div>
+      <h1>Ihr Abend im richtigen Licht</h1>
+      <p>Backstein, Kristall und viel Platz für Ihr Fest. An diesem Pult lässt sich schon einmal ausprobieren, wie unser Saal für Sie leuchtet.</p>
+      <div class="fakt"><span><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,8</b> bei 1.504 Google-Bewertungen</span><span>Bremerhavener Str. 25, 50735 Köln</span></div>
+    </div>
+    <div class="desk">
+      <div class="szenen" role="group" aria-label="Lichtstimmung">
+        <button class="sz" data-s="0" style="--c:#ffe3bd"><i></i>Empfang</button>
+        <button class="sz" data-s="1" style="--c:#ff9a45"><i></i>Dinner</button>
+        <button class="sz" data-s="2" style="--c:#bcd2ff"><i></i>Hochzeitstanz</button>
+        <button class="sz" data-s="3" style="--c:#b05cff"><i></i>Party</button>
+      </div>
+      <div class="regler">
+        <div class="fd"><div class="bahn" data-k="c" role="slider" tabindex="0" aria-label="Kronleuchter"><div class="fl"></div><div class="kn"></div></div><span>Kronleuchter</span></div>
+        <div class="fd"><div class="bahn" data-k="l" style="--fc:#ff8a3d" role="slider" tabindex="0" aria-label="Schriftzug"><div class="fl"></div><div class="kn"></div></div><span>Schriftzug</span></div>
+        <div class="fd"><div class="bahn" data-k="k" style="--fc:#ffb054" role="slider" tabindex="0" aria-label="Glühlampen"><div class="fl"></div><div class="kn"></div></div><span>Glühlampen</span></div>
+        <div class="fd"><div class="bahn ton" data-k="h" role="slider" tabindex="0" aria-label="Saalfarbe"><div class="fl"></div><div class="kn"></div></div><span>Saalfarbe</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bl" id="abend"><div class="in"><h2>Ein Abend, vier Stimmungen</h2><div class="ag"><div class="ab"><img src="abend_empfang.webp" srcset="abend_empfang_k.webp 800w, abend_empfang.webp 1600w" sizes="(max-width:760px) 96vw, 58vw" loading="lazy" alt="Bar vor Backsteinwand unter vielen Glühlampen" class="an"><img src="abend_dinner.webp" srcset="abend_dinner_k.webp 800w, abend_dinner.webp 1600w" sizes="(max-width:760px) 96vw, 58vw" loading="lazy" alt="Gedeckte runde Tische im Saal"><img src="abend_tanz.webp" srcset="abend_tanz_k.webp 800w, abend_tanz.webp 1600w" sizes="(max-width:760px) 96vw, 58vw" loading="lazy" alt="Hochzeitstanz im Bodennebel zwischen zwei Funkenfontänen"><img src="abend_party.webp" srcset="abend_party_k.webp 800w, abend_party.webp 1600w" sizes="(max-width:760px) 96vw, 58vw" loading="lazy" alt="Gäste vor der Bühne bei einer Feier"><a class="zeigen" href="#licht">So leuchtet es im Saal</a></div><div class="al" role="group" aria-label="Teil des Abends"><button style="--c:#ffe3bd" aria-pressed="true"><i></i><b>Empfang</b><span>Ankommen unter Glühlampen. Die ersten Gläser klingen, der Abend darf langsam beginnen.</span></button><button style="--c:#ff9a45" aria-pressed="false"><i></i><b>Dinner</b><span>Weiße Tücher, gedimmtes Licht und Zeit für lange Gespräche am Tisch.</span></button><button style="--c:#bcd2ff" aria-pressed="false"><i></i><b>Hochzeitstanz</b><span>Nebel am Boden, Funken an den Seiten und ein Kronleuchter, der nur für Sie beide leuchtet.</span></button><button style="--c:#b05cff" aria-pressed="false"><i></i><b>Party</b><span>Die Tanzfläche gehört allen, das Licht geht mit der Musik.</span></button></div></div></div></section>
+
+<section class="gaeste warm" id="gaeste"><div class="gi">
+  <div>
+    <h2>Wie viele Gäste feiern mit?</h2>
+    <div class="zahl"><span id="n">180</span><small>Gäste</small></div>
+    <div class="quer" id="g" role="slider" tabindex="0" aria-label="Anzahl Gäste" aria-valuemin="40" aria-valuemax="350"><div class="fl"></div><div class="kn"></div></div>
+    <div class="sk"><span>40</span><span>350</span></div>
+    <div class="form" role="group" aria-label="Tischform"><button data-f="r" aria-pressed="true"><i></i>Runde Tische</button><button data-f="t" aria-pressed="false"><i></i>Lange Tafeln</button></div>
+    <div class="erg"><b id="e1"></b><span id="e2"></span></div>
+    <a class="ruf" href="tel:+491739297293">Diesen Abend besprechen</a>
+  </div>
+  <figure class="plan"><svg id="p" role="img" aria-label="Tischplan des Saals"></svg><figcaption>Schematische Ansicht, die genaue Aufstellung besprechen wir gemeinsam.</figcaption></figure>
+</div></section>
+
+<section class="bl" id="kueche"><div class="in kg"><div class="kt"><h2>Was auf den Tisch kommt</h2><p class="lead">Das Menü entsteht im Gespräch, passend zu Ihren Gästen und zu Ihrem Fest. Für die besonderen Momente dazwischen gibt es schon ein paar Ideen.</p>
+ <ul class="gang"><li><b>Pasta aus dem Parmesanlaib</b><span>Heiß geschwenkt, direkt vor den Augen Ihrer Gäste</span></li><li><b>Strawberry Bar</b><span>Frische Erdbeeren für den süßen Moment</span></li><li><b>Gelato Bus</b><span>Eis, das zu Ihren Gästen kommt</span></li></ul></div>
+ <div class="kb"><img src="kueche.webp" srcset="kueche_k.webp 900w, kueche.webp 1800w" sizes="(max-width:760px) 96vw, 54vw" loading="lazy" alt="Gedeckter Tisch von oben mit Kerzen, Gläsern und Rosenblättern"></div></div></section>
+
+<section class="bl warm" id="tische"><div class="in"><h2>Jeder Tisch ein eigenes Bild</h2><div class="tg" id="tg"><button aria-label="Pampasgras vor Backstein größer ansehen"><span class="r"><img src="tisch_1.webp" srcset="tisch_1_k.webp 500w, tisch_1.webp 1000w" sizes="(max-width:760px) 96vw, 31vw" loading="lazy" alt="Pampasgras vor Backstein"></span><em>Pampasgras vor Backstein</em></button><button aria-label="Rosa Blüten in blauem Licht größer ansehen"><span class="r"><img src="tisch_2.webp" srcset="tisch_2_k.webp 500w, tisch_2.webp 1000w" sizes="(max-width:760px) 96vw, 31vw" loading="lazy" alt="Rosa Blüten in blauem Licht"></span><em>Rosa Blüten in blauem Licht</em></button><button aria-label="Goldene Lampions unter weißen Bahnen größer ansehen"><span class="r"><img src="tisch_3.webp" srcset="tisch_3_k.webp 500w, tisch_3.webp 1000w" sizes="(max-width:760px) 96vw, 31vw" loading="lazy" alt="Goldene Lampions unter weißen Bahnen"></span><em>Goldene Lampions unter weißen Bahnen</em></button></div></div></section>
+
+<section class="bl" id="stimmen"><div class="in"><h2>Was vom Abend bleibt</h2><div class="sg"><figure><div class="sterne" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Es war einfach alles perfekt und hat unsere Erwartungen sogar übertroffen.“</blockquote><figcaption><b>Gizem Altug</b>Hochzeit</figcaption></figure><figure><div class="sterne" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Das Essen war top und der Service war eine glatte 10.“</blockquote><figcaption><b>Azra Gürbüz</b>Abifeier</figcaption></figure><figure><div class="sterne" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Bereits die Planung im Vorfeld verlief absolut reibungslos.“</blockquote><figcaption><b>Jacqueline Bo</b>Hochzeit im Mai 2026</figcaption></figure></div><a class="text" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Platin+Eventlocation+Bremerhavener+Str.+25+K%C3%B6ln">4,8 bei 1.504 Bewertungen auf Google</a></div></section>
+
+<section class="bl warm" id="kontakt"><div class="in og">
+ <a class="karte" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Platin+Eventlocation+Bremerhavener+Str.+25+50735+K%C3%B6ln" aria-label="Route zur Platin Eventlocation"><img src="kontakt.webp" srcset="kontakt_k.webp 750w, kontakt.webp 1500w" sizes="(max-width:760px) 96vw, 48vw" loading="lazy" alt="Runder Tisch mit weißem Tuch und kleiner Lampe"><span class="adr"><div><b>Platin Eventlocation</b><span>Bremerhavener Str. 25<br>50735 Köln</span></div><i class="ruf" style="font-style:normal">Route</i></span></a>
+ <div class="ok"><h2>Zeit für ein Gespräch</h2><p class="lead">Wunschtermin, Gästezahl, erste Ideen. Wir freuen uns auf Ihren Anruf und zeigen Ihnen gern den Saal.</p>
+ <table class="zeit" aria-label="Öffnungszeiten"><tbody><tr data-t="1"><td>Montag</td><td>14 bis 19 Uhr</td></tr><tr data-t="2"><td>Dienstag</td><td>14 bis 19 Uhr</td></tr><tr data-t="3"><td>Mittwoch</td><td>14 bis 19 Uhr</td></tr><tr data-t="4"><td>Donnerstag</td><td>14 bis 19 Uhr</td></tr><tr data-t="5"><td>Freitag</td><td>13 bis 15 Uhr</td></tr><tr data-t="6"><td>Samstag</td><td>13 bis 15 Uhr</td></tr><tr data-t="0"><td>Sonntag</td><td>13 bis 15 Uhr</td></tr></tbody></table>
+ <div class="gut"><span>Kostenlose Parkplätze</span><span>Rollstuhlgerechter Eingang</span></div>
+ <div class="tun"><a class="ruf" href="tel:+491739297293">0173 9297293</a><a class="ruf hell" href="#licht">Zurück zum Lichtpult</a></div></div></div></section>
+
+<footer><div class="in"><a class="logo" href="#licht" aria-label="Nach oben"><svg viewBox="0 0 300 52" fill="none" stroke="currentColor" stroke-width="6"><path d="M3 49V3h34a12 12 0 0 1 0 25H14M67 3v46h30M112 49l22-45 22 45M160 6h44M182 6v43M222 3v46M245 49V5l44 42V3"/></svg></a><nav><a href="https://www.facebook.com/platineventlocation/" target="_blank" rel="noopener">Facebook</a><button data-auf="imp">Impressum</button><button data-auf="dat">Datenschutz</button></nav></div></footer>
+
+<dialog class="gross" id="gross"><button class="zu" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div class="b"><button class="pf" data-d="-1" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200"><path d="m15 4-8 8 8 8"/></svg></button><img alt=""><button class="pf" data-d="1" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200"><path d="m9 4 8 8-8 8"/></svg></button></div><p></p></dialog>
+<dialog class="mn" id="mn" aria-label="Menü"><button class="zu" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200"><path d="m5 5 14 14M19 5 5 19"/></svg></button><a href="#licht">Lichtpult</a><a href="#abend">Der Abend</a><a href="#gaeste">Tischplan</a><a href="#kueche">Küche</a><a href="#tische">Tische</a><a href="#kontakt">Kontakt</a><a class="ruf" href="tel:+491739297293">0173 9297293</a></dialog>
+<dialog class="blatt" id="imp"><h2>Impressum</h2><p>Platin Eventlocation, Bremerhavener Str. 25, 50735 Köln. Die vollständigen Angaben ergänzt der Betrieb vor der Veröffentlichung.</p><button class="ruf">Schließen</button></dialog>
+<dialog class="blatt" id="dat"><h2>Datenschutz</h2><p>Dieser Entwurf speichert keine Daten. Die endgültige Erklärung folgt vor der Veröffentlichung.</p><button class="ruf">Schließen</button></dialog>
+
+<script>
+(()=>{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,hoch=()=>innerWidth>760;
+const cv=$('#c'),box=$('.saal');
+/* Zustand: a=Grundlicht, w=Saalfarbe Staerke, h=Farbton 0..1, c=Kronleuchter, cw=Waerme Kristall, l=Schrift, k=Kerzen, b=Strahler */
+const S=[{a:1.12,w:0,h:.04,ws:.6,c:.35,cw:.35,l:.75,k:.55,b:0,n:0},{a:.05,w:.035,h:.05,ws:.5,c:.2,cw:.6,l:.95,k:1,b:0,n:0},{a:.05,w:.10,h:.80,ws:.1,c:1,cw:0,l:.6,k:.3,b:.22,n:1},{a:.006,w:1,h:.585,ws:0,c:.42,cw:0,l:1,k:.32,b:1,n:.4}];
+let z={a:0,w:0,h:0,ws:0,c:0,cw:1,l:0,k:0,b:0,n:0},ziel={...S[1]},von,t0=0,dauer=0,akt=1,bisT=0,merk={};
+const stopps=[[255,168,82],[255,96,66],[236,62,146],[140,66,255],[62,104,255],[46,205,196]];
+const farbe=(h,ws)=>{const x=h*5,i=Math.min(4,x|0),f=x-i;return stopps[i].map((v,j)=>{const c=(v+(stopps[i+1][j]-v)*f)/255;return Math.pow(c,2.2)*(1-ws)+[1,.84,.64][j]*ws})};
+
+/* WebGL: ein Foto, in seine Lichtquellen zerlegt */
+const gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:true});let U={},fertig=0;
+const fs=`precision highp float;varying vec2 p;uniform sampler2D A,M;uniform vec2 s,o;uniform vec3 wf,cf;uniform float a,w,c,l,k,b,t,n;
+vec3 lin(vec3 x){return pow(x,vec3(2.2));}
+float g(vec2 u,float x,float y,float rx,float ry){vec2 d=(u-vec2(x,y))/vec2(rx,ry);return exp(-dot(d,d));}
+float hs(vec2 q){return fract(sin(dot(q,vec2(41.3,289.1)))*43758.5);}
+float no(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+float strahl(vec2 q,vec2 q0,float wi,float br){vec2 d=(q-q0)*vec2(1.,1.12);float r=length(d);float an=atan(d.x,d.y)-wi;return exp(-an*an/(br*br))*smoothstep(0.,.02,r)*exp(-r*3.4);}
+void main(){vec2 u=p*s+o;vec3 foto=texture2D(A,u).rgb,al=lin(foto),m=texture2D(M,u).rgb;
+float gr=dot(al,vec3(.3,.59,.11)),tag=smoothstep(.3,1.,a);
+/* ohne Tageslicht: die im Foto schon brennenden Lampen zuruecknehmen */
+vec3 ruh=mix(al,vec3(gr)*vec3(1.05,.98,.92),.6*smoothstep(.06,.30,al.r-al.g)*(1.-smoothstep(.36,.52,u.y)));ruh*=1.-.80*m.r-.45*m.g-.35*m.b;
+vec3 r=mix(ruh,al,tag)*a;
+float wand=.35+1.5*exp(-pow((u.y-.19)/.12,2.))*(.35+.65*smoothstep(.10,.42,abs(u.x-.49)))+.35*smoothstep(.30,.5,u.y);
+vec3 neu=mix(ruh,vec3(gr*(1.-.6*m.r)),.6);r+=neu*1.7*wf*w*wand+pow(gr,.7)*wf*w*.05;
+float hof=g(u,.49,.23,.34,.20)+.7*g(u,.49,.46,.17,.16);float nacht=1.-tag;
+r+=ruh*cf*c*hof*1.5*nacht+pow(m.r,1.25)*cf*c*mix(.35,1.7,nacht);
+float sh=g(u,.512,.258,.16,.075);
+r+=(m.g*m.g*vec3(1.,.40,.10)*1.5+smoothstep(.62,.95,m.g)*vec3(.65,.5,.32))*l*mix(.75,1.,nacht)+ruh*sh*vec3(1.,.42,.14)*l*1.1*nacht;
+float fk=1.+.05*sin(t*7.+u.x*30.);
+float tische=g(u,.25,.38,.17,.13)+g(u,.79,.38,.17,.13)+.8*g(u,.40,.37,.08,.07)+.8*g(u,.65,.37,.08,.07)+.7*g(u,.02,.33,.1,.12)+.7*g(u,.97,.34,.1,.1)+.75*g(u,.08,.66,.2,.13)+.75*g(u,.93,.66,.2,.13);
+r+=ruh*tische*vec3(1.,.86,.70)*k*1.15*nacht;
+r+=(al*smoothstep(.1,.6,m.b)*vec3(1.1,.8,.45)*1.25+smoothstep(.72,1.,m.b)*vec3(1.,.72,.38)*.9)*k*fk*nacht;
+if(b>0.){float f=strahl(u,vec2(.365,.165),.62+.3*sin(t*.5),.085)+strahl(u,vec2(.43,.155),-.35+.35*sin(t*.37+2.),.07)+strahl(u,vec2(.55,.155),.38+.35*sin(t*.41+1.),.07)+strahl(u,vec2(.62,.165),-.62+.3*sin(t*.45+4.),.085);r+=f*b*(.42+ruh*2.2)*mix(wf*1.5+.04,cf,.22);}
+if(n>0.){float q=no(u*vec2(7.,16.)+vec2(t*.18,0.))*.6+no(u*vec2(17.,34.)-vec2(t*.25,0.))*.4;float y=.425+.035*q;float ne=smoothstep(y,y+.07,u.y)*(1.-smoothstep(.62,.95,u.y))*exp(-pow((u.x-.49)/.13,2.))*(.45+.8*q);r=mix(r,(cf*.5+wf*w*.8)*(.35+.55*q),clamp(ne*n*.75,0.,.85));}
+vec2 q=(u-vec2(.49,.32))*vec2(.9,.8);r*=1.-.5*nacht*smoothstep(.2,.6,length(q));
+r=r*(1.+.10*r)/(1.+.18*r*r);r=pow(clamp(r,0.,1.),vec3(1./2.2));gl_FragColor=vec4(r,1.);}`;
+function start(){if(!gl){box.style.background='url(saalneu_1200.webp) 49% 18%/cover';return}
+ const sh=(t,q)=>{const x=gl.createShader(t);gl.shaderSource(x,q);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x},pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 v;varying vec2 p;void main(){p=vec2(v.x*.5+.5,.5-v.y*.5);gl_Position=vec4(v,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'v');gl.vertexAttribPointer(gl.getAttribLocation(pr,'v'),2,gl.FLOAT,false,0,0);
+ for(const n of ['A','M','s','o','wf','cf','a','w','c','l','k','b','t','n'])U[n]=gl.getUniformLocation(pr,n);
+ const g=innerWidth*devicePixelRatio>1300?2268:1200;
+ [['',0,'A'],['licht_',1,'M']].forEach(([n,i,u])=>{const im=new Image;im.onload=()=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.uniform1i(U[u],i);if(++fertig==2){mass();fahre(ruhig?0:2600);}};im.src=`saalneu_${n}${g}.webp`});}
+let aus=[1,1,0,0];
+function mass(){const r=Math.min(devicePixelRatio||1,2),W=box.clientWidth,H=box.clientHeight;cv.width=W*r;cv.height=H*r;const ar=2268/2544,v=W/H;let sx=hoch()?1:.74,sy=sx*ar/v;if(sy>.85){sx*=.85/sy;sy=.85}aus=[sx,sy,Math.max(0,Math.min(1-sx,.491-sx/2)),hoch()?.095:.045];
+ $$('.punkt').forEach(e=>{e.style.left=((+e.dataset.x-aus[2])/sx*100)+'%';e.style.top=((+e.dataset.y-aus[3])/sy*100)+'%'});if(fertig==2)male(0)}
+function male(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.s,aus[0],aus[1]);gl.uniform2f(U.o,aus[2],aus[3]);gl.uniform3fv(U.wf,farbe(z.h,z.ws));const w=z.cw;gl.uniform3f(U.cf,.80+.2*w,.90-.12*w,1.12-.64*w);for(const k of 'awclkbn')gl.uniform1f(U[k],z[k]);gl.uniform1f(U.t,t);gl.drawArrays(gl.TRIANGLES,0,3)}
+let raf=0;const weich=x=>x<.5?2*x*x:1-2*(1-x)*(1-x);
+function fahre(ms){von={...z};t0=performance.now();dauer=ms;bisT=t0+ms+(ruhig?0:7000);if(!raf)raf=requestAnimationFrame(bild)}
+let tt=0,tl=0;
+function bild(n){raf=0;const x=dauer?Math.min(1,(n-t0)/dauer):1;for(const k in ziel)z[k]=von[k]+(ziel[k]-von[k])*weich(x);
+ if(dauer>2000&&x<.7){const f=x*9;z.l=ziel.l*(x<.18?0:(Math.sin(f*7)>.1||x>.45?Math.min(1,(x-.18)*3):.15));z.c=ziel.c*Math.max(0,(x-.4)*1.67)}
+ const rest=Math.max(0,Math.min(1,(bisT-n)/1800));tt+=Math.min(.05,(n-(tl||n))/1000)*rest;tl=n;if(fertig==2)male(tt);zeig();if(n<bisT&&(!document.hidden))raf=requestAnimationFrame(bild);else tl=0}
+function zeig(){const q=x<1?z:ziel;var x;$$('.bahn').forEach(e=>{const v=z[e.dataset.k],k=e.querySelector('.kn'),f=e.querySelector('.fl');if(hoch()){k.style.left='';k.style.top=`calc(4px + ${(1-v)*100}% - ${(1-v)*8}px)`;f.style.height=`calc(${v*100}% - ${v*8}px)`;f.style.width=''}else{k.style.left=v*100+'%';f.style.width=v*100+'%';f.style.height=''}e.setAttribute('aria-valuenow',Math.round(v*100))});
+ $$('.punkt').forEach(e=>e.setAttribute('aria-pressed',ziel[e.dataset.k]>.04));
+ const c=farbe(z.h,z.ws*.6).map(v=>Math.round(Math.pow(Math.min(1,v*1.15+.06),1/2.2)*255));document.documentElement.style.setProperty('--licht',`rgb(${c})`)}
+function szene(i){akt=i;ziel={...S[i]};$$('.sz').forEach((e,j)=>e.setAttribute('aria-pressed',j==i));fahre(ruhig?0:1500)}
+$$('.sz').forEach((e,i)=>e.onclick=()=>szene(i));
+$$('.punkt').forEach(e=>e.onclick=()=>{const k=e.dataset.k;if(ziel[k]>.04){merk[k]=ziel[k];ziel[k]=0}else ziel[k]=merk[k]||.8;fahre(ruhig?0:500)});
+function ziehen(e,setz,senk){let an=0;const wo=v=>{const r=e.getBoundingClientRect();return Math.max(0,Math.min(1,senk()?1-(v.clientY-r.top-4)/(r.height-8):(v.clientX-r.left)/r.width))};
+ e.addEventListener('pointerdown',v=>{an=1;e.setPointerCapture(v.pointerId);setz(wo(v))});e.addEventListener('pointermove',v=>an&&setz(wo(v)));for(const n of ['pointerup','pointercancel'])e.addEventListener(n,()=>an=0);}
+$$('.bahn').forEach(e=>{const k=e.dataset.k,s=v=>{ziel[k]=v;z[k]=v;if(k=='h'){ziel.ws=0;ziel.w=Math.max(ziel.w,.5)}$$('.sz').forEach(x=>x.setAttribute('aria-pressed',false));fahre(ruhig?0:350)};ziehen(e,s,hoch);e.setAttribute('aria-valuemin',0);e.setAttribute('aria-valuemax',100);
+ e.onkeydown=v=>{const d={ArrowUp:.05,ArrowRight:.05,ArrowDown:-.05,ArrowLeft:-.05}[v.key];if(d){v.preventDefault();s(Math.max(0,Math.min(1,ziel[k]+d)))}}});
+addEventListener('resize',()=>{mass();zeig();plan()});
+$$('.sz')[1].setAttribute('aria-pressed',true);start();zeig();
+
+/* Tischplan */
+/* Hufeisen um die Tanzflaeche: zwei gleiche Seiten, darunter mittige, gleich volle Reihen */
+function stellen(n,q){const rund=form=='r',W=q?1000:620,H=q?720:930,m=W/2,dx=q?(rund?98:88):(rund?92:88),dy=q?(rund?92:158):(rund?90:146),sMax=q?3:2,tief=rund?(q?3:5):(q?2:3),breit=q?9:6;
+ let best;for(let s=0;s<=sMax*(rund?3:1);s++){const b=n-2*s;if(b<0)continue;const sp=Math.ceil(s/(rund?3:1));if(s&&s%sp)continue;for(let z=b?1:0;z<=tief;z++){if(z*breit<b||(b&&b<z))continue;const g=z?Math.floor(b/z):0,u=b-g*z;
+   const w=Math.abs(s*2/n-.42)*3+Math.abs(g-(q?7:5))*.16+(u?.35:0)+(z==2&&u?.15:0)+(z>3&&u&&u!=2?.6:0);if(!best||w<best.w)best={w,s,z,g,u}}}
+ const o=[],{s,z,g,u}=best,sp=Math.ceil(s/(rund?3:1))||0,sr=sp?s/sp:0,tx=q?150:115,yo=q?226:205,fr=m-tx-16,cx=16+fr/2;
+ for(let i=0;i<s;i++){const c=i%sp,r=i/sp|0,y=yo+(r-(sr-1)/2)*dy,x=cx+(c-(sp-1)/2)*Math.min(dx,fr/sp);o.push([x,y],[W-x,y])}
+ const voll=Array(z).fill(g);if(u){if(z==3&&u==1)voll[1]++;else if(z==3){voll[0]++;voll[2]++}else for(let i=0;i<u;i++)voll[i%2?z-1-(i>>1):i>>1]++}
+ const oben=q?342:310,unten=H-20,mitte=(oben+unten)/2,ddx=Math.max(dx,Math.min(dx*1.42,(W-(q?110:70))/Math.max(1,g+(u?1:0)))),ddy=Math.max(dy,Math.min(dy*1.35,(unten-oben)/Math.max(1,z)));voll.forEach((a,r)=>{for(let i=0;i<a;i++)o.push([m+(i-(a-1)/2)*ddx,mitte+(r-(z-1)/2)*ddy])});
+ $$('.platz',svg).forEach((e,i)=>{const t=o[i]||[m,mitte];e.style.transform=`translate(${t[0].toFixed(1)}px,${t[1].toFixed(1)}px)`})}
+let gz=180,form='r';const svg=$('#p'),ns='http://www.w3.org/2000/svg';let war='';
+function plan(){const q=hoch(),art=(q?'q':'h')+form;if(art!=war){war=art;const W=q?1000:620,H=q?720:930,o=[];svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const m=W/2,tf=q?{x:m-150,y:128,w:300,h:196}:{x:m-115,y:120,w:230,h:170};
+ let s=`<defs><radialGradient id="lg"><stop offset="0" stop-color="var(--licht)" stop-opacity=".62"/><stop offset="1" stop-color="var(--licht)" stop-opacity="0"/></radialGradient><pattern id="zg" width="36" height="16" patternUnits="userSpaceOnUse"><rect width="36" height="16" fill="#3b2219"/><path d="M1 1h33v6H1zM-17 9h33v6h-33zM19 9h33v6H19z" fill="#8a4a31"/></pattern></defs>
+ <rect width="${W}" height="${H}" rx="6" fill="url(#zg)"/><rect x="16" y="16" width="${W-32}" height="${H-32}" fill="#211a15"/>
+ <path d="M${m-190} 16h380v62H${m-190}z" fill="#0d0a08"/><g transform="translate(${m-66} 33) scale(.44)" fill="none" stroke="#ff8f45" stroke-width="6"><path d="M3 49V3h34a12 12 0 0 1 0 25H14M67 3v46h30M112 49l22-45 22 45M160 6h44M182 6v43M222 3v46M245 49V5l44 42V3"/></g>
+ <ellipse cx="${m}" cy="${tf.y+tf.h/2}" rx="${tf.w*.95}" ry="${tf.h*.95}" fill="url(#lg)"/><rect x="${tf.x}" y="${tf.y}" width="${tf.w}" height="${tf.h}" rx="4" fill="#0d0a0866" stroke="var(--licht)" stroke-opacity=".5"/>`;
+ for(let i=0;i<28;i++){const a=i/28*6.283;s+=`<circle cx="${m+Math.cos(a)*54}" cy="${tf.y+tf.h/2+Math.sin(a)*54}" r="2.600" fill="var(--creme)"/><circle cx="${m+Math.cos(a)*30}" cy="${tf.y+tf.h/2+Math.sin(a)*30}" r="1.800" fill="var(--creme)" opacity=".7"/>`}
+ s+=`<text x="${m}" y="${tf.y+tf.h-14}" fill="var(--creme)" font-size="${q?17:21}" text-anchor="middle" font-family="Instrument Sans">Tanzfläche</text>`;
+ const R=q?24:26;for(let i=0;i<(form=='r'?35:18);i++){const t={x:0,y:0,h:q?136:122};s+=`<g class="platz"><g class="tisch weg">`;const n=form=='r'?10:20;
+  for(let j=0;j<n;j++){let x,y;if(form=='r'){const a=j/n*6.283+.3;x=t.x+Math.cos(a)*(R+9);y=t.y+Math.sin(a)*(R+9)}else{const e=(t.h-22)/9;x=t.x+(j%2?22:-22);y=t.y-t.h/2+11+(j>>1)*e}s+=`<circle class="st" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#b98a5e"/>`}
+  s+=form=='r'?`<circle class="tp" cx="${t.x}" cy="${t.y}" r="${R}" fill="#f4eadd"/><circle cx="${t.x}" cy="${t.y}" r="7" fill="#f58a3c" opacity=".75"/>`:`<rect class="tp" x="${t.x-13}" y="${t.y-t.h/2}" width="26" height="${t.h}" rx="4" fill="#f4eadd"/><path d="M${t.x} ${t.y-t.h/2+16}v${t.h-32}" stroke="#f58a3c" stroke-width="6" stroke-dasharray="1 22" stroke-linecap="round"/>`;s+='</g></g>'}svg.innerHTML=s}
+ const pr=form=='r'?10:20,nt=Math.ceil(gz/pr);stellen(nt,q);$$('.tisch',svg).forEach((e,i)=>{e.classList.toggle('weg',i>=nt);const r=i==nt-1?gz-pr*(nt-1):pr;$$('.st',e).forEach((c,j)=>c.style.opacity=j<r?1:0)});
+ $('#n').textContent=gz;const f=(gz-40)/310*100+'%';$('#g .kn').style.left=f;$('#g .fl').style.width=f;$('#g').setAttribute('aria-valuenow',gz);
+ $('#e1').textContent=form=='r'?`${nt} runde Tische mit je 10 Plätzen`:`${nt} Tafeln mit je 20 Plätzen`;$('#e2').textContent='Bühne und Tanzfläche bleiben frei'}
+const sg=v=>{gz=Math.round((40+v*310)/5)*5;plan()};ziehen($('#g'),sg,()=>false);
+$('#g').onkeydown=v=>{const d={ArrowRight:10,ArrowUp:10,ArrowLeft:-10,ArrowDown:-10}[v.key];if(d){v.preventDefault();gz=Math.max(40,Math.min(350,gz+d));plan()}};
+$$('.form button').forEach(e=>e.onclick=()=>{form=e.dataset.f;$$('.form button').forEach(x=>x.setAttribute('aria-pressed',x==e));plan()});plan();
+/* Abend, Galerie, Zeiten, Fenster */
+const ai=$$('.ab img'),ak=$$('.al button');let teil=0;ak.forEach((b,i)=>b.onclick=()=>{teil=i;ak.forEach((x,j)=>x.setAttribute('aria-pressed',i==j));ai.forEach((x,j)=>x.classList.toggle('an',i==j))});
+$('.zeigen').addEventListener('click',()=>szene(teil));
+$(`.zeit tr[data-t="${new Date().getDay()}"]`).classList.add('heute');
+const gr=$('#gross'),tb=$$('#tg button');let gi=0;const zeige=i=>{gi=(i+tb.length)%tb.length;const t=$('em',tb[gi]).textContent;$('img',gr).src=`tisch_${gi+1}.webp`;$('img',gr).alt=t;$('p',gr).textContent=t};
+tb.forEach((b,i)=>b.onclick=()=>{zeige(i);gr.showModal()});$$('.pf',gr).forEach(b=>b.onclick=()=>zeige(gi+ +b.dataset.d));gr.addEventListener('keydown',e=>{if(e.key=='ArrowRight')zeige(gi+1);if(e.key=='ArrowLeft')zeige(gi-1)});
+$$('[data-auf]').forEach(b=>b.onclick=()=>$('#'+b.dataset.auf).showModal());$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target==d||e.target.closest('.zu,.blatt .ruf,.mn a'))d.close()}));
+})();
+</script>
+</body></html>
