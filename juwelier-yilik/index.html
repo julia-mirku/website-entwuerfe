@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de" translate="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate"><meta name="robots" content="noindex,nofollow">
+<title>Juwelier Yilik Stuttgart</title>
+<meta name="description" content="Trauringe, Goldschmuck und Uhren bei Juwelier Yilik in Stuttgart.">
+<style>
+@font-face{font-family:Oranienbaum;src:url(oranienbaum-ext.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Host Grotesk";src:url(host-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Petit Formal Script";src:url(petit-formal-script-ext.woff2) format("woff2");font-display:swap}
+:root{--indigo:#2c2580;--tief:#1b1657;--samt:#e6e6f1;--tuch:#f2f2f8;--weiss:#fff;--grau:#55527a;--gold:#b98a2f;--linie:#cfcfe2}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--samt);color:var(--tief);font:400 17px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+:focus:not(:focus-visible){outline:none}:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:8px}
+h1,h2{font-family:Oranienbaum,serif;font-weight:400;line-height:1;letter-spacing:-.01em;color:var(--indigo)}
+.entwurf{background:var(--tief);color:#d5d3f0;font-size:13px;text-align:center;padding:6px 16px}
+.kopf{position:absolute;z-index:4;left:0;right:0;display:flex;align-items:center;gap:32px;padding:16px 44px}
+.logo img{display:block;width:128px;height:auto}
+.kopf nav{margin-left:auto;display:flex;gap:30px;font-weight:500}.kopf nav a{padding:6px 0;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.kn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:999px;padding:0 24px;font-weight:600;background:var(--indigo);color:#fff;transition:background .2s,box-shadow .2s;white-space:nowrap}
+.kn.hell{background:#ffffffb8;color:var(--indigo)}.kn svg{width:18px;height:18px;flex:none}
+
+.atelier{position:relative;height:calc(100svh - 32px);min-height:660px;max-height:980px;overflow:hidden}
+.atelier canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}.atelier canvas:active{cursor:grabbing}
+.wort{position:absolute;z-index:2;left:44px;top:17%;width:min(31vw,480px);pointer-events:none}
+.wort h1{font-size:clamp(58px,6.1vw,92px)}
+.wort p{margin-top:20px;color:var(--grau);max-width:350px}
+.wort .st{margin-top:18px;font-size:15px;color:var(--tief);display:grid;gap:3px}.st svg{width:15px;height:15px;vertical-align:-2px;fill:var(--gold)}
+.tisch{position:absolute;z-index:3;left:44px;right:44px;bottom:28px;background:#fffffff0;border-radius:22px;box-shadow:0 18px 50px -18px #1b165766;display:grid;grid-template-columns:1.15fr 1.15fr .9fr auto auto auto;gap:26px;padding:20px 26px;align-items:end}
+.f{display:grid;gap:8px;min-width:0}.f>span{white-space:nowrap;font-size:14px;font-weight:500;color:var(--grau)}
+.f input[type=text]{width:100%;height:46px;border:0;border-bottom:2px solid var(--indigo);background:none;font:400 23px/1 "Petit Formal Script",cursive;padding:0;border-radius:0;color:var(--indigo)}
+.f input.z{font:500 19px/1 "Host Grotesk",sans-serif}
+.f input:focus{outline:none;border-color:var(--gold)}
+.met{justify-content:flex-start;display:flex;gap:10px;height:46px;align-items:center}
+.met button{width:38px;height:38px;border-radius:50%;background:conic-gradient(from 210deg,var(--a),var(--b),var(--a),var(--c),var(--a));box-shadow:0 1px 4px #1b165744;transition:.2s}
+.met button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--indigo)}
+.seg{display:flex;background:var(--samt);border-radius:999px;padding:4px;height:46px}.seg button{border-radius:999px;padding:0 14px;font-weight:500;font-size:15.500px;transition:.2s;white-space:nowrap}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #1b165733}
+
+.mass{background:linear-gradient(var(--samt),var(--tuch) 260px);padding:96px 44px 110px}
+.mi{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 480px;gap:80px;align-items:center}
+.mass h2{font-size:clamp(40px,4.4vw,64px)}
+.mass p{color:var(--grau);margin:20px 0 26px;max-width:440px}
+.schr{display:grid;gap:10px;max-width:440px}
+.schr button{display:flex;align-items:center;gap:16px;text-align:left;padding:15px 18px;border-radius:16px;background:#ffffff8c;transition:.2s}.schr button[aria-pressed=true]{background:#fff;box-shadow:0 10px 26px -14px #1b165788}
+.schr i{flex:none;width:34px;height:34px;border-radius:50%}.schr i.eu{background:radial-gradient(circle,#d9d6cf 56%,#c9a24c 58%)}.schr i.ri{border:5px solid #d9ab48}
+.schr b{font-weight:600;display:block}.schr span{font-size:15px;color:var(--grau)}
+.tab{background:#fff;border-radius:28px;padding:26px;box-shadow:0 24px 60px -30px #1b165777}
+.feld{position:relative;height:270px;display:grid;place-items:center;border-radius:16px;background:repeating-linear-gradient(90deg,#e9e9f4 0 1px,transparent 1px 12px),repeating-linear-gradient(#e9e9f4 0 1px,transparent 1px 12px),#fafafd}
+.kreis{border-radius:50%;position:relative;transition:border-color .2s}
+.kreis.eu{background:radial-gradient(circle,#e7e4dc 0 63%,#b9902f 64% 65%,#ddbb68 66%);color:#8a7a4e;display:grid;place-items:center;font:400 40px/1 Oranienbaum}
+.kreis.ri{background:radial-gradient(closest-side,#2c258012,#2c258030);box-shadow:0 0 0 1.500px var(--indigo)}
+.quer{position:relative;height:56px;margin:14px 14px 0;touch-action:pan-y;cursor:grab}.quer:before{content:"";position:absolute;left:-14px;right:-14px;top:50%;height:6px;margin-top:-3px;border-radius:4px;background:var(--samt)}
+.quer b{position:absolute;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:8px solid #d9ab48;background:#fff;box-shadow:0 4px 12px #1b165744}
+.gr{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--linie);padding-top:16px;margin-top:10px}.gr b{white-space:nowrap;font:400 58px/1 Oranienbaum;color:var(--indigo)}.gr span{color:var(--grau);font-size:15px;text-align:right}
+.mobil{display:none;text-wrap:balance}
+@media(hover:hover){.kopf nav a:hover{background-size:100% 2px}.kn:hover{background:#3d34a6;box-shadow:0 0 0 4px #2c258026}.kn.hell:hover{background:#fff}.met button:hover{transform:scale(1.1)}.seg button:hover{color:var(--indigo)}.schr button:hover{background:#fff}.quer:hover b{box-shadow:0 0 0 6px #d9ab4833}}
+@media(max-width:1240px){.atelier{height:auto;max-height:none;min-height:0;overflow:visible}.atelier canvas{position:relative;inset:auto;height:600px}
+ .wort{width:330px;top:150px}.wort h1{font-size:64px}.wort p,.wort .st{display:none}.mobil{display:block!important;padding:26px 44px 0;color:var(--grau)}
+ .tisch{position:relative;left:auto;right:auto;bottom:auto;margin:-34px 44px 0;grid-template-columns:1fr 1.25fr 1.1fr;gap:16px 20px}.seg{justify-self:start}.seg button{padding:0 11px}}
+@media(max-width:900px){.tisch{grid-template-columns:.95fr 1.42fr 1.1fr;gap:16px 14px;padding:20px}.f>span{font-size:13px}.seg button{padding:0 9px;font-size:15px}.tisch .kn{padding:0 14px;font-size:16px}.mi{grid-template-columns:1fr;gap:40px}}
+@media(max-width:760px){
+ .entwurf{font-size:12px}.kopf{padding:12px 18px}.kopf nav{display:none}.kopf .kn{margin-left:auto;min-height:42px;padding:0 16px}.logo img{width:92px}
+ .atelier{height:auto;max-height:none;min-height:0;overflow:visible}.atelier canvas{position:relative;inset:auto;height:clamp(430px,61svh,560px)}
+ .wort{position:absolute;left:18px;right:18px;width:auto;top:92px}.wort h1{font-size:min(11.6vw,60px);white-space:nowrap}.wort p,.wort .st{display:none}
+ .tisch{position:relative;left:auto;right:auto;bottom:auto;margin:-34px 12px 0;grid-template-columns:1fr 1fr;gap:14px 18px;padding:18px}
+ .tisch .f:nth-child(5){grid-column:1/-1}.seg{justify-self:stretch}.seg button{flex:1;padding:0 6px}.tisch .kn{grid-column:1/-1}
+ .mobil{padding:22px 18px 0}.met{gap:9px}
+ .mass{padding:60px 18px 70px}.mass h2{font-size:min(10.4vw,46px)}.tab{padding:18px;margin:0 -6px}
+}
+@media(max-width:380px){.kopf{padding:10px 14px}.logo img{width:78px}.kopf .kn{padding:0 13px;gap:7px;font-size:15.500px}.wort{top:78px;left:14px;right:14px}.tisch{margin:-30px 8px 0;padding:16px 14px;gap:14px}.f>span{font-size:12.500px;letter-spacing:-.02em}.met button{width:34px;height:34px}.seg button{font-size:14.500px}.mass{padding-left:14px;padding-right:14px}}
+
+/* ===== weitere Bloecke ===== */
+.bl{padding:96px 44px}.in{max-width:1180px;margin:auto}.bl h2{font-size:clamp(40px,4.4vw,64px);text-wrap:balance}.lead{color:var(--grau);margin-top:18px;max-width:470px;text-wrap:pretty}
+.ig,.men{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffffffb8;color:var(--indigo);transition:background .2s;flex:none}.ig svg,.men svg{width:21px;height:21px}.men{display:none}
+body{background:#f1f1fa}.mass{background:linear-gradient(#f1f1fa,var(--tuch) 260px)}#schmuck{background:linear-gradient(var(--tuch),#fbfbfe 30%,#fbfbfe 70%,var(--tuch))}.hk{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.hg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:44px;align-items:start}.hg button{padding:0;text-align:left;display:block;width:100%}.hg .r{display:block;height:min(29vw - 33px,342px);border-radius:20px;overflow:hidden;background:var(--samt);box-shadow:0 18px 40px -26px #1b1657aa}.hg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.hg em{display:block;font-style:normal;font-weight:500;margin-top:14px;text-wrap:balance}
+.zeile{display:inline-block;font-weight:600;color:var(--indigo);padding-bottom:4px;background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 2px no-repeat;transition:background-size .25s;white-space:nowrap}
+#service{background:var(--tuch)}.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:76px;align-items:stretch}
+.bi{position:relative;border-radius:28px;overflow:hidden;min-height:560px;background:var(--samt)}.bi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.li{list-style:none;padding:0;margin-top:34px}.li li{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:baseline;border-top:1px solid var(--linie);padding:19px 0;transition:border-color .25s}.li li:last-child{padding-bottom:0}.li b{font:400 25px/1.15 Oranienbaum,serif;color:var(--indigo)}.li span{color:var(--grau);text-wrap:balance}.gr{gap:18px}.gr span{text-wrap:balance}.mobil{text-wrap:pretty}
+#stimmen{background:linear-gradient(var(--tuch),#fbfbfe)}.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:44px 0 36px}.sg figure{background:#fff;border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;box-shadow:0 18px 44px -32px #1b1657aa;transition:box-shadow .25s}.sg blockquote{font:400 25px/1.3 Oranienbaum,serif;color:var(--tief);text-wrap:balance}.sg figcaption{margin-top:auto;padding-top:24px;color:var(--grau);font-size:16px}.sg figcaption b{display:block;color:var(--tief);font-weight:600}.sn{display:flex;gap:3px;margin-bottom:16px}.sn svg{width:17px;height:17px;fill:var(--gold)}
+#kontakt{background:linear-gradient(#fbfbfe,var(--samt))}.ok{display:flex;flex-direction:column}
+.offen{display:inline-flex;align-items:center;gap:10px;font-weight:600;margin-top:26px}.offen:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.dt{width:100%;border-collapse:collapse;margin-top:18px}.dt td{padding:14px 0;border-top:1px solid var(--linie);vertical-align:top}.dt td:first-child{color:var(--grau);width:150px;padding-right:16px}.dt td:last-child{font-weight:500}.dt a{transition:color .2s}
+.tun{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:30px}
+.schild{position:absolute;left:18px;right:18px;bottom:18px;background:#fffffff2;border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:18px}.schild div{flex:1;line-height:1.4}.schild b{display:block;font:400 25px/1.2 Oranienbaum,serif;color:var(--indigo)}
+footer{background:var(--tief);color:#d5d3f0;padding:20px 44px;font-size:15px}footer .in{display:flex;align-items:center;gap:28px}footer b{font:400 23px/1 Oranienbaum,serif;color:#fff}footer nav{margin-left:auto;display:flex;gap:26px}footer a,footer button{padding:6px 0;transition:color .2s}
+dialog{border:0;padding:0;margin:auto;color:var(--tief);background:none;max-width:none;max-height:none}dialog::backdrop{background:#1b1657e6}
+.gross{width:min(96vw,940px)}.gross .b{display:flex;align-items:center;justify-content:center;gap:24px}.gross img{display:block;height:min(78vh,850px);aspect-ratio:auto;max-width:74vw;object-fit:contain;border-radius:20px}.gross p{color:#fff;text-align:center;margin-top:14px;font-weight:500}
+.pf,.zu{width:52px;height:52px;flex:none;border-radius:50%;background:#fff;color:var(--indigo);display:grid;place-items:center;transition:background .2s}.pf svg,.zu svg{width:21px;height:21px}.zu{position:fixed;right:20px;top:20px;z-index:2}
+.blatt{background:#fff;border-radius:22px;padding:34px 36px;width:min(92vw,520px)}.blatt h2{font-size:34px;margin-bottom:14px}.blatt p{color:var(--grau)}.blatt .kn{margin-top:24px}
+.mn{position:fixed;inset:0;width:100vw;height:100dvh;background:var(--samt);padding:96px 24px 30px}.mn a:not(.kn){display:block;font:400 34px/1.2 Oranienbaum,serif;color:var(--indigo);padding:13px 0;border-top:1px solid var(--linie)}.mn .kn{width:100%;margin-top:26px}
+@media(hover:hover){.ig:hover,.men:hover{background:#fff}.hg button:hover img,.bi:hover img{transform:scale(1.04)}.zeile:hover{background-size:38% 2px}.li li:hover{border-color:var(--gold)}.sg figure:hover{box-shadow:0 22px 48px -26px #1b1657cc}.dt a:hover{color:#4a40c0}footer a:hover,footer button:hover{color:#fff}.pf:hover,.zu:hover{background:var(--samt)}}
+@media(max-width:1100px){.bl{padding:78px 44px}.sv{gap:40px}.li li{grid-template-columns:1fr;gap:4px;padding:15px 0}.sg blockquote{font-size:21px}.sg figure{padding:24px 22px}.sg,.hg{gap:16px}.kopf nav{gap:22px}.schild{flex-wrap:wrap;gap:12px}.schild div{flex:1 1 100%}.dt td:first-child{width:112px}}
+@media(max-width:960px){.kopf nav,.kopf .ig{display:none}.men{display:grid;margin-left:-20px}.kopf .kn{margin-left:auto}}
+@media(max-width:760px){
+ .bl{padding:56px 18px}.bl h2{font-size:min(10.4vw,46px)}.men{margin-left:-22px}.lead{margin-top:14px}
+ .hk{display:block}.hk .zeile{margin-top:18px}.hg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:28px -18px 0;padding:0 18px 30px;scrollbar-width:none;scroll-padding:18px}.hg::-webkit-scrollbar{display:none}.hg button{flex:0 0 78%;scroll-snap-align:start}.hg .r{height:calc((100vw - 36px)*.975)}
+ .sv{grid-template-columns:minmax(0,1fr);gap:30px}.bi{min-height:0;height:calc(108vw - 26px);margin:0 -6px;border-radius:22px;order:-1}.li{margin-top:24px}.li b{font-size:24px}
+ .sg{grid-template-columns:minmax(0,1fr);gap:12px;margin:26px 0 28px}.sg blockquote{font-size:23px}.sg figure{margin:0 -6px}
+ .schild{left:12px;right:12px;bottom:12px;padding:16px 18px}.tun .kn{flex:1;padding:0 16px}.dt td{padding:12px 0}
+ footer{padding:18px}footer .in{flex-wrap:wrap;gap:8px 22px}footer b{flex:1 1 100%}footer nav{margin:0;gap:22px}
+ .gross .b{display:block}.gross .pf{display:none}.gross img{width:94vw;max-width:none;height:auto;max-height:78vh}
+}
+@media(max-width:380px){.bl{padding:50px 14px}.kopf{gap:10px}.logo img{width:72px}.kopf .kn svg{display:none}.men{margin-left:-2px;width:40px;height:40px}.zeile{font-size:16px}.hg{margin:24px -14px 0;padding:0 14px 26px;scroll-padding:14px}.tun{flex-direction:column}.tun .kn{flex:none}.dt td:first-child{width:92px;padding-right:10px}.dt{font-size:16px}footer{padding:16px 14px}footer nav{gap:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="entwurf">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</div>
+<header class="kopf"><a class="logo" href="#ringe"><img src="logo_yilik.webp" width="256" height="184" alt="Juwelier Yilik"></a>
+ <nav><a href="#ringe">Trauringe</a><a href="#groesse">Ringgröße</a><a href="#schmuck">Schmuck</a><a href="#service">Service</a><a href="#kontakt">Kontakt</a></nav>
+ <a class="ig" href="https://www.instagram.com/juwelier_yilik_stuttgart/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a>
+ <a class="kn hell" href="tel:+49711613835"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><path d="M5 3h4l2 5-2.600 1.800a12 12 0 0 0 5.800 5.800L16 13l5 2v4a2 2 0 0 1-2.200 2A17 17 0 0 1 3 5.200 2 2 0 0 1 5 3z"/></svg>0711 613835</a><button class="men" data-auf="menue" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></button></header>
+<section class="atelier" id="ringe">
+ <canvas id="c" role="img" aria-label="Zwei Trauringe, innen mit den eingegebenen Namen graviert"></canvas>
+ <div class="wort"><h1>Ihre Namen in&nbsp;Gold</h1>
+  <p>Trauringe entstehen im Gespräch. Ein erster Entwurf darf schon hier anfangen, die Gravur schreibt sich beim Tippen mit.</p>
+  <div class="st"><span><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei 3.257 Google-Bewertungen</span><span>Marienstraße 12, 70178 Stuttgart</span></div></div>
+ <div class="tisch">
+  <label class="f"><span>Gravur im ersten Ring</span><input type="text" id="n1" maxlength="18" value="Elif" autocomplete="off" spellcheck="false"></label>
+  <label class="f"><span>Gravur im zweiten Ring</span><input type="text" id="n2" maxlength="18" value="Daniel" autocomplete="off" spellcheck="false"></label>
+  <label class="f"><span>Ihr Datum</span><input type="text" class="z" id="dt" maxlength="10" value="12.06.2027" inputmode="numeric" autocomplete="off"></label>
+  <div class="f"><span id="mn">Gelbgold</span><div class="met" role="group" aria-label="Gold"><button data-m="0" aria-label="Gelbgold" aria-pressed="true" style="--a:#e9bd55;--b:#fff0bd;--c:#a9741d"></button><button data-m="1" aria-label="Weißgold" aria-pressed="false" style="--a:#d4d4d6;--b:#fff;--c:#8e8e95"></button><button data-m="2" aria-label="Roségold" aria-pressed="false" style="--a:#e6a98c;--b:#ffe6d8;--c:#a9624a"></button></div></div>
+  <div class="f"><span>Oberfläche</span><div class="seg" role="group" aria-label="Oberfläche"><button data-o="0" aria-pressed="true">Poliert</button><button data-o="1" aria-pressed="false">Matt</button><button data-o="2" aria-pressed="false">Gehämmert</button></div></div>
+  <a class="kn" id="wa" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.500 20.500 5 16a8.500 8.500 0 1 1 3.500 3.200z"/><path d="M9 8.500c0 3.500 2.800 6.300 6.300 6.300l.9-1.700-2-1.100-1 .8a5.500 5.500 0 0 1-2-2l.8-1-1.100-2z" fill="currentColor" stroke="none"/></svg>Entwurf besprechen</a>
+ </div>
+ <p class="mobil">Trauringe entstehen im Gespräch. Ein erster Entwurf darf schon hier anfangen, die Gravur schreibt sich beim Tippen mit.</p>
+</section>
+<section class="mass" id="groesse"><div class="mi">
+ <div><h2>Ringgröße vom Bildschirm</h2><p>Ein passender Ring und eine Euromünze genügen. Beides kommt nacheinander auf den Bildschirm, der Regler macht den Rest.</p>
+ <div class="schr" role="group"><button data-q="eu" aria-pressed="true"><i class="eu"></i><span><b>1. Die Euromünze</b>Kreis so groß wie die aufgelegte Münze</span></button><button data-q="ri" aria-pressed="false"><i class="ri"></i><span><b>2. Ihr Ring</b>Kreis so groß wie das Innere des Rings</span></button></div></div>
+ <div class="tab"><div class="feld"><div class="kreis eu" id="kr">1</div></div><div class="quer" id="qr" role="slider" tabindex="0" aria-label="Kreisgröße"><b></b></div><div class="gr"><b id="gz">54</b><span id="gt"></span></div></div>
+</div></section>
+<section class="bl" id="schmuck"><div class="in"><div class="hk"><div><h2>Im weißen Handschuh</h2><p class="lead">Ketten, Anhänger und Armreife in 14, 22 und 24 Karat, einzeln aus der Vitrine geholt.</p></div><a class="zeile" href="https://www.instagram.com/juwelier_yilik_stuttgart/" target="_blank" rel="noopener">Mehr Stücke auf Instagram</a></div>
+ <div class="hg" id="hg"><button aria-label="Armreif mit geperltem Rand größer ansehen"><span class="r"><img src="hand_1.webp" srcset="hand_1_k.webp 550w, hand_1.webp 1100w" sizes="(max-width:760px) 78vw, 23vw" loading="lazy" alt="Armreif mit geperltem Rand"></span><em>Armreif mit geperltem Rand</em></button><button aria-label="Anhänger Sonne größer ansehen"><span class="r"><img src="hand_2.webp" srcset="hand_2_k.webp 550w, hand_2.webp 1100w" sizes="(max-width:760px) 78vw, 23vw" loading="lazy" alt="Anhänger Sonne"></span><em>Anhänger Sonne</em></button><button aria-label="Armreif aus goldenen Blättern größer ansehen"><span class="r"><img src="hand_3.webp" srcset="hand_3_k.webp 550w, hand_3.webp 1100w" sizes="(max-width:760px) 78vw, 23vw" loading="lazy" alt="Armreif aus goldenen Blättern"></span><em>Armreif aus goldenen Blättern</em></button><button aria-label="Flügel mit grünem Stein größer ansehen"><span class="r"><img src="hand_4.webp" srcset="hand_4_k.webp 550w, hand_4.webp 1100w" sizes="(max-width:760px) 78vw, 23vw" loading="lazy" alt="Flügel mit grünem Stein"></span><em>Flügel mit grünem Stein</em></button></div></div></section>
+
+<section class="bl" id="service"><div class="in sv"><div class="bi"><img src="ringe_tablett.webp" srcset="ringe_tablett_k.webp 650w, ringe_tablett.webp 1300w" sizes="(max-width:760px) 96vw, 46vw" loading="lazy" alt="Goldene Ringe mit Steinen auf einem Tablett"></div>
+ <div><h2>In guten Händen</h2><p class="lead">Manches Schmuckstück wird neu ausgesucht. Manches kommt zurück, weil es noch lange getragen werden soll.</p>
+ <ul class="li"><li><b>Trauringe</b><span>Aus der Auswahl im Laden oder angefertigt nach Ihren Vorstellungen</span></li><li><b>Gravur</b><span>Namen, ein Datum oder ein kurzer Gruß im Inneren</span></li><li><b>Reparatur</b><span>Gerissene Ketten, verbogene Ringe und verlorene Steine</span></li><li><b>Ringweite</b><span>Enger oder weiter, bis der Ring wieder gut sitzt</span></li><li><b>Goldankauf</b><span>Für Schmuck, der nicht mehr getragen wird</span></li></ul></div></div></section>
+
+<section class="bl" id="stimmen"><div class="in"><h2>Was Kunden erzählen</h2><div class="sg"><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Wir haben uns sehr wohl gefühlt und sind glücklich, unsere Trauringe hier gekauft zu haben.“</blockquote><figcaption><b>Jens Schreiber</b>Trauringe</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Die Ringe haben wir innerhalb 10 Minuten gefunden und gravieren lassen.“</blockquote><figcaption><b>Cansel Sahin</b>Ringe mit Gravur</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Ich habe zwei Ringe erweitern und eine Kette reparieren lassen. Alles wurde mit höchster Qualität umgesetzt und gereinigt.“</blockquote><figcaption><b>Thomas Samuel</b>Reparatur</figcaption></figure></div><a class="zeile" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Juwelier+Yilik+Marienstra%C3%9Fe+12+Stuttgart">4,9 bei 3.257 Bewertungen auf Google</a></div></section>
+
+<section class="bl" id="kontakt"><div class="in sv"><div class="bi"><img src="laden.webp" srcset="laden_k.webp 650w, laden.webp 1300w" sizes="(max-width:760px) 96vw, 46vw" loading="lazy" alt="Verkaufsraum mit Vitrinen und blauen Giebeln"><div class="schild"><div><b>Juwelier Yilik</b>Marienstraße 12<br>70178 Stuttgart</div><a class="kn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Juwelier+Yilik+Marienstra%C3%9Fe+12+70178+Stuttgart">Route</a></div></div>
+ <div class="ok"><h2>Willkommen im Laden</h2><p class="lead">Für Trauringe nehmen wir uns gern Zeit. Wir freuen uns auf Ihren Besuch oder Ihre Nachricht.</p>
+ <div class="offen" id="offen">Montag bis Samstag für Sie da</div>
+ <table class="dt"><tbody><tr><td>Mo bis Sa</td><td>9.30 bis 19 Uhr</td></tr><tr><td>Sonntag</td><td>geschlossen</td></tr><tr><td>Telefon</td><td><a href="tel:+49711613835">0711 613835</a></td></tr><tr><td>E-Mail</td><td><a href="mailto:info@juwelieryilik.com">info@juwelieryilik.com</a></td></tr><tr><td>Eingang</td><td>rollstuhlgerecht</td></tr></tbody></table>
+ <div class="tun"><a class="kn" href="https://wa.me/4915204755555" target="_blank" rel="noopener">WhatsApp</a><a class="kn hell" href="#ringe">Ringe gestalten</a></div></div></div></section>
+
+<footer><div class="in"><b>Juwelier Yilik</b><nav><a href="https://www.instagram.com/juwelier_yilik_stuttgart/" target="_blank" rel="noopener">Instagram</a><button data-auf="imp">Impressum</button><button data-auf="dat">Datenschutz</button></nav></div></footer>
+
+<dialog class="gross" id="gross"><button class="zu" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div class="b"><button class="pf" data-d="-1" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4-8 8 8 8"/></svg></button><img alt=""><button class="pf" data-d="1" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4 8 8-8 8"/></svg></button></div><p></p></dialog>
+<dialog class="mn" id="menue" aria-label="Menü"><button class="zu" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button><a href="#ringe">Trauringe</a><a href="#groesse">Ringgröße</a><a href="#schmuck">Schmuck</a><a href="#service">Service</a><a href="#kontakt">Kontakt</a><a href="https://www.instagram.com/juwelier_yilik_stuttgart/" target="_blank" rel="noopener">Instagram</a><a class="kn" href="tel:+49711613835">0711 613835</a></dialog>
+<dialog class="blatt" id="imp"><h2>Impressum</h2><p>Juwelier Yilik, Marienstraße 12, 70178 Stuttgart. Telefon 0711 613835, E-Mail info@juwelieryilik.com. Die vollständigen Angaben ergänzt der Betrieb vor der Veröffentlichung.</p><button class="kn">Schließen</button></dialog>
+<dialog class="blatt" id="dat"><h2>Datenschutz</h2><p>Dieser Entwurf speichert keine Daten. Die endgültige Erklärung folgt vor der Veröffentlichung.</p><button class="kn">Schließen</button></dialog>
+<script>
+/* eigenstaendig, laeuft auch ohne WebGL */
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* Ringgroesse */
+let q='eu',dm={eu:88,ri:66};const kr=$('#kr'),EU=23.25;
+const gr=()=>q=='eu'?[60,200]:[44,72].map(u=>u/Math.PI/EU*dm.eu);
+function mass(){const d=dm[q]=Math.max(gr()[0],Math.min(gr()[1],dm[q]));kr.className='kreis '+q;kr.textContent=q=='eu'?'1':'';kr.style.width=kr.style.height=d+'px';const a=gr();$('#qr b').style.left=(d-a[0])/(a[1]-a[0])*100+'%';const mm=dm.ri/dm.eu*EU;const u=Math.round(Math.PI*mm);$('#qr').setAttribute('aria-valuenow',u);$('#qr').setAttribute('aria-valuetext',q=='eu'?'Euromünze':'Ringgröße '+u);
+ $('#gz').textContent=q=='eu'?'1 €':u;$('#gt').textContent=q=='eu'?'Münze und Kreis sollen deckungsgleich sein':`Ringgröße, ${mm.toFixed(1).replace('.',',')} mm innen`}
+{const e=$('#qr');let an=0;const f=v=>{const r=e.getBoundingClientRect(),a=gr();dm[q]=a[0]+Math.max(0,Math.min(1,(v.clientX-r.left)/r.width))*(a[1]-a[0]);mass()};e.addEventListener('pointerdown',v=>{an=1;e.setPointerCapture(v.pointerId);f(v)});e.addEventListener('pointermove',v=>an&&f(v));for(const n of['pointerup','pointercancel'])e.addEventListener(n,()=>an=0);e.onkeydown=v=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[v.key];if(d){v.preventDefault();dm[q]+=d*(q=='eu'?1:(gr()[1]-gr()[0])/28);mass()}}}
+$$('.schr button').forEach(b=>b.onclick=()=>{q=b.dataset.q;if(q=='ri'&&!b.dataset.s){b.dataset.s=1;dm.ri=dm.eu*17.2/EU}$$('.schr button').forEach(x=>x.setAttribute('aria-pressed',x==b));mass()});mass();
+})();
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=$('#c'),gl=cv.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true});
+if(!gl){cv.style.background='url(ringe_start.webp) 62% 50%/cover';$('#wa').href='https://wa.me/4915204755555';return}
+const M=[[1.0,.70,.29],[.90,.89,.885],[1.0,.655,.50]],MN=['Gelbgold','Weißgold','Roségold'],ON=['poliert','matt','gehämmert'];
+let met=[...M[0]],metZ=0,ober=0,obA=[1,0,0];
+/* Ringe: Profil bombiert aussen, leicht gewoelbt innen */
+const R=1,HB=.335,DI=.105,N=240,P=[];
+{const k=26;for(let i=0;i<=k;i++){const a=-Math.PI/2+Math.PI*i/k;P.push([R+DI*.42+DI*.58*Math.pow(Math.max(0,Math.cos(a)),.62),HB*Math.sin(a)*.985,0])}
+ for(let i=0;i<=20;i++){const t=1-2*i/20;P.push([R+.016*t*t*t*t*t*t*t*t+0,HB*t*.94,1])}}
+const pos=[],nor=[],uv=[],ix=[];{const np=P.length,nn=P.map((p,i)=>{const a=P[(i+np-1)%np],b=P[(i+1)%np];let x=b[1]-a[1],y=-(b[0]-a[0]);const l=Math.hypot(x,y)||1;return[x/l,y/l]});
+ for(let j=0;j<=N;j++){const a=j/N*Math.PI*2,c=Math.cos(a),s=Math.sin(a);P.forEach((p,i)=>{pos.push(p[0]*c,p[1],p[0]*s);nor.push(nn[i][0]*c,nn[i][1],nn[i][0]*s);uv.push(j/N,p[1]/(HB*2)+.5,p[2])})}
+ for(let j=0;j<N;j++)for(let i=0;i<np;i++){const a=j*np+i,b=j*np+(i+1)%np;ix.push(a,b,a+np,b,b+np,a+np)}}
+/* Brillant: Facetten flach */
+const bp=[],bn=[];{const tri=(a,b,c)=>{const u=b.map((v,i)=>v-a[i]),w=c.map((v,i)=>v-a[i]);const n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...n);for(const p of[a,b,c]){bp.push(...p);bn.push(...n.map(v=>v/l))}};
+ const ri=(r,y,o,k)=>[...Array(k)].map((_,i)=>{const a=(i+o)/k*Math.PI*2;return[r*Math.cos(a),y,r*Math.sin(a)]}),A=ri(.55,.36,0,8),B=ri(.82,.22,.5,8),C=ri(1,0,0,16),T=[0,.36,0];
+ for(let i=0;i<8;i++){const j=(i+1)%8;tri(T,A[j],A[i]);tri(A[i],A[j],B[i]);tri(A[j],B[j],B[i]);tri(B[i],C[(2*i+2)%16],C[2*i+1]);tri(B[i],C[2*i+1],C[2*i]);tri(B[i],A[i],C[2*i]);tri(B[i],C[(2*i+2)%16],A[j])}}
+const env=`vec3 licht(vec3 d,float r){float e=.03+r*.55;vec3 c=mix(vec3(.60,.60,.70),vec3(.97,.97,1.),smoothstep(-.25-e,.75+e,d.y));
+float un=smoothstep(.06+r*.5,-.04-r*.5,d.y);vec3 bo=mix(vec3(1.08,1.08,1.12),vec3(.40,.38,.56),smoothstep(-.18-e,-.80-e*.5,d.y));
+bo*=1.-.50*smoothstep(.20+e,.20-e,abs(d.x+.02+d.y*.22))*(1.-r*.5);bo+=.75*smoothstep(.10+e,.10-e,abs(d.x+.50-d.y*.15))*(1.-r*.5);bo+=.45*smoothstep(.05+e,.05-e,abs(d.x-.48));bo*=1.-.35*smoothstep(.55,.95,abs(d.x));
+c=mix(c,bo,un);
+float k=smoothstep(.34+e,.34-e,abs(d.y-.62))*smoothstep(.55+e,.55-e,abs(d.x+.35))*smoothstep(-.6-r,-.4+r*.8,d.z);c+=k*vec3(1.15,1.12,1.05);
+float s=smoothstep(.13+e,.13-e,abs(d.x-.62))*smoothstep(.75+e,.65-e,abs(d.y-.35));c+=s*vec3(.9,.92,1.1);
+float n=smoothstep(.16+e,.16-e,abs(d.y-.06))*smoothstep(-.9,.4,d.z);c*=1.-.80*n*(1.-r*.45);
+float q=smoothstep(.09+e,.09-e,abs(d.x-.17+d.y*.2))*smoothstep(.0,.35,d.y);c*=1.-.62*q*(1.-r*.4);return c;}`;
+const boden=`float ab(vec2 p,vec2 c,float r){return length(p-c)-r;}`;
+const vs=`attribute vec3 p,n,t;uniform mat4 V,O;varying vec3 w,m,u;varying vec3 l;void main(){vec4 q=O*vec4(p,1.);w=q.xyz;m=mat3(O[0].xyz,O[1].xyz,O[2].xyz)*n;u=t;l=p;gl_Position=V*q;}`;
+const fs=`#extension GL_OES_standard_derivatives:enable
+precision highp float;varying vec3 w,m,u,l;uniform vec3 au,G,ob;uniform sampler2D T;uniform float dr,st,sn;uniform vec2 px;${env}
+vec2 h2(vec2 p){return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);}
+void main(){vec3 n=normalize(m),v=normalize(au-w);
+if(st>.5){vec3 r=reflect(-v,n);vec3 c=licht(r,0.);vec3 r2=refract(-v,n,.62);float f=fract(sin(dot(floor(n*40.),vec3(12.9,78.2,37.7))+floor(dot(v,n)*9.))*43758.5);c=mix(c*1.1,vec3(.35,.37,.5)+vec3(1.3)*step(.55,f)+vec3(.25,.1,.4)*step(.82,f),.6);c+=pow(max(0.,dot(r,normalize(vec3(-.35,.75,.5)))),60.)*3.;gl_FragColor=vec4(pow(min(c,1.4),vec3(1./1.9)),1.);return;}
+float innen=step(.5,u.z)*step(abs(u.y-.5),.46);vec3 ta=normalize(cross(vec3(0.,1.,0.),vec3(l.x,0.,l.z)));
+float ro=ob.y*.75;vec3 ln=vec3(0.);float tief=0.;
+if(innen>.5){vec2 q=vec2(fract(u.x-dr+.5),1.-u.y);q.x=q.x*2.-.5;if(q.x>0.&&q.x<1.){vec2 d=vec2(1.2/2048.,2./256.);float a=texture2D(T,q).r;tief=a;ln.x=(texture2D(T,q+vec2(d.x,0.)).r-texture2D(T,q-vec2(d.x,0.)).r);ln.y=(texture2D(T,q+vec2(0.,d.y)).r-texture2D(T,q-vec2(0.,d.y)).r);}ro=.06;}
+else{vec2 s=vec2(u.x*46.,u.y*5.2);vec2 b=vec2(0.);float md=9.;vec2 mv=vec2(0.);for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){vec2 g=vec2(float(i),float(j));vec2 c=floor(s)+g;vec2 o=h2(vec2(mod(c.x,46.),c.y))*.8+.1;vec2 e=g+o-fract(s);float d=dot(e,e);if(d<md){md=d;mv=e;}}
+ vec2 ss=vec2((u.x-.25)/.062,(u.y-.5)/.55);float hm=ob.z*mix(1.,smoothstep(.65,1.5,length(ss)),sn);ln.x+=mv.x*.62*hm;ln.y+=-mv.y*.62*hm;float fa=h2(floor(vec2(u.x*40.,u.y*210.))).x-.5;ln.y+=fa*.035*ob.y;}
+vec3 wt=normalize(dFdx(w)*dFdy(u.x+0.)-dFdy(w)*dFdx(u.x+0.));vec3 wa=normalize(cross(n,wt));
+vec3 nb=normalize(n+wt*ln.y*-.9+wa*ln.x*.9);
+vec3 r=reflect(-v,nb);vec3 c=licht(normalize(r),ro);vec3 f=G+(1.-G)*pow(1.-max(0.,dot(nb,v)),5.)*.8;c*=f;
+if(innen>.5){c=mix(c,c*G*1.25,.6);c*=1.-tief*.66;c+=tief*G*.05;}
+c*=mix(.70,1.,smoothstep(-.34,.10,w.y));
+c=c*1.12;c=c*(1.+c*.12)/(1.+c*.42);gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(1./2.1)),1.);}`;
+const gv=`attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,.9999,1.);}`;
+const gf=`precision highp float;varying vec2 q;uniform mat4 I;uniform vec3 au,G;uniform vec4 r1,r2;
+float ring(vec2 p,vec4 r,float w){vec2 d=p-r.xy;d.x*=r.w;return abs(length(d)-r.z);}
+void main(){vec4 a=I*vec4(q,1.,1.);vec3 d=normalize(a.xyz/a.w-au);vec3 hell=vec3(.925,.925,.965),c=hell;
+if(d.y<-.001){vec3 p=au+d*((-.335-au.y)/d.y);float f=exp(-dot(p.xz,p.xz)*.018);c=mix(vec3(.90,.90,.95),vec3(.955,.955,.985),f);
+ float s=1.;s*=1.-.50*exp(-pow(max(0.,ring(p.xz-vec2(.06,.04),r1,0.)-.05)/.15,1.2));s*=1.-.46*exp(-pow(max(0.,ring(p.xz-vec2(.1,.05),r2,0.)-.04)/.26,1.1));
+ c*=mix(vec3(.30,.28,.52),vec3(1.),s);
+ vec2 e=p.xz-r1.xy;float l=length(e);if(l<r1.z){vec2 k=e/r1.z;float an=atan(k.y,k.x);float cu=abs(length(k-vec2(.12,.10))-.62-.26*cos(an-.7));c+=G*(exp(-cu*cu*90.)*.30+.10)*(1.-smoothstep(.75,1.,l/r1.z));}
+ }
+gl_FragColor=vec4(c,1.);}`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x},prog=(a,b)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,a));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,b));gl.linkProgram(p);return p};
+gl.getExtension('OES_standard_derivatives');const pr=prog(vs,fs),pg=prog(gv,gf);
+const buf=(d,t=gl.ARRAY_BUFFER,K=Float32Array)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,new K(d),gl.STATIC_DRAW);return b};
+const Bp=buf(pos),Bn=buf(nor),Bu=buf(uv),Bi=buf(ix,gl.ELEMENT_ARRAY_BUFFER,Uint16Array),Dp=buf(bp),Dn=buf(bn),Gp=buf([-1,-1,3,-1,-1,3]);
+/* Matrizen */
+const mul=(a,b)=>{const o=Array(16).fill(0);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[j*4+i]+=a[k*4+i]*b[j*4+k];return o},
+ tr=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],sk=s=>[s,0,0,0,0,s,0,0,0,0,s,0,0,0,0,1],rx=a=>{const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]},ry=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]},rz=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]},
+ inv=m=>{const r=[];const a=m;const s=[];for(let i=0;i<4;i++){s[i]=[a[i],a[i+4],a[i+8],a[i+12],+(i==0),+(i==1),+(i==2),+(i==3)]}for(let c=0;c<4;c++){let p=c;for(let i=c;i<4;i++)if(Math.abs(s[i][c])>Math.abs(s[p][c]))p=i;[s[c],s[p]]=[s[p],s[c]];const d=s[c][c];s[c]=s[c].map(v=>v/d);for(let i=0;i<4;i++)if(i!=c){const f=s[i][c];s[i]=s[i].map((v,k)=>v-f*s[c][k])}}for(let j=0;j<4;j++)for(let i=0;i<4;i++)r[j*4+i]=s[i][j+4];return r};
+let Vw,Au,Iv,gross=true;
+function kamera(){const r=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;cv.width=W*r;cv.height=H*r;gl.viewport(0,0,cv.width,cv.height);gross=innerWidth>1240;const as=W/H;
+ const el=gross?.66:.74,di=gross?8.5:7.9,fo=gross?.50:.62;const ziel=gross?[-.66*Math.min(1.3,as/1.6),-.17,0]:[.0,.46+Math.max(0,.80-as)*1.1-(as>1?.14:0),-.42];
+ const e=[ziel[0],ziel[1]+Math.sin(el)*di,ziel[2]+Math.cos(el)*di];Au=e;const f=1/Math.tan(fo/2)*(gross?1:Math.min(1.12,as/.74)),n=.5,F=40;const Pm=[f/as,0,0,0,0,f,0,0,0,0,(F+n)/(n-F),-1,0,0,2*F*n/(n-F),0];
+ Vw=mul(Pm,mul(rx(el),tr(-e[0],-e[1],-e[2])));Iv=inv(Vw)}
+/* Gravur */
+const tx=[gl.createTexture(),gl.createTexture()],tc=document.createElement('canvas');tc.width=2048;tc.height=256;const g2=tc.getContext('2d');
+function gravur(i,auf=1){const s=(i?$('#n2'):$('#n1')).value,d=$('#dt').value;g2.fillStyle='#000';g2.fillRect(0,0,2048,256);g2.fillStyle='#fff';g2.textBaseline='middle';let z=118;
+ const mass=()=>{g2.font=`${z}px "Petit Formal Script"`;const a=g2.measureText(s).width;g2.font=`${z*.62}px "Host Grotesk"`;return[a,g2.measureText(d).width]};let[a,b]=mass(),sp=d&&s?70:0;while(a+b+sp>1380&&z>40){z-=4;[a,b]=mass()}
+ let x=(2048-a-b-sp)/2+(i?Math.max(0,a+b+sp-900)*.28:0);g2.font=`${z}px "Petit Formal Script"`;g2.save();g2.beginPath();g2.rect(0,0,2048*auf,256);g2.clip();g2.fillText(s,x,122);g2.font=`500 ${z*.62}px "Host Grotesk"`;g2.fillText(d,x+a+sp,128);g2.restore();
+ gl.bindTexture(gl.TEXTURE_2D,tx[i]);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,tc);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
+let dreh=[0,0],dz=[0,0],kipp=0,kz=0,auf=1,las=0;
+const X1=-.42,Z1=.40,TH=()=>gross?.52:.98;let z2=[0,0];
+function lage(i){const t=TH();z2=[X1+2.06*Math.cos(t),Z1-2.06*Math.sin(t)];return i?mul(tr(z2[0],.325,z2[1]),mul(ry(t),mul(rz(-.33),mul(ry(-t),ry(dreh[1]-(gross?.34:.16)))))):mul(tr(X1,0,Z1),ry(dreh[0]))}
+function male(){gl.disable(gl.DEPTH_TEST);gl.useProgram(pg);const L=(p,n)=>gl.getUniformLocation(p,n);gl.bindBuffer(gl.ARRAY_BUFFER,Gp);const a=gl.getAttribLocation(pg,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.uniformMatrix4fv(L(pg,'I'),false,Iv);gl.uniform3fv(L(pg,'au'),Au);gl.uniform3fv(L(pg,'G'),met);gl.uniform4f(L(pg,'r1'),-.42,.40,1.04,1);lage(1),gl.uniform4f(L(pg,'r2'),z2[0],z2[1],1.02,1.04);gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(pr);gl.uniformMatrix4fv(L(pr,'V'),false,Vw);gl.uniform3fv(L(pr,'au'),Au);gl.uniform3fv(L(pr,'G'),met);gl.uniform3fv(L(pr,'ob'),obA);gl.uniform1i(L(pr,'T'),0);
+ const at=(n,b)=>{const a=gl.getAttribLocation(pr,n);if(a<0)return;gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,0,0)};
+ for(let i=0;i<2;i++){const O=lage(i);at('p',Bp);at('n',Bn);at('t',Bu);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,Bi);gl.bindTexture(gl.TEXTURE_2D,tx[i]);gl.uniformMatrix4fv(L(pr,'O'),false,O);gl.uniform1f(L(pr,'st'),0);gl.uniform1f(L(pr,'dr'),.75);gl.uniform1f(L(pr,'sn'),i);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0);
+  if(i){at('p',Dp);at('n',Dn);gl.disableVertexAttribArray(gl.getAttribLocation(pr,'t'));gl.vertexAttrib3f(gl.getAttribLocation(pr,'t'),0,0,0);gl.uniform1f(L(pr,'st'),1);for(const w of[-.17,0,.17]){const a=Math.PI/2+w;gl.uniformMatrix4fv(L(pr,'O'),false,mul(O,mul(ry(-a),mul(tr(R+DI-.018,0,0),mul(rz(-Math.PI/2),sk(.078))))));gl.drawArrays(gl.TRIANGLES,0,bp.length/3)}}}}
+let raf=0,ende=0;function los(ms=900){ende=Math.max(ende,performance.now()+ms);if(!raf)raf=requestAnimationFrame(bild)}
+function bild(n){raf=0;const k=ruhig?1:.085;for(let i=0;i<2;i++)dreh[i]+=(dz[i]-dreh[i])*k;kipp+=(kz-kipp)*k;for(let i=0;i<3;i++){met[i]+=(M[metZ][i]-met[i])*(ruhig?1:.09);obA[i]+=((i==ober?1:0)-obA[i])*(ruhig?1:.1)}
+ if(auf<1){auf=Math.min(1,auf+.012);gravur(0,auf);gravur(1,auf)}male();if(n<ende||auf<1)raf=requestAnimationFrame(bild)}
+function frei(){return $('#dt').value.trim()}
+function text(){const g=[$('#n1').value,$('#n2').value].map(n=>[n.trim(),frei()].filter(Boolean).join(' ')).filter(Boolean),u=[...new Set(g)];
+ const z=`Guten Tag, wir interessieren uns für Trauringe in ${MN[metZ]}, ${ON[ober]}.`+(u.length?` Gravur: ${u.map(x=>'„'+x+'“').join(' und ')}.`:'');$('#wa').href='https://wa.me/4915204755555?text='+encodeURIComponent(z);passend()}
+/* lange Namen: Schrift im Feld wird kleiner, bis alles lesbar ist */
+function passend(){for(const id of['#n1','#n2']){const e=$(id);let z=23;e.style.fontSize='';while(z>13&&e.scrollWidth>e.clientWidth+1)e.style.fontSize=--z+'px'}}
+for(const [id,r] of [['#n1',0],['#n2',1],['#dt',-1]]){$(id).addEventListener('input',()=>{auf=1;if(r<0){gravur(0);gravur(1)}else gravur(r);dz=[0,0];text();los()})}
+$$('.met button').forEach(b=>b.onclick=()=>{metZ=+b.dataset.m;$$('.met button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('#mn').textContent=MN[metZ];text();los(1400)});
+$$('.seg button').forEach(b=>b.onclick=()=>{ober=+b.dataset.o;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x==b));text();los(1200)});
+let zg=0,lx=0,wer=0;cv.addEventListener('pointerdown',e=>{zg=1;lx=e.clientX;wer=gross?+(e.offsetX>cv.clientWidth*.70):+(e.offsetY<cv.clientHeight*.46);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!zg)return;dz[wer]+=(e.clientX-lx)*.009;lx=e.clientX;los()});for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{if(zg){zg=0;clearTimeout(las);las=setTimeout(()=>{dz=dz.map(v=>Math.round(v/6.28319)*6.28319);los(1600)},2600)}});
+addEventListener('resize',()=>{kamera();passend();los(50)});text();kamera();gravur(0,0);gravur(1,0);
+Promise.all([document.fonts.load('40px "Petit Formal Script"'),document.fonts.load('40px "Host Grotesk"')]).then(()=>{passend();if(ruhig){gravur(0);gravur(1)}else{auf=0;dreh=[-1.5,1.7]}los(2600)});
+
+})();
+</script>
+<script>
+(()=>{const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+/* Oeffnungszeit nach der Uhr in Stuttgart */
+const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'})),d=t.getDay(),m=t.getHours()*60+t.getMinutes();
+$('#offen').textContent=d&&m>=570&&m<1140?'Heute bis 19 Uhr geöffnet':d&&m<570?'Heute ab 9.30 Uhr geöffnet':d==6||!d?'Montag ab 9.30 Uhr wieder geöffnet':'Morgen ab 9.30 Uhr wieder geöffnet';
+const g=$('#gross'),b=$$('#hg button');let i=0;const z=n=>{i=(n+b.length)%b.length;const e=$('em',b[i]).textContent;$('img',g).src=`hand_${i+1}.webp`;$('img',g).alt=e;$('p',g).textContent=e};
+b.forEach((x,n)=>x.onclick=()=>{z(n);g.showModal()});$$('.pf',g).forEach(x=>x.onclick=()=>z(i+ +x.dataset.d));g.addEventListener('keydown',e=>{if(e.key=='ArrowRight')z(i+1);if(e.key=='ArrowLeft')z(i-1)});
+$$('[data-auf]').forEach(x=>x.onclick=()=>$('#'+x.dataset.auf).showModal());$$('dialog').forEach(x=>x.addEventListener('click',e=>{if(e.target==x||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
+})();
+</script>
+</body></html>
