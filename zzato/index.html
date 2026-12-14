@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de-CH" translate="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate"><meta name="robots" content="noindex,nofollow">
+<title>zZato car surfaces</title>
+<meta name="description" content="Carrosserie, Lackierung und Folierung bei zZato car surfaces GmbH in Horn.">
+<style>
+@font-face{font-family:Kanit;src:url(kanit-700i.woff2) format("woff2");font-style:italic;font-weight:700;font-display:swap}
+@font-face{font-family:Jost;src:url(jost.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--blau:#1c5cab;--tief:#123f7a;--wand:#f1f3f3;--schrift:#13202e;--grau:#51606e;--band:#8fd06a;--pc:#123f9c}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--wand);color:var(--schrift);font:400 19px/1.45 Jost,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}p{text-wrap:pretty}
+:focus:not(:focus-visible){outline:none}:focus-visible{outline:3px solid var(--band);outline-offset:3px;border-radius:8px}
+h1,h2{font:italic 700 60px/.95 Kanit,sans-serif;letter-spacing:-.02em}
+.entwurf{background:var(--schrift);color:#cbd5de;font-size:14px;line-height:20px;text-align:center;padding:6px 16px}
+.kabine{display:grid;grid-template-columns:minmax(0,1fr) 440px;height:calc(100svh - 32px);min-height:680px;max-height:1080px;background:var(--blau)}
+.raum{position:relative;overflow:hidden;background:#ccc url(kabine_1000_gerade.webp) 50% 38%/cover;user-select:none;-webkit-user-select:none;order:-1}
+.raum canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
+.satz{position:absolute;left:24px;bottom:24px;background:#fffffff2;border-radius:8px;padding:11px 18px;font-weight:500;font-size:17px;pointer-events:none;box-shadow:0 10px 24px -12px #0008}
+.pult{color:#fff;padding:24px 36px 30px;display:flex;flex-direction:column;min-width:0}
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:16px}.kopf img{display:block;width:150px;height:auto}
+.tel{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;background:#fff;color:var(--blau);font-weight:600;white-space:nowrap;transition:.2s}
+h1{font-size:82px;margin:auto 0 0}
+.txt{margin:20px 0 auto;color:#e3edf8}.txt p+p{margin-top:10px}.stern{color:#fff;font-size:17px}.stern svg{width:15px;height:15px;vertical-align:-1px;fill:#ffc83d}
+.ton{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 12px;font-weight:600}.ton span{font-weight:400;color:#cfe0f3}
+.deckel{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+.deckel button{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffffffb0 0 5%,#fff0 26%),radial-gradient(circle at 50% 50%,var(--c) 0 62%,#00000040 63% 65%,#0000 66%),conic-gradient(from 30deg,#f4f6f8,#9aa5af,#eef1f4,#8793a0,#f4f6f8,#a3aeb8,#f4f6f8);transition:transform .2s,box-shadow .2s}
+.deckel button[aria-pressed=true]{box-shadow:0 0 0 3px var(--blau),0 0 0 6px #fff}
+.unten{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.seg{display:flex;background:var(--tief);border-radius:8px;padding:4px;grid-column:1/-1}.seg button{flex:1;min-height:42px;border-radius:6px;font-weight:500;color:#cfe0f3;transition:.2s}.seg button[aria-pressed=true]{background:#fff;color:var(--tief)}
+.kn{min-height:50px;border-radius:8px;font-weight:600;background:var(--band);color:#13300a;transition:.2s}.kn.leer{background:none;box-shadow:inset 0 0 0 2px #ffffff80;color:#fff}
+
+.schicht{padding:120px 44px 130px;overflow-x:clip}.liste span{text-wrap:balance}.si{max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+h2{font-size:clamp(44px,4.6vw,68px);color:var(--blau);margin-bottom:30px}
+.liste{display:grid;gap:6px}.liste button{text-align:left;padding:16px 20px;border-radius:10px;display:grid;grid-template-columns:30px 1fr;gap:0 16px;align-items:center;transition:.25s}.liste i{width:30px;height:30px;border-radius:50%;background:var(--f);box-shadow:inset 0 0 0 1px #0002;grid-row:1/3}.liste b{font-weight:600;font-size:21px;line-height:1.2}.liste span{color:var(--grau);font-size:18px;line-height:1.35}.liste button[aria-pressed=true]{background:#fff;box-shadow:0 14px 34px -20px #123f7a88}
+.stapel{height:520px;position:relative;perspective:1500px;cursor:pointer}
+.stapel div{position:absolute;left:50%;top:50%;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:26px;transform:rotateX(58deg) rotateZ(45deg) translateZ(var(--z));transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .4s;box-shadow:inset 0 0 0 1px #ffffff55,10px 10px 0 -1px var(--k),18px 18px 40px -6px #13202e40}
+.l0{background:repeating-linear-gradient(92deg,#ffffff1c 0 2px,#0000 2px 5px),linear-gradient(120deg,#c4cad0,#a5adb5);--k:#7d868f}
+.l1{background:#c9ccc6;--k:#a5a8a2}
+.l2{background:radial-gradient(circle at 30% 30%,#ffffff2e,#fff0 60%),var(--pc);--k:color-mix(in srgb,var(--pc),#000 30%)}
+.l3{background:linear-gradient(115deg,#ffffff40 0 22%,#ffffffb8 23% 33%,#ffffff40 34% 40%,#ffffff90 41% 44%,#ffffff33 45%);--k:#bcd3e877;backdrop-filter:saturate(1.2)}
+@media(hover:hover){.tel:hover{background:#e6effa}.deckel button:hover{transform:scale(1.1)}.kn:hover{background:#a5e082}.kn.leer:hover{background:#ffffff1f}.liste button:hover{background:#ffffffb0}.seg button:not([aria-pressed=true]):hover{color:#fff;background:#ffffff1a}}
+@media(min-width:1600px){.kabine{grid-template-columns:minmax(0,1fr) 540px}h1{font-size:100px}.pult{padding:30px 48px 40px}}
+@media(max-height:800px) and (min-width:1001px){h1{font-size:72px}}
+@media(max-width:1280px) and (min-width:1001px){.kabine{grid-template-columns:minmax(0,1fr) 390px}.pult{padding:20px 26px 26px}h1{font-size:76px}.si{gap:30px}}
+@media(max-width:1000px){
+ .kabine{display:flex;flex-direction:column;height:auto;max-height:none;min-height:0}.pult{display:contents}
+ .kopf{order:-3;padding:14px 18px 6px;color:#fff}.kopf img{width:122px}.tel{min-height:44px;padding:0 15px}
+ h1{order:-2;color:#fff;margin:0;padding:12px 18px 16px;font-size:min(12.6vw,104px);white-space:nowrap}
+ .raum{order:-1;height:min(88vw,640px);background-position:50% 45%}.satz{left:12px;bottom:12px;padding:8px 14px;font-size:16px}
+ .ton{order:1;margin:18px 18px 12px;color:#fff}.deckel{order:2;margin:0 18px;gap:min(2.2vw,16px);max-width:560px}.unten{order:3;margin:18px 18px 0}.txt{order:4;margin:26px 18px 34px}
+ .schicht{padding:70px 18px 80px}.si{grid-template-columns:minmax(0,1fr);gap:10px}.stapel{height:400px;order:2}.stapel div{width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:18px}h2{font-size:min(11vw,72px);margin-bottom:20px}.liste button{padding:13px 14px;margin:0 -6px}
+}
+@media(max-width:360px){h1{font-size:11.700vw}.kn{font-size:17px;padding:0 6px;letter-spacing:-.01em}.kopf{padding:14px 14px 6px;gap:8px}.kopf img{width:104px}.tel{padding:0 11px;font-size:17px}}
+@media(max-width:1000px) and (orientation:landscape) and (max-height:520px){
+ .kabine{display:grid;grid-template-columns:minmax(0,1fr) min(41vw,372px);grid-template-rows:auto 1fr auto auto auto auto;align-items:start}
+ .kopf{grid-row:1}h1{grid-row:2}.ton{grid-row:3}.deckel{grid-row:4}.unten{grid-row:5}.txt{grid-row:6}
+ .raum{order:0;grid-area:1/1/6/2;height:calc(100svh - 32px);min-height:330px;width:100%}
+ .kopf,h1,.ton,.deckel,.unten{order:0;grid-column:2;margin:0 18px}.kopf{padding:12px 0 4px}h1{padding:10px 0 4px;font-size:min(5.100vw,46px)}.ton{margin:6px 18px 8px;font-size:17px}.deckel{gap:8px}.unten{margin:12px 18px 14px;gap:8px}.seg button{min-height:38px;font-size:17px}.kn{min-height:44px;font-size:17px}
+ .txt{order:0;grid-column:1/-1;margin:22px 18px 28px;display:flex;gap:40px;align-items:center;justify-content:space-between}.txt p+p{margin:0;white-space:nowrap}
+ .schicht{padding:44px 18px 50px}.si{grid-template-columns:1fr 1fr;gap:20px}.stapel{height:330px;order:0}h2{font-size:38px;margin-bottom:12px}.liste button{padding:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="entwurf">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</div>
+<main>
+<section class="kabine" id="kabine">
+ <div class="pult">
+  <header class="kopf"><a href="#kabine"><img src="logo_weiss.webp" width="460" height="120" alt="zZato car surfaces"></a><a class="tel" href="tel:+41715559229">071 555 92 29</a></header>
+  <h1>Farbe bekennen</h1>
+  <div class="txt"><p>Ein Kratzer, ein Unfall oder einfach Lust auf einen neuen Ton. In der Kabine bekommt der Wagen seinen Glanz zurück.</p><p class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei 73 Google-Bewertungen</p></div>
+  <div class="ton"><b id="tn">Rennblau</b><span>Farbton</span></div>
+  <div class="deckel" role="group" aria-label="Farbton" id="dk"></div>
+  <div class="unten"><div class="seg" role="group" aria-label="Oberfläche"><button data-g="1" aria-pressed="true">Glänzend</button><button data-g="0" aria-pressed="false">Seidenmatt</button></div><button class="kn" id="ganz">Ganz lackieren</button><button class="kn leer" id="neu">Von vorn</button></div>
+ </div>
+ <div class="raum" id="raum"><canvas id="c" role="img" aria-label="BMW in der Lackierkabine von zZato. Der Finger oder die Maus führt die Spritzpistole."></canvas><div class="satz" id="satz" aria-live="polite">Der Finger ist die Spritzpistole</div></div>
+</section>
+<section class="schicht" id="schichten"><div class="si"><div><h2>Vier Schichten<br>bis zum Glanz</h2><div class="liste" id="li">
+ <button data-l="3" aria-pressed="false"><i style="--f:linear-gradient(120deg,#fff,#cfe0ee 50%,#fff)"></i><b>Klarlack</b><span>Gibt Tiefe und schützt die Farbe</span></button>
+ <button data-l="2" aria-pressed="true"><i style="--f:var(--pc)"></i><b>Basislack</b><span>Bringt den gewählten Farbton auf</span></button>
+ <button data-l="1" aria-pressed="false"><i style="--f:#c9ccc6"></i><b>Füller</b><span>Gleicht feine Unebenheiten aus</span></button>
+ <button data-l="0" aria-pressed="false"><i style="--f:linear-gradient(120deg,#d8dde1,#9ba4ad)"></i><b>Blech</b><span>Gerichtet, geschliffen und wieder glatt</span></button></div></div>
+ <div class="stapel" id="st" aria-hidden="true"><div class="l0"></div><div class="l1"></div><div class="l2"></div><div class="l3"></div></div></div></section>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T=[['Rennblau','#123f9c'],['Tannengrün','#12553a'],['Sonnengelb','#f2b705'],['Bordeaux','#6d1020'],['Perlweiss','#e9e8e2'],['Schiefergrau','#59636c'],['Orange','#ea5a24']];
+const WER=matchMedia('(hover:hover) and (pointer:fine)').matches?'Die Maus ist die Spritzpistole':'Der Finger ist die Spritzpistole';$('#satz').textContent=WER;
+let ton=0,glanz=1,gz=1;const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+T.forEach((t,i)=>{const b=document.createElement('button');b.style.setProperty('--c',t[1]);b.setAttribute('aria-label',t[0]);b.setAttribute('aria-pressed',i==0);b.onclick=()=>{ton=i;$$('#dk button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));$('#tn').textContent=t[0];document.documentElement.style.setProperty('--pc',t[1])};$('#dk').append(b)});
+const raum=$('#raum'),cv=$('#c'),gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:true});
+const PW=768,PH=677,pc=document.createElement('canvas');pc.width=PW;pc.height=PH;const p2=pc.getContext('2d');
+if(gl){
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},P=gl.createProgram();
+gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;uniform vec4 t;void main(){vec2 q=vec2(p.x*.5+.5,.5-p.y*.5);u=q*t.xy+t.zw;gl_Position=vec4(p,0.,1.);}'));
+gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 u;uniform sampler2D b,m,f;uniform float g,zt;uniform vec3 nb,nc;uniform float ns;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
+float n(vec2 p){vec2 i=floor(p),k=fract(p);k=k*k*(3.-2.*k);return mix(mix(h(i),h(i+vec2(1,0)),k.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),k.x),k.y);}
+void main(){vec3 c=texture2D(b,u).rgb;float w=texture2D(m,u).r;vec4 l=texture2D(f,u);
+ float d=max(c.r-c.b,0.),di=clamp(d/.80,0.,1.2),sp=max(c.b-.10*d,0.);
+ vec3 al=vec3(.918,.353,.141)*(1.-l.a)+l.rgb;
+ float nah=l.a*(1.-l.a)*4.;float ko=(h(floor(u*vec2(1500.,1320.)))-.5)*nah*.16;
+ /* dunkle und helle Toene behalten Form */
+ float lu=dot(al,vec3(.3,.59,.11));
+ vec3 gl1=al*(di*mix(.98,1.04,lu)+sp*.25)+vec3(sp)*1.02;
+ float wei=smoothstep(.15,.7,sp);vec3 ma=al*(min(di+sp*1.05,1.08)*.80+.10)+vec3(sp*.10);
+ float dk=1.-smoothstep(.10,.42,lu);gl1=mix(gl1,al*pow(di,1.35)*.94+vec3(sp)*vec3(.98,.99,1.)*smoothstep(.10,.75,sp)*.9,dk);ma=mix(ma,al*(pow(di,1.2)*.86+.05)+vec3(sp*.07),dk);
+ vec3 neu=mix(ma,gl1,g);neu+=ko;
+ float ver=clamp(l.a*1.6+(1.-g),0.,1.);vec3 org=mix(c,ma,(1.-g));
+ c=mix(c,mix(org,neu,clamp(l.a*3.,0.,1.)),w);
+ vec2 q=(u-nb.xy)*vec2(1.,.882);float r=length(q);float ne=exp(-r*r/(ns*ns))*(.55+.75*n(u*26.+vec2(zt*3.,-zt*2.))*n(u*60.-zt*5.));
+ c=mix(c,nc*.75+.25,clamp(ne*nb.z*.62,0.,.8));
+ gl_FragColor=vec4(c,1.);}`));
+gl.bindAttribLocation(P,0,'p');gl.linkProgram(P);gl.useProgram(P);const U=k=>U[k]??(U[k]=gl.getUniformLocation(P,k));
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const tex=(i,s)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);for(const[a,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,v);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,i==2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s)};
+gl.uniform1i(U('b'),0);gl.uniform1i(U('m'),1);gl.uniform1i(U('f'),2);
+let W=1,H=1,bt=[1,1,0,0],neb=[.5,.5,0],nc=[0,0,0],zt=0,farbNeu=true,lauf=0,bereit=false,mk=null,sum=1,fahrt=null;
+const mass=()=>{const r=raum.getBoundingClientRect();W=r.width;H=r.height;const d=Math.min(devicePixelRatio||1,W>700?1.6:2);cv.width=Math.round(W*d);cv.height=Math.round(H*d);const a=W/H,ia=2268/2000;const py=innerWidth<=1000&&innerHeight<=520&&innerWidth>innerHeight?.30:W<700?.46:.40;bt=a>ia?[1,ia/a,0,(1-ia/a)*py]:[a/ia,1,(1-a/ia)*.506,0];
+ if(innerWidth<=1000&&!(innerHeight<=520&&innerWidth>innerHeight)){/* am Handy naeher heran */const z=.80;bt=[bt[0]*z,bt[1]*z,bt[2]+bt[0]*(1-z)*.506,bt[3]+bt[1]*(1-z)*.50]}};
+const malen=()=>{gl.viewport(0,0,cv.width,cv.height);if(farbNeu){tex(2,pc);farbNeu=false}gl.uniform4f(U('t'),...bt);gl.uniform1f(U('g'),gz);gl.uniform3f(U('nb'),...neb);gl.uniform3f(U('nc'),nc[0]/255,nc[1]/255,nc[2]/255);gl.uniform1f(U('ns'),.062);gl.uniform1f(U('zt'),zt);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+const R=46;function spritz(x,y,st=1,rr=R){const c=rgb(T[ton][1]),X=x*PW,Y=y*PH,g=p2.createRadialGradient(X,Y,0,X,Y,rr);const f=a=>`rgba(${c},${a})`;g.addColorStop(0,f(.34*st));g.addColorStop(.45,f(.22*st));g.addColorStop(.8,f(.05*st));g.addColorStop(1,f(0));p2.fillStyle=g;p2.beginPath();p2.ellipse(X,Y,rr,rr,0,0,7);p2.fill();
+ p2.fillStyle=f(.5);for(let i=0;i<7;i++){const a=Math.random()*6.283,q=rr*(.7+Math.random()*.55);p2.fillRect(X+Math.cos(a)*q,Y+Math.sin(a)*q,1.200,1.200)}farbNeu=true;nc=c;neb=[x,y,1]}
+const linie=(x0,y0,x1,y1)=>{const n=Math.max(1,Math.hypot((x1-x0)*PW,(y1-y0)*PH)/7|0);for(let i=1;i<=n;i++)spritz(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n)};
+let haelt=false,mx=.5,my=.5,vt=0;
+const tick=t=>{const dt=Math.min(.04,(t-vt)/1000||.016);vt=t;let weiter=false;zt+=dt;
+ if(fahrt){let s=fahrt.v*dt;while(s>0&&fahrt){const a=fahrt.p[fahrt.i],b=fahrt.p[fahrt.i+1];if(!b){fahrt=null;stand();break}const l=Math.hypot(b[0]-a[0],b[1]-a[1]),r=l*(1-fahrt.f),d=Math.min(s,r);const x0=a[0]+(b[0]-a[0])*fahrt.f,y0=a[1]+(b[1]-a[1])*fahrt.f;fahrt.f+=d/l;linie(x0,y0,a[0]+(b[0]-a[0])*fahrt.f,a[1]+(b[1]-a[1])*fahrt.f);s-=d;if(fahrt.f>=.999){fahrt.i++;fahrt.f=0}}weiter=true}
+ else if(haelt){spritz(mx,my,.5);weiter=true}else if(neb[2]>.01){neb[2]*=Math.exp(-dt*5);weiter=true}else neb[2]=0;
+ if(Math.abs(glanz-gz)>.004){gz+=(glanz-gz)*Math.min(1,dt*6);weiter=true}else gz=glanz;
+ malen();lauf=weiter?requestAnimationFrame(tick):0};
+const an=()=>{if(!lauf&&bereit){vt=performance.now();lauf=requestAnimationFrame(tick)}};
+const bahn=(p,v)=>{if(ruhig){for(let k=0;k<2;k++)for(let i=0;i<p.length-1;i++)linie(...p[i],...p[i+1]);neb[2]=0;stand();malen()}else{fahrt={p,v,i:0,f:0};an()}};
+const ganz=()=>{const p=[];[.335,.385,.435,.480,.525,.565].forEach((y,i)=>{const l=.33-(i>1?.10:0)+(i==0?.0:0),r=.67+(i>1?.18:0);p.push(...(i%2?[[r,y],[l,y]]:[[l,y],[r,y]]))});bahn(p,2.1)};
+function stand(){if(!mk)return;const d=p2.getImageData(0,0,PW,PH).data;let s=0;for(let i=0;i<mk.length;i+=1)if(mk[i])s+=d[i*16+3]>150?1:0;const a=s/sum;$('#satz').textContent=a>.9?T[ton][0]+' steht ihm gut':a>.3?'Schicht für Schicht zum neuen Ton':WER}
+const ort=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*bt[0]+bt[2],(e.clientY-r.top)/r.height*bt[1]+bt[3]]};
+cv.addEventListener('pointerdown',e=>{fahrt=null;haelt=true;[mx,my]=ort(e);try{cv.setPointerCapture(e.pointerId)}catch{}spritz(mx,my);an()});
+cv.addEventListener('pointermove',e=>{if(!haelt)return;const[x,y]=ort(e);linie(mx,my,x,y);mx=x;my=y;an()});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{haelt=false;stand();an()});
+$('#ganz').onclick=ganz;$('#neu').onclick=()=>{fahrt=null;p2.clearRect(0,0,PW,PH);farbNeu=true;neb[2]=0;stand();bereit&&malen()};
+$$('[data-g]').forEach(b=>b.onclick=()=>{$$('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x==b));glanz=+b.dataset.g;if(ruhig){gz=glanz;malen()}else an()});
+const g=innerWidth*Math.min(devicePixelRatio,2)>1100?1600:1000,lade=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s});
+Promise.all([lade(`kabine_${g}_gerade.webp`),lade(`maske_${g}_gerade.webp`)]).then(([a,m])=>{tex(0,a);tex(1,m);const h=document.createElement('canvas');h.width=PW>>2;h.height=PH>>2;/* grobe Maske fuer den Stand */const x=h.getContext('2d');const hw=PW/4,hh=Math.floor(PH/4);h.width=hw;h.height=hh;x.drawImage(m,0,0,hw,hh);const d=x.getImageData(0,0,hw,hh).data;mk=null;const ar=[];for(let y=0;y<hh;y++)for(let i=0;i<hw;i++)ar.push(d[(y*hw+i)*4]>128);sum=ar.filter(Boolean).length;stand=()=>{const D=p2.getImageData(0,0,PW,PH).data;let s=0;for(let y=0;y<hh;y++)for(let i=0;i<hw;i++)if(ar[y*hw+i]&&D[(y*4*PW+i*4)*4+3]>150)s++;const q=s/sum;$('#satz').textContent=q>.88?T[ton][0]+' steht ihm gut':q>.62?'Fast fertig lackiert':WER};
+ bereit=true;mass();malen();setTimeout(()=>bahn([[.30,.36],[.46,.39],[.23,.44],[.47,.475],[.22,.515],[.46,.56],[.24,.565]],1.25),ruhig?0:500)});
+new ResizeObserver(()=>{if(bereit){mass();malen()}}).observe(raum);
+}
+/* Schichten */
+const st=$('#st'),D=[...st.children];let akt=2,offen=false;
+const lege=()=>{const k=innerWidth<=1000?.62:1;D.forEach((d,i)=>{const b=offen?(i-1.500)*62+(i>akt?46:i==akt?20:0)-18:(i-1.500)*9;d.style.setProperty('--z',b*k+'px')})};
+$$('#li button').forEach(b=>b.onclick=()=>{akt=+b.dataset.l;$$('#li button').forEach(x=>x.setAttribute('aria-pressed',x==b));offen=true;lege()});
+st.onclick=()=>{offen=!offen;lege()};lege();new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){offen=true;lege();o.disconnect()}},{threshold:.5}).observe(st);addEventListener('resize',lege);
+})();
+</script>
+</body></html>
