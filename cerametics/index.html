@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de" translate="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate"><meta name="robots" content="noindex,nofollow">
+<title>Cerametics Autoaufbereitung</title>
+<meta name="description" content="Keramikversiegelung, Politur und Autoaufbereitung bei Cerametics.">
+<link rel="preload" as="image" href="lack_v2.webp">
+<style>
+@font-face{font-family:"Krona One";src:url(krona-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(schibsted-grotesk.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--halle:#eceef0;--hell:#f7f8f9;--teer:#15181b;--grau:#565d64;--rot:#b81f1a;--lack:#0b5f86;--linie:#d3d8dc}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--halle);color:var(--teer);font:400 18px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus:not(:focus-visible){outline:none}:focus-visible{outline:2px solid var(--rot);outline-offset:3px;border-radius:8px}
+h1,h2{font-family:"Krona One",sans-serif;font-weight:400;line-height:1.12;letter-spacing:-.035em}
+.entwurf{background:var(--teer);color:#c9ced2;font-size:13px;line-height:20px;text-align:center;padding:6px 16px}
+.buehne{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);height:calc(100svh - 32px);min-height:640px;max-height:1040px}
+.links{display:flex;flex-direction:column;padding:22px 40px 40px 44px;min-width:0}
+.kopf{display:flex;align-items:center;gap:26px}.logo img{display:block;width:172px;height:auto}
+.kopf nav{display:flex;gap:24px;margin-left:auto;font-size:16px;font-weight:500}.kopf nav a{padding:8px 0;background:linear-gradient(var(--rot),var(--rot)) 0 100%/0 2px no-repeat;transition:background-size .25s;white-space:nowrap}
+.wort{margin:clamp(34px,8.5svh,96px) 0 auto}
+.schnitt{margin-top:26px}.schnitt svg{display:block;width:100%;height:auto;max-height:17svh;overflow:visible}.schnitt .tr{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 100%}.schnitt div{display:grid;grid-template-columns:1fr 1fr;font-size:16px;font-weight:600;margin-top:12px}.schnitt span{font-weight:400;color:var(--grau);display:block}
+h1{font-size:clamp(46px,5.9vw,108px)}
+p{text-wrap:pretty}.wort p{margin-top:28px;max-width:430px;color:var(--grau)}
+.reihe{display:flex;align-items:center;gap:24px;margin-top:30px;flex-wrap:wrap}
+.kn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:10px;padding:0 24px;font-weight:600;background:var(--rot);color:#fff;transition:background .2s,box-shadow .2s;white-space:nowrap}.kn svg{width:18px;height:18px;flex:none}
+.stern{font-size:16px;line-height:1.35}.stern svg{width:15px;height:15px;vertical-align:-2px;fill:#d79a1e}
+.lack{position:relative;min-width:0;overflow:hidden;background:#0b4f70 url(lack_v2.webp) 50% 0/cover;border-radius:0 0 0 34px;user-select:none;-webkit-user-select:none}
+.lack canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:none}
+.tuch{position:absolute;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;pointer-events:none;border:2px solid #fff;background:#ffffff1f;opacity:0;transition:opacity .2s}
+.marke{position:absolute;bottom:104px;color:#fff;font-weight:600;font-size:16px;line-height:1.25;background:#06283acc;border-radius:12px;padding:9px 15px;pointer-events:none;transition:opacity .5s}.marke.a{left:28px}.marke.b{right:28px;text-align:right}
+.pult{position:absolute;left:24px;right:24px;bottom:24px;display:flex;align-items:center;gap:14px;background:#fffffff2;border-radius:16px;padding:10px 10px 10px 22px;box-shadow:0 14px 34px -14px #00283c99}
+.pult p{flex:1;min-width:0;font-weight:500;font-size:17px;line-height:1.3}
+.pult .kn{min-height:48px;background:var(--lack)}.zur{min-height:48px;padding:0 14px;font-weight:600;color:var(--grau);border-radius:10px;transition:.2s;visibility:hidden}.zur.an{visibility:visible}
+
+.probe{padding:110px 44px 120px}.pi{max-width:1352px;margin:auto}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:40px}
+h2{font-size:clamp(32px,3.3vw,54px)}.pk p{color:var(--grau);max-width:520px;justify-self:end}
+.dunkel{position:relative;height:540px;border-radius:28px;overflow:hidden;background:#0b4f70}
+.dunkel canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:none}
+.seg{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;background:#fffffff2;border-radius:14px;padding:5px}.seg button{min-height:46px;padding:0 24px;border-radius:10px;font-weight:600;color:var(--grau);transition:.2s;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--teer);color:#fff}
+@media(hover:hover){.schnitt .tr:hover{transform:scale(1.04,.92)}.kopf nav a:hover{background-size:100% 2px}.kn:hover{background:#95130f;box-shadow:0 0 0 4px #b81f1a26}.pult .kn:hover{background:#084966;box-shadow:0 0 0 4px #0b5f8633}.zur:hover{background:#0b5f8614;color:var(--lack)}.seg button:not([aria-pressed=true]):hover{color:var(--teer);background:#15181b12}}
+@media(max-width:1180px) and (min-width:901px){.kopf nav{display:none}.links{padding:20px 28px 32px}.reihe{gap:18px}.pult p{font-size:16px}.zur{display:none}.zur.an{display:block}h2{font-size:3.1vw;white-space:nowrap}.pult{padding-left:18px}.marke{bottom:112px}}
+@media(max-width:900px){
+ .buehne{display:flex;flex-direction:column;height:auto;max-height:none;min-height:0}.links{display:contents}
+ .kopf{order:0;padding:12px 18px}.logo img{width:142px}.kopf nav{margin-left:auto}.kopf nav a:first-child{display:none}.kopf nav a{display:flex;align-items:center;min-height:42px;padding:0 16px;border-radius:10px;background:var(--rot);color:#fff;font-weight:600}
+ .wort{display:contents}.schnitt{order:5;padding:6px 18px 0;max-width:560px}h1{order:1;padding:14px 18px 20px;font-size:min(13.4vw,84px);line-height:1.04}
+ .lack{order:2;height:clamp(420px,60svh,620px);border-radius:26px 26px 0 0;margin:0 0 0}
+ .wort p{order:3;padding:0 18px;margin-top:26px;max-width:620px}.reihe{order:4;padding:0 18px;margin-top:22px}
+ .marke{bottom:144px;font-size:15px;padding:8px 12px}.marke.a{left:12px}.marke.b{right:12px}
+ .pult{left:12px;right:12px;bottom:12px;flex-wrap:wrap;padding:12px;gap:10px}.pult p{flex:1 0 100%;padding:2px 6px 0}.pult .kn{flex:1}.zur{display:none}.zur.an{display:block}
+ .probe{padding:70px 18px 80px}.pk{grid-template-columns:1fr;gap:18px;margin-bottom:26px}.pk p{justify-self:start}.dunkel{height:440px;margin:0 -6px;border-radius:22px}.seg{left:12px;right:12px;bottom:12px;transform:none}.seg button{flex:1;padding:0 8px}h2{font-size:min(6.9vw,46px);white-space:nowrap}
+}
+@media(max-width:360px){.kopf{gap:10px}.logo img{width:116px}.kopf nav a{padding:0 11px;font-size:15px}.seg button{font-size:15.500px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="entwurf">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</div>
+<main>
+<section class="buehne" id="versiegelung">
+ <div class="links">
+  <header class="kopf"><a class="logo" href="#versiegelung"><img src="logo.webp" width="300" height="85" alt="Cerametics"></a><nav><a href="#politur">Politur</a><a href="tel:+491799119112">0179 9119112</a></nav></header>
+  <div class="wort"><h1>Da perlt<br>alles ab</h1>
+   <p>Eine Keramikversiegelung legt sich schützend auf den Lack. Wasser zieht sich zu Perlen zusammen und nimmt den Schmutz gleich mit.</p>
+   <div class="reihe"><a class="kn" href="tel:+491799119112">Versiegelung anfragen</a><div class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei<br>68 Google-Bewertungen</div></div></div>
+  <figure class="schnitt" aria-label="Ein Tropfen im Schnitt"><svg viewBox="0 0 520 104" preserveAspectRatio="xMinYMax meet"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ef"/><stop offset="1" stop-color="#4f9dbb"/></linearGradient></defs>
+   <g class="tr"><path d="M6 92C22 70 66 66 102 66s82 4 98 26z" fill="url(#tg)"/><path d="M36 79c20-7 44-8 62-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+   <g class="tr"><path d="M291 92a42 42 0 1 1 46 0z" fill="url(#tg)"/><path d="M286 48a30 30 0 0 1 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+   <path d="M0 92h232" stroke="#15181b" stroke-width="4"/><path d="M262 92h258" stroke="#15181b" stroke-width="4"/><path d="M262 98h258" stroke="#b81f1a" stroke-width="4"/></svg><div><p>Ohne Schutz<span>Wasser läuft breit aus</span></p><p>Mit Keramik<span>Wasser bleibt rund</span></p></div></figure>
+ </div>
+ <div class="lack" id="lack"><canvas id="w" role="img" aria-label="Blauer Autolack mit Wasser. Links ohne Schutz bleibt es flach liegen, rechts mit Keramik perlt es ab."></canvas><i class="tuch" id="tuch"></i>
+  <span class="marke a" id="ma">Ohne Schutz<br>bleibt Wasser liegen</span><span class="marke b" id="mb">Mit Keramik<br>rollt es ab</span>
+  <div class="pult"><p id="satz" aria-live="polite">Ein Wisch versiegelt den Lack</p><button class="zur" id="zur">Noch einmal</button><button class="kn" id="wasser"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500s7 7.600 7 12.300a7 7 0 0 1-14 0C5 10.100 12 2.500 12 2.500z"/></svg>Wasser marsch</button></div></div>
+</section>
+<section class="probe" id="politur"><div class="pi"><div class="pk"><h2>Was das Licht verrät</h2><p>Unter der Kontrolllampe zeigen sich feine Waschkratzer, die im Alltag kaum auffallen. Nach der Politur spiegelt der Lack wieder klar.</p></div>
+ <div class="dunkel"><canvas id="k" role="img" aria-label="Blaue Motorhaube unter der Kontrolllampe"></canvas><div class="seg" role="group" aria-label="Zustand des Lacks"><button data-p="0" aria-pressed="true">Vor der Politur</button><button data-p="1" aria-pressed="false">Nach der Politur</button></div></div></div></section>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sh=(gl,t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const pr=(gl,v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl,gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl,gl.FRAGMENT_SHADER,f));gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);const u={};return{p,u:n=>u[n]??(u[n]=gl.getUniformLocation(p,n))}};
+let sd=7;const Z=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+/* ===== Wasser auf Lack ===== */
+(()=>{
+const box=$('#lack'),cv=$('#w'),gl=cv.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true});if(!gl)return;
+const hf=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float');if(!hf)return;
+const GX=96,GY=96,coat=new Float32Array(GX*GY),cb=new Uint8Array(GX*GY);
+let W=1,H=1,S=1,dpr=1,dr=[],spritz=0,lauf=0,vt=0,bereit=false,fertig=false,coatNeu=true;
+const V='#version 300 es\nin vec2 p;out vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+const DV=`#version 300 es
+in vec2 p;layout(location=1) in vec4 d;layout(location=2) in vec3 e;uniform vec2 R;out vec2 q;out vec2 k;
+void main(){q=p;k=vec2(e.x,d.z);vec2 a=vec2(p.x,p.y*e.y);vec2 c=vec2(d.x,d.y)+a*d.w;gl_Position=vec4(c.x/R.x*2.-1.,1.-c.y/R.y*2.,0.,1.);}`;
+const DF='#version 300 es\nprecision highp float;in vec2 q;in vec2 k;out vec4 o;void main(){float a=max(0.,1.-dot(q,q));a*=a;o=vec4(a,a*k.x,a*k.y,a);}';
+const F=`#version 300 es
+precision highp float;in vec2 u;out vec4 o;uniform sampler2D f,b,c;uniform vec2 R;uniform vec4 bt;uniform float px;
+float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float ns(vec2 p){vec2 i=floor(p),g=fract(p);g=g*g*(3.-2.*g);return mix(mix(hs(i),hs(i+vec2(1,0)),g.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),g.x),g.y);}
+vec3 bild(vec2 s){return texture(b,vec2(s.x,1.-s.y)*bt.xy+bt.zw).rgb;}
+float hoch(vec2 s,out float k){vec3 w=texture(f,s).rgb;k=w.g/max(w.r,1e-4);float r=w.b/max(w.r,1e-4);
+ float kante=mix((ns(s*R/px/9.)-.5)*.16,0.,k);float m=1.-sqrt(clamp(w.r+kante,0.,1.));float v=1.-m/.452;
+ float perl=sqrt(max(0.,v))*r*.95;float film=smoothstep(0.,.34,v)*3.2*px+smoothstep(.2,1.,v)*1.6*px;return v<=0.?0.:mix(film,perl,smoothstep(.25,.8,k));}
+void main(){vec2 e=1.25/R;float k,z;float h=hoch(u,k);
+ float gx=hoch(u+vec2(e.x,0),z)-hoch(u-vec2(e.x,0),z),gy=hoch(u+vec2(0,e.y),z)-hoch(u-vec2(0,e.y),z);
+ vec3 n=normalize(vec3(-vec2(gx,gy)/2.5,1.));float ct=texture(c,vec2(u.x,1.-u.y)).r;ct=smoothstep(.3,.7,ct);
+ float nass=step(.001,h);vec3 l=normalize(vec3(-.35,.75,.55));
+ vec3 tr=bild(u);
+ /* stumpfer Lack: Schleier, Kalkflecken, Wischspuren */
+ vec2 P=u*R/px;float lu=dot(tr,vec3(.3,.59,.11));vec3 st=mix(tr,vec3(lu*.72+.12),.52);
+ float fl=0.;for(int i=0;i<3;i++){vec2 g=P/(26.+float(i)*21.)+float(i)*7.3;vec2 ci=floor(g);vec2 cf=fract(g)-.5-(vec2(hs(ci),hs(ci+9.))-.5)*.5;float rr=.12+.22*hs(ci+3.);float dd=length(cf)+(ns(g*5.)-.5)*.07;fl+=step(.45,hs(ci+5.))*(smoothstep(.05,.0,abs(dd-rr))*.55+smoothstep(rr,rr*.5,dd)*.16);}
+ st+=fl*.13+(ns(P/3.)-.5)*.035+(ns(P/60.)-.5)*.07;
+ vec3 gl_=pow(tr,vec3(1.1));gl_=mix(vec3(dot(gl_,vec3(.3,.59,.11))),gl_,1.22)*1.06;
+ vec3 col=mix(st,gl_,ct);
+ /* Schatten */
+ float k2;float s1=hoch(u+vec2(-2.,5.)*px/R,k2);col*=1.-(1.-nass)*smoothstep(0.,7.*px,s1)*.42;
+ if(nass>.5){float kb=smoothstep(.25,.8,k);vec2 dv=n.xy;
+  vec3 t=bild(clamp(u+dv*mix(.008,.085,kb),0.,1.));t=mix(t,pow(t,vec3(.94)),.5);t=mix(vec3(dot(t,vec3(.3,.59,.11))),t,mix(1.02,1.16,kb));
+  float geg=-dot(dv,normalize(l.xy));
+  vec3 perl=t*(.62+.95*smoothstep(-.35,.95,geg))+vec3(.75,.92,1.)*pow(smoothstep(.45,.97,geg),2.)*.26;
+  perl*=1.-.45*smoothstep(.55,.95,-geg);
+  vec3 film=mix(t,vec3(dot(t,vec3(.3,.59,.11)))*.9+.07,.25)*(.9+.55*geg)+vec3(.8,.9,.95)*smoothstep(.12,.5,geg)*.25;
+  col=mix(film,perl,kb);
+  vec3 hv=normalize(l+vec3(0,0,1));float sp=max(dot(n,hv),0.);col+=vec3(1.)*(smoothstep(.972,.988,sp)*.9*kb+pow(sp,60.)*.22*kb);
+  col+=vec3(1.)*(1.-kb)*smoothstep(.94,.99,max(dot(n,normalize(vec3(-.2,.5,.9))),0.))*.12;}
+ o=vec4(clamp(col,0.,1.),1.);}`.replace(/gl_=|gl_,|gl_\)/g,m=>m.replace('gl_','gz'));
+const A=pr(gl,DV,DF),B=pr(gl,V,F);
+const q=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const ib=gl.createBuffer(),ID=new Float32Array(1600*7);
+const v1=gl.createVertexArray();gl.bindVertexArray(v1);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,ID.byteLength,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,28,0);gl.vertexAttribDivisor(1,1);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,3,gl.FLOAT,false,28,16);gl.vertexAttribDivisor(2,1);
+const v2=gl.createVertexArray();gl.bindVertexArray(v2);gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const tx=(lin)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const a of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,a,gl.CLAMP_TO_EDGE);for(const a of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,a,gl.LINEAR);return t};
+const tf=tx(),tb=tx(),tc=tx(),fb=gl.createFramebuffer();let bt=[1,1,0,0],fw=1,fh=1;
+const bild=new Image;bild.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tb);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,bild);bereit=true;mass();start()};bild.src='lack_v2.webp';
+function mass(){const r=box.getBoundingClientRect();const alt=W;W=r.width;H=r.height;S=Math.max(.62,Math.min(1.25,W/820));dpr=Math.min(devicePixelRatio||1,W>700?1.5:2)*qu;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ fw=Math.round(cv.width*.75);fh=Math.round(cv.height*.75);gl.bindTexture(gl.TEXTURE_2D,tf);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,fw,fh,0,gl.RGBA,gl.HALF_FLOAT,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tf,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ const a=W/H,ia=1080/1300;bt=a>ia?[1,ia/a,0,0]:[a/ia,1,(1-a/ia)*.25,0];if(bt[1]<.85)bt[3]=Math.min(1-bt[1],.015);}
+const cAt=(x,y)=>{const i=Math.max(0,Math.min(GX-1,x/W*GX|0)),j=Math.max(0,Math.min(GY-1,y/H*GY|0));return coat[j*GX+i]};
+function neuCoat(){for(let j=0;j<GY;j++)for(let i=0;i<GX;i++){const x=(i+.5)/GX,y=(j+.5)/GY;coat[j*GX+i]=Math.max(0,Math.min(1,(x-.5-.10*Math.sin(y*3.1+.4)+.04)*9+.5))}coatNeu=true}
+let qu=1,quv=1,vor=0,fest=false,ruhe9=0,mitt=16,zaehl=0;const MAX=()=>(W>700?460:330)*qu|0;
+const aufSchrift=(x,y,r)=>{const i=(x/W*bt[0]+bt[2])*1080,j=(y/H*bt[1]+bt[3])*1300,t=(i-130)/540,m=1080*bt[0]/W*r*2.2;return i>130-m&&i<690+m&&Math.abs(j-(235+t*190))<75+m};
+function tropfen(x,y,r){if(dr.length>=MAX()){let bi=-1,bv=9e9;for(let i=0;i<dr.length;i++)if(dr[i].r<bv){bv=dr[i].r;bi=i}dr.splice(bi,1)}const c=cAt(x,y);if(c<=.5&&aufSchrift(x,y,r))return;dr.push({x,y,r,v:0,vx:0,k:c>.5?1:0,s:Z(),al:0,tr:0})}
+function regen(n){for(let i=0;i<n;i++){const z=Z();tropfen(Z()*W,Z()*H,(2.4+Math.pow(z,3.2)*13)*S)}}
+function schritt(dt){let ruhe=true;const rc=11.500*S;
+ if(spritz>0){spritz-=dt;regen(W>700?4:3);ruhe=false}
+ for(const d of dr){const c=cAt(d.x,d.y)>.5?1:0;if(Math.abs(c-d.k)>.01){d.k+=(c-d.k)*Math.min(1,dt*5);ruhe=false}else d.k=c;if(d.al<1){d.al=Math.min(1,d.al+dt*7);ruhe=false}
+  if(d.k>.6&&d.r>rc){const g=(d.r/rc-.97)*620*S;d.v+=(g-d.v*1.500)*dt}else d.v*=Math.max(0,1-dt*(d.k>.6?5:14));
+  if(Math.abs(d.vx)>.5){d.x+=d.vx*dt;d.vx*=Math.max(0,1-dt*6);ruhe=false}
+  if(d.v>1.500){const s=d.v*dt;d.y+=s;d.x+=s*.12+Math.sin(d.y*.03/S+d.s*20)*s*.10;d.tr+=s;ruhe=false;if(d.tr>d.r*2.6&&d.r>8*S){d.tr=0;const t=d.r*(.13+Z()*.16);d.r=Math.sqrt(Math.max(1,d.r*d.r-t*t*.8));neu.push([d.x+(Z()-.5)*d.r*.5,d.y-d.r*1.300,t])}}}
+ while(neu.length){const t=neu.pop();if(dr.length<MAX())tropfen(...t)}
+ for(let i=0;i<dr.length;i++){const a=dr[i];if(a.k<.5)continue;for(let j=i+1;j<dr.length;j++){const b=dr[j];if(b.k<.5)continue;const dx=a.x-b.x,dy=a.y-b.y,m=(a.r+b.r)*.86;if(dx*dx+dy*dy<m*m){const g=a.r>=b.r?a:b,kl=g===a?b:a,w=kl.r*kl.r/(g.r*g.r+kl.r*kl.r);g.x+=(kl.x-g.x)*w;g.y+=(kl.y-g.y)*w;g.r=Math.min(30*S,Math.cbrt(g.r**3+kl.r**3));g.v=Math.max(g.v,kl.v)*.96;dr.splice(g===a?j:i,1);ruhe=false;if(g===b){i--;break}j--}}}
+ dr=dr.filter(d=>d.y<H+40*S&&d.x>-40&&d.x<W+40);return ruhe}
+const neu=[];
+function malen(){let n=0;const px=S;for(const d of dr){const k=d.k,R=d.r*(1.5+ (1-k)*1.35)*(.4+.6*d.al);const str=1+Math.min(.45,d.v/900);
+  const put=(x,y,rr,e)=>{if(n>=1600)return;ID.set([x,y,d.r*(.4+.6*d.al),rr,k,e,0],n*7);n++};
+  if(k>.97)put(d.x,d.y,R,str);else{const a=d.s*6.283,f=(1-k)*R*.62;put(d.x,d.y,R,1);put(d.x+Math.cos(a)*f,d.y+Math.sin(a)*f*.8,R*(.55+.3*d.s),1);put(d.x+Math.cos(a+2.4)*f*.9,d.y+Math.sin(a+2.4)*f,R*(.8-.35*d.s),1)}}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,fw,fh);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(A.p);gl.uniform2f(A.u('R'),W,H);gl.bindVertexArray(v1);gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferSubData(gl.ARRAY_BUFFER,0,ID.subarray(0,n*7));if(n)gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.BLEND);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(B.p);
+ if(coatNeu){for(let i=0;i<cb.length;i++)cb[i]=coat[i]*255;gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tc);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,GX,GY,0,gl.RED,gl.UNSIGNED_BYTE,cb);coatNeu=false}
+ [tf,tb,tc].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t)});gl.uniform1i(B.u('f'),0);gl.uniform1i(B.u('b'),1);gl.uniform1i(B.u('c'),2);gl.uniform2f(B.u('R'),cv.width,cv.height);gl.uniform1f(B.u('px'),dpr*S);gl.uniform4f(B.u('bt'),bt[0],bt[1],bt[2],bt[3]);
+ gl.bindVertexArray(v2);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.activeTexture(gl.TEXTURE0)}
+function bildlauf(t){const ft=t-vt,dt=Math.min(.033,ft/1000||.016);vt=t;
+ /* Nur sparen, wenn es wirklich schneller wird, sonst volle Schaerfe zurueck */
+ if(ft>0&&ft<400&&!fest){mitt+=(ft-mitt)*.12;if(++zaehl>20){if(vor&&mitt>vor*.86){qu=quv;fest=true;mass()}else if(mitt>27&&qu>.55){vor=mitt;quv=qu;qu=Math.max(.55,qu*.75);mass();if(dr.length>MAX()){dr.sort((a,b)=>b.r-a.r);dr.length=MAX()}}else if(++ruhe9>4)fest=true;zaehl=0}}
+ const r=schritt(dt);malen();lauf=r&&!zieht?0:requestAnimationFrame(bildlauf)}
+function an(){if(!lauf&&bereit){vt=performance.now();lauf=requestAnimationFrame(bildlauf)}}
+function sofort(n){for(let i=0;i<n;i++)schritt(.016);malen()}
+function start(){neuCoat();dr=[];sd=11;regen(MAX()*.72|0);for(let i=0;i<(W>700?60:34);i++)tropfen(W*(.48+Z()*.5),Z()*H*.95,(6.5+Z()*4.6)*S);fertig=false;stand();if(ruhig){sofort(240)}else{sofort(50);an()}}
+function stand(){let s=0;for(const c of coat)s+=c>.5;s/=coat.length;$('#ma').style.opacity=s>.72?0:1;$('#zur').classList.toggle('an',s>.62);
+ $('#satz').textContent=s>.97?'Rundum versiegelt, jetzt perlt alles ab':s>.62?'Fast der ganze Lack ist geschützt':'Ein Wisch versiegelt den Lack';if(s>.93&&!fertig){fertig=true;coat.fill(1);coatNeu=true;spritz=ruhig?0:.8;stand()}}
+let zieht=false,lx=0,ly=0;const tuch=$('#tuch');
+function wisch(x,y,x0,y0){const R=Math.max(46,62*S),n=Math.max(1,Math.hypot(x-x0,y-y0)/12|0),gx=W/GX,gy=H/GY;for(let s=1;s<=n;s++){const cx=x0+(x-x0)*s/n,cy=y0+(y-y0)*s/n;
+  for(let j=Math.max(0,(cy-R*1.3)/gy|0);j<=Math.min(GY-1,(cy+R*1.3)/gy|0);j++)for(let i=Math.max(0,(cx-R*1.3)/gx|0);i<=Math.min(GX-1,(cx+R*1.3)/gx|0);i++){const d=Math.hypot((i+.5)*gx-cx,(j+.5)*gy-cy)/R,v=Math.max(0,Math.min(1,(1.25-d)*2.2));if(v>coat[j*GX+i])coat[j*GX+i]=v}}
+ for(const d of dr){if(Math.hypot(d.x-x,d.y-y)<R){d.vx+=Math.max(-260,Math.min(260,(x-x0)*5));d.v=Math.max(d.v,Math.max(0,y-y0)*6)}}coatNeu=true;stand();if(ruhig)sofort(90);else an()}
+const ort=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{zieht=true;[lx,ly]=ort(e);try{cv.setPointerCapture(e.pointerId)}catch{}wisch(lx,ly,lx-1,ly)});
+cv.addEventListener('pointermove',e=>{const[x,y]=ort(e);tuch.style.transform=`translate(${x}px,${y}px)`;tuch.style.opacity=e.pointerType=='mouse'||zieht?1:0;if(zieht){wisch(x,y,lx,ly);lx=x;ly=y}});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{zieht=false;if(e.pointerType!='mouse')tuch.style.opacity=0});cv.addEventListener('pointerleave',()=>{if(!zieht)tuch.style.opacity=0});
+$('#wasser').onclick=()=>{if(ruhig){regen(120);sofort(240)}else{spritz=1.1;an()}};$('#zur').onclick=start;
+let bw=0;new ResizeObserver(()=>{if(!bereit)return;const b=box.clientWidth;if(Math.abs(b-bw)<2&&Math.abs(box.clientHeight-H)<90)return;const a=W,h=H;bw=b;mass();for(const d of dr){d.x*=W/a;d.y*=H/h}malen()}).observe(box);
+window.__w={dauer:(q)=>{const a=qu;qu=q;mass();const z=new Uint8Array(4),t=performance.now();for(let i=0;i<20;i++){schritt(.016);malen();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,z)}const e=(performance.now()-t)/20;qu=a;mass();malen();return +e.toFixed(1)},stand:()=>({qu,fest,mitt:Math.round(mitt),n:dr.length,breit:cv.width}),wisch:(a)=>{for(let i=0;i<a.length-1;i++)wisch(a[i+1][0]*W,a[i+1][1]*H,a[i][0]*W,a[i][1]*H)}};
+})();
+/* ===== Kontrolllampe ===== */
+(()=>{
+const cv=$('#k'),gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:true});if(!gl)return;
+const N=1024,t=document.createElement('canvas');t.width=t.height=N;const c=t.getContext('2d');c.fillStyle='rgb(128,128,0)';c.fillRect(0,0,N,N);sd=23;
+const strich=(x,y,a,l,kr,w,h)=>{const st=9;for(let i=0;i<st;i++){const w2=2*a,col=`rgb(${128+127*Math.cos(w2)|0},${128+127*Math.sin(w2)|0},${h*255|0})`;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);x+=Math.cos(a)*l/st;y+=Math.sin(a)*l/st;c.lineTo(x,y);c.stroke();a+=kr/st}};
+for(let i=0;i<5200;i++)strich(Z()*N,Z()*N,Z()*6.283,30+Z()*120,(Z()-.5)*1.1,.7+Z()*.7,.25+Z()*.6);
+for(let i=0;i<26;i++)strich(Z()*N,Z()*N,Z()*6.283,90+Z()*190,(Z()-.5)*.5,1.8,1);
+gl.getExtension('OES_standard_derivatives');
+const P=pr(gl,'attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}',`#extension GL_OES_standard_derivatives:enable
+precision highp float;varying vec2 u;uniform sampler2D t;uniform vec2 R,L;uniform float g,px;
+/* Haube: ueberall nach aussen gewoelbt, deshalb laufen die Spiegelungen ohne Bruch */
+float tanhh(float x){x=clamp(x,-6.,6.);float e=exp(2.*x);return (e-1.)/(e+1.);}
+vec2 neig(vec2 p,float w){float x=p.x/w;float k=.085*(1.+.5*p.y);
+ float sx=.34*x+.17*tanhh((x-.60-.06*p.y)/k)+.17*tanhh((x+.60+.06*p.y)/k)+.5*max(0.,abs(x)-1.05)*sign(x);
+ return vec2(sx,.30*p.y+.10*p.y*p.y*p.y+.05*x*x);}
+float band(float x,float m,float b,float w){return smoothstep(b+w,b-w,abs(x-m));}
+void main(){vec2 P=vec2(u.x,1.-u.y)*R/px,l=L;float mi=min(R.x,R.y)/px;vec2 d=P-l;float r=length(d);
+ float a=R.x/R.y;vec2 q=(u*2.-1.)*vec2(a,1.);q*=a<1.1?1.12:.80;float per=1.-.20*q.y;
+ vec3 s=texture2D(t,P/(N_)).rgb;vec2 zw=s.rg*2.-1.;float alt=1.-g;
+ vec2 ng=neig(q,per);ng+=(vec2(texture2D(t,P/610.).r,texture2D(t,P/610.+.37).g)-.5)*.02*alt;
+ vec2 hp=ng*2.+vec2(q.x*.22+.20*q.y*q.y-.16*q.y,q.y*.35)-(l*px/R-.5)*vec2(.22,-.16);
+ /* Deckenleuchten der Halle: fuenf lange Roehren und ein Querlicht */
+ float we=mix(.085,.007+.5*fwidth(hp.x),g),lang=smoothstep(-1.15-we,-1.15+we,hp.y)*smoothstep(.98+we,.98-we,hp.y);float li=0.,hof=0.;
+ for(int i=0;i<5;i++){float m=(float(i)-2.)*.50;float b=i==2?.050:.036;li+=band(hp.x,m,b,we);hof+=exp(-pow((hp.x-m)/.16,2.));}
+ li*=lang;hof*=lang;float quer=band(hp.y,1.30,.07,we)*smoothstep(1.35+we,1.35-we,abs(hp.x));
+ float fr=clamp(.10+.55*pow(length(ng)*.9,2.),0.,1.);
+ vec3 blau=mix(vec3(.004,.055,.100),vec3(.010,.270,.420),clamp(.55+.42*hp.y-.10*abs(hp.x),0.,1.));
+ vec3 col=blau*(.55+.65*exp(-dot(hp-vec2(0.,.2),hp-vec2(0.,.2))*.5))+vec3(.35,.55,.66)*fr*.22;
+ col=mix(col,vec3(dot(col,vec3(.3,.59,.11)))*.75+vec3(.060,.075,.085),alt*.55);
+ col+=vec3(.86,.95,1.)*(li*(.62+.38*smoothstep(-1.1,.7,hp.y))+quer)*mix(.40,.95,g)+vec3(.10,.42,.60)*hof*mix(.10,.30,g);
+ /* Fugen zum Kotfluegel */
+ float fx=abs(q.x/per)-1.30;float fw=fwidth(fx)+.002;col*=1.-smoothstep(.014+fw,.014-fw,abs(fx))*.93;col+=vec3(.5,.7,.8)*smoothstep(fw*1.6,0.,abs(fx+.020))*.38;
+ /* Kratzer quer zum Licht leuchten ringfoermig auf */
+ vec2 ee=d/max(r,1.);vec2 k=vec2(ee.y,-ee.x);vec2 k2=vec2(k.x*k.x-k.y*k.y,2.*k.x*k.y);float al=dot(zw,k2)/max(length(zw),.2);
+ float kr=s.b*pow(clamp(al*.5+.5,0.,1.),26.);col+=vec3(1.,.97,.9)*kr*exp(-r/(mi*.40))*alt*2.2;col+=vec3(.6,.68,.74)*s.b*li*alt*.22;
+ col+=vec3(.75,.8,.85)*exp(-r/(mi*.21))*mix(.15,.05,g);
+ float kk=smoothstep(mix(40.,25.,g),mix(17.,23.,g),r);col=mix(col,vec3(1.,.985,.95),kk);col+=vec3(1.,.95,.85)*exp(-max(r-23.,0.)/mix(32.,9.,g))*mix(.5,.32,g);
+ gl_FragColor=vec4(pow(min(col,1.),vec3(.80)),1.);}`.replace('N_','760.'));
+const q=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.useProgram(P.p);
+const tt=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tt);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,t);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+let W=1,H=1,d=1,L=[.36,.48],Z1=[.36,.48],g=0,gz=0,lauf=0;
+const malen=()=>{gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(P.u('R'),cv.width,cv.height);gl.uniform2f(P.u('L'),L[0]*W,L[1]*H);gl.uniform1f(P.u('g'),g);gl.uniform1f(P.u('px'),d);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+const tick=()=>{L[0]+=(Z1[0]-L[0])*.22;L[1]+=(Z1[1]-L[1])*.22;g+=(gz-g)*.07;const fertig=Math.abs(Z1[0]-L[0])+Math.abs(Z1[1]-L[1])<.0005&&Math.abs(gz-g)<.003;if(fertig||ruhig){L=[...Z1];g=gz}malen();lauf=fertig||ruhig?0:requestAnimationFrame(tick)};const an=()=>{if(!lauf)lauf=requestAnimationFrame(tick)};
+new ResizeObserver(()=>{const r=cv.getBoundingClientRect();W=r.width;H=r.height;d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;malen()}).observe(cv);
+const ort=e=>{const r=cv.getBoundingClientRect();Z1=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];an()};cv.addEventListener('pointermove',ort);cv.addEventListener('pointerdown',ort);
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));gz=+b.dataset.p;an()});
+})();
+})();
+</script>
+</body></html>
