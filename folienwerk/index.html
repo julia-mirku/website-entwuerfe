@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de" translate="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate"><meta name="robots" content="noindex,nofollow">
+<title>Folienwerk Heilbronn</title>
+<meta name="description" content="Vollfolierung, Teilfolierung, Scheibentönung und Sternenhimmel bei Folienwerk Heilbronn.">
+<style>
+@font-face{font-family:Syne;src:url(syne.woff2) format("woff2");font-weight:700 800;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url(mona-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--tinte:#1a1326;--grau:#5d5669;--vio:#4a1fc4;--mag:#cf1f8d;--ora:#ff7a1a;--hell:#f5f3f7}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--tinte);font:400 17px/1.5 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}p{text-wrap:pretty}
+:focus:not(:focus-visible){outline:none}:focus-visible{outline:3px solid var(--mag);outline-offset:3px;border-radius:10px}
+h1,h2{font-family:Syne,sans-serif;font-weight:700;line-height:1;letter-spacing:-.045em}
+.entwurf{background:var(--tinte);color:#d6cfe2;font-size:13px;line-height:20px;text-align:center;padding:6px 16px}
+.halle{position:relative;height:calc(100svh - 32px);min-height:640px;max-height:1060px;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.buehne{position:relative;overflow:hidden;background:#e9e9e6 url(studio_1100_gerade.webp) 50% 60%/cover;user-select:none;-webkit-user-select:none}
+.buehne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:ew-resize}
+.griff{position:absolute;top:0;left:0;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;box-shadow:0 8px 22px -6px #1a132699;display:grid;place-items:center;touch-action:pan-y;cursor:grab;transition:box-shadow .2s}.griff svg{width:26px;height:26px;stroke:var(--vio)}
+.kopf{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:30px;padding:16px 44px}.marke img{display:block;width:72px;height:auto}.kopf nav{margin-left:auto;display:flex;gap:28px;font-weight:600}.kopf nav a{padding:8px 0;background:linear-gradient(90deg,var(--ora),var(--mag),var(--vio)) 0 100%/0 3px no-repeat;transition:background-size .25s}
+.wort{position:absolute;z-index:2;left:44px;top:104px;width:430px;pointer-events:none}
+h1{font-size:clamp(50px,4.7vw,88px)}.wort p{margin-top:18px;max-width:330px;color:#3f384c;font-size:18px}
+.leiste{display:flex;align-items:center;gap:24px;padding:18px 44px;background:#fff;position:relative;z-index:2}
+.folien{display:flex;gap:7px}.folien button{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:999px;font-weight:500;font-size:16px;transition:.2s;white-space:nowrap;box-shadow:inset 0 0 0 1.500px #e3dfe9}
+.folien i{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#cfc8da 23% 27%,#0000 28%),repeating-radial-gradient(circle,#0000 0 3px,#ffffff30 3px 4px),var(--f)}
+.folien button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--tinte);background:var(--hell)}
+.kn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:999px;background:var(--vio);color:#fff;font-weight:600;white-space:nowrap;transition:.2s}
+.stern{font-size:15px;line-height:1.3;white-space:nowrap}.stern svg{width:15px;height:15px;vertical-align:-2px;fill:#f0a21c}
+
+.himmel{padding:110px 44px 120px;background:var(--hell)}.hi{max-width:1352px;margin:auto;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:70px;align-items:center}
+h2{font-size:clamp(34px,3.9vw,58px);white-space:nowrap}.hi p{margin:22px 0 30px;color:var(--grau);max-width:390px;font-size:18px}
+.dach{position:relative;height:560px;border-radius:34px;overflow:hidden;background:#0b0716}
+.dach canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+.reg{display:grid;gap:8px}.reg label{display:flex;justify-content:space-between;font-weight:600}.reg label span{font-weight:400;color:var(--grau)}
+.zug{position:relative;height:44px;touch-action:pan-y;cursor:grab}.zug:before{content:"";position:absolute;left:0;right:0;top:19px;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--vio),var(--mag)) 0/var(--p) 100% no-repeat,#dcd6e5}.zug b{position:absolute;left:var(--p);top:7px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#fff;box-shadow:0 3px 12px #1a132655,inset 0 0 0 3px var(--mag)}
+.licht{display:flex;gap:10px;margin-top:14px}.licht button{flex:1;min-height:46px;border-radius:999px;font-weight:600;box-shadow:inset 0 0 0 1.500px #d5cede;transition:.2s}.licht button[aria-pressed=true]{background:var(--tinte);color:#fff;box-shadow:none}
+@media(hover:hover){.kopf nav a:hover{background-size:100% 3px}.folien button:hover{background:var(--hell)}.kn:hover{background:#350fa0;box-shadow:0 0 0 4px #4a1fc42b}.griff:hover{box-shadow:0 0 0 6px #ffffff70,0 8px 22px -6px #1a132699}.licht button:not([aria-pressed=true]):hover{background:#fff}}
+@media(max-width:1360px) and (min-width:901px){.stern{display:none}.leiste{gap:16px;padding:14px 28px}.folien{gap:6px}.folien button{font-size:15px;padding-right:11px;gap:7px}.folien i{width:32px;height:32px}.kopf{padding:10px 28px}.marke img{width:56px}.wort{left:28px;top:82px;width:340px}h1{font-size:4.7vw}.wort p{font-size:16px;max-width:27vw;margin-top:12px}.himmel{padding:90px 28px}.hi{gap:40px}}
+@media(max-width:1180px) and (min-width:901px){.halle{height:auto;min-height:0;max-height:none}.buehne{height:56.800vw}.dach{height:460px}.folien{gap:2px}.folien button{flex-direction:column;gap:5px;padding:7px 8px 8px;border-radius:14px;font-size:14px;line-height:1.2;box-shadow:none}.folien i{width:36px;height:36px}}
+@media(max-width:900px){
+ .halle{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column}
+ .kopf{position:static;order:0;padding:12px 18px 4px}.kopf nav a:first-child{display:none}.kopf nav a{padding:0 16px;min-height:42px;display:flex;align-items:center;border-radius:999px;background:var(--vio);color:#fff}
+ .wort{display:contents}h1{order:1;padding:12px 18px 16px;font-size:min(15vw,118px);line-height:.94}.wort p{order:4;margin:0;padding:6px 18px 26px;max-width:640px}
+ .buehne{order:2;height:56.800vw}.leiste{order:3;flex-wrap:wrap;padding:14px 18px 18px;gap:14px 10px;justify-content:space-between}
+ .folien{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 -8px;width:calc(100% + 16px)}.folien button{flex-direction:column;gap:7px;padding:10px 0 11px;border-radius:16px;font-size:16px;line-height:1.15;text-align:center;box-shadow:none}.folien i{width:46px;height:46px}
+ .kn{margin:0;padding:0 20px}.stern{font-size:14.500px}
+ .himmel{padding:64px 18px 72px}.hi{grid-template-columns:minmax(0,1fr);gap:26px}.dach{height:min(98vw,560px);margin:0 -6px;order:-1;border-radius:26px}h2{font-size:min(11.4vw,70px)}.hi p{margin:14px 0 22px;max-width:none}
+}
+@media(max-width:380px){.kn{flex:1 0 100%}.folien button{font-size:14.500px;letter-spacing:-.01em}.folien i{width:40px;height:40px}.kopf nav a{padding:0 13px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="entwurf">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</div>
+<main>
+<section class="halle" id="folierung">
+ <header class="kopf"><a class="marke" href="#folierung"><img src="logo.webp" width="240" height="242" alt="Folienwerk Heilbronn"></a><nav><a href="#sternenhimmel">Sternenhimmel</a><a href="tel:+491773860166">0177 3860166</a></nav></header>
+ <div class="wort"><h1>Neu<br>angezogen</h1><p>Eine Folie ändert die Farbe und schützt den Lack darunter. Wer sich sattsieht, zieht sie wieder ab.</p></div>
+ <div class="buehne" id="bu"><canvas id="c" role="img" aria-label="Mercedes im Studio von Folienwerk, halb mit neuer Folie bezogen"></canvas><div class="griff" id="gr" role="slider" tabindex="0" aria-label="Folie über das Auto ziehen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div></div>
+ <div class="leiste"><div class="folien" id="fo" role="group" aria-label="Folie"></div><a class="kn" href="tel:+491773860166">Folierung anfragen</a><div class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei<br>71 Google-Bewertungen</div></div>
+</section>
+<section class="himmel" id="sternenhimmel"><div class="hi"><div><h2>Sterne über<br>dem Lenkrad</h2><p>Feine Lichtpunkte im Dachhimmel machen aus jeder Nachtfahrt einen Ausflug unter freiem Himmel.</p>
+ <div class="reg"><label>Sterne<span id="sn">420</span></label><div class="zug" id="zu" role="slider" tabindex="0" aria-label="Anzahl der Sterne" aria-valuemin="100" aria-valuemax="900"><b></b></div></div>
+ <div class="licht" role="group" aria-label="Lichtfarbe"><button data-s="0" aria-pressed="true">Weiß</button><button data-s="1" aria-pressed="false">Eisblau</button><button data-s="2" aria-pressed="false">Violett</button></div></div>
+ <div class="dach"><canvas id="h" role="img" aria-label="Blick vom Rücksitz nach vorn: Sternenhimmel im Autodach, darunter Frontscheibe, Innenspiegel und Lenkrad. Ein Tipp löst eine Sternschnuppe aus."></canvas></div></div></section>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* name, farbe, typ 0 satin 1 farbwechsel 2 glanz, muster */
+const F=[['Farbwechsel',[.8,.2,.6],1,'conic-gradient(from 200deg,#ff8a1f,#f5325a,#c41fb0,#4a1fc4,#c41fb0,#ff8a1f)'],['Satin Schwarz',[.085,.085,.1],0,'linear-gradient(135deg,#4b4b52,#151518 60%)'],['Satin Oliv',[.43,.44,.23],0,'linear-gradient(135deg,#b9bc74,#565a2c 60%)'],['Eisblau',[.50,.72,.86],0,'linear-gradient(135deg,#d5ecf8,#6fa9cc 60%)'],['Glanz Rot',[.74,.05,.09],2,'linear-gradient(135deg,#ff6a6f,#b50d19 55%)'],['Steingrau',[.50,.515,.52],2,'linear-gradient(135deg,#d3d6d8,#7c8285 60%)']];
+let akt=0,basis=-1,X=0,Zi=0,lauf=0,bereit=false,mass,malen,an=()=>{};
+F.forEach((f,i)=>{const b=document.createElement('button');b.innerHTML=`<i></i><span>${f[0]}</span>`;b.firstChild.style.setProperty('--f',f[3]);b.setAttribute('aria-label',f[0]);b.setAttribute('aria-pressed',i==0);b.onclick=()=>{if(i==akt)return;if(X>.80){basis=akt;X=-.02;Zi=.56}else if(X<.1)Zi=.56;akt=i;$$('#fo button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));an()};$('#fo').append(b)});
+const bu=$('#bu'),cv=$('#c'),gr=$('#gr'),gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:true});
+if(gl){
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},P=gl.createProgram();
+gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;uniform vec4 t;void main(){vec2 q=vec2(p.x*.5+.5,.5-p.y*.5);u=q*t.xy+t.zw;gl_Position=vec4(p,0.,1.);}'));
+gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 u;uniform sampler2D b,m;uniform vec3 fa,fb;uniform float ta,tb,X,R;
+const float S=.10;
+float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(fract(sin(i*91.7)*4375.5),fract(sin((i+1.)*91.7)*4375.5),f);}
+vec3 wechsel(float t){t=clamp(t,0.,1.);vec3 a=vec3(.20,.07,.62),c=vec3(.62,.08,.66),d=vec3(.93,.14,.42),e=vec3(1.,.47,.10);return t<.33?mix(a,c,t/.33):t<.66?mix(c,d,(t-.33)/.33):mix(d,e,(t-.66)/.34);}
+vec3 folie(vec3 c,float ty,float L,vec2 q){float s=L/.46;
+ if(ty>.5&&ty<1.5){float t=L*1.15+.30-q.x*.42+(.55-q.y)*.55;c=wechsel(t);vec3 k=c*(.30+.95*min(s,1.35));return mix(k,vec3(1.,.93,.88),smoothstep(.78,1.02,L)*.75);}
+ if(ty>1.5){float g=smoothstep(.10,.95,L);vec3 k=c*(.38+.85*min(s,1.3));return mix(k,vec3(1.),smoothstep(.58,.92,L)*.72);}
+ vec3 k=c*(.22+.92*min(s,1.6));k+=vec3(.16)*pow(min(L,1.),2.2);return mix(k,vec3(1.),smoothstep(.84,1.05,L)*.6);}
+void main(){vec3 c=texture2D(b,u).rgb;float w=texture2D(m,u).r;float L=dot(c,vec3(.34,.5,.16));
+ vec3 roh=tb<-.5?mix(vec3(.47,.485,.50)*(.26+.86*min(L/.46,1.5)),vec3(1.),smoothstep(.86,1.05,L)*.32):folie(fb,tb,L,u);
+ float p=u.x-X+(u.y-.5)*S;float ym=.16,yM=.955;
+ /* Spannfalten kurz vor der Rolle */
+ float nah=exp(p/.07)*step(p,0.);float fal=(n1(u.y*46.+p*30.)-.5)*(n1(u.y*17.+4.)*1.4)*nah;
+ vec3 neu=folie(fa,ta,clamp(L+fal*.34,0.,1.1),u);
+ vec3 o=mix(c,mix(roh,neu,step(p,0.)),w);
+ /* ueberstehende Folie neben der Karosserie */
+ float innen=smoothstep(ym,ym+.004,u.y)*(1.-smoothstep(yM-.004,yM,u.y));
+ vec3 ff=folie(fa,ta,.52,vec2(u.x,u.y));
+ float ab=max(-p,0.),wel=(n1(u.x*60.)-.5)*.010;
+ float ob=u.y-(ym+.012+1.25*ab-1.6*ab*ab+wel),un=(yM-.010-.95*ab+.8*ab*ab-wel)-u.y;
+ float blatt=step(p,0.)*smoothstep(-.150,-.030,p)*smoothstep(0.,.022,ob)*smoothstep(0.,.022,un)*(1.-w);
+ vec3 plane=mix(o,ff,.62)+vec3(1.)*(max(fal,0.)*.9+.10*smoothstep(.45,.5,fract(u.y*1.7-u.x*2.2))*smoothstep(.62,.5,fract(u.y*1.7-u.x*2.2)));
+ o=mix(o,plane,blatt*.85*(1.-smoothstep(.90,1.,X)));
+ /* Schatten der Rolle */
+ float q=p/(2.*R);float sch=exp(-max(p-2.*R*.6,0.)/(.028))*step(0.,p)*smoothstep(ym-.01,ym+.13,u.y)*(1.-smoothstep(yM-.05,yM+.01,u.y));o*=1.-.42*sch;o*=1.-.16*nah*max(w,blatt)*.9;
+ /* Rolle */
+ float nx=clamp(q*2.-1.,-1.,1.);float bog=sqrt(max(0.,1.-nx*nx))*.010;float yo=ym-bog,yu=yM-bog*-1.;
+ if(q>=0.&&q<=1.&&u.y>yo&&u.y<yu){float nz=sqrt(1.-nx*nx);float li=max(0.,dot(normalize(vec2(-.55,1.)),vec2(nx,nz)));
+  vec3 k=folie(fa,ta,.16+.50*li,vec2(u.x+nx*.16,u.y));k+=vec3(1.)*(pow(li,26.)*.55+.30*smoothstep(.05,.0,abs(nx-.66))*nz);
+  k*=.72+.28*smoothstep(0.,.22,q)*smoothstep(1.,.86,q);k*=1.-.10*smoothstep(.49,.5,fract(nx*1.7+.2))*smoothstep(.56,.5,fract(nx*1.7+.2));
+  /* Stirnseite oben */float cap=(u.y-ym)/.010;if(u.y<ym+bog){float e=length(vec2(nx,(u.y-ym)/.010));k=mix(vec3(.93),ff*.8,step(.5,fract(e*4.5)));k*=.75+.25*nz;if(e<.34)k=vec3(.30,.27,.33);}
+  o=k;}
+ gl_FragColor=vec4(clamp(o,0.,1.),1.);}`));
+gl.bindAttribLocation(P,0,'p');gl.linkProgram(P);gl.useProgram(P);const U=k=>U[k]??(U[k]=gl.getUniformLocation(P,k));
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const tex=(i,s)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);for(const[a,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,v);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s)};
+gl.uniform1i(U('b'),0);gl.uniform1i(U('m'),1);
+let W=1,H=1,bt=[1,1,0,0],R=.016;const GY=.60;
+mass=()=>{const r=bu.getBoundingClientRect();W=r.width;H=r.height;const d=Math.min(devicePixelRatio||1,W>800?1.6:2);cv.width=Math.round(W*d);cv.height=Math.round(H*d);const a=W/H,ia=2792/1570;bt=a>ia?[1,ia/a,0,(1-ia/a)*.30]:[a/ia,1,(1-a/ia)*.5,0];if(innerWidth<=900){const y=.972,z=Math.min(1,a/ia*y);bt=[z,y,(1-z)*.78,0]}R=innerWidth<=900?.020:.015};
+malen=()=>{gl.viewport(0,0,cv.width,cv.height);gl.uniform4f(U('t'),...bt);gl.uniform3f(U('fa'),...F[akt][1]);gl.uniform1f(U('ta'),F[akt][2]);gl.uniform3f(U('fb'),...(basis<0?[0,0,0]:F[basis][1]));gl.uniform1f(U('tb'),basis<0?-1:F[basis][2]);gl.uniform1f(U('X'),X);gl.uniform1f(U('R'),R);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ const gx=(X+R-(GY-.5)*.10-bt[2])/bt[0]*W,gy=(GY-bt[3])/bt[1]*H;gr.style.transform=`translate(${Math.max(34,Math.min(W-34,gx))}px,${gy}px)`;gr.setAttribute('aria-valuenow',Math.round(X*100))};
+let vt=0;const tick=t=>{const dt=Math.min(.04,(t-vt)/1000||.016);vt=t;const d=Zi-X;X+=d*Math.min(1,dt*(zieht?18:3.6));if(Math.abs(d)<.0008||ruhig){X=Zi;malen();lauf=0;return}malen();lauf=requestAnimationFrame(tick)};
+an=()=>{if(!lauf&&bereit){vt=performance.now();lauf=requestAnimationFrame(tick)}};
+let zieht=false,x0=0,z0=0;const lo=()=>bt[2]-.02,hi=()=>Math.min(1.07,bt[2]+bt[0]+.065);
+for(const el of[cv,gr]){el.addEventListener('pointerdown',e=>{zieht=true;x0=e.clientX;z0=Zi=X;if(el==cv){const r=cv.getBoundingClientRect();z0=Zi=(e.clientX-r.left)/r.width*bt[0]+bt[2]-R}try{el.setPointerCapture(e.pointerId)}catch{}an()});
+ el.addEventListener('pointermove',e=>{if(!zieht)return;Zi=Math.max(lo(),Math.min(hi(),z0+(e.clientX-x0)/W*bt[0]));an()});for(const n of['pointerup','pointercancel'])el.addEventListener(n,()=>zieht=false)}
+gr.addEventListener('keydown',e=>{const s={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(s){e.preventDefault();Zi=Math.max(lo(),Math.min(hi(),Zi+s));an()}});
+const g=innerWidth*Math.min(devicePixelRatio,2)>1150?1800:1100,lade=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s});
+Promise.all([lade(`studio_${g}_gerade.webp`),lade(`maske_${g}_gerade.webp`)]).then(([a,m])=>{tex(0,a);tex(1,m);bereit=true;mass();X=bt[2]+.02;malen();Zi=bt[2]+bt[0]*.53;setTimeout(an,ruhig?0:350)});
+new ResizeObserver(()=>{if(bereit&&(Math.abs(bu.clientWidth-W)>1||Math.abs(bu.clientHeight-H)>1)){mass();Zi=Math.max(lo(),Math.min(hi(),Zi));X=Math.min(X,hi());malen();an()}}).observe(bu);window.__z=v=>{Zi=v;an()};
+}
+else gr.style.display='none'; /* gr.hidden */
+/* Sternenhimmel */
+(()=>{
+const c=$('#h'),x=c.getContext('2d'),zu=$('#zu');let W=1,H=1,n=420,fa=0,s=11,A=[],sn=null,lauf=0,v0=0;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+for(let i=0;i<900;i++){let a=rnd(),b=rnd();if(i%3==0){/* Milchstrasse */b=.30+a*.34+(rnd()+rnd()+rnd()-1.5)*.17}A.push([a,b,Math.pow(rnd(),5)*1.500+.55,.35+rnd()*.65,rnd()])}
+const C=[['255,255,255','255,236,205'],['190,228,255','120,190,255'],['214,180,255','255,130,220']];
+/* Blick vom Ruecksitz: Dachhimmel, Frontscheibe, Saeulen, Spiegel, Armaturen, Lenkrad */
+const dachweg=()=>{x.beginPath();x.moveTo(-2,-2);x.lineTo(W+2,-2);x.lineTo(W+2,H*.43);x.quadraticCurveTo(W*.95,H*.535,W*.865,H*.555);x.quadraticCurveTo(W*.5,H*.485,W*.135,H*.555);x.quadraticCurveTo(W*.05,H*.535,-2,H*.43);x.closePath()};
+const LI=[];for(let i=0;i<46;i++)LI.push([rnd(),rnd(),rnd(),rnd()]);
+const raum=()=>{const k=C[fa][0],v=(a,b,...c)=>{const g=x.createLinearGradient(0,a*H,0,b*H);c.forEach((f,i)=>g.addColorStop(i/(c.length-1),f));return g};
+ x.fillStyle='#0a0713';x.fillRect(0,0,W,H);
+ /* Seitenfenster */
+ for(const m of[0,1]){x.save();if(m){x.translate(W,0);x.scale(-1,1)}x.beginPath();x.moveTo(-2,H*.515);x.quadraticCurveTo(W*.045,H*.60,W*.072,H*.635);x.lineTo(W*.012,H*.86);x.lineTo(-2,H*.86);x.closePath();x.fillStyle=v(.5,.86,'#1b1c44','#51307a','#b0467c');x.fill();x.restore()}
+ /* Frontscheibe mit Nachtstrasse */
+ x.save();x.beginPath();x.moveTo(W*.150,H*.585);x.quadraticCurveTo(W*.5,H*.515,W*.850,H*.585);x.quadraticCurveTo(W*.915,H*.70,W*.955,H*.87);x.lineTo(W*.045,H*.87);x.quadraticCurveTo(W*.085,H*.70,W*.150,H*.585);x.closePath();x.clip();
+ x.fillStyle=v(.53,.765,'#15163b','#3d2a78','#a83f8e','#ff9a5c');x.fillRect(0,0,W,H*.765);x.fillStyle=v(.765,.87,'#2a1b3d','#120c20');x.fillRect(0,H*.765,W,H);
+ x.fillStyle='#1d1433';x.beginPath();x.moveTo(0,H*.77);LI.slice(0,24).forEach((l,i)=>{const X=i/23*W,y=H*(.765-.012-l[0]*.038*(.35+Math.abs(i/11.5-1)));x.lineTo(X,y);x.lineTo(X+W/23,y)});x.lineTo(W,H*.77);x.fill();
+ x.fillStyle='#3a2a52';x.beginPath();x.moveTo(W*.492,H*.765);x.lineTo(W*.508,H*.765);x.lineTo(W*.74,H*.88);x.lineTo(W*.20,H*.88);x.fill();
+ x.fillStyle='#ffe9c9';for(let i=0;i<5;i++){const a=.772+i*i*.0052,b=a+.006+i*.0035,q=.4988-(a-.765)*.30;x.beginPath();x.moveTo(W*(q-.0012-i*.0008),H*a);x.lineTo(W*(q+.0012+i*.0008),H*a);x.lineTo(W*(q-.003+.0016+i*.001),H*b);x.lineTo(W*(q-.003-.0016-i*.001),H*b);x.fill()}
+ LI.forEach((l,i)=>{const X=W*l[0],Y=H*(.728+l[1]*.05),q=(2+l[2]*6.5)*Math.min(1,W/700+.25);if(Math.abs(X/W-.5)<.03)return;x.fillStyle=['rgba(255,196,120,.50)','rgba(255,110,130,.42)','rgba(170,150,255,.42)'][i%3];x.beginPath();x.arc(X,Y,q,0,7);x.fill()});
+ x.strokeStyle='#ffffff12';x.lineWidth=W*.03;x.beginPath();x.moveTo(W*.70,H*.52);x.lineTo(W*.60,H*.88);x.stroke();x.restore();
+ /* Innenkanten der A-Saeulen */
+ x.lineWidth=1.600;x.strokeStyle=`rgba(${k},.30)`;x.beginPath();x.moveTo(W*.045,H*.87);x.quadraticCurveTo(W*.085,H*.70,W*.150,H*.585);x.quadraticCurveTo(W*.5,H*.515,W*.850,H*.585);x.quadraticCurveTo(W*.915,H*.70,W*.955,H*.87);x.stroke();
+ /* Armaturenbrett */
+ x.beginPath();x.moveTo(-2,H*.875);x.bezierCurveTo(W*.10,H*.838,W*.16,H*.800,W*.29,H*.800);x.bezierCurveTo(W*.41,H*.800,W*.42,H*.838,W*.52,H*.840);x.lineTo(W*.88,H*.845);x.quadraticCurveTo(W*.96,H*.85,W+2,H*.875);x.lineTo(W+2,H+2);x.lineTo(-2,H+2);x.closePath();x.fillStyle=v(.80,1,'#231a36','#0d0917','#07050d');x.fill();x.strokeStyle=`rgba(${k},.34)`;x.lineWidth=1.500;x.stroke();
+ /* Bildschirm und Duesen */
+ const bw=Math.min(W*.20,180),bh=Math.min(H*.088,50),bx=W*.5+W*.015,by=H*.868;x.beginPath();x.roundRect(bx,by,bw,bh,7);x.fillStyle='#17102a';x.fill();x.strokeStyle='#ffffff26';x.lineWidth=1.200;x.stroke();
+ const gg=x.createLinearGradient(bx,0,bx+bw,0);gg.addColorStop(0,'#4a1fc4');gg.addColorStop(.55,'#cf1f8d');gg.addColorStop(1,'#ff7a1a');x.strokeStyle=gg;x.lineWidth=2.400;x.lineJoin='round';x.beginPath();[[.10,.72],[.28,.72],[.42,.34],[.60,.34],[.72,.60],[.90,.28]].forEach((p,i)=>x[i?'lineTo':'moveTo'](bx+bw*p[0],by+bh*p[1]));x.stroke();
+ for(const q of[.800,.885]){x.beginPath();x.roundRect(W*q,H*.885,W*.065,H*.032,6);x.fillStyle='#05030a';x.fill();x.strokeStyle='#ffffff1c';x.lineWidth=1;x.stroke()}
+ /* Instrumente hinter dem Lenkrad */
+ const R=Math.min(W*.235,H*.33),cx=W*.285,cy=H*.80+R*.86;for(const q of[-.42,.42]){x.beginPath();x.arc(cx+q*R,H*.888,R*.215,2.5,6.92);x.strokeStyle=`rgba(${k},.75)`;x.lineWidth=2;x.stroke();x.beginPath();x.moveTo(cx+q*R,H*.888);x.lineTo(cx+q*R+R*.13*(q<0?-1:.6),H*.888-R*.11);x.strokeStyle='#ff7a1a';x.stroke()}
+ /* Lenkrad */
+ const dick=Math.max(11,R*.125);x.lineCap='round';x.strokeStyle='#05030a';x.lineWidth=dick+5;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();const lg=x.createLinearGradient(0,cy-R-dick,0,cy);lg.addColorStop(0,'#5a4a78');lg.addColorStop(.35,'#2a2040');lg.addColorStop(1,'#120c1e');x.strokeStyle=lg;x.lineWidth=dick;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+ x.strokeStyle=`rgba(${k},.55)`;x.lineWidth=1.700;x.beginPath();x.arc(cx,cy,R+dick*.30,3.75,5.67);x.stroke();
+ x.fillStyle='#1a1229';x.beginPath();x.moveTo(cx-R*.93,cy-R*.10);x.quadraticCurveTo(cx-R*.45,cy-R*.20,cx-R*.30,cy-R*.34);x.quadraticCurveTo(cx,cy-R*.48,cx+R*.30,cy-R*.34);x.quadraticCurveTo(cx+R*.45,cy-R*.20,cx+R*.93,cy-R*.10);x.lineTo(cx+R*.93,cy+R*.12);x.lineTo(cx-R*.93,cy+R*.12);x.closePath();x.fill();x.strokeStyle='#ffffff24';x.lineWidth=1.200;x.stroke();
+ /* Spiegel */
+ const mw=Math.min(W*.19,160),mh=mw*.27,my=H*.578;x.strokeStyle='#05030a';x.lineWidth=9;x.beginPath();x.moveTo(W*.5,H*.515);x.lineTo(W*.5,my+4);x.stroke();x.beginPath();x.roundRect(W*.5-mw/2,my,mw,mh,mh*.42);x.fillStyle='#05030a';x.fill();x.beginPath();x.roundRect(W*.5-mw/2+4,my+4,mw-8,mh-8,mh*.32);const mg=x.createLinearGradient(W*.5-mw/2,0,W*.5+mw/2,0);mg.addColorStop(0,'#2b2350');mg.addColorStop(.5,'#8d4a8f');mg.addColorStop(1,'#3a2a66');x.fillStyle=mg;x.fill();x.strokeStyle='#ffffff30';x.lineWidth=1;x.stroke()};
+const malen=()=>{const d=Math.min(devicePixelRatio||1,2);x.setTransform(d,0,0,d,0,0);raum();x.save();dachweg();x.clip();
+ const g=x.createRadialGradient(W*.5,-H*.15,H*.05,W*.5,H*.05,W*.7);g.addColorStop(0,'#322848');g.addColorStop(.55,'#1b1430');g.addColorStop(1,'#0e0919');x.fillStyle=g;x.fillRect(0,0,W,H*.6);
+ x.fillStyle='#ffffff08';for(let j=0;j<H*.58;j+=7)for(let i=(j/7%2)*3.5;i<W;i+=7)x.fillRect(i,j,1.200,1.200);
+ for(let i=0;i<n;i++){const[a,b,r0,l,m]=A[i],t=Math.max(0,b),Y=H*.565*Math.pow(t,.82),r=r0*(1.12-.42*Y/(H*.565)),X=W*(.5+(a-.5)*(1.16-.22*Y/(H*.565))),k=C[fa][m>.72?1:0];if(r0>.95){const q=x.createRadialGradient(X,Y,0,X,Y,r*6);q.addColorStop(0,`rgba(${k},${l*.5})`);q.addColorStop(1,`rgba(${k},0)`);x.fillStyle=q;x.fillRect(X-r*6,Y-r*6,r*12,r*12)}x.fillStyle=`rgba(${k},${l})`;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+ if(sn){const t=sn.t,L=Math.min(W*.34,300),px=sn.x+sn.dx*t,py=sn.y+sn.dy*t,h=Math.hypot(sn.dx,sn.dy),al=Math.sin(Math.min(1,t)*Math.PI),ex=px-sn.dx/h*L*Math.min(1,t*2),ey=py-sn.dy/h*L*Math.min(1,t*2);const q=x.createLinearGradient(px,py,ex,ey);q.addColorStop(0,`rgba(${C[fa][0]},${al})`);q.addColorStop(1,`rgba(${C[fa][0]},0)`);x.strokeStyle=q;x.lineWidth=2.200;x.lineCap='round';x.beginPath();x.moveTo(px,py);x.lineTo(ex,ey);x.stroke()}
+ x.restore();
+ /* Dachkante mit feinem Lichtschein, Leseleuchte */
+ dachweg();x.strokeStyle='#05030a';x.lineWidth=7;x.stroke();x.strokeStyle=`rgba(${C[fa][0]},.22)`;x.lineWidth=1.300;x.stroke();
+ const lw=Math.min(W*.15,120);x.beginPath();x.roundRect(W*.5-lw/2,H*.462,lw,H*.052,9);x.fillStyle='#120c1e';x.fill();x.strokeStyle='#ffffff24';x.lineWidth=1.200;x.stroke();for(const q of[-.24,.24]){x.beginPath();x.arc(W*.5+q*lw,H*.488,Math.min(6,H*.012),0,7);x.fillStyle='#ffe4b8';x.fill()}};
+const tick=t=>{sn.t+=Math.min(.04,(t-v0)/1000||.016)*1.15;v0=t;if(sn.t>=1)sn=null;malen();lauf=sn?requestAnimationFrame(tick):0};
+const schuss=(a,b)=>{if(ruhig)return;sn={x:a,y:b,dx:(a>W/2?-1:1)*W*.46,dy:H*.24,t:0};if(!lauf){v0=performance.now();lauf=requestAnimationFrame(tick)}};
+c.addEventListener('click',e=>{const r=c.getBoundingClientRect();schuss(e.clientX-r.left,e.clientY-r.top)});
+const setz=v=>{n=Math.round(Math.max(100,Math.min(900,v))/20)*20;const p=(n-100)/8;zu.style.setProperty('--p',p+'%');zu.setAttribute('aria-valuenow',n);$('#sn').textContent=n;malen()};
+let z=false;const ort=e=>{const r=zu.getBoundingClientRect();setz(100+(e.clientX-r.left)/r.width*800)};zu.addEventListener('pointerdown',e=>{z=true;try{zu.setPointerCapture(e.pointerId)}catch{}ort(e)});zu.addEventListener('pointermove',e=>z&&ort(e));for(const k of['pointerup','pointercancel'])zu.addEventListener(k,()=>z=false);zu.addEventListener('keydown',e=>{const d={ArrowLeft:-40,ArrowRight:40}[e.key];if(d){e.preventDefault();setz(n+d)}});
+$$('[data-s]').forEach(b=>b.onclick=()=>{$$('[data-s]').forEach(y=>y.setAttribute('aria-pressed',y==b));fa=+b.dataset.s;malen();schuss(W*.25,H*.12)});
+new ResizeObserver(()=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;setz(n)}).observe(c);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){schuss(W*.22,H*.10);o.disconnect()}},{threshold:.6}).observe(c);
+})();
+})();
+</script>
+</body></html>
