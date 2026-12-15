@@ -108,21 +108,32 @@ dialog{border:0;padding:0;margin:auto;color:var(--tief);background:none;max-widt
 @media(max-width:380px){.bl{padding:50px 14px}.kopf{gap:10px}.logo img{width:72px}.kopf .kn svg{display:none}.men{margin-left:-2px;width:40px;height:40px}.zeile{font-size:16px}.hg{margin:24px -14px 0;padding:0 14px 26px;scroll-padding:14px}.tun{flex-direction:column}.tun .kn{flex:none}.dt td:first-child{width:92px;padding-right:10px}.dt{font-size:16px}footer{padding:16px 14px}footer nav{gap:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<style id="var-tuch" media="not all">
-/* An der Theke: weisses Baumwolltuch wie der Handschuh, darauf ein Ringtablett in Logoblau, zuletzt das Ahornholz der Theken. */
-:root{--rollen:url(ringrollen_gelb.webp);--rollen-k:url(ringrollen_gelb_k.webp);--baum:#eaeaf4}
+<style id="kette">
+/* Eine Goldkette liegt auf Samt. Sie laesst sich mit Maus und Finger ziehen und bleibt liegen, wie man sie hinlegt. */
+.lage{position:relative;overflow:clip;isolation:isolate;touch-action:pan-y pinch-zoom;background:#dcd9ef}
+.lage:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#f1f1fa,#f1f1fa00 190px),url(samt_flor.webp) 0 0/300px,linear-gradient(90deg,#b9b4de 0,#b9b4de00 24%,#b9b4de00 76%,#b9b4de 100%),#e0ddf1}
+.lage>canvas{position:absolute;left:0;z-index:-1;pointer-events:none}
+.lage>#groesse,.lage>#schmuck,.lage>#service,.lage>#stimmen,.lage>#kontakt{background:none}
+#service{padding-top:184px}#stimmen{padding-top:170px}#kontakt{padding-top:190px}
+.lage p,.lage .lead,.lage .li span,.lage .sg figcaption,.lage .dt td:first-child,.lage .schr span{color:#45426a}
+.lage .li li,.lage .dt td{border-color:#b3afd6}
+.lage .schr button{background:#f3f2fb}.lage .schr button[aria-pressed=true]{background:#fff}
+.lage .tab,.lage .sg figure,.lage .bi,.lage .hg .r{box-shadow:0 2px 4px #1b165726,0 26px 40px -20px #1b165799}
+.lage .kn.hell{background:#fff}
+.lage.nah,.lage.nah *{cursor:grab}.lage.zieht,.lage.zieht *{cursor:grabbing;-webkit-user-select:none;user-select:none}
+.gravurschild{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1100px){#service,#stimmen,#kontakt{padding-top:150px}}
+@media(max-width:760px){
+ .lage:before{background:linear-gradient(#f1f1fa,#f1f1fa00 130px),url(samt_flor.webp) 0 0/240px,linear-gradient(90deg,#b9b4de99 0,#b9b4de00 16%,#b9b4de00 84%,#b9b4de99 100%),#dfdcf1}
+ #service{padding-top:112px}#stimmen{padding-top:130px}#kontakt{padding-top:128px}
+}
+.lage .hg .r{box-shadow:0 2px 4px #1b165726,0 10px 16px -10px #1b165780}
+</style>
+<style id="ringtablett">
+/* Ringtablett in Logoblau, die Kette laeuft darunter durch */
+:root{--rollen:url(ringrollen_gelb.webp);--rollen-k:url(ringrollen_gelb_k.webp)}
 [data-gold="1"]{--rollen:url(ringrollen_weiss.webp);--rollen-k:url(ringrollen_weiss_k.webp)}
 [data-gold="2"]{--rollen:url(ringrollen_rose.webp);--rollen-k:url(ringrollen_rose_k.webp)}
-#groesse,#schmuck,#service,#stimmen{--tuch-bild:none;background:linear-gradient(var(--oben,#eeeef800),#eeeef800 110px),url(gewebe.webp) 0 0/200px,var(--tuch-bild) 0 0/100% 100% no-repeat,#eeeef8;background-blend-mode:normal,multiply,normal,normal;position:relative}
-#groesse{--oben:#f1f1fa;--tuch-bild:url(tuch_mass.webp)}
-#service{--tuch-bild:url(tuch_service.webp)}
-#stimmen{--tuch-bild:url(tuch_stimmen.webp)}
-#groesse p,#service .lead,#service .li span,#stimmen figcaption{color:#47446c}
-#service .li li{border-color:#b9b8d6}
-.schr button{background:#ffffffc4}
-.tab,.sg figure,.schr button[aria-pressed=true]{box-shadow:0 2px 3px #1b16571f,0 26px 44px -22px #1b16578c}
-#service .bi,#kontakt .bi{box-shadow:0 2px 4px #1b165730,0 30px 50px -26px #1b1657a6}
-
 /* Ringtablett */
 #schmuck{--paar:calc((100vw - 152px)/4);--hoch:calc(var(--paar)*.605);z-index:1;padding-top:calc(var(--hoch) + 76px);padding-bottom:122px;isolation:isolate}
 #schmuck:before{content:"";position:absolute;z-index:-2;inset:6px 44px 34px;border-radius:48px;border:60px solid transparent;border-image:url(tablettrand.webp) 120/60px;background:url(samt.webp) 0 0/600px border-box;box-shadow:0 3px 5px #1b165766,0 16px 22px -6px #1b165770,0 46px 64px -26px #1b1657b0}
@@ -131,61 +142,21 @@ dialog{border:0;padding:0;margin:auto;color:var(--tief);background:none;max-widt
 #schmuck .hg .r{box-shadow:0 0 0 6px #1d1856,0 0 0 7px #120e3d,0 8px 2px 0 #5a50bd8c}
 #schmuck .hg em{margin-top:20px}
 
-/* Theke */
-#stimmen{padding-bottom:130px}
-#kontakt{position:relative;background:linear-gradient(90deg,#8a54200f,#fff0 22%,#fff0 78%,#8a542014),url(ahorn.webp) 50% 0/1000px 400px;padding-top:112px}
-#kontakt:before{content:"";position:absolute;left:0;right:0;top:-52px;height:120px;background:url(saum.webp) 50% 0/2400px 120px repeat-x;pointer-events:none}
-#kontakt .lead,#kontakt .dt td:first-child{color:#3b355c}#kontakt .dt td{border-color:#8f6a3a66}#kontakt .kn.hell{background:#fffffff0}
-#kontakt .offen:before{background:var(--indigo)}
 @media(min-width:1500px){#schmuck{--paar:calc((100vw - 152px)/5)}}@media(min-width:2200px){#schmuck{--paar:calc((100vw - 152px)/7)}}@media(min-width:761px) and (max-width:1399px){#schmuck{--paar:calc((100vw - 104px)/4);padding-left:84px;padding-right:84px}#schmuck:before{left:20px;right:20px}#schmuck:after{left:52px;right:52px}#schmuck .hg .r{height:calc(29vw - 60px)}}@media(min-width:761px) and (max-width:1100px){#schmuck{--paar:calc((100vw - 104px)/3)}}
 @media(max-width:760px){
- #groesse{--tuch-bild:url(tuch_mass_k.webp)}#service{--tuch-bild:url(tuch_service_k.webp)}#stimmen{--tuch-bild:url(tuch_stimmen_k.webp)}
- #groesse,#schmuck,#service,#stimmen{background-size:auto,160px,100% 100%,auto}
  #schmuck{--paar:calc(100vw*.74);--hoch:min(calc(var(--paar)*.605),206px);padding-top:calc(var(--hoch) + 62px);padding-bottom:74px;overflow-x:clip}
  #schmuck:before{inset:0 -40px 22px;background-size:480px,auto}
  #schmuck:after{top:32px;left:0;right:0;background:var(--rollen-k) 50% 100%/var(--paar) auto repeat-x}
  #schmuck .hg{padding-top:8px;margin-top:20px}
- #stimmen{padding-bottom:104px}#kontakt{padding-top:78px;background-size:auto,800px 320px}
 }
-@media(min-width:761px) and (max-width:1200px){#service{background-size:auto,200px,136% 100%,auto;background-position:0 0,0 0,50% 0,0 0}}
-
-.lage>canvas,.lage>i,.lage>.gravurschild{display:none}
-</style>
-<style id="var-kette">
-/* Eine Goldkette liegt auf Samt. Sie laesst sich mit Maus und Finger ziehen und bleibt liegen, wie man sie hinlegt. */
-.lage{position:relative;overflow:clip;isolation:isolate;touch-action:pan-y pinch-zoom;background:#dcd9ef}
-.lage:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#f1f1fa,#f1f1fa00 190px),url(samt_flor.webp) 0 0/300px,linear-gradient(90deg,#b9b4de 0,#b9b4de00 24%,#b9b4de00 76%,#b9b4de 100%),#e0ddf1}
-.lage>canvas{position:absolute;left:0;z-index:-1;pointer-events:none}
-.lage>#groesse,.lage>#schmuck,.lage>#service,.lage>#stimmen,.lage>#kontakt{background:none}
-#schmuck{padding-top:330px}#service{padding-top:184px}#stimmen{padding-top:170px}#kontakt{padding-top:190px}
-.lage p,.lage .lead,.lage .li span,.lage .sg figcaption,.lage .dt td:first-child,.lage .schr span{color:#45426a}
-.lage .li li,.lage .dt td{border-color:#b3afd6}
-.lage .schr button{background:#f3f2fb}.lage .schr button[aria-pressed=true]{background:#fff}
-.lage .tab,.lage .sg figure,.lage .bi,.lage .hg .r{box-shadow:0 2px 4px #1b165726,0 26px 40px -20px #1b165799}
-.lage .kn.hell{background:#fff}
-.lage.nah,.lage.nah *{cursor:grab}.lage.zieht,.lage.zieht *{cursor:grabbing;-webkit-user-select:none;user-select:none}
-.gravurschild{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:1100px){#schmuck{padding-top:290px}#service,#stimmen,#kontakt{padding-top:150px}}
-@media(max-width:760px){
- .lage:before{background:linear-gradient(#f1f1fa,#f1f1fa00 130px),url(samt_flor.webp) 0 0/240px,linear-gradient(90deg,#b9b4de99 0,#b9b4de00 16%,#b9b4de00 84%,#b9b4de99 100%),#dfdcf1}
- #schmuck{padding-top:240px}#service{padding-top:112px}#stimmen{padding-top:130px}#kontakt{padding-top:128px}
-}
-.lage .hg .r{box-shadow:0 2px 4px #1b165726,0 10px 16px -10px #1b165780}
-</style>
-<style>
-.entwurf{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:8px 22px;padding:5px 16px;min-height:46px}
-.wahl{display:flex;gap:3px;padding:3px;border-radius:999px;background:#ffffff1f}
-.wahl button{border:0;border-radius:999px;padding:0 15px;min-height:30px;font:600 14px/1 "Host Grotesk",sans-serif;color:#e6e4fa;background:none;cursor:pointer;transition:background .2s,color .2s}
-.wahl button[aria-pressed=true]{background:#fff;color:var(--tief)}
-@media(hover:hover){.wahl button[aria-pressed=false]:hover{background:#ffffff2b}}
-.wahl button:focus-visible{outline:2px solid #e3b95f;outline-offset:2px}
-html{scroll-padding-top:46px;overflow-anchor:none}.atelier{height:calc(100svh - 46px)}
-@media(max-width:760px){.entwurf{flex-direction:column;top:-24px;padding:5px 12px 6px}.entwurf>span{line-height:18px}.wahl button{min-height:34px;padding:0 18px}html{scroll-padding-top:50px}.atelier{height:auto}}
-@media(max-width:355px){.entwurf>span{font-size:10.5px;white-space:nowrap}}
+/* Platz fuer die Kette ueber dem Tablett */
+#schmuck{position:relative;margin-top:270px}
+@media(max-width:1100px){#schmuck{margin-top:230px}}
+@media(max-width:760px){#schmuck{margin-top:190px}#service{padding-top:140px}}
 </style>
 </head>
 <body>
-<div class="entwurf"><span>Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</span><div class="wahl" role="group" aria-label="Zwei Varianten zum Ansehen"><button type="button" data-v="kette" aria-pressed="true">Goldkette</button><button type="button" data-v="tuch" aria-pressed="false">Samttablett</button></div></div>
+<div class="entwurf"><span>Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</span></div>
 <header class="kopf"><a class="logo" href="#ringe"><img src="logo_yilik.webp" width="256" height="184" alt="Juwelier Yilik"></a>
  <nav><a href="#ringe">Trauringe</a><a href="#groesse">Ringgröße</a><a href="#schmuck">Schmuck</a><a href="#service">Service</a><a href="#kontakt">Kontakt</a></nav>
  <a class="ig" href="https://www.instagram.com/juwelier_yilik_stuttgart/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a>
@@ -373,17 +344,17 @@ function vorrat(e,p,v){if(e.seite){const o=[];for(let i=30;i>0;i--)o.push([p[0]+
  const R=e.karte,cx=(R.l+R.r)/2,cy=(R.t+R.b)/2,ra=Math.min(R.r-R.l,R.b-R.t)*.30,w=Math.atan2(p[1]-cy,p[0]-cx),o=[];for(let i=26;i>0;i--){const a=w+i*.3;o.push([cx+ra*Math.cos(a)*(1-i*.012),cy+ra*Math.sin(a)*(1-i*.012)])}return o}
 function bauen(){
  const b=L.getBoundingClientRect();W=b.width;const handy=innerWidth<=760;Z=handy?.82:innerWidth<1100?.92:1.06;dpr=Math.min(devicePixelRatio||1,2);
- const R=s=>rect($(s),b),ph=$$('#hg .r').map(e=>rect(e,b)),fg=$$('.sg figure').map(e=>rect(e,b)),tab=R('.tab'),b1=R('#service .bi'),b2=R('#kontakt .bi'),h1=R('#schmuck h2'),hg=R('#hg'),h3=R('#stimmen h2'),sv=R('#service .in'),zl=R('#stimmen .zeile');
+ const R=s=>rect($(s),b),ph=$$('#hg .r').map(e=>rect(e,b)),fg=$$('.sg figure').map(e=>rect(e,b)),tab=R('.tab'),b1=R('#service .bi'),b2=R('#kontakt .bi'),h1=R('#schmuck h2'),hg=R('#hg'),h3=R('#stimmen h2'),sv=R('#service .in'),zl=R('#stimmen .zeile'),sm=R('#schmuck'),TA=handy?{l:0,t:sm.t,r:W,b:sm.b-22}:{l:sm.l+44,t:sm.t+6,r:sm.r-44,b:sm.b-34},TK={l:W*.66,t:TA.b-230,r:TA.r-14,b:TA.b-6};h1.t=TA.t-8;
  const eng=e=>{const g=document.createRange();g.selectNodeContents(e);return rect(g,b)},em=$$('.hg em').map(eng),hr=eng($('#stimmen h2')).r,X=1e5,F=(l,t,r,b)=>({l,t,r,b});
  /* Textflaechen: dort kommt die Kette nie hin. Jede Flaeche laeuft bis zum Seitenrand, also kein Umweg */
  const eng4=innerWidth<1000;
- const V=handy?[[F(-X,h1.t,X,X)],[F(-X,-X,X,hg.b-6)],[F(-X,-X,X,sv.b),F(-X,h3.t,X,X)],[F(-X,-X,X,zl.b)]]:
-  [[F(-X,h1.t,X,X),...(tab.l>W*.3?[F(-X,-X,tab.l-30,R('.schr').b)]:[])],[F(-X,-X,eng4?X:ph[3].l-14,hg.b),em[3],F(b1.r+10,sv.t,X,X)],[F(b1.r+10,-X,X,sv.b),F(-X,h3.t,hr,X)],[F(-X,-X,zl.r,zl.b),F(b2.r+10,b2.t,X,X)]];
+ const V=handy?[[F(-X,h1.t,X,X)],[F(-X,-X,X,TA.b)],[F(-X,-X,X,sv.b),F(-X,h3.t,X,X)],[F(-X,-X,X,zl.b)]]:
+  [[F(-X,h1.t,X,X),...(tab.l>W*.3?[F(-X,-X,tab.l-30,R('.schr').b)]:[])],[F(-X,-X,eng4?X:W*.6,TA.b),F(b1.r+10,sv.t,X,X)],[F(b1.r+10,-X,X,sv.b),F(-X,h3.t,hr,X)],[F(-X,-X,zl.r,zl.b),F(b2.r+10,b2.t,X,X)]];
  const PL=handy?[186,60]:[262,78],G=(o,u)=>(x,y)=>[x*W,o+(u-o)*y];
- const g1=G(tab.b,h1.t),g2=G(hg.b,b1.t),g3=G(sv.b,h3.t),g4=G(zl.b,b2.t),A=[];
+ const g1=G(tab.b,h1.t),g2=G(TA.b,b1.t),g3=G(sv.b,h3.t),g4=G(zl.b,b2.t),A=[];
  if(handy){
   A.push({von:{karte:tab},nach:{seite:-1},p:[[W*.6,tab.b-60],g1(.72,.06),g1(.88,.20),g1(.91,.36),g1(.80,.48),g1(.64,.47),g1(.46,.44),g1(.30,.44),g1(.16,.60),g1(.02,.72),g1(-.14,.74)],schild:g1(.48,.445)});
-  A.push({von:{seite:1},nach:{karte:b1},p:[[W+30,hg.b+20],g2(.82,.34),g2(.52,.36),g2(.28,.62),[W*.3,b1.t+70]]});
+  A.push({von:{seite:1},nach:{karte:b1},p:[[W+30,TA.b+24],g2(.82,.34),g2(.52,.36),g2(.28,.62),[W*.3,b1.t+70]]});
   A.push({von:{seite:-1},nach:{seite:1},p:[g3(-.1,.34),g3(.16,.36),g3(.42,.62),g3(.70,.52),g3(.90,.28),g3(1.1,.30)]});
   A.push({von:{seite:1},nach:{karte:b2},p:[g4(1.1,.16),g4(.84,.28),g4(.58,.62),g4(.34,.56),[W*.22,b2.t+70]]});
  }else{
@@ -391,7 +362,7 @@ function bauen(){
   A.push({von:{karte:tab},nach:{seite:-1},p:[[tab.l+170,tab.b-110],[tab.l+250,tab.b+26],g1(.86,.22),g1(.89,.46),g1(.80,.64),g1(.70,.60),g1(.60,.53),g1(.52,.51),g1(.44,.49),g1(.36,.42),g1(.24,.36),g1(.14,.50),g1(.05,.70),g1(-.05,.76)],schild:g1(.52,.51)});
   /* schmaler Rand: neben den Fotos ist kein Platz, die Kette kommt von der Seite */
   if(eng4)A.push({von:{seite:1},nach:{karte:b1},p:[g2(1.06,.22),g2(.88,.34),g2(.66,.52),g2(.48,.34),g2(.34,.40),[W*.26,b1.t+120]]});
-  else A.push({von:{karte:p4},nach:{karte:b1},p:[[p4.r-70,p4.t+150],[W-rand,p4.t+230],[W-rand*.9,p4.b+10],[W-rand*1.5,hg.b+(b1.t-hg.b)*.42],g2(.70,.62),g2(.52,.34),g2(.36,.36),g2(.27,.72),[W*.25,b1.t+120]]});
+  else A.push({von:{karte:TK},nach:{karte:b1},p:[[W*.80,TA.b-90],[W*.845,TA.b+6],g2(.85,.40),g2(.76,.66),g2(.64,.50),g2(.52,.30),g2(.38,.34),g2(.28,.66),[W*.25,b1.t+120]]});
   A.push({von:{karte:b1},nach:{karte:f3},p:[[b1.l+80,b1.b-210],[b1.l-rand*.72,b1.b-120],[b1.l-rand*.55,b1.b+30],g3(.17,.42),g3(.34,.40),g3(.50,.70),[W*.64,h3.t+16],[W*.77,h3.t-14],[f3.r-130,h3.t+30],[f3.r-110,f3.t+90]]});
   A.push({von:{karte:f3},nach:{karte:b2},p:[[f3.r-130,f3.b-110],[f3.r+rand*.3,f3.b-30],[f3.r+rand*.2,f3.b+70],g4(.74,.36),g4(.60,.14),g4(.47,.36),g4(.36,.66),[W*.27,b2.t+120]]});
  }
@@ -457,7 +428,7 @@ function lauf(){raf=0;const h=griff;if(!h)return;const k=h.k,q=k.p[h.i];let weit
  if(d>.15){for(let s=0;s<n;s++){const a=q.x,b=q.y;q.x+=dx*f/n;q.y+=dy*f/n;if(!ordnen(k,h.i,a,b))break}malen(k);if(Math.hypot(q.x-x0,q.y-y0)>.12)weiter=true}
  if(weiter)los();else if(h.frei)griff=null}
 const ort=e=>{const b=L.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]},
- inhalt=t=>t.closest&&t.closest('.tab,figure,.hg button,.bi,a,button,input,.li,.dt,h2');
+ inhalt=t=>t.closest&&t.closest('#schmuck,.tab,figure,.hg button,.bi,a,button,input,.li,.dt,h2');
 function nah(x,y,r){let m=r,o=null;for(const k of K)if(k.da&&y>k.o-30&&y<k.u+30){k.p.forEach((q,i)=>{const d=Math.hypot(q.x-x,q.y-y);if(d<m){m=d;o={k,i}}});
  if(k.si!=null){const a=k.p[k.si],b=k.p[k.si+1],w=Math.atan2(b.y-a.y,b.x-a.x),X=x-(a.x+b.x)/2,Y=y-(a.y+b.y)/2,u=X*Math.cos(w)+Y*Math.sin(w),v=Y*Math.cos(w)-X*Math.sin(w);if(Math.abs(u)<k.PL[0]/2&&Math.abs(v)<k.PL[1]/2+4)return{k,i:u<0?k.si:k.si+1}}}return o}
 function fasse(o,x,y,art){const q=o.k.p[o.i];griff={...o,dx:q.x-x,dy:q.y-y,zx:q.x,zy:q.y,sx:x,sy:y,vx:0,vy:0,art,t:performance.now()}}
@@ -490,8 +461,5 @@ farbe();document.fonts.ready.then(()=>K.forEach(malen));einmal.observe(marke);
 window.__kette=()=>K;
 })();
 </script>
-<script>/* Zwei Varianten auf einer Seite. Beim Umschalten bleibt der gleiche Abschnitt im Blick */
-(()=>{const k=document.querySelectorAll('.wahl button'),S=['ringe','groesse','schmuck','service','stimmen','kontakt'].map(i=>document.getElementById(i));
-k.forEach(b=>b.onclick=()=>{let s=S[0];S.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.45)s=e});const p=e=>(e.querySelector('h2')||e).getBoundingClientRect().top,o=p(s);
-for(const n of['tuch','kette'])document.getElementById('var-'+n).media=n==b.dataset.v?'all':'not all';k.forEach(x=>x.setAttribute('aria-pressed',x==b));scrollBy({top:p(s)-o,behavior:'instant'})})})();</script>
+
 </body></html>
