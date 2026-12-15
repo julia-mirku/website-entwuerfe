@@ -213,6 +213,24 @@ dialog{border:0;padding:0;margin:auto;color:var(--creme);background:none;max-wid
  .w5 .l{background:radial-gradient(360px 330px at 50% 110px,color-mix(in srgb,var(--licht) 84%,transparent),color-mix(in srgb,var(--licht) 34%,transparent) 50%,transparent)}
 }
 </style>
+<style id="pult-flach">
+/* 15.12 Julia: Pult durchsichtiger und niedriger */
+.pult{background:#1d1713ad;-webkit-backdrop-filter:blur(9px) saturate(1.15);backdrop-filter:blur(9px) saturate(1.15);border-top-color:#f4eadd2e}
+.sz{background:#2a211bb8}.sz[aria-pressed=true]{background:#5a4536d9}.pult p{color:#d8c9b7}.fd{color:#d8c9b7}
+@media(min-width:1181px){
+ .buehne{display:block}.saal{height:100%}.pult{position:absolute;left:0;right:0;bottom:0;padding:15px 40px 14px;gap:20px 44px;grid-template-columns:minmax(0,1fr) auto}
+ .pult h1{font-size:clamp(34px,3.05vw,48px);line-height:1.1;white-space:nowrap}.pult p{font-size:16px;line-height:1.4;margin-top:5px;max-width:590px}.fakt{margin-top:6px;flex-wrap:nowrap;white-space:nowrap}
+ .desk{gap:26px;align-items:center}.szenen{grid-template-columns:1fr 1fr;width:318px}.sz{min-height:42px;padding:0 13px;gap:11px}
+ .fd{width:88px;gap:5px}.regler{gap:4px}.bahn{height:92px}
+}
+@media(max-width:1180px){
+ .pult{margin-top:-74px;padding-top:16px;padding-bottom:18px;gap:12px 20px}.buehne{grid-template-rows:calc(56vw + 74px) auto}.bahn{height:96px}.desk{align-items:center}
+}
+@media(min-width:761px) and (max-width:1180px){.szenen{grid-template-columns:1fr 1fr;width:300px}.desk{gap:20px}.regler{gap:4px}.fd{width:86px;gap:5px}}
+@media(max-width:760px){
+ .pult{margin-top:-86px;padding:14px 18px 18px;gap:11px}.buehne{grid-template-rows:calc(min(46svh,430px) + 60px) auto}.desk{gap:8px;align-items:stretch}.sz{min-height:44px}.bahn{height:40px}.regler{gap:0}
+}
+</style>
 </head>
 <body>
 <div class="entwurf">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</div>
