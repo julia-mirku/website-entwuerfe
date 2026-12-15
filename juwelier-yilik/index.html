@@ -251,7 +251,7 @@ let raf=0,ende=0;function los(ms=900){ende=Math.max(ende,performance.now()+ms);i
 function bild(n){raf=0;const k=ruhig?1:.085;for(let i=0;i<2;i++)dreh[i]+=(dz[i]-dreh[i])*k;kipp+=(kz-kipp)*k;for(let i=0;i<3;i++){met[i]+=(M[metZ][i]-met[i])*(ruhig?1:.09);obA[i]+=((i==ober?1:0)-obA[i])*(ruhig?1:.1)}
  if(auf<1){auf=Math.min(1,auf+.012);gravur(0,auf);gravur(1,auf)}male();if(n<ende||auf<1)raf=requestAnimationFrame(bild)}
 function frei(){return $('#dt').value.trim()}
-function text(){const g=[$('#n1').value,$('#n2').value].map(n=>[n.trim(),frei()].filter(Boolean).join(' ')).filter(Boolean),u=[...new Set(g)];
+function text(){const neu=['#n1','#n2','#dt'].some(i=>$(i).value!==$(i).defaultValue),g=(neu?[$('#n1').value,$('#n2').value]:[]).map(n=>[n.trim(),frei()].filter(Boolean).join(' ')).filter(Boolean),u=[...new Set(g)];
  const z=`Guten Tag, wir interessieren uns für Trauringe in ${MN[metZ]}, ${ON[ober]}.`+(u.length?` Gravur: ${u.map(x=>'„'+x+'“').join(' und ')}.`:'');$('#wa').href='https://wa.me/4915204755555?text='+encodeURIComponent(z);passend()}
 /* lange Namen: Schrift im Feld wird kleiner, bis alles lesbar ist */
 function passend(){for(const id of['#n1','#n2']){const e=$(id);let z=23;e.style.fontSize='';while(z>13&&e.scrollWidth>e.clientWidth+1)e.style.fontSize=--z+'px'}}
