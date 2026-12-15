@@ -85,7 +85,7 @@ dialog{border:0;padding:0;margin:auto;color:var(--tinte);background:none;max-wid
 </style>
 <style id="ideen-auto">
 /* Die gewaehlte Folie bezieht die ganze Seite. --s1..3 = helle Seitenfolie, --k = kraeftige Folie der Karten */
-:root{--s1:#cdceb3;--s2:#e2e3d0;--s3:#d6d7c0;--k:linear-gradient(100deg,#50513b,#77785d);--kt:#fff;--r1:#7b7c61;--r2:#a3a485;--r3:#5f6048;--grau:#49414f}
+:root{--s1:#bdd5e0;--s2:#dceaf0;--s3:#cbdfe8;--k:linear-gradient(100deg,#b9d4e1,#8db2c5);--kt:#1b1b1e;--r1:#86aabd;--r2:#bcd5e1;--r3:#759aae;--grau:#49414f}
 main{position:relative}
 .bahn{position:relative;isolation:isolate}
 #leistung,.himmel,#arbeiten,#stimmen,#kontakt{background:none}
@@ -190,7 +190,7 @@ h1{font-size:min(12vw,21vh,212px);line-height:.76;margin-left:-.035em}.wort p{co
 </section>
 
 <div class="bahn"><div class="grund" aria-hidden="true"><div class="lage"><div class="schimmer"></div></div><div class="walze"></div></div>
-<section class="bl" id="leistung"><div class="in"><div class="kopfz"><div><h2>Was wir folieren</h2><p class="lead">Jede Folie wird passgenau für das Fahrzeug zugeschnitten, in präziser Handarbeit.<br>Auch eine Aufbereitung gehört dazu.</p></div><div class="traegt"><p>Diese Seite trägt gerade <b>Satin Oliv</b></p><div class="proben" role="group" aria-label="Folie der Seite"></div></div></div>
+<section class="bl" id="leistung"><div class="in"><div class="kopfz"><div><h2>Was wir folieren</h2><p class="lead">Jede Folie wird passgenau für das Fahrzeug zugeschnitten, in präziser Handarbeit.<br>Auch eine Aufbereitung gehört dazu.</p></div><div class="traegt"><p>Diese Seite trägt gerade <b>Eisblau</b></p><div class="proben" role="group" aria-label="Folie der Seite"></div></div></div>
  <ul class="lk"><li><i></i><b>Vollfolierung</b><span>Eine neue Farbe für das ganze Auto, der Lack darunter bleibt geschützt.</span></li><li><i></i><b>Teilfolierung</b><span>Dach, Spiegel, Chrom oder Embleme in einem neuen Ton.</span></li><li><i></i><b>Scheibentönung</b><span>Getönte Seiten- und Heckscheiben, passgenau eingesetzt.</span></li><li><i></i><b>Lackschutzfolie</b><span>Eine klare Folie hält Steinschlag und Kratzer vom Lack fern.</span></li><li><i></i><b>Sternenhimmel</b><span>Feine Lichtpunkte im Dachhimmel für Fahrten bei Nacht.</span></li><li><i></i><b>Beschriftung</b><span>Schrift und Logo für das Geschäftsauto.</span></li></ul></div></section>
 <section class="himmel" id="sternenhimmel"><div class="hi"><div><h2>Sterne über<br>dem Lenkrad</h2><p>Feine Lichtpunkte im Dachhimmel machen aus jeder Nachtfahrt einen Ausflug unter freiem Himmel.</p>
  <div class="reg"><label>Sterne<span id="sn">420</span></label><div class="zug" id="zu" role="slider" tabindex="0" aria-label="Anzahl der Sterne" aria-valuemin="100" aria-valuemax="900"><b></b></div></div>
@@ -220,12 +220,12 @@ h1{font-size:min(12vw,21vh,212px);line-height:.76;margin-left:-.035em}.wort p{co
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Folien: Name, Farbe, Art (0 Satin, 1 Farbwechsel, 2 Glanz, 3 Originalfoto), Rolle, Flaeche, Schrift, Seite hell x3 */
 const F=window.__F=[
- ['Satin Oliv',[.5,.5,.4],3,'linear-gradient(#85866a,#6f7055)','linear-gradient(115deg,#73745a,#585942 70%)','#fff',['#cdceb3','#e2e3d0','#d6d7c0']],
- ['Satin Schwarz',[.085,.087,.095],0,'linear-gradient(#34353a,#222327)','linear-gradient(115deg,#3a3b40,#222327 70%)','#fff',['#c6c7ca','#dcdde0','#cfd0d3']],
  ['Eisblau',[.42,.535,.61],0,'linear-gradient(#a3c2d2,#86aabd)','linear-gradient(115deg,#b4d0de,#8fb3c6 70%)','#1b1b1e',['#bdd5e0','#dceaf0','#cbdfe8']],
+ ['Satin Schwarz',[.085,.087,.095],0,'linear-gradient(#34353a,#222327)','linear-gradient(115deg,#3a3b40,#222327 70%)','#fff',['#c6c7ca','#dcdde0','#cfd0d3']],
  ['Glanz Rot',[.50,.03,.05],2,'linear-gradient(#b3141f,#8a0c15)','linear-gradient(115deg,#a5121c,#730a12 70%)','#fff',['#e9c4c0','#f4dfda','#edd0cb']],
  ['Steingrau',[.33,.345,.355],2,'linear-gradient(#7d8286,#63686c)','linear-gradient(115deg,#6d7276,#4d5256 70%)','#fff',['#c8cdd0','#dfe3e4','#d2d6d8']],
- ['Farbwechsel',[.4,.2,.4],1,'linear-gradient(#4a3a86,#8a4480 50%,#c98468)','linear-gradient(125deg,#3b2f6d,#6b3570 52%,#a4593f)','#fff',['#d2c9e4','#ecd6dd','#f1ddcf']]];
+ ['Farbwechsel',[.4,.2,.4],1,'linear-gradient(#4a3a86,#8a4480 50%,#c98468)','linear-gradient(125deg,#3b2f6d,#6b3570 52%,#a4593f)','#fff',['#d2c9e4','#ecd6dd','#f1ddcf']],
+ ['Satin Oliv',[.5,.5,.4],3,'linear-gradient(#85866a,#6f7055)','linear-gradient(115deg,#73745a,#585942 70%)','#fff',['#cdceb3','#e2e3d0','#d6d7c0']]];
 const W0=document.documentElement,halle=$('.halle'),fo=$('#fo'),bu=$('#bu'),cv=$('#c'),wz=$('#wz'),gr=$('#gr');let fl=$('.flaeche'),akt=0,alt=-1,altX=-9,u=-9,ziel=.70,lauf=0,mass0={l:0,w:1,h:1},neuFl=null,bereit=false,malen=()=>{};
 const farbe=i=>{const f=F[i];wz.style.setProperty('--wa',f[3]);W0.style.setProperty('--kt',f[5])};
 F.forEach((f,i)=>{const b=document.createElement('button');b.className='rl';b.innerHTML=`<i></i><span>${f[0].replace('Farbw','Farb\u00adw').replace('Steing','Stein\u00adg')}</span>`;b.setAttribute('aria-label',f[0]);b.firstChild.style.setProperty('--f',f[3]);b.setAttribute('aria-pressed',i==0);b.onclick=()=>waehle(i);fo.append(b)});
@@ -330,7 +330,7 @@ $$('[data-auf]').forEach(x=>x.onclick=()=>$('#'+x.dataset.auf).showModal());$$('
 /* Die Folie aus dem ersten Bild bezieht auch die Seite und die Karten */
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],W=document.documentElement,ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const F=window.__F;/* Kartenfolie und Rollenfarben zu den Folien aus dem ersten Bild */
-const N=[['linear-gradient(100deg,#50513b,#77785d)','#7b7c61','#a3a485','#5f6048'],['linear-gradient(100deg,#1d1d20,#3b3c42)','#2c2d31','#54555b','#1d1d20'],['linear-gradient(100deg,#b9d4e1,#8db2c5)','#86aabd','#bcd5e1','#759aae'],['linear-gradient(100deg,#7c0b13,#b3141f)','#9c101a','#cf3a43','#7c0b13'],['linear-gradient(100deg,#4f5458,#6c7175)','#6d7276','#989da0','#565b5f'],['linear-gradient(100deg,#3b2f6d,#743a74 58%,#ad6148)','#4a3a86','#8a4480','#c98468']];
+const N=[['linear-gradient(100deg,#b9d4e1,#8db2c5)','#86aabd','#bcd5e1','#759aae'],['linear-gradient(100deg,#1d1d20,#3b3c42)','#2c2d31','#54555b','#1d1d20'],['linear-gradient(100deg,#7c0b13,#b3141f)','#9c101a','#cf3a43','#7c0b13'],['linear-gradient(100deg,#4f5458,#6c7175)','#6d7276','#989da0','#565b5f'],['linear-gradient(100deg,#3b2f6d,#743a74 58%,#ad6148)','#4a3a86','#8a4480','#c98468'],['linear-gradient(100deg,#50513b,#77785d)','#7b7c61','#a3a485','#5f6048']];
 const T=F.map((f,i)=>[f[6],N[i][0],f[5],N[i].slice(1)]);
 const gr=$('.grund'),wa=$('.walze'),pr=$('.proben'),na=$('.traegt b');let unten=$('.lage'),lauf=null,akt=0;
 const ton=(e,t)=>t[0].forEach((c,i)=>e.style.setProperty('--s'+(i+1),c));
