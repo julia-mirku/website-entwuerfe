@@ -6,7 +6,6 @@
 <title>Folienwerk Heilbronn</title>
 <meta name="description" content="Vollfolierung, Teilfolierung, Scheibentönung und Sternenhimmel bei Folienwerk Heilbronn.">
 <style>
-@font-face{font-family:Syne;src:url(syne.woff2) format("woff2");font-weight:700 800;font-display:swap}
 @font-face{font-family:"Mona Sans";src:url(mona-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{--tinte:#1a1326;--grau:#5d5669;--vio:#4a1fc4;--mag:#cf1f8d;--ora:#ff7a1a;--hell:#f5f3f7}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -14,7 +13,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:#fff;color:var(--tinte);font:400 17px/1.5 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}p{text-wrap:pretty}
 :focus:not(:focus-visible){outline:none}:focus-visible{outline:3px solid var(--mag);outline-offset:3px;border-radius:10px}
-h1,h2{font-family:Syne,sans-serif;font-weight:700;line-height:1;letter-spacing:-.045em}
+h1,h2{font-family:"Smooch Sans",sans-serif;font-weight:700;line-height:1;letter-spacing:-.045em}
 .entwurf{background:var(--tinte);color:#d6cfe2;font-size:13px;line-height:20px;text-align:center;padding:6px 16px}
 .halle{position:relative;height:calc(100svh - 32px);min-height:640px;max-height:1060px;display:grid;grid-template-rows:minmax(0,1fr) auto}
 .buehne{position:relative;overflow:hidden;background:#e9e9e6 url(studio_1100_eben.webp) 50% 100%/auto 103.05%;user-select:none;-webkit-user-select:none}
@@ -55,19 +54,19 @@ h2{font-size:clamp(34px,3.9vw,58px);white-space:nowrap}.hi p{margin:22px 0 30px;
 .ig,.men{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--hell);color:var(--tinte);transition:.2s;flex:none}.ig svg,.men svg{width:21px;height:21px}.men{display:none}
 .bl{padding:110px 44px}.in{max-width:1352px;margin:auto}.lead{color:var(--grau);margin-top:20px;max-width:520px;font-size:18px}.bl h2{text-wrap:balance}
 #leistung{background:#fff}#arbeiten{background:var(--hell)}#stimmen{background:linear-gradient(var(--hell),#fff)}#kontakt{background:#fff}
-.lk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px;list-style:none;padding:0}.lk li{background:var(--hell);border-radius:22px;padding:28px 28px 30px;transition:box-shadow .25s,transform .25s}.lk i{display:block;width:44px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--vio),var(--mag),var(--ora));margin-bottom:22px}.lk b{display:block;font:700 23px/1.15 Syne,sans-serif;letter-spacing:-.03em}.lk span{display:block;color:var(--grau);margin-top:8px;text-wrap:balance}
+.lk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px;list-style:none;padding:0}.lk li{background:var(--hell);border-radius:22px;padding:28px 28px 30px;transition:box-shadow .25s,transform .25s}.lk i{display:block;width:44px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--vio),var(--mag),var(--ora));margin-bottom:22px}.lk b{display:block;font:700 23px/1.15 "Smooch Sans",sans-serif;letter-spacing:-.03em}.lk span{display:block;color:var(--grau);margin-top:8px;text-wrap:balance}
 .hk{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}.zeile{display:inline-block;white-space:nowrap;font-weight:600;padding-bottom:4px;background:linear-gradient(90deg,var(--vio),var(--mag)) 0 100%/100% 3px no-repeat;transition:background-size .25s}
 .hg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px;align-items:start}.hg button{display:block;width:100%;text-align:left;padding:0}.hg .r{display:block;height:min(36vw - 40px,470px);border-radius:24px;overflow:hidden;background:#e4e0ea}.hg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.hg em{display:block;font-style:normal;font-weight:600;margin-top:12px}
 .sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:44px 0 34px}.sg figure{background:#fff;border-radius:22px;padding:28px 28px 26px;display:flex;flex-direction:column;box-shadow:0 0 0 1px #1a13260f;transition:box-shadow .25s}.sg blockquote{font-size:21px;line-height:1.42;font-weight:500;text-wrap:balance}.sg figcaption{margin-top:auto;padding-top:22px;color:var(--grau);font-size:16px}.sg figcaption b{display:block;color:var(--tinte)}.sn{display:flex;gap:3px;margin-bottom:14px}.sn svg{width:17px;height:17px;fill:#f0a21c}
 .sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:70px;align-items:stretch}.bi{position:relative;border-radius:28px;overflow:hidden;min-height:470px;background:#e4e0ea}.bi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.ok{display:flex;flex-direction:column}.schild{position:absolute;left:18px;right:18px;bottom:18px;background:#fffffff5;border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:18px}.schild div{flex:1;line-height:1.4}.schild b{display:block;font:700 20px/1.25 Syne,sans-serif;letter-spacing:-.03em}.schild .kn{margin:0}
+.ok{display:flex;flex-direction:column}.schild{position:absolute;left:18px;right:18px;bottom:18px;background:#fffffff5;border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:18px}.schild div{flex:1;line-height:1.4}.schild b{display:block;font:700 20px/1.25 "Smooch Sans",sans-serif;letter-spacing:-.03em}.schild .kn{margin:0}
 .dt{width:100%;border-collapse:collapse;margin-top:28px}.dt td{padding:14px 0;border-top:1px solid #e1dce8}.dt td:first-child{color:var(--grau);width:150px;padding-right:14px}.dt td:last-child{font-weight:600}.dt a{transition:color .2s}
 .tun{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:32px}.tun .kn{margin:0}.kn.hell{background:var(--hell);color:var(--tinte)}
-footer{background:var(--tinte);color:#cfc8da;padding:18px 44px;font-size:15px}footer .in{display:flex;align-items:center;gap:28px}footer b{font:700 17px/1 Syne,sans-serif;color:#fff;letter-spacing:-.03em}footer nav{margin-left:auto;display:flex;gap:26px}footer a,footer button{padding:6px 0;transition:color .2s}
+footer{background:var(--tinte);color:#cfc8da;padding:18px 44px;font-size:15px}footer .in{display:flex;align-items:center;gap:28px}footer b{font:700 17px/1 "Smooch Sans",sans-serif;color:#fff;letter-spacing:-.03em}footer nav{margin-left:auto;display:flex;gap:26px}footer a,footer button{padding:6px 0;transition:color .2s}
 dialog{border:0;padding:0;margin:auto;color:var(--tinte);background:none;max-width:none;max-height:none}dialog::backdrop{background:#120c1bff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.gross{width:min(96vw,1000px)}.gross .b{display:flex;align-items:center;justify-content:center;gap:24px}.gross img{display:block;height:min(78vh,860px);max-width:76vw;object-fit:contain;border-radius:22px}.gross p{color:#fff;text-align:center;margin-top:14px;font-weight:600}
 .pf,.zu{width:52px;height:52px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;transition:background .2s}.pf svg,.zu svg{width:21px;height:21px}.zu{position:fixed;right:20px;top:20px;z-index:2}
 .blatt{background:#fff;border-radius:22px;padding:32px 34px;width:min(92vw,540px)}.blatt h2{font-size:30px;margin-bottom:14px;white-space:normal}.blatt p{color:var(--grau)}.blatt .kn{margin:22px 0 0}
-.mn{position:fixed;inset:0;width:100vw;height:100dvh;background:#fff;padding:96px 24px 30px}.mn a:not(.kn){display:block;font:700 27px/1.15 Syne,sans-serif;letter-spacing:-.04em;padding:16px 0;border-top:1px solid #e1dce8}.mn .kn{width:100%;margin:26px 0 0}
+.mn{position:fixed;inset:0;width:100vw;height:100dvh;background:#fff;padding:96px 24px 30px}.mn a:not(.kn){display:block;font:700 27px/1.15 "Smooch Sans",sans-serif;letter-spacing:-.04em;padding:16px 0;border-top:1px solid #e1dce8}.mn .kn{width:100%;margin:26px 0 0}
 @media(hover:hover){.ig:hover,.men:hover{background:var(--tinte);color:#fff}.lk li:hover{box-shadow:0 24px 44px -30px #4a1fc488;transform:translateY(-3px)}.zeile:hover{background-size:40% 3px}.hg button:hover img,.bi:hover img{transform:scale(1.04)}.sg figure:hover{box-shadow:0 0 0 1px #1a13260f,0 24px 44px -30px #4a1fc488}.kn.hell:hover{background:var(--tinte);color:#fff;box-shadow:none}.dt a:hover{color:var(--vio)}footer a:hover,footer button:hover{color:#fff}.pf:hover,.zu:hover{background:var(--hell)}}
 @media(max-width:1360px){.kopf nav a:not(:last-child){display:none!important}.men{display:grid}.kopf{gap:12px}}
 @media(max-width:1180px){.bl{padding:90px 28px}.lk{gap:14px}.lk li{padding:24px 22px 26px}.lk b{font-size:20px}.sv{gap:36px}.sg,.hg{gap:16px}.sg figure{padding:24px 22px}.sg blockquote{font-size:18.500px}.hg .r{height:calc(40vw - 30px)}.schild{flex-wrap:wrap;gap:12px}.schild div{flex:1 1 100%}.dt td:first-child{width:110px}footer{padding:18px 28px}.bl h2{white-space:normal}}
@@ -84,18 +83,114 @@ dialog{border:0;padding:0;margin:auto;color:var(--tinte);background:none;max-wid
 @media(max-width:360px){.kopf .men{width:40px;height:40px}.tun{flex-direction:column}.tun .kn{flex:none}.dt{font-size:16px}.dt td:first-child{width:86px}.schild{flex-wrap:wrap}.schild div{flex:1 1 100%}.zeile{font-size:16px}footer nav{gap:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style id="ideen-auto">
+/* Die gewaehlte Folie bezieht die ganze Seite. --s1..3 = helle Seitenfolie, --k = kraeftige Folie der Karten */
+:root{--s1:#cdceb3;--s2:#e2e3d0;--s3:#d6d7c0;--k:linear-gradient(100deg,#50513b,#77785d);--kt:#fff;--r1:#7b7c61;--r2:#a3a485;--r3:#5f6048;--grau:#49414f}
+main{position:relative}
+.bahn{position:relative;isolation:isolate}
+#leistung,.himmel,#arbeiten,#stimmen,#kontakt{background:none}
+.grund{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.lage{position:absolute;inset:0;overflow:hidden}
+.schimmer{position:absolute;left:0;right:0;top:-1636px;bottom:0;background:repeating-linear-gradient(168deg,var(--s1) 0,var(--s2) 400px,var(--s3) 800px,var(--s2) 1200px,var(--s1) 1600px);will-change:transform}
+.lage:after{content:"";position:absolute;inset:0;background:url(falten.webp) 50% 0/1500px 1800px}
+.walze{position:absolute;top:0;bottom:0;left:0;width:54px;margin-left:-3px;display:none;background:linear-gradient(90deg,#0005 0,#0000 22%,#ffffffb8 36%,#fff3 44%,#0000 60%,#0006 100%),linear-gradient(90deg,var(--r1),var(--r2) 55%,var(--r3));box-shadow:16px 0 30px -6px #1a132666}
+
+/* Folienwahl noch einmal neben der Ueberschrift */
+.kopfz{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.traegt{flex:none;text-align:right}.traegt p{color:var(--grau);font-size:16px;margin-bottom:12px}.traegt p b{color:var(--tinte);font-weight:600}
+.proben{display:flex;gap:10px;justify-content:flex-end}
+.proben button{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff 0 20%,#cfc8da 21% 25%,#0000 26%),repeating-radial-gradient(circle,#0000 0 3px,#ffffff30 3px 4px),var(--f);box-shadow:0 0 0 3px #fff,0 6px 14px -4px #1a132666;transition:box-shadow .25s,transform .25s}
+.proben button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--tinte)}
+
+/* Leistungskarten: an der rechten Kante wartet die Rolle, beim Zeigen oder Tippen legt sie ihre Folie auf */
+.lk li{position:relative;overflow:hidden;background:#fffffff0;padding:30px 52px 32px 28px;cursor:pointer;min-height:148px;isolation:isolate;-webkit-user-select:none;user-select:none}
+.lk li>i{display:none}
+.lk .neu{position:absolute;inset:0;padding:inherit;margin:0;color:var(--kt);background:var(--k);clip-path:inset(0 0 0 100%);transition:clip-path .75s cubic-bezier(.45,.05,.25,1)}
+.lk .neu span{color:inherit}.lk .voll .neu:before,.lk .teil .neu:before,.lk .schrift .neu:before{content:"";position:absolute;inset:0;z-index:-1;background:url(falten.webp) 30% 20%/760px 912px;opacity:.24}
+.lk .rolle{position:absolute;inset:0;margin:0;pointer-events:none;transition:transform .75s cubic-bezier(.45,.05,.25,1)}
+.lk .rolle:after{content:"";position:absolute;right:0;top:0;bottom:0;width:22px;background:linear-gradient(90deg,#0004 0,#0000 24%,#ffffffb0 40%,#ffffff2e 50%,#0000 64%,#0005 100%),var(--rf,linear-gradient(var(--r1),var(--r2) 55%,var(--r3)));box-shadow:-7px 0 14px -3px #1a132638}
+.lk li.an .neu{clip-path:inset(0)}.lk li.an .rolle{transform:translateX(-101%)}
+/* Teilfolierung: nur der obere Teil, der Rest bleibt wie er ist */
+.lk .teil .neu{bottom:auto;height:var(--naht)}.lk .teil .rolle{bottom:auto;height:var(--naht)}
+/* Scheibentoenung */
+.lk .glas{--rf:linear-gradient(#57525f,#1d1826)}.lk .glas .neu{color:#fff;background:linear-gradient(112deg,#fff0 46%,#ffffff24 46.300%,#ffffff12 60%,#fff0 60.300%,#fff0 66%,#ffffff1c 66.300%,#fff0 73%),linear-gradient(#3c3646,#211b2c)}
+/* Lackschutzfolie: klar, nur Glanz */
+.lk .klar{--rf:linear-gradient(#eef4fa,#b9cbdc)}.lk .klar .neu{color:var(--tinte);background:linear-gradient(112deg,#fff0 30%,#fff 30.400%,#ffffffa0 47%,#fff0 47.400%,#fff0 54%,#ffffffd0 54.400%,#fff0 64%),linear-gradient(160deg,#dbe7f1,#b7cbdd);box-shadow:inset 0 0 0 2px #fff}
+/* Sternenhimmel */
+.lk .nacht{--rf:radial-gradient(circle at 8px 14px,#fff 0 1.200px,#0000 1.700px) 0 0/22px 31px,linear-gradient(#3a2c5c,#150e28)}.lk .nacht .neu{color:#fff;background:var(--sterne),linear-gradient(165deg,#35285a,#150e28 75%)}
+/* Beschriftung: das Firmenlogo als Aufkleber */
+.lk .schrift{padding-right:132px}.lk .schrift .neu:after{content:"";position:absolute;right:22px;top:50%;width:92px;height:92px;margin-top:-46px;border-radius:50%;background:#fff url(logo.webp) 50%/84px auto no-repeat;box-shadow:0 2px 5px #0005}
+
+.sg figure{background:#ffffffed}.ig,.men{background:var(--hell)}.licht button:not([aria-pressed=true]),.kn.hell{background:#fffffff0}.licht button:not([aria-pressed=true]){box-shadow:none}
+.zug:before{background:linear-gradient(90deg,var(--vio),var(--mag)) 0/var(--p) 100% no-repeat,#fff}
+.dt td{border-top-color:#1a132626}
+@media(hover:hover){.proben button:hover{transform:translateY(-3px)}.lk li:hover{transform:none}.kn.hell:hover{background:var(--tinte)}}
+@media(max-width:1180px){.kopfz{gap:24px}.proben button{width:48px;height:48px}.lk li{padding:26px 42px 28px 22px}.lk .schrift{padding-right:112px}.lk .schrift .neu:after{width:80px;height:80px;margin-top:-40px;background-size:73px auto;right:16px}}
+@media(max-width:900px){.kopfz{display:block}.traegt{text-align:left;margin-top:24px}.proben{justify-content:flex-start;gap:clamp(8px,2.600vw,14px)}.proben button{width:46px;height:46px}.walze{width:34px}.lage:after{background-size:1000px 1200px}}
+@media(max-width:700px){.lk li{padding:24px 50px 26px 22px;min-height:0}.lk .schrift{padding-right:116px}}
+@media(max-width:360px){.proben{gap:7px}.proben button{width:42px;height:42px}}
+
+/* ===== Erstes Bild: eine Folienbahn vom linken Rand ueber die Flaeche bis aufs Auto ===== */
+@font-face{font-family:"Smooch Sans";src:url(smooch-sans.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--tinte:#1b1b1e;--hell:#f3f3ef;--vio:#1b1b1e;--mag:var(--r1);--kopfh:78px}
+h1,h2{font-family:"Smooch Sans",sans-serif;font-weight:500;letter-spacing:-.012em;line-height:.92}
+h2{font-size:clamp(46px,5.1vw,78px)}.blatt h2{font-size:38px}
+.halle{display:grid;grid-template:var(--kopfh) minmax(0,1fr) auto auto/minmax(0,44.500%) minmax(0,1fr);grid-template-areas:"k k" "w f" "r f" "t f";height:calc(100svh - 32px);min-height:690px;max-height:1060px;overflow:hidden;color:var(--kt);isolation:isolate;transition:color .5s .25s}
+.flaeche{position:absolute;inset:0;z-index:-1;background:var(--pa)}.flaeche:after{content:"";position:absolute;inset:0;background:url(falten.webp) 62% 40%/1350px 1620px;opacity:.26}
+.kopf{position:static;grid-area:k;padding:0 44px;display:flex;align-items:center;gap:20px;z-index:3}
+.marke{font:500 30px/1 "Smooch Sans",sans-serif;white-space:nowrap}.kopf nav a{color:inherit}.kopf .ig,.kopf .men{background:#ffffff26;color:inherit}
+.wort{position:static;grid-area:w;width:auto;padding:0 44px;align-self:center;z-index:2}
+h1{font-size:min(12vw,21vh,212px);line-height:.76;margin-left:-.035em}.wort p{color:inherit;max-width:540px;margin-top:34px;font-size:18px}
+.foto{grid-area:f;position:relative;background:#8d8b90;overflow:hidden}.foto img,.foto canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;display:block}.foto canvas{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.regal{grid-area:r;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:0 38px;z-index:2}
+.rl{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:15px;line-height:1.2;font-weight:500;text-align:center}
+.rl i,.proben i{position:relative;display:block;width:48px;height:112px;border-radius:24px/8px;background:linear-gradient(90deg,#0007 0,#0002 16%,#ffffff8c 33%,#ffffff1f 46%,#0000 60%,#0006 100%),var(--f);box-shadow:0 14px 16px -8px #0007;transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s}
+.rl i:before,.proben i:before{content:"";position:absolute;left:0;right:0;top:0;height:16px;border-radius:50%;background:radial-gradient(50% 50%,#1b1b1e 0 30%,#cbb08a 32% 47%,#0000 49%),radial-gradient(50% 50%,#0000 60%,#ffffff40 62% 66%,#0000 68% 78%,#ffffff40 80% 84%,#0000 86%),var(--f);box-shadow:inset 0 0 0 1px #ffffff59}
+.rl span{padding-bottom:5px;background:linear-gradient(currentColor,currentColor) 50% 100%/0 2px no-repeat;transition:background-size .3s}
+.rl[aria-pressed=true] i{transform:translateY(-14px);box-shadow:0 30px 20px -14px #0008}.rl[aria-pressed=true] span{background-size:100% 2px}
+.tat{grid-area:t;display:flex;align-items:center;gap:26px;padding:30px 44px 38px;z-index:2}.halle .tat .kn{margin:0;background:#fff;color:#1b1b1e}.halle .stern{display:block}.halle .stern svg{fill:currentColor}
+.hwalze{position:absolute;z-index:4;left:0;top:var(--kopfh);bottom:-6px;width:46px;border-radius:23px/8px;background:linear-gradient(90deg,#0007 0,#0002 14%,#ffffffa6 31%,#ffffff30 41%,#0000 58%,#0007 100%),var(--wa);box-shadow:20px 0 34px -8px #000a,-5px 0 10px -4px #0006;will-change:transform;touch-action:pan-y;cursor:grab}
+.hwalze:before{content:"";position:absolute;left:0;right:0;top:0;height:16px;border-radius:50%;background:radial-gradient(50% 50%,#1b1b1e 0 30%,#cbb08a 32% 47%,#0000 49%),radial-gradient(50% 50%,#0000 60%,#ffffff40 62% 66%,#0000 68% 78%,#ffffff40 80% 84%,#0000 86%),var(--wa);box-shadow:inset 0 0 0 1px #ffffff59}
+.hwalze .griff{position:absolute;left:50%;top:57%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px -4px #000a;transform:none}.hwalze .griff svg{width:24px;height:24px;stroke:#1b1b1e}
+@media(hover:hover){.rl:hover i{transform:translateY(-7px)}.rl[aria-pressed=true]:hover i{transform:translateY(-14px)}.halle .tat .kn:hover{background:#1b1b1e;color:#fff;box-shadow:none}.kn:hover{background:#3b3b42;box-shadow:none}.kopf .ig:hover,.kopf .men:hover{background:#fff;color:#1b1b1e}}
+@media(max-width:1360px) and (min-width:901px){.kopf,.wort{padding-left:30px;padding-right:30px}.regal{padding:0 22px}.tat{padding:26px 30px 32px}.rl{font-size:14px}.rl i{width:42px;height:98px}h1{font-size:min(11.800vw,20vh)}.wort p{font-size:16px;max-width:470px;margin-top:24px;text-wrap:balance}}
+@media(max-width:1180px) and (min-width:901px){.halle{height:min(100svh - 32px,820px)}.tat{flex-wrap:wrap;gap:14px 22px}.buehne{height:auto}}
+@media(max-width:900px){
+ :root{--kopfh:66px}
+ .halle{display:grid;grid-template:var(--kopfh) auto auto auto auto auto/minmax(0,1fr);grid-template-areas:"k" "h" "f" "r" "t" "p";height:auto;min-height:0;max-height:none}
+ .kopf{padding:0 18px}.marke{font-size:25px;margin-right:auto}.kopf nav a{white-space:nowrap;padding:0 13px;font-size:15.500px;background:#ffffff26;color:inherit}
+ .wort{display:contents}h1{grid-area:h;font-size:min(27.500vw,210px);padding:8px 18px 30px;z-index:2}.wort p{grid-area:p;padding:0 18px 34px;margin:0;max-width:none;font-size:17px;z-index:2}
+ .foto{height:min(98vw,720px)}.foto img,.foto canvas{object-position:50% 62%}
+ .regal{padding:38px 8px 0;gap:0;align-items:start}.rl i{width:42px;height:88px}.rl{font-size:14px;align-self:start}.rl span{width:min-content}.tat{padding:24px 18px 22px;gap:18px}
+ .hwalze{top:0;bottom:auto;width:36px;height:100px}.hwalze .griff{width:46px;height:46px;margin:-23px 0 0 -23px}
+ h2{font-size:min(14.500vw,84px)}
+}
+@media(max-width:380px){.rl{font-size:13.500px;letter-spacing:-.01em}.rl i{width:38px}.tat{gap:14px}.tat .kn{flex:none;padding:0 17px}.kopf .ig{display:none}}
+.proben button{width:auto;height:auto;background:none;box-shadow:none;border-radius:8px}.proben i{width:40px;height:84px}.proben button[aria-pressed=true]{box-shadow:none}.proben button[aria-pressed=true] i{transform:translateY(-12px);box-shadow:0 26px 16px -12px #0006}.traegt p{margin-bottom:24px}
+@media(hover:hover){.proben button:hover{transform:none}.proben button:hover i{transform:translateY(-6px)}.proben button[aria-pressed=true]:hover i{transform:translateY(-12px)}}
+.lk b{font-size:29px!important;letter-spacing:0!important;line-height:1.05!important}.schild b{font-size:25px!important;letter-spacing:0!important}footer b,.mn a:not(.kn){letter-spacing:0!important}footer b{font-size:22px!important}.mn a:not(.kn){font-size:34px!important}
+.lage:after{opacity:.6}.bi{background:#d9d9d6}
+.kopfz .lead{max-width:740px}
+@media(max-width:900px){.kopf{gap:12px}.wort p,.ok .lead{text-wrap:balance}}
+@media(max-width:380px){.kopf{gap:9px;padding:0 14px}.marke{font-size:22px}.kopf nav a{padding:0 11px;font-size:14.500px}}
+@media(max-width:345px){.kopf nav{display:none}}
+</style>
 </head>
 <body>
 <div class="entwurf">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</div>
 <main>
 <section class="halle" id="folierung">
- <header class="kopf"><a class="marke" href="#folierung"><img src="logo.webp" width="240" height="242" alt="Folienwerk Heilbronn"></a><nav><a href="#leistung">Leistungen</a><a href="#sternenhimmel">Sternenhimmel</a><a href="#kontakt">Kontakt</a><a href="tel:+491773860166">0177 3860166</a></nav><a class="ig" href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a><button class="men" data-auf="menue" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></button></header>
+ <header class="kopf"><a class="marke" href="#folierung">Folienwerk Heilbronn</a><nav><a href="#leistung">Leistungen</a><a href="#sternenhimmel">Sternenhimmel</a><a href="#kontakt">Kontakt</a><a href="tel:+491773860166">0177 3860166</a></nav><a class="ig" href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a><button class="men" data-auf="menue" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></button></header>
+ <div class="flaeche" aria-hidden="true"></div>
  <div class="wort"><h1>Neu<br>angezogen</h1><p>Eine Folie ändert die Farbe und schützt den Lack darunter.<br>Wer sich sattsieht, zieht sie wieder ab.</p></div>
- <div class="buehne" id="bu"><canvas id="c" role="img" aria-label="Mercedes im Studio von Folienwerk, halb mit neuer Folie bezogen"></canvas><div class="griff" id="gr" role="slider" tabindex="0" aria-label="Folie über das Auto ziehen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div></div>
- <div class="leiste"><div class="folien" id="fo" role="group" aria-label="Folie"></div><a class="kn" href="tel:+491773860166">Folierung anfragen</a><div class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei<br>71 Google-Bewertungen</div></div>
+ <div class="foto" id="bu"><img src="auto_s.webp" width="1000" height="1196" alt="Mercedes S-Klasse mit Folie im Studio von Folienwerk"><canvas id="c" aria-hidden="true"></canvas></div>
+ <div class="regal" id="fo" role="group" aria-label="Folie"></div>
+ <div class="tat"><a class="kn" href="tel:+491773860166">Folierung anfragen</a><div class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei<br>71 Google-Bewertungen</div></div>
+ <div class="hwalze" id="wz"><div class="griff" id="gr" role="slider" tabindex="0" aria-label="Folie über das Auto ziehen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div></div>
 </section>
 
-<section class="bl" id="leistung"><div class="in"><h2>Was wir folieren</h2><p class="lead">Jede Folie wird passgenau für das Fahrzeug zugeschnitten, in präziser Handarbeit.<br>Auch eine Aufbereitung gehört dazu.</p>
+<div class="bahn"><div class="grund" aria-hidden="true"><div class="lage"><div class="schimmer"></div></div><div class="walze"></div></div>
+<section class="bl" id="leistung"><div class="in"><div class="kopfz"><div><h2>Was wir folieren</h2><p class="lead">Jede Folie wird passgenau für das Fahrzeug zugeschnitten, in präziser Handarbeit.<br>Auch eine Aufbereitung gehört dazu.</p></div><div class="traegt"><p>Diese Seite trägt gerade <b>Satin Oliv</b></p><div class="proben" role="group" aria-label="Folie der Seite"></div></div></div>
  <ul class="lk"><li><i></i><b>Vollfolierung</b><span>Eine neue Farbe für das ganze Auto, der Lack darunter bleibt geschützt.</span></li><li><i></i><b>Teilfolierung</b><span>Dach, Spiegel, Chrom oder Embleme in einem neuen Ton.</span></li><li><i></i><b>Scheibentönung</b><span>Getönte Seiten- und Heckscheiben, passgenau eingesetzt.</span></li><li><i></i><b>Lackschutzfolie</b><span>Eine klare Folie hält Steinschlag und Kratzer vom Lack fern.</span></li><li><i></i><b>Sternenhimmel</b><span>Feine Lichtpunkte im Dachhimmel für Fahrten bei Nacht.</span></li><li><i></i><b>Beschriftung</b><span>Schrift und Logo für das Geschäftsauto.</span></li></ul></div></section>
 <section class="himmel" id="sternenhimmel"><div class="hi"><div><h2>Sterne über<br>dem Lenkrad</h2><p>Feine Lichtpunkte im Dachhimmel machen aus jeder Nachtfahrt einen Ausflug unter freiem Himmel.</p>
  <div class="reg"><label>Sterne<span id="sn">420</span></label><div class="zug" id="zu" role="slider" tabindex="0" aria-label="Anzahl der Sterne" aria-valuemin="100" aria-valuemax="900"><b></b></div></div>
@@ -103,14 +198,15 @@ dialog{border:0;padding:0;margin:auto;color:var(--tinte);background:none;max-wid
  <div class="dach"><canvas id="h" role="img" aria-label="Blick vom Rücksitz nach vorn: Sternenhimmel im Autodach, darunter Frontscheibe, Innenspiegel und Lenkrad. Ein Tipp löst eine Sternschnuppe aus."></canvas></div></div></section>
 
 <section class="bl" id="arbeiten"><div class="in"><div class="hk"><h2>Frisch aus dem Studio</h2><a class="zeile" href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">Mehr Autos auf Instagram</a></div>
- <div class="hg" id="hg"><button aria-label="BMW 5er größer ansehen"><span class="r"><img src="werk_1.webp" srcset="werk_1_k.webp 400w, werk_1.webp 800w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="BMW 5er"></span><em>BMW 5er</em></button><button aria-label="BMW M2 größer ansehen"><span class="r"><img src="werk_2.webp" srcset="werk_2_k.webp 320w, werk_2.webp 640w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="BMW M2"></span><em>BMW M2</em></button><button aria-label="Mercedes GLE größer ansehen"><span class="r"><img src="werk_3.webp" srcset="werk_3_k.webp 320w, werk_3.webp 640w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="Mercedes GLE"></span><em>Mercedes GLE</em></button></div></div></section>
+ <div class="hg" id="hg"><button aria-label="Mercedes C-Klasse größer ansehen"><span class="r"><img src="werk_c.webp" srcset="werk_c_k.webp 400w, werk_c.webp 795w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="Mercedes C-Klasse"></span><em>Mercedes C-Klasse</em></button><button aria-label="BMW M2 größer ansehen"><span class="r"><img src="werk_2.webp" srcset="werk_2_k.webp 320w, werk_2.webp 640w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="BMW M2"></span><em>BMW M2</em></button><button aria-label="Mercedes GLE größer ansehen"><span class="r"><img src="werk_3.webp" srcset="werk_3_k.webp 320w, werk_3.webp 640w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="Mercedes GLE"></span><em>Mercedes GLE</em></button></div></div></section>
 
 <section class="bl" id="stimmen"><div class="in"><h2>Was Kunden erzählen</h2><div class="sg"><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Der Innenraum ist jetzt kühler und die Optik sehr cool.“</blockquote><figcaption><b>Marlene Schneider</b>Scheibentönung</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Ich habe meine Chrom-Teile in Schwarz folieren lassen und das Ergebnis ist wirklich top.“</blockquote><figcaption><b>Jason M</b>Chrom in Schwarz</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Mein Hund zerkratzt jetzt die Stoßstange nicht mehr.“</blockquote><figcaption><b>Jenny Wahl-Henschel</b>Ladekantenschutz</figcaption></figure></div><a class="zeile" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Folienwerk+Heilbronn">4,9 bei 71 Bewertungen auf Google</a></div></section>
 
-<section class="bl" id="kontakt"><div class="in sv"><div class="bi"><img src="kontakt.webp" srcset="kontakt_k.webp 500w, kontakt.webp 1000w" sizes="(max-width:900px) 96vw, 46vw" loading="lazy" alt="Mercedes S-Klasse mit grüner Folie im Studio von Folienwerk"><div class="schild"><div><b>Folienwerk Heilbronn</b>Amsterdamer Str. 13/2<br>74081 Heilbronn</div><a class="kn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Folienwerk+Heilbronn+Amsterdamer+Str.+13%2F2+74081+Heilbronn">Route</a></div></div>
+<section class="bl" id="kontakt"><div class="in sv"><div class="bi"><img src="werk_1.webp" loading="lazy" alt="Schwarzer BMW 5er im Studio von Folienwerk"><div class="schild"><div><b>Folienwerk Heilbronn</b>Amsterdamer Str. 13/2<br>74081 Heilbronn</div><a class="kn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Folienwerk+Heilbronn+Amsterdamer+Str.+13%2F2+74081+Heilbronn">Route</a></div></div>
  <div class="ok"><h2>Bis bald im Studio</h2><p class="lead">Ein kurzer Anruf genügt, dann finden wir einen Termin.<br>Wir freuen uns auf Ihr Auto.</p>
  <table class="dt"><tbody><tr><td>Telefon</td><td><a href="tel:+491773860166">0177 3860166</a></td></tr><tr><td>Instagram</td><td><a href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">@folienwerkhn</a></td></tr><tr><td>Bewertung</td><td>4,9 bei 71 Stimmen</td></tr></tbody></table>
  <div class="tun"><a class="kn" href="tel:+491773860166">Termin anfragen</a><a class="kn hell" href="#folierung">Zurück zur Folie</a></div></div></div></section>
+</div>
 </main>
 <footer><div class="in"><b>Folienwerk Heilbronn</b><nav><a href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">Instagram</a><button data-auf="imp">Impressum</button><button data-auf="dat">Datenschutz</button></nav></div></footer>
 
@@ -122,66 +218,51 @@ dialog{border:0;padding:0;margin:auto;color:var(--tinte);background:none;max-wid
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* name, farbe, typ 0 satin 1 farbwechsel 2 glanz, muster */
-const F=[['Farbwechsel',[.8,.2,.6],1,'conic-gradient(from 200deg,#ff8a1f,#f5325a,#c41fb0,#4a1fc4,#c41fb0,#ff8a1f)'],['Satin Schwarz',[.085,.085,.1],0,'linear-gradient(135deg,#4b4b52,#151518 60%)'],['Satin Oliv',[.43,.44,.23],0,'linear-gradient(135deg,#b9bc74,#565a2c 60%)'],['Eisblau',[.50,.72,.86],0,'linear-gradient(135deg,#d5ecf8,#6fa9cc 60%)'],['Glanz Rot',[.74,.05,.09],2,'linear-gradient(135deg,#ff6a6f,#b50d19 55%)'],['Steingrau',[.50,.515,.52],2,'linear-gradient(135deg,#d3d6d8,#7c8285 60%)']];
-let akt=0,basis=-1,X=0,Zi=0,lauf=0,bereit=false,mass,malen,an=()=>{};
-F.forEach((f,i)=>{const b=document.createElement('button');b.innerHTML=`<i></i><span>${f[0]}</span>`;b.firstChild.style.setProperty('--f',f[3]);b.setAttribute('aria-label',f[0]);b.setAttribute('aria-pressed',i==0);b.onclick=()=>{if(i==akt)return;if(X>.80){basis=akt;X=-.02;Zi=.56}else if(X<.1)Zi=.56;akt=i;$$('#fo button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));an()};$('#fo').append(b)});
-const bu=$('#bu'),cv=$('#c'),gr=$('#gr'),gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:true});
-if(gl){
-const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},P=gl.createProgram();
-gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;uniform vec4 t;void main(){vec2 q=vec2(p.x*.5+.5,.5-p.y*.5);u=q*t.xy+t.zw;gl_Position=vec4(p,0.,1.);}'));
-gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 u;uniform sampler2D b,m;uniform vec3 fa,fb;uniform float ta,tb,X,R;
-const float S=.10;
-float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(fract(sin(i*91.7)*4375.5),fract(sin((i+1.)*91.7)*4375.5),f);}
-vec3 wechsel(float t){t=clamp(t,0.,1.);vec3 a=vec3(.20,.07,.62),c=vec3(.62,.08,.66),d=vec3(.93,.14,.42),e=vec3(1.,.47,.10);return t<.33?mix(a,c,t/.33):t<.66?mix(c,d,(t-.33)/.33):mix(d,e,(t-.66)/.34);}
-vec3 folie(vec3 c,float ty,float L,vec2 q){float s=L/.46;
- if(ty>.5&&ty<1.5){float t=L*1.15+.30-q.x*.42+(.55-q.y)*.55;c=wechsel(t);vec3 k=c*(.30+.95*min(s,1.35));return mix(k,vec3(1.,.93,.88),smoothstep(.78,1.02,L)*.75);}
- if(ty>1.5){float g=smoothstep(.10,.95,L);vec3 k=c*(.38+.85*min(s,1.3));return mix(k,vec3(1.),smoothstep(.58,.92,L)*.72);}
- vec3 k=c*(.22+.92*min(s,1.6));k+=vec3(.16)*pow(min(L,1.),2.2);return mix(k,vec3(1.),smoothstep(.84,1.05,L)*.6);}
-void main(){vec3 c=texture2D(b,u).rgb;float w=texture2D(m,u).r;float L=dot(c,vec3(.34,.5,.16));
- vec3 roh=tb<-.5?mix(vec3(.47,.485,.50)*(.26+.86*min(L/.46,1.5)),vec3(1.),smoothstep(.86,1.05,L)*.32):folie(fb,tb,L,u);
- float p=u.x-X+(u.y-.5)*S;float ym=.16,yM=.955;
- /* Spannfalten kurz vor der Rolle */
- float nah=exp(p/.07)*step(p,0.);float fal=(n1(u.y*46.+p*30.)-.5)*(n1(u.y*17.+4.)*1.4)*nah;
- vec3 neu=folie(fa,ta,clamp(L+fal*.34,0.,1.1),u);
- vec3 o=mix(c,mix(roh,neu,step(p,0.)),w);
- /* ueberstehende Folie neben der Karosserie */
- float innen=smoothstep(ym,ym+.004,u.y)*(1.-smoothstep(yM-.004,yM,u.y));
- vec3 ff=folie(fa,ta,.52,vec2(u.x,u.y));
- float ab=max(-p,0.),wel=(n1(u.x*60.)-.5)*.010;
- float ob=u.y-(ym+.012+1.25*ab-1.6*ab*ab+wel),un=(yM-.010-.95*ab+.8*ab*ab-wel)-u.y;
- float blatt=step(p,0.)*smoothstep(-.150,-.030,p)*smoothstep(0.,.022,ob)*smoothstep(0.,.022,un)*(1.-w);
- vec3 plane=mix(o,ff,.62)+vec3(1.)*(max(fal,0.)*.9+.10*smoothstep(.45,.5,fract(u.y*1.7-u.x*2.2))*smoothstep(.62,.5,fract(u.y*1.7-u.x*2.2)));
- o=mix(o,plane,blatt*.85*(1.-smoothstep(.90,1.,X)));
- /* Schatten der Rolle */
- float q=p/(2.*R);float sch=exp(-max(p-2.*R*.6,0.)/(.028))*step(0.,p)*smoothstep(ym-.01,ym+.13,u.y)*(1.-smoothstep(yM-.05,yM+.01,u.y));o*=1.-.42*sch;o*=1.-.16*nah*max(w,blatt)*.9;
- /* Rolle */
- float nx=clamp(q*2.-1.,-1.,1.);float bog=sqrt(max(0.,1.-nx*nx))*.010;float yo=ym-bog,yu=yM-bog*-1.;
- if(q>=0.&&q<=1.&&u.y>yo&&u.y<yu){float nz=sqrt(1.-nx*nx);float li=max(0.,dot(normalize(vec2(-.55,1.)),vec2(nx,nz)));
-  vec3 k=folie(fa,ta,.16+.50*li,vec2(u.x+nx*.16,u.y));k+=vec3(1.)*(pow(li,26.)*.55+.30*smoothstep(.05,.0,abs(nx-.66))*nz);
-  k*=.72+.28*smoothstep(0.,.22,q)*smoothstep(1.,.86,q);k*=1.-.10*smoothstep(.49,.5,fract(nx*1.7+.2))*smoothstep(.56,.5,fract(nx*1.7+.2));
-  /* Stirnseite oben */float cap=(u.y-ym)/.010;if(u.y<ym+bog){float e=length(vec2(nx,(u.y-ym)/.010));k=mix(vec3(.93),ff*.8,step(.5,fract(e*4.5)));k*=.75+.25*nz;if(e<.34)k=vec3(.30,.27,.33);}
-  o=k;}
- gl_FragColor=vec4(clamp(o,0.,1.),1.);}`));
-gl.bindAttribLocation(P,0,'p');gl.linkProgram(P);gl.useProgram(P);const U=k=>U[k]??(U[k]=gl.getUniformLocation(P,k));
-gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-const tex=(i,s)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);for(const[a,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,v);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s)};
-gl.uniform1i(U('b'),0);gl.uniform1i(U('m'),1);
-let W=1,H=1,bt=[1,1,0,0],R=.016;const GY=.60;
-mass=()=>{const r=bu.getBoundingClientRect();W=r.width;H=r.height;const d=Math.min(devicePixelRatio||1,W>800?1.6:2);cv.width=Math.round(W*d);cv.height=Math.round(H*d);const a=W/H,ia=2792/1570;bt=a>ia?[1,ia/a,0,(1-ia/a)*.30]:[a/ia,1,(1-a/ia)*.5,0];if(innerWidth<=900){const y=.972,z=Math.min(1,a/ia*y);bt=[z,y,(1-z)*.78,0]}const V=.970;if(bt[3]+bt[1]>V){if(bt[1]<=V)bt[3]=V-bt[1];else{const k=V/bt[1],sx=bt[0]*k;bt=[sx,V,bt[2]+(bt[0]-sx)/2,0]}}R=innerWidth<=900?.020:.015};
-malen=()=>{gl.viewport(0,0,cv.width,cv.height);gl.uniform4f(U('t'),...bt);gl.uniform3f(U('fa'),...F[akt][1]);gl.uniform1f(U('ta'),F[akt][2]);gl.uniform3f(U('fb'),...(basis<0?[0,0,0]:F[basis][1]));gl.uniform1f(U('tb'),basis<0?-1:F[basis][2]);gl.uniform1f(U('X'),X);gl.uniform1f(U('R'),R);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
- const gx=(X+R-(GY-.5)*.10-bt[2])/bt[0]*W,gy=(GY-bt[3])/bt[1]*H;gr.style.transform=`translate(${Math.max(34,Math.min(W-34,gx))}px,${gy}px)`;gr.setAttribute('aria-valuenow',Math.round(X*100))};
-let vt=0;const tick=t=>{const dt=Math.min(.04,(t-vt)/1000||.016);vt=t;const d=Zi-X;X+=d*Math.min(1,dt*(zieht?18:3.6));if(Math.abs(d)<.0008||ruhig){X=Zi;malen();lauf=0;return}malen();lauf=requestAnimationFrame(tick)};
-an=()=>{if(!lauf&&bereit){vt=performance.now();lauf=requestAnimationFrame(tick)}};
-let zieht=false,x0=0,z0=0;const lo=()=>bt[2]-.02,hi=()=>Math.min(1.07,bt[2]+bt[0]+.065);
-for(const el of[cv,gr]){el.addEventListener('pointerdown',e=>{zieht=true;x0=e.clientX;z0=Zi=X;if(el==cv){const r=cv.getBoundingClientRect();z0=Zi=(e.clientX-r.left)/r.width*bt[0]+bt[2]-R}try{el.setPointerCapture(e.pointerId)}catch{}an()});
- el.addEventListener('pointermove',e=>{if(!zieht)return;Zi=Math.max(lo(),Math.min(hi(),z0+(e.clientX-x0)/W*bt[0]));an()});for(const n of['pointerup','pointercancel'])el.addEventListener(n,()=>zieht=false)}
-gr.addEventListener('keydown',e=>{const s={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(s){e.preventDefault();Zi=Math.max(lo(),Math.min(hi(),Zi+s));an()}});
-const g=innerWidth*Math.min(devicePixelRatio,2)>1150?1800:1100,lade=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s});
-Promise.all([lade(`studio_${g}_eben.webp`),lade(`maske_${g}_gerade.webp`)]).then(([a,m])=>{tex(0,a);tex(1,m);bereit=true;mass();X=bt[2]+.02;malen();Zi=bt[2]+bt[0]*.53;setTimeout(an,ruhig?0:350)});
-new ResizeObserver(()=>{if(bereit&&(Math.abs(bu.clientWidth-W)>1||Math.abs(bu.clientHeight-H)>1)){mass();Zi=Math.max(lo(),Math.min(hi(),Zi));X=Math.min(X,hi());malen();an()}}).observe(bu);window.__z=v=>{Zi=v;an()};
-}
-else gr.style.display='none'; /* gr.hidden */
+/* Folien: Name, Farbe, Art (0 Satin, 1 Farbwechsel, 2 Glanz, 3 Originalfoto), Rolle, Flaeche, Schrift, Seite hell x3 */
+const F=window.__F=[
+ ['Satin Oliv',[.5,.5,.4],3,'linear-gradient(#85866a,#6f7055)','linear-gradient(115deg,#73745a,#585942 70%)','#fff',['#cdceb3','#e2e3d0','#d6d7c0']],
+ ['Satin Schwarz',[.085,.087,.095],0,'linear-gradient(#34353a,#222327)','linear-gradient(115deg,#3a3b40,#222327 70%)','#fff',['#c6c7ca','#dcdde0','#cfd0d3']],
+ ['Eisblau',[.42,.535,.61],0,'linear-gradient(#a3c2d2,#86aabd)','linear-gradient(115deg,#b4d0de,#8fb3c6 70%)','#1b1b1e',['#bdd5e0','#dceaf0','#cbdfe8']],
+ ['Glanz Rot',[.50,.03,.05],2,'linear-gradient(#b3141f,#8a0c15)','linear-gradient(115deg,#a5121c,#730a12 70%)','#fff',['#e9c4c0','#f4dfda','#edd0cb']],
+ ['Steingrau',[.33,.345,.355],2,'linear-gradient(#7d8286,#63686c)','linear-gradient(115deg,#6d7276,#4d5256 70%)','#fff',['#c8cdd0','#dfe3e4','#d2d6d8']],
+ ['Farbwechsel',[.4,.2,.4],1,'linear-gradient(#4a3a86,#8a4480 50%,#c98468)','linear-gradient(125deg,#3b2f6d,#6b3570 52%,#a4593f)','#fff',['#d2c9e4','#ecd6dd','#f1ddcf']]];
+const W0=document.documentElement,halle=$('.halle'),fo=$('#fo'),bu=$('#bu'),cv=$('#c'),wz=$('#wz'),gr=$('#gr');let fl=$('.flaeche'),akt=0,alt=-1,altX=-9,u=-9,ziel=.70,lauf=0,mass0={l:0,w:1,h:1},neuFl=null,bereit=false,malen=()=>{};
+const farbe=i=>{const f=F[i];wz.style.setProperty('--wa',f[3]);W0.style.setProperty('--kt',f[5])};
+F.forEach((f,i)=>{const b=document.createElement('button');b.className='rl';b.innerHTML=`<i></i><span>${f[0].replace('Farbw','Farb\u00adw').replace('Steing','Stein\u00adg')}</span>`;b.setAttribute('aria-label',f[0]);b.firstChild.style.setProperty('--f',f[3]);b.setAttribute('aria-pressed',i==0);b.onclick=()=>waehle(i);fo.append(b)});
+const mass=()=>{const a=halle.getBoundingClientRect(),b=bu.getBoundingClientRect(),k=innerWidth<=900;mass0={l:b.left-a.left,w:b.width,h:b.height};if(k){wz.style.top=b.top-a.top-6+'px';wz.style.height=b.height+16+'px'}else wz.style.top=wz.style.height='';const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(b.width*d);cv.height=Math.round(b.height*d)};
+const start=()=>-(mass0.l+wz.offsetWidth+30)/mass0.w;
+const stell=()=>{const px=mass0.l+u*mass0.w;wz.style.transform=`translateX(${px}px)`;gr.setAttribute('aria-valuenow',Math.round(Math.max(0,u)*100));
+ if(neuFl){const H=halle.clientWidth,l=mass0.l,hw=wz.offsetWidth/2,p=l>40?(px<=l?(px+hw)/H:(l+hw)/H+(1-(l+hw)/H)*(px-l)/(ziel*mass0.w)):(u-start())/(ziel-start());neuFl.style.clipPath=`inset(0 ${100-100*Math.max(0,Math.min(1,p))}% 0 0)`}malen()};
+const fest=()=>{if(neuFl){neuFl.style.clipPath='';fl.remove();fl=neuFl;neuFl=null}alt=-1;altX=-9};
+/* ein Zug: die Rolle laeuft vom linken Rand ueber die Flaeche aufs Auto */
+const zug=ms=>{cancelAnimationFrame(lauf);const a=start(),t0=performance.now();let um=false;const s=t=>{const q=Math.min(1,Math.max(0,(t-t0)/ms)),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;u=a+(ziel-a)*e;stell();if(q<1)lauf=requestAnimationFrame(s);else{lauf=0;fest();stell()}};if(ruhig){u=ziel;stell();fest();stell()}else{u=a;stell();lauf=requestAnimationFrame(s)}};
+const waehle=i=>{if(i==akt)return;if(neuFl)fest();alt=akt;altX=Math.max(u,-1);ziel=Math.max(u>.35&&!lauf?u:.70,.35);akt=i;$$('#fo button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));
+ neuFl=fl.cloneNode();neuFl.style.background=F[i][4];neuFl.style.clipPath='inset(0 100% 0 0)';fl.after(neuFl);farbe(i);bereit&&hol(i);zug(2100);window.__seite&&window.__seite(i)};window.__waehle=waehle;
+fl.style.background=F[0][4];farbe(0);
+/* Auto: Maske trennt lackierte Flaechen von Glas, Scheinwerfer, Grill und Raedern */
+const cx=cv.getContext('2d',{alpha:false}),lade=s=>new Promise((r,x)=>{const i=new Image;i.onload=()=>r(i);i.onerror=x;i.src=s});
+const BW=1000,BH=1196,bild=[];let C0=null,M0=null;const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},mx=(a,b,t)=>a+(b-a)*t;
+/* eine Folie als fertiges Bild: nur die Helligkeit des Fotos bleibt, dazu Farbe und Glanz der Folie */
+const foliere=(f,art)=>{const k=document.createElement('canvas');k.width=BW;k.height=BH;const x=k.getContext('2d'),D=x.createImageData(BW,BH),d=D.data;
+ const T=new Float32Array(256*3);for(let i=0;i<256;i++){const L=i/255,t=L/.5;for(let c=0;c<3;c++)T[i*3+c]=art==2?mx(f[c]*(Math.pow(Math.min(t,1.6),1.45)*.95+.05),[1,.97,.96][c],ss(.6,.92,L)*.62):mx(f[c]*Math.pow(Math.min(t,1.7),1.1)+Math.max(L-.36,0)*.34,1,ss(.7,1.05,L)*.45)}
+ const A=[.15,.13,.30],B=[.40,.20,.40],E=[.74,.46,.40],G=[1,.94,.9];
+ for(let p=0,n=BW*BH;p<n;p++){const i=p*4,w=M0[i]/255;d[i+3]=255;if(w<.004||art==3){d[i]=C0[i];d[i+1]=C0[i+1];d[i+2]=C0[i+2];continue}
+  const L=(C0[i]*.34+C0[i+1]*.5+C0[i+2]*.16)/255,l0=L*255,q=Math.min(254,l0|0),fr=l0-q;
+  if(art==1){const k=Math.max(0,Math.min(1,L*1.25-.12+((p%BW)/BW-.45)*.3)),s1=ss(.05,.5,k),s2=ss(.45,.95,k),h=.25+.75*Math.min(L/.5,1.5),g=ss(.66,1.05,L)*.55;for(let c=0;c<3;c++)d[i+c]=mx(C0[i+c],mx(mx(mx(A[c],B[c],s1),E[c],s2)*h,G[c],g)*255,w)}
+  else for(let c=0;c<3;c++)d[i+c]=mx(C0[i+c],mx(T[q*3+c],T[q*3+3+c],fr)*255,w)}
+ x.putImageData(D,0,0);return k};
+const hol=i=>bild[i+1]??(bild[i+1]=i<0?foliere([.68,.685,.69],2):foliere(F[i][1],F[i][2]));
+malen=()=>{if(!bereit)return;const a=mass0.w/mass0.h,ia=BW/BH,ky=innerWidth<=900?.62:.78,q=a>ia?[0,(BH-BW/a)*ky,BW,BW/a]:[(BW-BH*a)/2,0,BH*a,BH],R=wz.offsetWidth*.5/mass0.w,w=cv.width,h=cv.height;
+ cx.imageSmoothingQuality='high';const teil=(b,von,bis)=>{von=Math.max(0,von);bis=Math.min(1,bis);if(bis<=von)return;cx.save();cx.beginPath();cx.rect(Math.round(von*w),0,Math.round(bis*w)-Math.round(von*w),h);cx.clip();cx.drawImage(b,...q,0,0,w,h);cx.restore()};
+ const X=u+R,Y=alt<0?X:Math.max(X,altX+R);teil(hol(-1),Y,1);if(alt>=0)teil(hol(alt),X,Y);teil(hol(akt),0,X)};
+mass();u=ruhig?ziel:start();stell();
+Promise.all([lade('auto_s.webp'),lade('auto_s_maske.webp')]).then(([a,m])=>{const k=document.createElement('canvas');k.width=BW;k.height=BH;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(a,0,0,BW,BH);C0=x.getImageData(0,0,BW,BH).data;x.drawImage(m,0,0,BW,BH);M0=x.getImageData(0,0,BW,BH).data;bereit=true;malen();setTimeout(()=>{if(!neuFl&&!lauf)zug(2300)},ruhig?0:300);
+ /* uebrige Folien in Ruhe vorbereiten */let n=1;const vor=()=>{if(n<F.length){hol(n++);setTimeout(vor,120)}};setTimeout(vor,2900)}).catch(()=>{cv.remove();wz.style.display='none'});
+let zieht=false,x0=0,u0=0;const gz=v=>Math.max(.02,Math.min(1-wz.offsetWidth/mass0.w-.01,v));
+for(const el of[cv,wz]){el.addEventListener('pointerdown',e=>{if(lauf){cancelAnimationFrame(lauf);lauf=0}fest();zieht=true;x0=e.clientX;if(el==cv){const r=cv.getBoundingClientRect();u=gz((e.clientX-r.left-wz.offsetWidth/2)/r.width)}u=gz(u);u0=u;stell();try{el.setPointerCapture(e.pointerId)}catch{}});
+ el.addEventListener('pointermove',e=>{if(zieht){u=gz(u0+(e.clientX-x0)/mass0.w);stell()}});for(const n of['pointerup','pointercancel'])el.addEventListener(n,()=>zieht=false)}
+gr.addEventListener('keydown',e=>{const s={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(s&&!lauf){e.preventDefault();u=gz(u+s);stell()}});
+new ResizeObserver(()=>{if(bu.clientWidth<200)return;mass();if(!lauf&&bereit)u=gz(u);stell()}).observe(halle);
 /* Sternenhimmel */
 (()=>{
 const c=$('#h'),x=c.getContext('2d'),zu=$('#zu');let W=1,H=1,n=420,fa=0,s=11,A=[],sn=null,lauf=0,v0=0;const rnd=()=>(s=s*16807%2147483647)/2147483647;
@@ -240,9 +321,41 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){schuss(W*.22,H*.10);o.d
 </script>
 <script>
 (()=>{const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
-const g=$('#gross'),b=$$('#hg button');let i=0;const z=n=>{i=(n+b.length)%b.length;const e=$('em',b[i]).textContent;$('img',g).src=`werk_${i+1}.webp`;$('img',g).alt=e;$('p',g).textContent=e};
+const g=$('#gross'),b=$$('#hg button');let i=0;const z=n=>{i=(n+b.length)%b.length;const e=$('em',b[i]).textContent;$('img',g).src=$('img',b[i]).getAttribute('src');$('img',g).alt=e;$('p',g).textContent=e};
 b.forEach((x,n)=>x.onclick=()=>{z(n);g.showModal()});$$('.pf',g).forEach(x=>x.onclick=()=>z(i+ +x.dataset.d));g.addEventListener('keydown',e=>{if(e.key=='ArrowRight')z(i+1);if(e.key=='ArrowLeft')z(i-1)});{const gi=$('img',g);let sx=null;gi.draggable=false;gi.style.touchAction='pan-y';gi.addEventListener('pointerdown',e=>{sx=e.clientX;try{gi.setPointerCapture(e.pointerId)}catch{}});gi.addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40)z(i+(e.clientX<sx?1:-1));sx=null});gi.addEventListener('pointercancel',()=>sx=null)}
 $$('[data-auf]').forEach(x=>x.onclick=()=>$('#'+x.dataset.auf).showModal());$$('dialog').forEach(x=>x.addEventListener('click',e=>{if(e.target==x||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
+})();
+</script>
+<script id="ideen-auto-js">
+/* Die Folie aus dem ersten Bild bezieht auch die Seite und die Karten */
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],W=document.documentElement,ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const F=window.__F;/* Kartenfolie und Rollenfarben zu den Folien aus dem ersten Bild */
+const N=[['linear-gradient(100deg,#50513b,#77785d)','#7b7c61','#a3a485','#5f6048'],['linear-gradient(100deg,#1d1d20,#3b3c42)','#2c2d31','#54555b','#1d1d20'],['linear-gradient(100deg,#b9d4e1,#8db2c5)','#86aabd','#bcd5e1','#759aae'],['linear-gradient(100deg,#7c0b13,#b3141f)','#9c101a','#cf3a43','#7c0b13'],['linear-gradient(100deg,#4f5458,#6c7175)','#6d7276','#989da0','#565b5f'],['linear-gradient(100deg,#3b2f6d,#743a74 58%,#ad6148)','#4a3a86','#8a4480','#c98468']];
+const T=F.map((f,i)=>[f[6],N[i][0],f[5],N[i].slice(1)]);
+const gr=$('.grund'),wa=$('.walze'),pr=$('.proben'),na=$('.traegt b');let unten=$('.lage'),lauf=null,akt=0;
+const ton=(e,t)=>t[0].forEach((c,i)=>e.style.setProperty('--s'+(i+1),c));
+const setz=i=>{if(i==akt)return;akt=i;const t=T[i];
+ [...pr.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));na.textContent=F[i][0];
+ t[3].forEach((c,j)=>W.style.setProperty('--r'+(j+1),c));W.style.setProperty('--k',t[1]);
+ if(lauf)lauf();
+ const neu=unten.cloneNode(true);ton(neu,t);unten.after(neu);
+ const fertig=()=>{if(!lauf)return;lauf=null;a.cancel();b.cancel();wa.style.display='none';alt.remove()},alt=unten;unten=neu;
+ const o={duration:ruhig?1:1500,easing:'cubic-bezier(.4,.05,.35,1)',fill:'both'},w=gr.clientWidth;wa.style.display='block';
+ const a=neu.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],o),b=wa.animate([{transform:'translateX(0)'},{transform:`translateX(${w}px)`}],o);
+ lauf=fertig;b.onfinish=()=>lauf==fertig&&fertig()};
+F.forEach((f,i)=>{const p=document.createElement('button');p.innerHTML='<i></i>';p.firstChild.style.setProperty('--f',f[3]);p.setAttribute('aria-label',f[0]);p.title=f[0];p.setAttribute('aria-pressed',i==0);p.onclick=()=>window.__waehle(i);pr.append(p)});window.__seite=setz;
+/* Schimmer wandert mit dem Blickwinkel, also mit dem Scrollen */
+let bild=0;const P=1600/Math.cos(12*Math.PI/180),sch=()=>{bild=0;const y=(scrollY*.45)%P;$$('.schimmer').forEach(s=>s.style.transform=`translate3d(0,${y}px,0)`)};
+if(!ruhig)addEventListener('scroll',()=>{bild||(bild=requestAnimationFrame(sch))},{passive:true});
+/* Karten */
+let z=7;const r=()=>(z=z*16807%2147483647)/2147483647;W.style.setProperty('--sterne',Array.from({length:54},(_,i)=>{const g=.6+r()*r()*1.5,X=i%4?66+r()*33:r()*66,Y=i%4?r()*100:(i%8?r()*13:88+r()*11);return`radial-gradient(circle at ${X.toFixed(1)}% ${Y.toFixed(1)}%,rgba(255,255,255,${(.45+r()*.5).toFixed(2)}) 0 ${g.toFixed(1)}px,#0000 ${(g+.7).toFixed(1)}px)`}).join(','));
+const K=$$('.lk li'),art=['voll','teil','glas','klar','nacht','schrift'];
+K.forEach((l,i)=>{l.classList.add(art[i]);const n=document.createElement('div');n.className='neu';n.setAttribute('aria-hidden','true');n.append(...[...l.children].filter(e=>e.tagName!='I').map(e=>e.cloneNode(true)));const w=document.createElement('div');w.className='rolle';l.append(n,w);
+ l.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&l.classList.add('an'));l.addEventListener('pointerleave',e=>e.pointerType=='mouse'&&l.classList.remove('an'));
+ let touch=false;l.addEventListener('pointerdown',e=>touch=e.pointerType!='mouse');l.addEventListener('click',()=>touch&&l.classList.toggle('an'))});
+const naht=()=>{const l=K[1],b=l.querySelector('b');l.style.setProperty('--naht',b.offsetTop+b.offsetHeight+5+'px')};new ResizeObserver(naht).observe(K[1]);document.fonts?.ready.then(naht);
+/* Ohne Maus: die Karte in der Bildmitte zieht sich selbst an */
+if(matchMedia('(hover:none)').matches){const io=new IntersectionObserver(E=>E.forEach(e=>e.target.classList.toggle('an',e.isIntersecting)),{rootMargin:'-46% 0px -46% 0px'});K.forEach(l=>io.observe(l))}
 })();
 </script>
 </body></html>
