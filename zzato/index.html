@@ -103,6 +103,52 @@ dialog{border:0;padding:0;margin:auto;color:var(--schrift);background:none;max-w
 @media(max-width:360px){.men{width:40px;height:40px}.tun{flex-direction:column}.tun .knb{flex:none}.dt{font-size:16px}.dt td:first-child{width:86px;white-space:nowrap}.schild{flex-wrap:wrap}.schild div{flex:1 1 100%}.zeile{font-size:17px}footer nav{gap:16px}.li b,.sw b{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style id="ideen-auto">
+/* Seite = lackierte Karosserie: Grundton, Metallic-Flakes, Spiegelung der Kabinenroehren */
+.lack{position:relative;isolation:isolate;background:#134583 url(lack_grund.webp) 0 0/100% 100% no-repeat;color:#fff;overflow:hidden;overflow:clip}
+.lack:before{content:"";position:absolute;inset:0;z-index:-1;background:url(flakes.webp) 0 0/300px;opacity:.7;pointer-events:none}
+.lack>section{position:relative;background:none!important}.lack .si,.lack .in{position:relative;z-index:2}
+.gl{position:absolute;z-index:0;pointer-events:none;left:50%;width:max(100%,1440px);height:520px;transform:translateX(-50%);background:0 0/100% 100% no-repeat}
+.gl1{background-image:url(spiegel_1.webp);bottom:-200px}.gl2{background-image:url(spiegel_2.webp);bottom:-250px}
+.gl3{background-image:url(spiegel_3.webp);bottom:-260px}
+
+.fuge{overflow:visible;position:absolute;z-index:1;left:50%;top:0;width:1440px;height:100%;margin-left:-720px;pointer-events:none;fill:none}.fuge path{vector-effect:non-scaling-stroke}
+@media(max-width:1239px){.fuge{display:none}}
+.lack h2{color:#fff}.lack .lead,.lack .li span{color:#d9e6f6}.lack :focus-visible{outline-color:#fff}
+.lack .liste button span{color:#d9e6f6}.lack .liste button[aria-pressed=true]{background:#fff;color:var(--schrift);box-shadow:0 22px 40px -22px #04142eb0}.lack .liste button[aria-pressed=true] span{color:var(--grau)}
+.lack .liste i{box-shadow:0 0 0 2px #ffffffd9}.lack .liste button[aria-pressed=true] i{box-shadow:inset 0 0 0 1px #0002}
+.stapel div{box-shadow:inset 0 0 0 2px #ffffff80,10px 10px 0 -1px var(--k),24px 26px 44px -6px #04142e99}
+.lack .li li{border-color:#ffffff4d}
+.bi,.hg .r{box-shadow:0 30px 60px -30px #04142ecc}
+.lack .zeile{color:#fff}.hg em{color:#fff}
+/* Schadenfall: dasselbe Blech in vier Zustaenden statt Nummern */
+.sw li{color:var(--schrift);padding:0 0 28px;overflow:hidden;box-shadow:0 26px 50px -28px #04142ecc}.sw li:before{display:none}.sw li>*{margin-left:26px;margin-right:26px}
+.sw img{display:block;width:100%;height:auto;margin:0 0 22px;aspect-ratio:1000/540;object-fit:cover}
+.sg figure{color:var(--schrift);box-shadow:0 26px 50px -28px #04142ecc}
+.lack .dt td{border-color:#ffffff4d}.lack .dt td:first-child{color:#d9e6f6}
+.lack .ok .knb{background:var(--band);color:#13300a}.lack .ok .knb.hell{background:#fff;color:var(--blau)}.schild{color:var(--schrift)}
+footer{background:#0b2a57;position:relative}
+@media(hover:hover){.lack .liste button:not([aria-pressed=true]):hover{background:#ffffff1f}.lack .li li:hover{border-color:var(--band)}.sw li:hover,.sg figure:hover{box-shadow:0 34px 54px -26px #04142e}.lack .dt a:hover{color:var(--band)}.lack .ok .knb:hover{background:#a5e082;color:#13300a}.lack .ok .knb.hell:hover{background:#e6effa;color:var(--tief)}}
+@media(max-width:1180px){}
+@media(max-width:1000px){.gl{width:100%;height:300px}.gl1{bottom:-120px}.gl2{background-image:url(spiegel_2_s.webp);bottom:-165px}.gl3{bottom:-120px}}
+@media(max-width:700px){
+ .lack{background-image:url(lack_grund_s.webp)}
+ .gl{width:100%;min-width:412px;height:210px}.gl1{background-image:url(spiegel_1_s.webp);bottom:-95px}.gl2{background-image:url(spiegel_2_s.webp);bottom:-110px}.gl3{background-image:url(spiegel_2_s.webp);bottom:-110px}
+ 
+ .sw li{padding:0 0 24px}.sw li>*{margin-left:22px;margin-right:22px}.sw img{margin:0 0 18px}
+}
+/* ===== Vereint: Blau eine Stufe heller, eine Delle zum Herausdruecken ===== */
+.lack{background-color:#1b559d}footer{background:#113a73}
+.lack .lead,.lack .li span,.lack .liste button:not([aria-pressed=true]) span,.lack .dt td:first-child{color:#eaf2fc}
+#ablauf .in{position:relative}
+.spiegel,.druck,.wink{display:none}
+.delle .gl2{display:none}
+.delle .spiegel{display:block;position:absolute;left:0;width:100%;z-index:0;pointer-events:none}
+.delle .druck{display:block;position:absolute;z-index:3;border-radius:50%;cursor:pointer;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.delle .druck.fertig{pointer-events:none;visibility:hidden}
+.delle .wink{display:block;position:absolute;z-index:3;background:#fff;color:var(--schrift);border-radius:8px;padding:9px 16px;font-weight:500;font-size:17px;line-height:24px;white-space:nowrap;pointer-events:none;box-shadow:0 14px 28px -18px #04142ecc}
+@media(max-width:1000px){.delle .wink{position:static;width:max-content;max-width:100%;margin-top:18px;font-size:16px;padding:7px 14px}}
+</style>
 </head>
 <body>
 <div class="entwurf">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</div>
@@ -118,28 +164,30 @@ dialog{border:0;padding:0;margin:auto;color:var(--schrift);background:none;max-w
  </div>
  <div class="raum" id="raum"><canvas id="c" role="img" aria-label="BMW in der Lackierkabine von zZato. Der Finger oder die Maus führt die Spritzpistole."></canvas><div class="satz" id="satz" aria-live="polite">Der Finger ist die Spritzpistole</div></div>
 </section>
-<section class="schicht" id="schichten"><div class="si"><div><h2>Vier Schichten<br>bis zum Glanz</h2><div class="liste" id="li">
+<div class="lack">
+<svg class="fuge" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M735 0V330C735 400 800 420 800 520V720C800 800 735 800 735 870V1000H3000V0z" fill="#04142e" fill-opacity=".13"/><path d="M735 0V330C735 400 800 420 800 520V720C800 800 735 800 735 870V1000" stroke="#8fbcf0" stroke-opacity=".6" stroke-width="2" transform="translate(4 0)"/><path d="M735 0V330C735 400 800 420 800 520V720C800 800 735 800 735 870V1000" stroke="#051733" stroke-width="5"/></svg><section class="schicht" id="schichten"><i class="gl gl1" aria-hidden="true"></i><div class="si"><div><h2>Vier Schichten<br>bis zum Glanz</h2><div class="liste" id="li">
  <button data-l="3" aria-pressed="false"><i style="--f:linear-gradient(120deg,#fff,#cfe0ee 50%,#fff)"></i><b>Klarlack</b><span>Gibt Tiefe und schützt die Farbe</span></button>
  <button data-l="2" aria-pressed="true"><i style="--f:var(--pc)"></i><b>Basislack</b><span>Bringt den gewählten Farbton auf</span></button>
  <button data-l="1" aria-pressed="false"><i style="--f:#c9ccc6"></i><b>Füller</b><span>Gleicht feine Unebenheiten aus</span></button>
  <button data-l="0" aria-pressed="false"><i style="--f:linear-gradient(120deg,#d8dde1,#9ba4ad)"></i><b>Blech</b><span>Gerichtet, geschliffen und wieder glatt</span></button></div></div>
  <div class="stapel" id="st" aria-hidden="true"><div class="l0"></div><div class="l1"></div><div class="l2"></div><div class="l3"></div></div></div></section>
 
-<section class="bl" id="leistung"><div class="in sv"><div class="bi"><img src="fassade_1.webp" srcset="fassade_1_k.webp 500w, fassade_1.webp 1000w" sizes="(max-width:700px) 96vw, 48vw" loading="lazy" alt="Sportwagen vor der Werkstatt von zZato car surfaces"></div><div><h2>Alles unter<br>einem Dach</h2><p class="lead">Ob Unfall, neue Farbe oder Folie: Der Wagen bleibt bei uns, bis alles fertig ist.</p>
+<section class="bl" id="leistung"><i class="gl gl2" aria-hidden="true"></i><div class="in sv"><div class="bi"><img src="fassade_1.webp" srcset="fassade_1_k.webp 500w, fassade_1.webp 1000w" sizes="(max-width:700px) 96vw, 48vw" loading="lazy" alt="Sportwagen vor der Werkstatt von zZato car surfaces"></div><div><h2>Alles unter<br>einem Dach</h2><p class="lead">Ob Unfall, neue Farbe oder Folie: Der Wagen bleibt bei uns, bis alles fertig ist.</p>
  <ul class="li"><li><b>Carrosserie und Lack</b><span>Vom Kratzer bis zum Unfallschaden, Spenglerei und Lack aus einer Hand.</span></li><li><b>Unfall und Versicherung</b><span>Die Abwicklung mit der Versicherung läuft über uns.</span></li><li><b>Folierung</b><span>Voll oder teilweise, glänzend, matt oder mit Streifen.</span></li><li><b>Scheibentönung</b><span>Getönte Scheiben, sauber eingepasst.</span></li><li><b>Aufbereitung</b><span>Innen wie aussen gepflegt, der Lack versiegelt.</span></li><li><b>Veredelung</b><span>Carbonteile, Spoiler und Felgen in neuer Farbe.</span></li></ul></div></div></section>
 
 <section class="bl" id="ablauf"><div class="in"><h2>Vom Schaden<br>bis zum Schlüssel</h2><p class="lead">So läuft ein Schadenfall bei uns ab.</p>
- <ol class="sw"><li><b>Schaden zeigen</b><span>Ein Anruf oder ein kurzer Besuch genügt.<br>Wir schauen uns den Wagen genau an.</span></li><li><b>Versicherung</b><span>Den Weg mit der Versicherung begleiten wir von Anfang an.</span></li><li><b>Carrosserie und Lack</b><span>Blech wird gerichtet, Teile ersetzt und in der Kabine neu lackiert.</span></li><li><b>Schlüssel zurück</b><span>Zum Schluss wartet der fertige Wagen auf Sie.</span></li></ol></div></section>
+ <ol class="sw"><li><img src="schritt_schaden.webp" width="1000" height="540" loading="lazy" alt=""><b>Schaden zeigen</b><span>Ein Anruf oder ein kurzer Besuch genügt.<br>Wir schauen uns den Wagen genau an.</span></li><li><img src="schritt_gutachten.webp" width="1000" height="540" loading="lazy" alt=""><b>Versicherung</b><span>Den Weg mit der Versicherung begleiten wir von Anfang an.</span></li><li><img src="schritt_lack.webp" width="1000" height="540" loading="lazy" alt=""><b>Carrosserie und Lack</b><span>Blech wird gerichtet, Teile ersetzt und in der Kabine neu lackiert.</span></li><li><img src="schritt_schluessel.webp" width="1000" height="540" loading="lazy" alt=""><b>Schlüssel zurück</b><span>Zum Schluss wartet der fertige Wagen auf Sie.</span></li></ol></div></section>
 
-<section class="bl" id="arbeiten"><div class="in"><div class="hk"><h2>Frisch aus der Kabine</h2><a class="zeile" href="https://www.instagram.com/zzato_car_surfaces_gmbh/" target="_blank" rel="noopener">Mehr Arbeiten auf Instagram</a></div>
+<section class="bl" id="arbeiten"><i class="gl gl3" aria-hidden="true"></i><div class="in"><div class="hk"><h2>Frisch aus der Kabine</h2><a class="zeile" href="https://www.instagram.com/zzato_car_surfaces_gmbh/" target="_blank" rel="noopener">Mehr Arbeiten auf Instagram</a></div>
  <div class="hg" id="hg"><button aria-label="Corvette in Gelb grösser ansehen"><span class="r"><img src="werk_1.webp" srcset="werk_1_k.webp 270w, werk_1.webp 540w" sizes="(max-width:700px) 86vw, 30vw" loading="lazy" alt="Corvette in Gelb"></span><em>Corvette in Gelb</em></button><button aria-label="Amerikanischer Klassiker grösser ansehen"><span class="r"><img src="werk_2.webp" srcset="werk_2_k.webp 270w, werk_2.webp 540w" sizes="(max-width:700px) 86vw, 30vw" loading="lazy" alt="Amerikanischer Klassiker"></span><em>Amerikanischer Klassiker</em></button><button aria-label="Dodge Charger grösser ansehen"><span class="r"><img src="werk_3.webp" srcset="werk_3_k.webp 270w, werk_3.webp 540w" sizes="(max-width:700px) 86vw, 30vw" loading="lazy" alt="Dodge Charger"></span><em>Dodge Charger</em></button></div></div></section>
 
-<section class="bl" id="stimmen"><div class="in"><h2>Was Kunden erzählen</h2><div class="sg"><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>«Der Schaden ist komplett verschwunden, man sieht wirklich gar nichts mehr.»</blockquote><figcaption><b>Ronny Graf</b>Kleiner Unfall</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>«Auto Sonntagabend abgestellt, Ersatzwagen bekommen und schon Mittwoch fertig abgeholt.»</blockquote><figcaption><b>Swiss Harleking</b>Heckstossstange und Steinschläge</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>«Das Ergebnis ist perfekt, die Verarbeitung erstklassig und der Service freundlich sowie professionell.»</blockquote><figcaption><b>Reto</b>Google Bewertung</figcaption></figure></div><a class="zeile" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=zZato+car+surfaces+GmbH+Horn">4,9 bei 73 Bewertungen auf Google</a></div></section>
+<section class="bl" id="stimmen"><i class="gl gl1" aria-hidden="true"></i><div class="in"><h2>Was Kunden erzählen</h2><div class="sg"><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>«Der Schaden ist komplett verschwunden, man sieht wirklich gar nichts mehr.»</blockquote><figcaption><b>Ronny Graf</b>Kleiner Unfall</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>«Auto Sonntagabend abgestellt, Ersatzwagen bekommen und schon Mittwoch fertig abgeholt.»</blockquote><figcaption><b>Swiss Harleking</b>Heckstossstange und Steinschläge</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>«Das Ergebnis ist perfekt, die Verarbeitung erstklassig und der Service freundlich sowie professionell.»</blockquote><figcaption><b>Reto</b>Google Bewertung</figcaption></figure></div><a class="zeile" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=zZato+car+surfaces+GmbH+Horn">4,9 bei 73 Bewertungen auf Google</a></div></section>
 
 <section class="bl" id="kontakt"><div class="in sv"><div class="bi"><img src="fassade_2.webp" srcset="fassade_2_k.webp 500w, fassade_2.webp 1000w" sizes="(max-width:700px) 96vw, 48vw" loading="lazy" alt="Bentley vor dem offenen Tor der Werkstatt"><div class="schild"><div><b>zZato car surfaces GmbH</b>Seestrasse 15<br>9326 Horn</div><a class="knb" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=zZato+car+surfaces+GmbH+Seestrasse+15+9326+Horn">Route</a></div></div>
  <div class="ok"><h2>Bis bald in<br>der Werkstatt</h2><p class="lead">Ein kurzer Anruf genügt, dann finden wir einen Termin.<br>Wir freuen uns auf Ihren Wagen.</p>
  <div class="offen" id="offen">Montag bis Freitag erreichbar</div><table class="dt"><tbody><tr><td>Mo bis Fr</td><td>7.30 bis 12 Uhr<br>13 bis 17.30 Uhr</td></tr><tr><td>Sa und So</td><td>geschlossen</td></tr><tr><td>Telefon</td><td><a href="tel:+41715559229">071 555 92 29</a></td></tr></tbody></table>
  <div class="tun"><a class="knb" href="tel:+41715559229">Termin anfragen</a><a class="knb hell" href="#kabine">Zurück zur Kabine</a></div></div></div></section>
+</div>
 </main>
 <footer><div class="in"><img src="logo_weiss.webp" width="460" height="120" alt="zZato car surfaces"><nav><a href="https://www.instagram.com/zzato_car_surfaces_gmbh/" target="_blank" rel="noopener">Instagram</a><button data-auf="imp">Impressum</button><button data-auf="dat">Datenschutz</button></nav></div></footer>
 
@@ -224,6 +272,87 @@ $('#offen').textContent=wt&&m>=450&&m<720?'Heute bis 12 Uhr erreichbar':wt&&m>=7
 const g=$('#gross'),b=$$('#hg button');let i=0;const z=n=>{i=(n+b.length)%b.length;const e=$('em',b[i]).textContent;$('img',g).src=`werk_${i+1}.webp`;$('img',g).alt=e;$('p',g).textContent=e};
 b.forEach((x,n)=>x.onclick=()=>{z(n);g.showModal()});$$('.pf',g).forEach(x=>x.onclick=()=>z(i+ +x.dataset.d));g.addEventListener('keydown',e=>{if(e.key=='ArrowRight')z(i+1);if(e.key=='ArrowLeft')z(i-1)});{const gi=$('img',g);let sx=null;gi.draggable=false;gi.style.touchAction='pan-y';gi.addEventListener('pointerdown',e=>{sx=e.clientX;try{gi.setPointerCapture(e.pointerId)}catch{}});gi.addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40)z(i+(e.clientX<sx?1:-1));sx=null});gi.addEventListener('pointercancel',()=>sx=null)}
 $$('[data-auf]').forEach(x=>x.onclick=()=>$('#'+x.dataset.auf).showModal());$$('dialog').forEach(x=>x.addEventListener('click',e=>{if(e.target==x||e.target.closest('.zu,.blatt .knb,.mn a'))x.close()}));
+})();
+</script>
+<script id="delle">
+(()=>{
+/* Eine Delle im Lack: die Lampenspiegelung verbiegt sich darin, Maus oder Finger drueckt sie heraus. */
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const lack=document.querySelector('.lack'),sec=document.getElementById('ablauf'),h2=sec.querySelector('h2');
+const cv=document.createElement('canvas');cv.className='spiegel';cv.setAttribute('aria-hidden','true');
+const gl=cv.getContext('webgl2',{antialias:false,alpha:true,preserveDrawingBuffer:true});if(!gl)return;
+const FS=`#version 300 es
+precision highp float;out vec4 o;
+uniform vec2 uM;uniform float uS,uW,uA,uB;uniform vec4 uK,uD;uniform vec3 uL;
+float beule(vec2 p,vec2 c,vec2 r,float w,float d,inout vec2 g){float C=cos(w),N=sin(w);vec2 q=p-c,a=vec2(C*q.x+N*q.y,-N*q.x+C*q.y)/r;float e=1.-dot(a,a);if(e<=0.)return 0.;
+ vec2 v=a*5.*pow(e,1.5)*d/r;g+=vec2(C*v.x-N*v.y,N*v.x+C*v.y);return pow(e,2.5)*d;}
+float kurve(float x){float t=max(x/uK.z,0.);return uK.x+(uK.y-uK.x)*pow(t,1.35);}
+void main(){
+ vec2 p=vec2(gl_FragCoord.x,uM.y-gl_FragCoord.y)/uS;vec2 g=vec2(0.);float m=uD.w;
+ float t=beule(p,uD.xy,vec2(uD.z,uD.z*.70),-.16,uA*m*.33,g);
+ t+=beule(p,uD.xy+vec2(-.22,.05)*uD.z,vec2(.66,.50)*uD.z,-.45,uA*m*.075,g);
+ vec2 q=p+g*vec2(.26,.46)*uD.z;
+ float x=q.x/uW,y=q.y-kurve(q.x),a=0.;
+ float fw=fwidth(y);
+ float hw=uL.x*(1.-.30*clamp(x,0.,1.)),b=max(1.4+.10*hw,fw*.8);
+ float l1=smoothstep(-hw-b,-hw+b,y)*(1.-smoothstep(hw-b,hw+b,y))*.92;
+ float y2=y-uL.y*(1.-.22*clamp(x,0.,1.)),h2=uL.x*.56;b=max(1.4+.10*h2,fw*.8);
+ float l2=smoothstep(-h2-b,-h2+b,y2)*(1.-smoothstep(h2-b,h2+b,y2))*.85;
+ a=max(l1,l2);
+ float halo=.20*exp(-pow(y/(uL.x*2.6),2.))+.10*exp(-pow(y2/(uL.x*2.),2.));
+ float d=y+uL.x*2.1;float sky=smoothstep(-2.,2.,d)*exp(-max(d,0.)/(uL.x*5.5))*.20;
+ a=1.-(1.-a)*(1.-halo)*(1.-sky);
+ vec3 c=mix(vec3(.416,.647,.933),vec3(.965,.98,1.),smoothstep(.12,.6,a));
+ /* Woelbung: oben im Schatten, unten faengt sie Licht */
+ float s=dot(g,vec2(.30,.80));
+ float dk=.74*(1.-exp(-max(-s*1.35+t/uD.z*.5,0.))),li=.72*(1.-exp(-max(s,0.)*max(s,0.)*3.2-max(s,0.)*.2));
+ vec4 f=vec4(vec3(.016,.078,.18)*dk,dk);f=vec4(vec3(.50,.72,.97)*li,li)+f*(1.-li);
+ a*=1.-dk*.30;f=vec4(c*a,a)+f*(1.-a);
+ float rand=smoothstep(0.,uB,p.y)*(1.-smoothstep(uM.y/uS-uB,uM.y/uS,p.y));
+ o=f*rand;}`;
+let U;const init=()=>{const P=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.,0.,1.);}'],[gl.FRAGMENT_SHADER,FS]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);gl.attachShader(P,x)}
+ gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return false;gl.useProgram(P);gl.bindVertexArray(gl.createVertexArray());const m={};U=k=>m[k]??(m[k]=gl.getUniformLocation(P,k));return true};
+if(!init())return;
+const kn=document.createElement('button');kn.className='druck';kn.type='button';kn.setAttribute('aria-label','Delle herausdrücken');
+const wk=document.createElement('div');wk.className='wink';wk.setAttribute('aria-live','polite');wk.textContent=matchMedia('(hover:hover) and (pointer:fine)').matches?'Die Maus drückt die Delle heraus':'Der Finger drückt die Delle heraus';
+sec.prepend(cv);sec.append(kn);sec.querySelector('.lead').after(wk);lack.classList.add('delle');
+/* z = Ziel, a = jetzt, v = Schwung */
+let z=1,a=1,v=0,dr=0,drauf=false,haelt=false,vor=1,lauf=0,vt=0,M={};
+const bau=()=>{const W=sec.clientWidth,S=sec.getBoundingClientRect(),hy=h2.getBoundingClientRect().top-S.top,kl=W<=700,mi=W<=1000;
+ const r=kl?Math.min(82,W*.2):mi?104:W<1240?134:160,x=kl?W*.75:mi?W*.80:W<1240?W-200:W/2+440,y=hy+(kl?-67:mi?-58:46);
+ const y0=kl?-50:mi?-63:-166,hw=kl?8:mi?11:17,ab=kl?25:mi?36:60;
+ const top=Math.floor(y0-hw*5),ende=y0+(y-y0)*Math.pow(W/x,1.35),h=Math.ceil(Math.max(y+r*.9,ende+ab)+hw*3-top);
+ dr=Math.min(devicePixelRatio||1,mi?2:1.5);M={W,r,x,y:y-top,h,y0:y0-top,hw,ab};
+ cv.style.top=top+'px';cv.style.height=h+'px';cv.width=Math.round(W*dr);cv.height=Math.round(h*dr);
+ kn.style.cssText=`left:${x-r*.86}px;top:${y-r*.6}px;width:${r*1.72}px;height:${r*1.2}px`;
+ if(mi)wk.style.cssText='';else wk.style.cssText=`right:${S.right-(S.left+x)-(W-sec.querySelector('.in').clientWidth)/2+r*.62}px;top:${y+r*.62-hy}px`;
+ male(true)};
+const male=ganz=>{gl.viewport(0,0,cv.width,cv.height);
+ if(ganz)gl.disable(gl.SCISSOR_TEST);else{const q=M.r*1.06*dr;gl.enable(gl.SCISSOR_TEST);gl.scissor(Math.floor(M.x*dr-q),Math.floor(cv.height-M.y*dr-q),Math.ceil(q*2),Math.ceil(q*2))}
+ gl.uniform2f(U('uM'),cv.width,cv.height);gl.uniform1f(U('uS'),dr);gl.uniform1f(U('uW'),M.W);gl.uniform1f(U('uA'),a);gl.uniform1f(U('uB'),M.hw*1.5);
+ gl.uniform4f(U('uK'),M.y0,M.y,M.x,0);gl.uniform4f(U('uD'),M.x,M.y,M.r,M.r);gl.uniform3f(U('uL'),M.hw,M.ab,0);gl.drawArrays(gl.TRIANGLES,0,3)};
+const tick=t=>{const dt=Math.min(.033,(t-vt)/1000||.016);vt=t;
+ if(haelt&&z>0){z-=dt*1.15;if(z<.12)fertig()}
+ const ziel=z>0&&drauf&&!haelt?z*.90:z;
+ for(let i=0;i<3;i++){v+=((ziel-a)*230-v*11)*dt/3;a+=v*dt/3}
+ const ruhe=!haelt&&Math.abs(ziel-a)<.002&&Math.abs(v)<.02;if(ruhe){a=ziel;v=0}
+ male(false);lauf=ruhe?0:requestAnimationFrame(tick)};
+const an=()=>{if(!lauf){vt=performance.now();lauf=requestAnimationFrame(tick)}};
+const fertig=()=>{z=0;haelt=false;v=Math.min(v,-1.6);wk.textContent='Wieder glatt';kn.classList.add('fertig')};
+let sx=0,sy=0;
+kn.addEventListener('pointerenter',e=>{if(e.pointerType!='touch'){drauf=true;an()}});
+kn.addEventListener('pointerleave',()=>{drauf=false;an()});
+kn.addEventListener('pointerdown',e=>{if(e.button||z<=0)return;vor=z;haelt=true;sx=e.clientX;sy=e.clientY;an()});
+kn.addEventListener('contextmenu',e=>{if(haelt)e.preventDefault()});
+/* kurzer Druck hilft auch; Wischen gilt als Scrollen und aendert nichts */
+addEventListener('pointerup',()=>{if(!haelt)return;haelt=false;z=Math.min(z,vor-.34);if(z<.12)fertig();an()});
+const zurueck=()=>{if(!haelt)return;haelt=false;z=vor;an()};
+addEventListener('pointercancel',zurueck);addEventListener('blur',zurueck);
+kn.addEventListener('pointermove',e=>{if(haelt&&e.pointerType=='touch'&&Math.hypot(e.clientX-sx,e.clientY-sy)>12)zurueck()});
+kn.addEventListener('click',e=>{if(e.detail==0&&z>0){fertig();an()}});
+let bt=0;new ResizeObserver(()=>{cancelAnimationFrame(bt);bt=requestAnimationFrame(bau)}).observe(sec);bau();document.fonts&&document.fonts.ready.then(bau);
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(lauf);lauf=0;lack.classList.remove('delle')});
+cv.addEventListener('webglcontextrestored',()=>{if(init()){lack.classList.add('delle');bau()}});
 })();
 </script>
 </body></html>
