@@ -172,20 +172,20 @@ dialog{border:0;padding:0;margin:auto;color:var(--creme);background:none;max-wid
 .w2 .st{background:none;mix-blend-mode:multiply}
 .w2 .st:before,.w2 .st:after{content:"";position:absolute;inset:0}
 .w2 .st:before{background:var(--stein) 50% var(--y,0)/1200px 900px;-webkit-mask:linear-gradient(#000,#0000 190px);mask:linear-gradient(#000,#0000 190px)}
-.w2 .st:after{background:url(boden.webp) 50% var(--y,0)/1400px;-webkit-mask:linear-gradient(#0000,#000 190px);mask:linear-gradient(#0000,#000 190px)}
+.w2 .st:after{background:url(seide_v1.webp) 50% var(--y,0)/1500px;-webkit-mask:linear-gradient(#0000,#000 190px);mask:linear-gradient(#0000,#000 190px)}
 
 .w2 .l{background:radial-gradient(760px 400px at calc(50% + 230px) 50%,color-mix(in srgb,var(--licht) 88%,transparent),color-mix(in srgb,var(--licht) 44%,transparent) 48%,transparent)}
 .plan svg{filter:drop-shadow(0 18px 26px #0009)}
 /* Kueche: gedeckter Tisch von oben */
 #kueche{padding:130px 40px 150px}
-.w3 .st{background:url(boden.webp) 50% var(--y,0)/1400px}
+.w3 .st{background:url(seide_v1.webp) 50% var(--y,0)/1500px}
 .kg{position:relative;--sand:#433228;--linie:#3a2e2640;color:#241a14}
 .kg:before{content:"";position:absolute;z-index:-1;inset:-58px -60px;border-radius:7px;background:radial-gradient(90% 90% at 62% 40%,#fff0 35%,#a07a5466),url(leinen_v2.webp) 50%/cover;background-blend-mode:multiply;box-shadow:0 2px 3px #0008,0 18px 34px -4px #000b,0 34px 50px -14px #0009}
 .kg .gang li:hover b{color:#9a4a12}
 /* Tische: Strahler streifen ueber den Backstein */
 .w4 .st{background:none}
 .w4 .st:before,.w4 .st:after{content:"";position:absolute;inset:0}
-.w4 .st:before{background:url(boden.webp) 50% var(--y,0)/1400px;-webkit-mask:linear-gradient(#000,#0000 170px);mask:linear-gradient(#000,#0000 170px)}
+.w4 .st:before{background:url(seide_v1.webp) 50% var(--y,0)/1500px;-webkit-mask:linear-gradient(#000,#0000 170px);mask:linear-gradient(#000,#0000 170px)}
 .w4 .st:after{background:var(--stein) 50% var(--y,0)/1200px 900px;-webkit-mask:linear-gradient(#0000,#000 170px);mask:linear-gradient(#0000,#000 170px)}
 .w4 .l:before,.w6 .l:before{background:var(--licht)}
 .w4 .l:before{--m:url(strahler.webp) calc(50% + 211px) 151px/422px 740px repeat-x;-webkit-mask:var(--m);mask:var(--m)}
@@ -235,6 +235,15 @@ dialog{border:0;padding:0;margin:auto;color:var(--creme);background:none;max-wid
 .zeit{border-collapse:separate;border-spacing:0}
 .zeit tr.heute td{background:#ffcf8a1f!important;color:#ffe9c8;border:1.5px solid #ffc879!important}
 .zeit tr.heute td:first-child{border-right:0!important}.zeit tr.heute td:last-child{border-left:0!important}
+</style>
+<style id="seide-16-12">
+/* Seidentuch: Grundton der Wand wird zur Farbe des Tuchs, das Licht vom Pult faerbt es mit */
+.w2{background:linear-gradient(#4b3f38 0,#806455 240px)}.w3{background:#806455}.w4{background:linear-gradient(#806455 0,#47392f 190px)}
+.wand:is(.w2) .l{opacity:.62}
+.dunkel .w2 .l{opacity:.1}
+.plan figcaption{color:#e9ddce;text-shadow:0 1px 4px #000a}
+.wand.w2 .st:after,.wand.w3 .st,.wand.w4 .st:before{background-size:1500px 1500px}
+@media(max-width:760px){.wand.w2 .st:after,.wand.w3 .st,.wand.w4 .st:before{background-size:1000px 1000px}}
 </style>
 </head>
 <body>
