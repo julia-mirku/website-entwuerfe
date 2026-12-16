@@ -15,7 +15,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 :focus:not(:focus-visible){outline:none}:focus-visible{outline:3px solid var(--mag);outline-offset:3px;border-radius:10px}
 h1,h2{font-family:"Smooch Sans",sans-serif;font-weight:700;line-height:1;letter-spacing:-.045em}
 .entwurf{background:var(--tinte);color:#d6cfe2;font-size:13px;line-height:20px;text-align:center;padding:6px 16px}
-.halle{position:relative;height:calc(100svh - 32px);min-height:640px;max-height:1060px;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.halle{position:relative;height:100svh;min-height:640px;max-height:1060px;display:grid;grid-template-rows:minmax(0,1fr) auto}
 .buehne{position:relative;overflow:hidden;background:#e9e9e6 url(studio_1100_eben.webp) 50% 100%/auto 103.05%;user-select:none;-webkit-user-select:none}
 .buehne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:ew-resize}
 .griff{position:absolute;top:0;left:0;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;box-shadow:0 8px 22px -6px #1a132699;display:grid;place-items:center;touch-action:pan-y;cursor:grab;transition:box-shadow .2s}.griff svg{width:26px;height:26px;stroke:var(--vio)}
@@ -135,7 +135,7 @@ main{position:relative}
 :root{--tinte:#1b1b1e;--hell:#f3f3ef;--vio:#1b1b1e;--mag:var(--r1);--kopfh:78px}
 h1,h2{font-family:"Smooch Sans",sans-serif;font-weight:500;letter-spacing:-.012em;line-height:.92}
 h2{font-size:clamp(46px,5.1vw,78px)}.blatt h2{font-size:38px}
-.halle{display:grid;grid-template:var(--kopfh) minmax(0,1fr) auto auto/minmax(0,44.500%) minmax(0,1fr);grid-template-areas:"k k" "w f" "r f" "t f";height:calc(100svh - 32px);min-height:690px;max-height:1060px;overflow:hidden;color:var(--kt);isolation:isolate;transition:color .5s .25s}
+.halle{display:grid;grid-template:var(--kopfh) minmax(0,1fr) auto auto/minmax(0,44.500%) minmax(0,1fr);grid-template-areas:"k k" "w f" "r f" "t f";height:100svh;min-height:690px;max-height:1060px;overflow:hidden;color:var(--kt);isolation:isolate;transition:color .5s .25s}
 .flaeche{position:absolute;inset:0;z-index:-1;background:var(--pa)}.flaeche:after{content:"";position:absolute;inset:0;background:url(falten.webp) 62% 40%/1350px 1620px;opacity:.26}
 .kopf{position:static;grid-area:k;padding:0 44px;display:flex;align-items:center;gap:20px;z-index:3}
 .marke{font:500 30px/1 "Smooch Sans",sans-serif;white-space:nowrap}.kopf nav a{color:inherit}.kopf .ig,.kopf .men{background:#ffffff26;color:inherit}
@@ -154,7 +154,7 @@ h1{font-size:min(12vw,21vh,212px);line-height:.76;margin-left:-.035em}.wort p{co
 .hwalze .griff{position:absolute;left:50%;top:57%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px -4px #000a;transform:none}.hwalze .griff svg{width:24px;height:24px;stroke:#1b1b1e}
 @media(hover:hover){.rl:hover i{transform:translateY(-7px)}.rl[aria-pressed=true]:hover i{transform:translateY(-14px)}.halle .tat .kn:hover{background:#1b1b1e;color:#fff;box-shadow:none}.kn:hover{background:#3b3b42;box-shadow:none}.kopf .ig:hover,.kopf .men:hover{background:#fff;color:#1b1b1e}}
 @media(max-width:1360px) and (min-width:901px){.kopf,.wort{padding-left:30px;padding-right:30px}.regal{padding:0 22px}.tat{padding:26px 30px 32px}.rl{font-size:14px}.rl i{width:42px;height:98px}h1{font-size:min(11.800vw,20vh)}.wort p{font-size:16px;max-width:470px;margin-top:24px;text-wrap:balance}}
-@media(max-width:1180px) and (min-width:901px){.halle{height:min(100svh - 32px,820px)}.tat{flex-wrap:wrap;gap:14px 22px}.buehne{height:auto}}
+@media(max-width:1180px) and (min-width:901px){.halle{height:min(100svh,820px)}.tat{flex-wrap:wrap;gap:14px 22px}.buehne{height:auto}}
 @media(max-width:900px){
  :root{--kopfh:66px}
  .halle{display:grid;grid-template:var(--kopfh) auto auto auto auto auto/minmax(0,1fr);grid-template-areas:"k" "h" "f" "r" "t" "p";height:auto;min-height:0;max-height:none}
@@ -186,17 +186,35 @@ h1{font-size:min(12vw,21vh,212px);line-height:.76;margin-left:-.035em}.wort p{co
 .sg figure:before{content:"";position:absolute;right:0;bottom:0;width:var(--e);height:var(--e);background:linear-gradient(135deg,#0000 50%,#0005 50%,#0000 64%),var(--k);clip-path:polygon(100% 0,100% 100%,0 100%,0 calc(100% - 1px),calc(100% - 1px) 0);transition:width .5s cubic-bezier(.3,.8,.3,1),height .5s cubic-bezier(.3,.8,.3,1)}
 .sg figure:after{content:"";position:absolute;right:0;bottom:0;width:var(--e);height:var(--e);border-top-left-radius:14px;clip-path:polygon(0 0,100% 0,0 100%);background:linear-gradient(135deg,#d5dae0 0,#fff 22%,#eef1f5 34%,#b4bcc6 46%,#8f98a3 50%);box-shadow:-4px -4px 10px #0003;transition:width .5s cubic-bezier(.3,.8,.3,1),height .5s cubic-bezier(.3,.8,.3,1)}
 .sg figcaption{padding-right:60px}
-@media(max-width:700px){.lk li{background:linear-gradient(90deg,#fffffff5 0 56%,#ffffffc8 78%,#ffffff00 100%),var(--kv,var(--k))}}
+@media(max-width:700px){footer .von{flex:1 1 100%}.lk li{background:linear-gradient(90deg,#fffffff5 0 56%,#ffffffc8 78%,#ffffff00 100%),var(--kv,var(--k))}}
 @media(hover:hover){.sg figure:hover{--e:96px}}
+</style>
+<style id="pruefteam-16-12">
+.foto canvas{opacity:0;transition:opacity .3s}
+.halle{transition:color .5s .6s}
+.lk{grid-auto-rows:1fr}.hi p{text-wrap:balance}
+footer .von{white-space:nowrap}footer b{white-space:nowrap}
+@media(hover:hover){.sg figure:hover{box-shadow:0 14px 36px #1a13261f,0 24px 44px -30px #4a1fc488}}
+@media(min-width:701px) and (max-width:1180px){.lk li{background:linear-gradient(90deg,#fffffff5 0 68%,#ffffffc8 84%,#ffffff00 100%),var(--kv,var(--k))}.sg figure:hover{--e:64px}}
+@media(min-width:601px) and (max-width:900px){.rl span{width:auto}}
+@media(max-width:900px) and (min-width:701px){footer .in{flex-wrap:wrap;gap:6px 28px}footer b{flex:1 1 100%}}
+@media(max-width:700px){.lk{grid-auto-rows:auto}}
+@media(max-width:400px){.halle .tat{gap:12px}.halle .tat .kn{padding:0 14px}.halle .stern{font-size:13.5px;white-space:normal;min-width:0}}
+@media(max-width:385px){footer .von{font-size:13.5px}}
+@media(max-width:345px){footer .von{white-space:normal}}
+@media(min-width:901px) and (max-height:760px){.halle{min-height:610px}h1{font-size:min(10.5vw,17vh)}.wort p{margin-top:18px}.wort{padding-bottom:20px}.tat{padding-top:18px;padding-bottom:24px}}
+</style>
+<style id="finger-16-12">
+.hg button{scroll-snap-stop:always}
+html:has(dialog[open]){overflow:hidden}dialog:focus,dialog:focus-visible{outline:none}
 </style>
 </head>
 <body>
-<div class="entwurf">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</div>
 <main>
 <section class="halle" id="folierung">
  <header class="kopf"><a class="marke" href="#folierung">Folienwerk Heilbronn</a><nav><a href="#leistung">Leistungen</a><a href="#sternenhimmel">Sternenhimmel</a><a href="#kontakt">Kontakt</a><a href="tel:+491773860166">0177 3860166</a></nav><a class="ig" href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a><button class="men" data-auf="menue" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></button></header>
  <div class="flaeche" aria-hidden="true"></div>
- <div class="wort"><h1>Neu<br>angezogen</h1><p>Eine Folie ändert die Farbe und schützt den Lack darunter.<br>Wer sich sattsieht, zieht sie wieder ab.</p></div>
+ <div class="wort"><h1>Neu<br>angezogen</h1><p>Eine Folie ändert die Farbe und schützt den Lack darunter.<br>Wer sich daran sattgesehen hat, lässt sie wieder abziehen.</p></div>
  <div class="foto" id="bu"><img src="auto_s.webp" width="1000" height="1196" alt="Mercedes S-Klasse mit Folie im Studio von Folienwerk"><canvas id="c" aria-hidden="true"></canvas></div>
  <div class="regal" id="fo" role="group" aria-label="Folie"></div>
  <div class="tat"><a class="kn" href="tel:+491773860166">Folierung anfragen</a><div class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei<br>71 Google-Bewertungen</div></div>
@@ -204,12 +222,12 @@ h1{font-size:min(12vw,21vh,212px);line-height:.76;margin-left:-.035em}.wort p{co
 </section>
 
 <div class="bahn"><div class="grund" aria-hidden="true"><div class="lage"><div class="schimmer"></div></div><div class="walze"></div></div>
-<section class="bl" id="leistung"><div class="in"><div class="kopfz"><div><h2>Was wir folieren</h2><p class="lead">Jede Folie wird passgenau für das Fahrzeug zugeschnitten, in präziser Handarbeit.<br>Auch eine Aufbereitung gehört dazu.</p></div><div class="traegt"><p>Diese Seite trägt gerade <b>Eisblau</b></p><div class="proben" role="group" aria-label="Folie der Seite"></div></div></div>
- <ul class="lk"><li><i></i><b>Vollfolierung</b><span>Eine neue Farbe für das ganze Auto, der Lack darunter bleibt geschützt.</span></li><li><i></i><b>Teilfolierung</b><span>Dach, Spiegel, Chrom oder Embleme in einem neuen Ton.</span></li><li><i></i><b>Scheibentönung</b><span>Getönte Seiten- und Heckscheiben, passgenau eingesetzt.</span></li><li><i></i><b>Lackschutzfolie</b><span>Eine klare Folie hält Steinschlag und Kratzer vom Lack fern.</span></li><li><i></i><b>Sternenhimmel</b><span>Feine Lichtpunkte im Dachhimmel für Fahrten bei Nacht.</span></li><li><i></i><b>Beschriftung</b><span>Schrift und Logo für das Geschäftsauto.</span></li></ul></div></section>
+<section class="bl" id="leistung"><div class="in"><div class="kopfz"><div><h2>Was wir folieren</h2><p class="lead">Jede Folie wird passgenau für das Fahrzeug zugeschnitten, in präziser Handarbeit.<br>Auch Fahrzeugaufbereitung bieten wir an.</p></div><div class="traegt"><p>Diese Seite trägt gerade <b>Eisblau</b></p><div class="proben" role="group" aria-label="Folie der Seite"></div></div></div>
+ <ul class="lk"><li><i></i><b>Vollfolierung</b><span>Eine neue Farbe für das ganze Auto, der Lack darunter bleibt geschützt.</span></li><li><i></i><b>Teilfolierung</b><span>Dach, Spiegel, Chrom oder Embleme in einem neuen Ton.</span></li><li><i></i><b>Scheibentönung</b><span>Tönungsfolie für die hinteren Seitenscheiben und die Heckscheibe, passgenau zugeschnitten.</span></li><li><i></i><b>Lackschutzfolie</b><span>Eine klare Folie schützt den Lack vor kleinen Steinschlägen und Kratzern.</span></li><li><i></i><b>Sternenhimmel</b><span>Feine Lichtpunkte im Dachhimmel für Fahrten bei Nacht.</span></li><li><i></i><b>Beschriftung</b><span>Schrift und Logo für das Geschäftsauto.</span></li></ul></div></section>
 <section class="himmel" id="sternenhimmel"><div class="hi"><div><h2>Sterne über<br>dem Lenkrad</h2><p>Feine Lichtpunkte im Dachhimmel machen aus jeder Nachtfahrt einen Ausflug unter freiem Himmel.</p>
  <div class="reg"><label>Sterne<span id="sn">420</span></label><div class="zug" id="zu" role="slider" tabindex="0" aria-label="Anzahl der Sterne" aria-valuemin="100" aria-valuemax="900"><b></b></div></div>
  <div class="licht" role="group" aria-label="Lichtfarbe"><button data-s="0" aria-pressed="true">Weiß</button><button data-s="1" aria-pressed="false">Eisblau</button><button data-s="2" aria-pressed="false">Violett</button></div></div>
- <div class="dach"><canvas id="h" role="img" aria-label="Blick vom Rücksitz nach vorn: Sternenhimmel im Autodach, darunter Frontscheibe, Innenspiegel und Lenkrad. Ein Tipp löst eine Sternschnuppe aus."></canvas></div></div></section>
+ <div class="dach"><canvas id="h" role="img" aria-label="Blick vom Rücksitz nach vorn: Sternenhimmel im Autodach, darunter Frontscheibe, Innenspiegel und Lenkrad. Antippen löst eine Sternschnuppe aus."></canvas></div></div></section>
 
 <section class="bl" id="arbeiten"><div class="in"><div class="hk"><h2>Frisch aus dem Studio</h2><a class="zeile" href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">Mehr Autos auf Instagram</a></div>
  <div class="hg" id="hg"><button aria-label="Mercedes C-Klasse größer ansehen"><span class="r"><img src="werk_c.webp" srcset="werk_c_k.webp 400w, werk_c.webp 795w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="Mercedes C-Klasse"></span><em>Mercedes C-Klasse</em></button><button aria-label="BMW M2 größer ansehen"><span class="r"><img src="werk_2.webp" srcset="werk_2_k.webp 320w, werk_2.webp 640w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="BMW M2"></span><em>BMW M2</em></button><button aria-label="Mercedes GLE größer ansehen"><span class="r"><img src="werk_3.webp" srcset="werk_3_k.webp 320w, werk_3.webp 640w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="Mercedes GLE"></span><em>Mercedes GLE</em></button></div></div></section>
@@ -218,16 +236,16 @@ h1{font-size:min(12vw,21vh,212px);line-height:.76;margin-left:-.035em}.wort p{co
 
 <section class="bl" id="kontakt"><div class="in sv"><div class="bi"><img src="werk_1_v2.webp" srcset="werk_1_v2_k.webp 900w, werk_1_v2.webp 1500w" sizes="(max-width:700px) 110vw, 50vw" loading="lazy" alt="Schwarzer BMW 5er im Studio von Folienwerk"><div class="schild"><div><b>Folienwerk Heilbronn</b>Amsterdamer Str. 13/2<br>74081 Heilbronn</div><a class="kn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Folienwerk+Heilbronn+Amsterdamer+Str.+13%2F2+74081+Heilbronn">Route</a></div></div>
  <div class="ok"><h2>Bis bald im Studio</h2><p class="lead">Ein kurzer Anruf genügt, dann finden wir einen Termin.<br>Wir freuen uns auf Ihr Auto.</p>
- <table class="dt"><tbody><tr><td>Telefon</td><td><a href="tel:+491773860166">0177 3860166</a></td></tr><tr><td>Instagram</td><td><a href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">@folienwerkhn</a></td></tr><tr><td>Bewertung</td><td>4,9 bei 71 Stimmen</td></tr></tbody></table>
+ <table class="dt"><tbody><tr><td>Telefon</td><td><a href="tel:+491773860166">0177 3860166</a></td></tr><tr><td>Instagram</td><td><a href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">@folienwerkhn</a></td></tr><tr><td>Bewertung</td><td>4,9 bei 71 Google-Bewertungen</td></tr></tbody></table>
  <div class="tun"><a class="kn" href="tel:+491773860166">Termin anfragen</a><a class="kn hell" href="#folierung">Zurück zur Folie</a></div></div></div></section>
 </div>
 </main>
-<footer><div class="in"><b>Folienwerk Heilbronn</b><nav><a href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">Instagram</a><button data-auf="imp">Impressum</button><button data-auf="dat">Datenschutz</button></nav></div></footer>
+<footer><div class="in"><b>Folienwerk Heilbronn</b><span class="von">Website von Julia &amp; Robin Mirku · nur zur Ansicht</span><nav><a href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">Instagram</a><button data-auf="imp">Impressum</button><button data-auf="dat">Datenschutz</button></nav></div></footer>
 
 <dialog class="gross" id="gross"><button class="zu" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div class="b"><button class="pf" data-d="-1" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4-8 8 8 8"/></svg></button><img alt=""><button class="pf" data-d="1" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4 8 8-8 8"/></svg></button></div><p></p></dialog>
 <dialog class="mn" id="menue" aria-label="Menü"><button class="zu" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button><a href="#folierung">Folierung</a><a href="#leistung">Leistungen</a><a href="#sternenhimmel">Sternenhimmel</a><a href="#arbeiten">Arbeiten</a><a href="#kontakt">Kontakt</a><a href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">Instagram</a><a class="kn" href="tel:+491773860166">0177 3860166</a></dialog>
 <dialog class="blatt" id="imp"><h2>Impressum</h2><p>Folienwerk Heilbronn GbR, Amsterdamer Str. 13/2, 74081 Heilbronn. Telefon 0177 3860166. Die vollständigen Angaben ergänzt der Betrieb vor der Veröffentlichung.</p><button class="kn">Schließen</button></dialog>
-<dialog class="blatt" id="dat"><h2>Datenschutz</h2><p>Dieser Entwurf speichert keine Daten. Die endgültige Erklärung folgt vor der Veröffentlichung.</p><button class="kn">Schließen</button></dialog>
+<dialog class="blatt" id="dat"><h2>Datenschutz</h2><p>Dieser Entwurf setzt keine Cookies. Beim Aufruf verarbeitet der Hoster GitHub die IP-Adresse. Die endgültige Erklärung folgt vor der Veröffentlichung.</p><button class="kn">Schließen</button></dialog>
 
 <script>
 (()=>{
@@ -240,17 +258,17 @@ const F=window.__F=[
  ['Steingrau',[.33,.345,.355],2,'linear-gradient(#7d8286,#63686c)','linear-gradient(115deg,#6d7276,#4d5256 70%)','#fff',['#c8cdd0','#dfe3e4','#d2d6d8']],
  ['Farbwechsel',[.4,.2,.4],1,'linear-gradient(#4a3a86,#8a4480 50%,#c98468)','linear-gradient(125deg,#3b2f6d,#6b3570 52%,#a4593f)','#fff',['#d2c9e4','#ecd6dd','#f1ddcf']],
  ['Satin Oliv',[.5,.5,.4],3,'linear-gradient(#85866a,#6f7055)','linear-gradient(115deg,#73745a,#585942 70%)','#fff',['#cdceb3','#e2e3d0','#d6d7c0']]];
-const W0=document.documentElement,halle=$('.halle'),fo=$('#fo'),bu=$('#bu'),cv=$('#c'),wz=$('#wz'),gr=$('#gr');let fl=$('.flaeche'),akt=0,alt=-1,altX=-9,u=-9,ziel=.70,lauf=0,mass0={l:0,w:1,h:1},neuFl=null,bereit=false,malen=()=>{};
+const W0=document.documentElement,halle=$('.halle'),fo=$('#fo'),bu=$('#bu'),cv=$('#c'),wz=$('#wz'),gr=$('#gr');let fl=$('.flaeche'),akt=0,alte=[],kaputt=false,u=-9,ziel=.70,lauf=0,mass0={l:0,w:1,h:1},neuFl=null,bereit=false,malen=()=>{};
 const farbe=i=>{const f=F[i];wz.style.setProperty('--wa',f[3]);W0.style.setProperty('--kt',f[5])};
 F.forEach((f,i)=>{const b=document.createElement('button');b.className='rl';b.innerHTML=`<i></i><span>${f[0].replace('Farbw','Farb\u00adw').replace('Steing','Stein\u00adg')}</span>`;b.setAttribute('aria-label',f[0]);b.firstChild.style.setProperty('--f',f[3]);b.setAttribute('aria-pressed',i==0);b.onclick=()=>waehle(i);fo.append(b)});
 const mass=()=>{const a=halle.getBoundingClientRect(),b=bu.getBoundingClientRect(),k=innerWidth<=900;mass0={l:b.left-a.left,w:b.width,h:b.height};if(k){wz.style.top=b.top-a.top-6+'px';wz.style.height=b.height+16+'px'}else wz.style.top=wz.style.height='';const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(b.width*d);cv.height=Math.round(b.height*d)};
 const start=()=>-(mass0.l+wz.offsetWidth+30)/mass0.w;
 const stell=()=>{const px=mass0.l+u*mass0.w;wz.style.transform=`translateX(${px}px)`;gr.setAttribute('aria-valuenow',Math.round(Math.max(0,u)*100));
  if(neuFl){const H=halle.clientWidth,l=mass0.l,hw=wz.offsetWidth/2,p=l>40?(px<=l?(px+hw)/H:(l+hw)/H+(1-(l+hw)/H)*(px-l)/(ziel*mass0.w)):(u-start())/(ziel-start());neuFl.style.clipPath=`inset(0 ${100-100*Math.max(0,Math.min(1,p))}% 0 0)`}malen()};
-const fest=()=>{if(neuFl){neuFl.style.clipPath='';$$('.flaeche').forEach(f=>f!=neuFl&&f.remove());fl=neuFl;neuFl=null}alt=-1;altX=-9};
+const fest=()=>{if(neuFl){neuFl.style.clipPath='';$$('.flaeche').forEach(f=>f!=neuFl&&f.remove());fl=neuFl;neuFl=null}alte=[]};
 /* ein Zug: die Rolle laeuft vom linken Rand ueber die Flaeche aufs Auto */
 const zug=ms=>{cancelAnimationFrame(lauf);const a=start(),t0=performance.now();let um=false;const s=t=>{const q=Math.min(1,Math.max(0,(t-t0)/ms)),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;u=a+(ziel-a)*e;stell();if(q<1)lauf=requestAnimationFrame(s);else{lauf=0;fest();stell()}};if(ruhig){u=ziel;stell();fest();stell()}else{u=a;stell();lauf=requestAnimationFrame(s)}};
-const waehle=i=>{if(i==akt)return;if(!bereit&&neuFl){akt=i;$$('#fo button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));neuFl.style.background=F[i][4];farbe(i);window.__seite&&window.__seite(i);return}erst=false;if(neuFl){fl=neuFl;neuFl=null}alt=akt;altX=Math.max(u,-1);ziel=Math.max(u>.35&&!lauf?u:.70,.35);akt=i;$$('#fo button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));
+const waehle=i=>{if(i==akt)return;if(kaputt){akt=i;window.__seite(i);return}if(!bereit&&neuFl){akt=i;$$('#fo button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));neuFl.style.background=F[i][4];farbe(i);window.__seite&&window.__seite(i);return}erst=false;if(neuFl){fl=neuFl;neuFl=null}alte.unshift([akt,Math.max(u,-1)]);ziel=Math.max(u>.35&&!lauf?u:.70,.35,...alte.map(a=>a[1]));akt=i;$$('#fo button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));
  neuFl=fl.cloneNode();neuFl.style.background=F[i][4];neuFl.style.clipPath='inset(0 100% 0 0)';fl.after(neuFl);farbe(i);bereit&&hol(i);zug(2100);window.__seite&&window.__seite(i)};window.__waehle=waehle;
 let erst=true;{const g='linear-gradient(115deg,#d3d3d6,#a9a9ae 70%)';fl.style.background=g;neuFl=fl.cloneNode();neuFl.style.background=F[0][4];neuFl.style.clipPath='inset(0 100% 0 0)';fl.after(neuFl);farbe(0)}
 /* Auto: Maske trennt lackierte Flaechen von Glas, Scheinwerfer, Grill und Raedern */
@@ -268,13 +286,13 @@ const foliere=(f,art)=>{const k=document.createElement('canvas');k.width=BW;k.he
 const hol=i=>bild[i+1]??(bild[i+1]=i<0?foliere([.68,.685,.69],2):foliere(F[i][1],F[i][2]));
 malen=()=>{if(!bereit)return;const a=mass0.w/mass0.h,ia=BW/BH,ky=innerWidth<=900?.62:.78,q=a>ia?[0,(BH-BW/a)*ky,BW,BW/a]:[(BW-BH*a)/2,0,BH*a,BH],R=wz.offsetWidth*.5/mass0.w,w=cv.width,h=cv.height;
  cx.imageSmoothingQuality='high';const teil=(b,von,bis)=>{von=Math.max(0,von);bis=Math.min(1,bis);if(bis<=von)return;cx.save();cx.beginPath();cx.rect(Math.round(von*w),0,Math.round(bis*w)-Math.round(von*w),h);cx.clip();cx.drawImage(b,...q,0,0,w,h);cx.restore()};
- const X=u+R,Y=alt<0?X:Math.max(X,altX+R);teil(hol(-1),Y,1);if(alt>=0)teil(hol(alt),X,Y);teil(hol(akt),0,X)};
-mass();u=ruhig?ziel:start();stell();
-Promise.all([lade('auto_s.webp'),lade('auto_s_maske.webp')]).then(([a,m])=>{const k=document.createElement('canvas');k.width=BW;k.height=BH;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(a,0,0,BW,BH);C0=x.getImageData(0,0,BW,BH).data;x.drawImage(m,0,0,BW,BH);M0=x.getImageData(0,0,BW,BH).data;bereit=true;malen();setTimeout(()=>{if(erst&&!lauf){erst=false;zug(2300)}},ruhig?0:300);
- /* uebrige Folien in Ruhe vorbereiten */let n=1;const vor=()=>{if(n<F.length){hol(n++);setTimeout(vor,120)}};setTimeout(vor,2900)}).catch(()=>{fest();bu.querySelector('img').style.filter='none';cv.remove();wz.style.display='none'});
-let zieht=false,x0=0,u0=0;const gz=v=>Math.max(.02,Math.min(1-wz.offsetWidth/mass0.w-.01,v));
-for(const el of[cv,wz]){el.addEventListener('pointerdown',e=>{if(!bereit)return;if(lauf){cancelAnimationFrame(lauf);lauf=0}erst=false;fest();zieht=true;x0=e.clientX;if(el==cv){const r=cv.getBoundingClientRect();u=gz((e.clientX-r.left-wz.offsetWidth/2)/r.width)}u=gz(u);u0=u;stell();try{el.setPointerCapture(e.pointerId)}catch{}});
- el.addEventListener('pointermove',e=>{if(zieht){u=gz(u0+(e.clientX-x0)/mass0.w);stell()}});for(const n of['pointerup','pointercancel'])el.addEventListener(n,()=>zieht=false)}
+ const X=u+R;teil(hol(akt),0,X);let v=X;for(const[i,a]of alte){const y=Math.max(v,a+R);teil(hol(i),v,y);v=y}teil(hol(-1),v,1)};
+mass();u=start();stell();
+Promise.all([lade('auto_s.webp'),lade('auto_s_maske.webp')]).then(([a,m])=>{const k=document.createElement('canvas');k.width=BW;k.height=BH;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(a,0,0,BW,BH);C0=x.getImageData(0,0,BW,BH).data;x.drawImage(m,0,0,BW,BH);M0=x.getImageData(0,0,BW,BH).data;bereit=true;malen();cv.style.opacity=1;setTimeout(()=>{if(erst&&!lauf){erst=false;zug(2300)}},ruhig?0:300);
+ /* uebrige Folien in Ruhe vorbereiten */let n=1;const vor=()=>{if(n<F.length){hol(n++);setTimeout(vor,120)}};setTimeout(vor,2900)}).catch(()=>{fest();kaputt=true;akt=5;fl.style.background=F[5][4];farbe(5);fo.style.visibility='hidden';window.__seite&&window.__seite(5);const b=bu.querySelector('img');b.style.filter='none';if(b.complete&&!b.naturalWidth)b.style.visibility='hidden';cv.remove();wz.style.display='none'});
+let zieht=false,x0=0,u0=0,wart=null;const los=(el,x)=>{if(lauf){cancelAnimationFrame(lauf);lauf=0}erst=false;fest();zieht=true;x0=x;if(el==cv){const r=cv.getBoundingClientRect();u=gz((x-r.left-wz.offsetWidth/2)/r.width)}u=gz(u);u0=u;stell()};const gz=v=>Math.max(.02,Math.min(1-wz.offsetWidth/mass0.w-.01,v));
+for(const el of[cv,wz]){el.addEventListener('pointerdown',e=>{if(!bereit)return;if(e.pointerType=='touch')wart=e.clientX;else los(el,e.clientX);try{el.setPointerCapture(e.pointerId)}catch{}});
+ el.addEventListener('pointermove',e=>{if(wart!=null&&Math.abs(e.clientX-wart)>6){wart=null;los(el,e.clientX)}if(zieht){u=gz(u0+(e.clientX-x0)/mass0.w);stell()}});for(const n of['pointerup','pointercancel'])el.addEventListener(n,e=>{if(wart!=null&&n=='pointerup'&&el==cv)los(el,e.clientX);wart=null;zieht=false})}
 gr.addEventListener('keydown',e=>{const s={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(s&&!lauf){e.preventDefault();u=gz(u+s);stell()}});
 new ResizeObserver(()=>{if(bu.clientWidth<200)return;mass();if(!lauf&&bereit)u=gz(u);stell()}).observe(halle);
 /* Sternenhimmel */
@@ -340,7 +358,7 @@ const raum0=()=>{const k=C[fa][0],v=(a,b,...c)=>{const g=x.createLinearGradient(
  x.save();x.beginPath();x.roundRect(W*.5-mw/2+4,my+4,mw-8,mh-8,mh*.32);x.clip();g=x.createLinearGradient(0,my,0,my+mh);g.addColorStop(0,'#1a1e36');g.addColorStop(.55,'#4a3a55');g.addColorStop(.6,'#17151c');g.addColorStop(1,'#0c0b10');x.fillStyle=g;x.fillRect(W*.5-mw/2,my,mw,mh);x.globalCompositeOperation='screen';for(const[q,f]of[[-.28,'255,240,205'],[-.20,'255,240,205'],[.12,'255,220,160'],[.17,'255,220,160'],[.34,'255,150,90']]){const X=W*.5+q*mw,Y=my+mh*.56,r=mh*.2,o=x.createRadialGradient(X,Y,0,X,Y,r);o.addColorStop(0,`rgba(${f},.95)`);o.addColorStop(.3,`rgba(${f},.45)`);o.addColorStop(1,`rgba(${f},0)`);x.fillStyle=o;x.fillRect(X-r,Y-r,2*r,2*r)}x.globalCompositeOperation='source-over';g=x.createLinearGradient(W*.5-mw/2,my,W*.5,my+mh);g.addColorStop(0,'#ffffff2e');g.addColorStop(.5,'#fff0');x.fillStyle=g;x.fillRect(W*.5-mw/2,my,mw,mh);x.restore()};
 /* der Innenraum steht still, also nur einmal malen und merken */
 let ab=null,ak='';const raum=()=>{const s=W+'|'+H+'|'+fa+'|'+c.width;if(s!=ak){ak=s;raum0();ab=document.createElement('canvas');ab.width=c.width;ab.height=c.height;ab.getContext('2d').drawImage(c,0,0)}else{x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(ab,0,0);x.restore()}};
-const malen=()=>{const d=Math.min(devicePixelRatio||1,2);x.setTransform(d,0,0,d,0,0);raum();x.save();dachweg();x.clip();
+const malen=()=>{if(W<60||H<60)return;const d=Math.min(devicePixelRatio||1,2);x.setTransform(d,0,0,d,0,0);raum();x.save();dachweg();x.clip();
  const g=x.createRadialGradient(W*.5,-H*.15,H*.05,W*.5,H*.05,W*.7);g.addColorStop(0,'#2b2832');g.addColorStop(.55,'#17151c');g.addColorStop(1,'#0b0a0f');x.fillStyle=g;x.fillRect(0,0,W,H*.6);
  x.fillStyle='#ffffff08';for(let j=0;j<H*.58;j+=7)for(let i=(j/7%2)*3.5;i<W;i+=7)x.fillRect(i,j,1.200,1.200);
  for(let i=0;i<n;i++){const[a,b,r0,l,m]=A[i],t=Math.max(0,b),Y=H*.565*Math.pow(t,.82),r=r0*(1.12-.42*Y/(H*.565)),X=W*(.5+(a-.5)*(1.16-.22*Y/(H*.565))),k=C[fa][m>.72?1:0];if(r0>.95){const q=x.createRadialGradient(X,Y,0,X,Y,r*6);q.addColorStop(0,`rgba(${k},${l*.5})`);q.addColorStop(1,`rgba(${k},0)`);x.fillStyle=q;x.fillRect(X-r*6,Y-r*6,r*12,r*12)}x.fillStyle=`rgba(${k},${l})`;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
@@ -353,7 +371,7 @@ const tick=t=>{sn.t+=Math.min(.04,(t-v0)/1000||.016)*1.15;v0=t;if(sn.t>=1)sn=nul
 const schuss=(a,b)=>{if(ruhig)return;sn={x:a,y:b,dx:(a>W/2?-1:1)*W*.46,dy:H*.24,t:0};if(!lauf){v0=performance.now();lauf=requestAnimationFrame(tick)}};
 c.addEventListener('click',e=>{const r=c.getBoundingClientRect();schuss(e.clientX-r.left,e.clientY-r.top)});
 const setz=v=>{n=Math.round(Math.max(100,Math.min(900,v))/20)*20;const p=(n-100)/8;zu.style.setProperty('--p',p+'%');zu.setAttribute('aria-valuenow',n);$('#sn').textContent=n;malen()};
-let z=false;const ort=e=>{const r=zu.getBoundingClientRect();setz(100+(e.clientX-r.left)/r.width*800)};zu.addEventListener('pointerdown',e=>{z=true;try{zu.setPointerCapture(e.pointerId)}catch{}ort(e)});zu.addEventListener('pointermove',e=>z&&ort(e));for(const k of['pointerup','pointercancel'])zu.addEventListener(k,()=>z=false);zu.addEventListener('keydown',e=>{const d={ArrowLeft:-40,ArrowRight:40}[e.key];if(d){e.preventDefault();setz(n+d)}});
+let z=false;const ort=e=>{const r=zu.getBoundingClientRect();setz(100+(e.clientX-r.left)/r.width*800)};let zw=null;zu.addEventListener('pointerdown',e=>{try{zu.setPointerCapture(e.pointerId)}catch{}if(e.pointerType=='touch')zw=e.clientX;else{z=true;ort(e)}});zu.addEventListener('pointermove',e=>{if(zw!=null&&Math.abs(e.clientX-zw)>6){zw=null;z=true}z&&ort(e)});for(const k of['pointerup','pointercancel'])zu.addEventListener(k,e=>{if(zw!=null&&k=='pointerup')ort(e);zw=null;z=false});zu.addEventListener('keydown',e=>{const d={ArrowLeft:-40,ArrowRight:40}[e.key];if(d){e.preventDefault();setz(n+d)}else if(e.key=='Home'||e.key=='End'){e.preventDefault();setz(e.key=='Home'?100:900)}});
 $$('[data-s]').forEach(b=>b.onclick=()=>{$$('[data-s]').forEach(y=>y.setAttribute('aria-pressed',y==b));fa=+b.dataset.s;malen();schuss(W*.25,H*.12)});
 new ResizeObserver(()=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;setz(n)}).observe(c);
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){schuss(W*.22,H*.10);o.disconnect()}},{threshold:.6}).observe(c);
@@ -364,7 +382,7 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){schuss(W*.22,H*.10);o.d
 (()=>{const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const g=$('#gross'),b=$$('#hg button');let i=0;const z=n=>{i=(n+b.length)%b.length;const e=$('em',b[i]).textContent;$('img',g).src=$('img',b[i]).getAttribute('src');$('img',g).alt=e;$('p',g).textContent=e};
 b.forEach((x,n)=>x.onclick=()=>{z(n);g.showModal()});$$('.pf',g).forEach(x=>x.onclick=()=>z(i+ +x.dataset.d));g.addEventListener('keydown',e=>{if(e.key=='ArrowRight')z(i+1);if(e.key=='ArrowLeft')z(i-1)});{const gi=$('img',g);let sx=null;gi.draggable=false;gi.style.touchAction='pan-y';gi.addEventListener('pointerdown',e=>{sx=e.clientX;try{gi.setPointerCapture(e.pointerId)}catch{}});gi.addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40)z(i+(e.clientX<sx?1:-1));sx=null});gi.addEventListener('pointercancel',()=>sx=null)}
-$$('[data-auf]').forEach(x=>x.onclick=()=>$('#'+x.dataset.auf).showModal());$$('dialog').forEach(x=>x.addEventListener('click',e=>{if(e.target==x||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
+$$('[data-auf]').forEach(x=>x.onclick=()=>$('#'+x.dataset.auf).showModal());$$('dialog').forEach(x=>{x.tabIndex=-1;x.autofocus=true});$$('dialog').forEach(x=>x.addEventListener('click',e=>{const r=x.getBoundingClientRect(),drin=x.matches('.blatt')&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;if(e.target==x&&!drin||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
 })();
 </script>
 <script id="ideen-auto-js">
