@@ -154,6 +154,42 @@ dialog{border:0;padding:0;margin:auto;color:var(--tief);background:none;max-widt
 @media(max-width:1100px){#schmuck{margin-top:230px}}
 @media(max-width:760px){#schmuck{margin-top:190px}#service{padding-top:140px}}
 </style>
+<style id="julia-16-12">
+/* Y1 */
+.feld{overflow:hidden;background:radial-gradient(circle at 50% 46%,#fff,#eceaf8 70%,#dcd8f0)}
+.ska{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#8f88c9;stroke-width:1.2;stroke-linecap:round;opacity:.6}
+.kreis.eu,.kreis.ri{background:none;box-shadow:none;display:block}
+.kreis svg{position:absolute;display:none;overflow:visible;filter:drop-shadow(0 5px 6px #1b165755)}
+.kreis.eu .mz{display:block;inset:0;width:100%;height:100%}
+.kreis.ri .rg{display:block;left:-18%;top:-18%;width:136%;height:136%;--r1:#a9741d;--r2:#e9bd55;--r3:#f3d27c;--r4:#fff3c9}
+[data-gold="1"] .rg{--r1:#8e8e95!important;--r2:#c9c9ce!important;--r3:#e4e4e8!important;--r4:#fff!important}
+[data-gold="2"] .rg{--r1:#a9624a!important;--r2:#dd9d80!important;--r3:#f2c3ad!important;--r4:#ffeee4!important}
+.kreis.ri:after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px dashed #2c2580aa}
+.masz{position:absolute;left:50%;bottom:3px;width:var(--d);transform:translateX(-50%);display:grid;justify-items:center;color:#2c2580;font-size:14px;font-weight:600;pointer-events:none}
+.masz i{width:100%;height:9px;border:solid #2c2580;border-width:0 1.5px;background:linear-gradient(#2c2580,#2c2580) 50%/100% 1.5px no-repeat}
+.masz span{margin-top:-1px;line-height:1.15;white-space:nowrap}
+.schr i.eu{background:radial-gradient(circle,#d9d9df 0 58%,#9a9aa5 59% 61%,#ddbb68 62%)!important}
+/* Y2 */
+#schmuck:after{background:linear-gradient(90deg,#0f0b36b0,#0f0b3600 26px,#0f0b3600 calc(100% - 26px),#0f0b36b0),var(--leer) 0 100%/var(--paar) auto repeat-x}
+:root{--leer:url(polster_gelb.webp);--ra:url(ring_gelb_1.webp);--rb:url(ring_gelb_2.webp)}
+[data-gold="1"]{--leer:url(polster_weiss.webp);--ra:url(ring_weiss_1.webp);--rb:url(ring_weiss_2.webp)}
+[data-gold="2"]{--leer:url(polster_rose.webp);--ra:url(ring_rose_1.webp);--rb:url(ring_rose_2.webp)}
+.polster{position:absolute;z-index:0;top:38px;left:76px;right:76px;height:var(--hoch);overflow:hidden}
+.polster:before{content:"";position:absolute;visibility:hidden;width:var(--paar)}
+/* ein Paar ist so breit wie das Bild (960x675), der untere Rand ist die Kante der vorderen Rolle */
+.paar{position:absolute;bottom:calc(var(--paar)*.31458);width:var(--paar);height:calc(var(--paar)*.42);overflow:hidden;pointer-events:none}
+.paar i{position:absolute;background:var(--ra) 0 0/100% 100%;pointer-events:auto;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.3,1.15);transform-origin:50% 80%}
+.paar .r1{left:17.5%;width:33.542%;height:67.46%;bottom:-12.4%}
+.paar .r2{left:50.9375%;width:29.0625%;height:62%;bottom:-12.4%;background-image:var(--rb)}
+.paar i.auf{transform:translateY(-10.5%) rotate(-2deg)}.paar .r2.auf{transform:translateY(-11%) rotate(2deg)}.paar i.mit{transform:translateY(-4.5%)}
+@media(min-width:761px) and (max-width:1399px){.polster{left:52px;right:52px}}
+@media(max-width:760px){.polster{top:32px;left:0;right:0}#schmuck:after{background:var(--leer) 50% 100%/var(--paar) auto repeat-x}}
+/* Y4 */
+.dt tr{transition:background .2s,box-shadow .2s;border-radius:12px}
+.dt td{padding-left:12px!important;padding-right:12px!important}.dt{margin-left:-12px;width:calc(100% + 24px)}
+.dt tr:hover{background:#ffffff8c;box-shadow:0 10px 22px -12px #1b165780}
+@media(prefers-reduced-motion:reduce){.paar i{transition:none}}
+</style>
 </head>
 <body>
 <div class="entwurf"><span>Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</span></div>
@@ -180,9 +216,9 @@ dialog{border:0;padding:0;margin:auto;color:var(--tief);background:none;max-widt
 <section class="mass" id="groesse"><div class="mi">
  <div><h2>Ringgröße vom Bildschirm</h2><p>Ein passender Ring und eine Euromünze genügen.<br>Beides kommt nacheinander auf den Bildschirm, der Regler macht den Rest.</p>
  <div class="schr" role="group"><button data-q="eu" aria-pressed="true"><i class="eu"></i><span><b>1. Die Euromünze</b>Kreis so groß wie die aufgelegte Münze</span></button><button data-q="ri" aria-pressed="false"><i class="ri"></i><span><b>2. Ihr Ring</b>Kreis so groß wie das Innere des Rings</span></button></div></div>
- <div class="tab"><div class="feld"><div class="kreis eu" id="kr">1</div></div><div class="quer" id="qr" role="slider" tabindex="0" aria-label="Kreisgröße"><b></b></div><div class="gr"><b id="gz">54</b><span id="gt"></span></div></div>
+ <div class="tab"><div class="feld"><svg class="ska" viewBox="-200 -135 400 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="kreis eu" id="kr"><svg class="mz" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9a6"/><stop offset=".3" stop-color="#d9b04a"/><stop offset=".55" stop-color="#f3d985"/><stop offset=".8" stop-color="#b98a2c"/><stop offset="1" stop-color="#8d6416"/></linearGradient><linearGradient id="ms" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfd"/><stop offset=".35" stop-color="#cfcfd6"/><stop offset=".6" stop-color="#ededf1"/><stop offset="1" stop-color="#a2a2ac"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="url(#mg)"/><circle cx="50" cy="50" r="48.4" fill="none" stroke="#7a5610" stroke-opacity=".5" stroke-width=".8"/><path d="M50.00 3.20L50.86 5.51L53.33 5.62L51.40 7.15L52.06 9.53L50.00 8.17L47.94 9.53L48.60 7.15L46.67 5.62L49.14 5.51zM71.65 9.00L72.51 11.31L74.98 11.42L73.05 12.96L73.71 15.33L71.65 13.97L69.59 15.33L70.25 12.96L68.32 11.42L70.79 11.31zM87.50 24.85L88.36 27.16L90.83 27.27L88.90 28.80L89.56 31.18L87.50 29.82L85.44 31.18L86.10 28.80L84.17 27.27L86.63 27.16zM93.30 46.50L94.16 48.81L96.63 48.92L94.70 50.45L95.36 52.83L93.30 51.47L91.24 52.83L91.90 50.45L89.97 48.92L92.44 48.81zM87.50 68.15L88.36 70.46L90.83 70.57L88.90 72.10L89.56 74.48L87.50 73.12L85.44 74.48L86.10 72.10L84.17 70.57L86.63 70.46zM71.65 84.00L72.51 86.31L74.98 86.42L73.05 87.95L73.71 90.33L71.65 88.97L69.59 90.33L70.25 87.95L68.32 86.42L70.79 86.31zM50.00 89.80L50.86 92.11L53.33 92.22L51.40 93.75L52.06 96.13L50.00 94.77L47.94 96.13L48.60 93.75L46.67 92.22L49.14 92.11zM28.35 84.00L29.21 86.31L31.68 86.42L29.75 87.95L30.41 90.33L28.35 88.97L26.29 90.33L26.95 87.95L25.02 86.42L27.49 86.31zM12.50 68.15L13.37 70.46L15.83 70.57L13.90 72.10L14.56 74.48L12.50 73.12L10.44 74.48L11.10 72.10L9.17 70.57L11.64 70.46zM6.70 46.50L7.56 48.81L10.03 48.92L8.10 50.45L8.76 52.83L6.70 51.47L4.64 52.83L5.30 50.45L3.37 48.92L5.84 48.81zM12.50 24.85L13.37 27.16L15.83 27.27L13.90 28.80L14.56 31.18L12.50 29.82L10.44 31.18L11.10 28.80L9.17 27.27L11.64 27.16zM28.35 9.00L29.21 11.31L31.68 11.42L29.75 12.96L30.41 15.33L28.35 13.97L26.29 15.33L26.95 12.96L25.02 11.42L27.49 11.31z" fill="#fff3c4" stroke="#8d6416" stroke-width=".5"/><circle cx="50" cy="50" r="36.5" fill="url(#ms)" stroke="#7c7c86" stroke-width=".9"/><path d="M58 16c8 2 15 7 19 13l-7 4 3 8 9 1c1 5 1 9-1 14l-10-2-5 7 5 9c-4 5-9 8-15 10" fill="#8b8b96" fill-opacity=".2" stroke="#8b8b96" stroke-opacity=".55" stroke-width=".8"/><g font-family="Host Grotesk,sans-serif" font-weight="700" text-anchor="middle"><text x="36.600" y="69.600" font-size="52" fill="#fff">1</text><text x="36" y="69" font-size="52" fill="#6d6d79">1</text><text transform="translate(58.600 51) rotate(-90)" font-size="12" letter-spacing="1" fill="#fff">EURO</text><text transform="translate(58 50.500) rotate(-90)" font-size="12" letter-spacing="1" fill="#6d6d79">EURO</text></g></svg><svg class="rg" viewBox="0 0 136 136" aria-hidden="true"><defs><linearGradient id="rg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--r4)"/><stop offset=".22" stop-color="var(--r2)"/><stop offset=".45" stop-color="var(--r3)"/><stop offset=".7" stop-color="var(--r1)"/><stop offset="1" stop-color="var(--r3)"/></linearGradient><linearGradient id="rg2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--r4)"/><stop offset=".4" stop-color="var(--r1)"/><stop offset="1" stop-color="var(--r3)"/></linearGradient></defs><circle cx="68" cy="68" r="59.500" fill="none" stroke="url(#rg1)" stroke-width="17"/><circle cx="68" cy="68" r="52" fill="none" stroke="url(#rg2)" stroke-width="3"/><circle cx="68" cy="68" r="67.400" fill="none" stroke="#0003" stroke-width="1"/></svg></div><div class="masz" aria-hidden="true"><i></i><span id="mmz"></span></div></div><div class="quer" id="qr" role="slider" tabindex="0" aria-label="Kreisgröße"><b></b></div><div class="gr"><b id="gz">54</b><span id="gt"></span></div></div>
 </div></section>
-<section class="bl" id="schmuck"><div class="in"><div class="hk"><div><h2>Im weißen Handschuh</h2><p class="lead">Ketten, Anhänger und Armreife in 14, 22 und 24 Karat, einzeln aus der Vitrine geholt.</p></div><a class="zeile" href="https://www.instagram.com/juwelier_yilik_stuttgart/" target="_blank" rel="noopener">Mehr Stücke auf Instagram</a></div>
+<section class="bl" id="schmuck"><div class="polster" aria-hidden="true"></div><div class="in"><div class="hk"><div><h2>Im weißen Handschuh</h2><p class="lead">Ketten, Anhänger und Armreife in 14, 22 und 24 Karat, einzeln aus der Vitrine geholt.</p></div><a class="zeile" href="https://www.instagram.com/juwelier_yilik_stuttgart/" target="_blank" rel="noopener">Mehr Stücke auf Instagram</a></div>
  <div class="hg" id="hg"><button aria-label="Armreif mit geperltem Rand größer ansehen"><span class="r"><img src="hand_1.webp" srcset="hand_1_k.webp 550w, hand_1.webp 1100w" sizes="(max-width:760px) 78vw, 23vw" loading="lazy" alt="Armreif mit geperltem Rand"></span><em>Armreif mit geperltem Rand</em></button><button aria-label="Anhänger Sonne größer ansehen"><span class="r"><img src="hand_2.webp" srcset="hand_2_k.webp 550w, hand_2.webp 1100w" sizes="(max-width:760px) 78vw, 23vw" loading="lazy" alt="Anhänger Sonne"></span><em>Anhänger Sonne</em></button><button aria-label="Armreif aus goldenen Blättern größer ansehen"><span class="r"><img src="hand_3.webp" srcset="hand_3_k.webp 550w, hand_3.webp 1100w" sizes="(max-width:760px) 78vw, 23vw" loading="lazy" alt="Armreif aus goldenen Blättern"></span><em>Armreif aus goldenen Blättern</em></button><button aria-label="Flügel mit grünem Stein größer ansehen"><span class="r"><img src="hand_4.webp" srcset="hand_4_k.webp 550w, hand_4.webp 1100w" sizes="(max-width:760px) 78vw, 23vw" loading="lazy" alt="Flügel mit grünem Stein"></span><em>Flügel mit grünem Stein</em></button></div></div></section>
 
 <section class="bl" id="service"><div class="in sv"><div class="bi"><img src="ringe_tablett.webp" srcset="ringe_tablett_k.webp 650w, ringe_tablett.webp 1300w" sizes="(max-width:760px) 96vw, 46vw" loading="lazy" alt="Goldene Ringe mit Steinen auf einem Tablett"></div>
@@ -210,10 +246,15 @@ dialog{border:0;padding:0;margin:auto;color:var(--tief);background:none;max-widt
 /* Ringgroesse */
 let q='eu',dm={eu:88,ri:66};const kr=$('#kr'),EU=23.25;
 const gr=()=>q=='eu'?[60,200]:[44,72].map(u=>u/Math.PI/EU*dm.eu);
-function mass(){const d=dm[q]=Math.max(gr()[0],Math.min(gr()[1],dm[q]));kr.className='kreis '+q;kr.textContent=q=='eu'?'1':'';kr.style.width=kr.style.height=d+'px';const a=gr();$('#qr b').style.left=(d-a[0])/(a[1]-a[0])*100+'%';const mm=dm.ri/dm.eu*EU;const u=Math.round(Math.PI*mm);$('#qr').setAttribute('aria-valuenow',u);$('#qr').setAttribute('aria-valuetext',q=='eu'?'Euromünze':'Ringgröße '+u);
+function mass(){const d=dm[q]=Math.max(gr()[0],Math.min(gr()[1],dm[q]));kr.className='kreis '+q;kr.style.width=kr.style.height=d+'px';kr.parentNode.style.setProperty('--d',d+'px');const a=gr();$('#qr b').style.left=(d-a[0])/(a[1]-a[0])*100+'%';const mm=dm.ri/dm.eu*EU;const u=Math.round(Math.PI*mm);$('#mmz').textContent=(q=='eu'?EU:mm).toFixed(q=='eu'?2:1).replace('.',',')+' mm';$('#qr').setAttribute('aria-valuenow',u);$('#qr').setAttribute('aria-valuetext',q=='eu'?'Euromünze':'Ringgröße '+u);
  $('#gz').textContent=q=='eu'?'1 €':u;$('#gt').textContent=q=='eu'?'Münze und Kreis sollen deckungsgleich sein':`Ringgröße, ${mm.toFixed(1).replace('.',',')} mm innen`}
 {const e=$('#qr');let an=0;const f=v=>{const r=e.getBoundingClientRect(),a=gr();dm[q]=a[0]+Math.max(0,Math.min(1,(v.clientX-r.left)/r.width))*(a[1]-a[0]);mass()};e.addEventListener('pointerdown',v=>{an=1;e.setPointerCapture(v.pointerId);f(v)});e.addEventListener('pointermove',v=>an&&f(v));for(const n of['pointerup','pointercancel'])e.addEventListener(n,()=>an=0);e.onkeydown=v=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[v.key];if(d){v.preventDefault();dm[q]+=d*(q=='eu'?1:(gr()[1]-gr()[0])/28);mass()}}}
-$$('.schr button').forEach(b=>b.onclick=()=>{q=b.dataset.q;if(q=='ri'&&!b.dataset.s){b.dataset.s=1;dm.ri=dm.eu*17.2/EU}$$('.schr button').forEach(x=>x.setAttribute('aria-pressed',x==b));mass()});mass();
+$$('.schr button').forEach(b=>b.onclick=()=>{q=b.dataset.q;if(q=='ri'&&!b.dataset.s){b.dataset.s=1;dm.ri=dm.eu*17.2/EU}$$('.schr button').forEach(x=>x.setAttribute('aria-pressed',x==b));mass();leg()});mass();
+/* Skala wie auf dem Ringmass des Juweliers */
+{let s='';for(let i=0;i<72;i++){const a=i*Math.PI/36,l=i%6?5:11;for(const r of[94]){const c=Math.cos(a),n=Math.sin(a);s+=`<path d="M${(c*r).toFixed(1)} ${(n*r).toFixed(1)}L${(c*(r+l)).toFixed(1)} ${(n*(r+l)).toFixed(1)}"/>`}}$('.ska').innerHTML='<circle r="94"/>'+s}
+/* Muenze oder Ring legt sich auf den Kreis */
+function leg(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const z=kr.querySelector(q=='eu'?'.mz':'.rg');z.animate([{transform:'translate(34px,-74px) rotate(38deg) scale(1.16)',opacity:0,filter:'drop-shadow(0 40px 18px #1b165755)'},{opacity:1,offset:.35},{transform:'none',opacity:1,filter:'drop-shadow(0 5px 6px #1b165755)'}],{duration:850,easing:'cubic-bezier(.25,.8,.3,1)'})}
+new IntersectionObserver((a,o)=>{if(a[0].isIntersecting){o.disconnect();leg()}},{threshold:.7}).observe(kr.parentNode);
 })();
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -449,16 +490,16 @@ function wlauf(){wr=0;const w=weich;if(!w)return;const a=w.an?.3:.16;w.x+=(w.zx-
  let f=1;wsetz(w,0);const schon=aussen();wsetz(w,1);if(!schon)while(f>.05&&aussen())wsetz(w,f-=.1);
  const still=Math.hypot(w.zx-w.x,w.zy-w.y)<.15;if(still&&!w.an){wsetz(w,0);malen(w.k);weich=null;return}malen(w.k);if(!still)wr=requestAnimationFrame(wlauf)}
 function wlass(){if(weich&&weich.an){weich.an=false;weich.zx=weich.zy=0;if(!wr)wr=requestAnimationFrame(wlauf)}}
-L.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button||inhalt(e.target))return;const[x,y]=ort(e),o=nah(x,y,e.pointerType=='mouse'?24:36);if(!o)return;if(e.pointerType!='mouse'){if(auf>=1)wfasse(o,x,y);return}e.preventDefault();L.classList.add('zieht');fasse(o,x,y,'zug')});
+L.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button||inhalt(e.target))return;const[x,y]=ort(e),o=nah(x,y,e.pointerType=='mouse'?24:36);if(!o)return;if(e.pointerType=='mouse'){e.preventDefault();L.classList.add('zieht')}if(auf>=1){wfasse(o,x,y);weich.zug=true}});
 addEventListener('pointermove',e=>{if(!e.isPrimary)return;const[x,y]=ort(e);if(e.pointerType!='mouse'){if(weich&&weich.an)wzieh(x,y);return}
- if(griff&&griff.art=='zug'&&!griff.frei){if(e.pointerType=='mouse'&&!e.buttons){lass();return}const a=griff.zx,b=griff.zy;griff.zx=x+griff.dx;griff.zy=y+griff.dy;griff.vx=(griff.zx-a)*.5;griff.vy=(griff.zy-b)*.5;griff.t=performance.now();los();return}
- if(e.pointerType!='mouse'||e.buttons)return;
+ if(weich&&weich.an&&weich.zug){if(!e.buttons){wlass();L.classList.remove('zieht')}else wzieh(x,y);return}
+ if(e.buttons)return;
  const o=!inhalt(e.target)&&L.contains(e.target)?nah(x,y,22):null;L.classList.toggle('nah',!!o);
- /* Streifen: die Kette haengt kurz am Finger und rutscht wieder ab */
- if(griff&&griff.art=='streif'&&!griff.frei){if(Math.hypot(x-griff.sx,y-griff.sy)<46){griff.zx=x+griff.dx;griff.zy=y+griff.dy;los()}else{lass();pause=true}return}
- if(!o)pause=false;else if(!pause&&!(griff&&!griff.frei)&&!ruhig){fasse(o,x,y,'streif');los()}});
-for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{wlass();if(griff&&griff.art=='zug')lass();pause=true});
-document.addEventListener('pointerleave',lass);
+ /* Streifen: die Kette gibt ein wenig nach und legt sich wieder glatt */
+ if(weich&&weich.an){if(Math.hypot(x-weich.sx,y-weich.sy)<40)wzieh(weich.sx+(x-weich.sx)*.45,weich.sy+(y-weich.sy)*.45);else{wlass();pause=true}return}
+ if(!o)pause=false;else if(!pause&&!ruhig&&auf>=1)wfasse(o,x,y)});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{wlass();L.classList.remove('zieht');pause=true});
+document.addEventListener('pointerleave',()=>{wlass();L.classList.remove('zieht')});
 
 /* Beim ersten Hinsehen rueckt die Kette einmal und die Namen schreiben sich ein */
 const einmal=new IntersectionObserver(es=>{if(!es[0].isIntersecting||gezeigt)return;gezeigt=true;einmal.disconnect();const k=K[0],t0=performance.now(),von=k.p.map(q=>[q.x,q.y]),heim=k.heim;let aktiv=!!heim&&!griff;
@@ -477,6 +518,17 @@ window.__kette=()=>K;
 })();
 </script>
 
+<script>
+/* Ringe im Polster: heben sich unter der Maus oder beim Antippen, der Nachbar kommt ein Stueck mit */
+(()=>{const P=document.querySelector('.polster');let alt=0;
+function legen(){const w=P.clientWidth;if(w==alt)return;alt=w;const paar=parseFloat(getComputedStyle(P,'::before').width)||w/4,handy=innerWidth<=760,x0=handy?(w-paar)/2:0;P.textContent='';
+ for(let i=handy?-1:0;x0+i*paar<w;i++){const d=document.createElement('div');d.className='paar';d.style.left=x0+i*paar+'px';d.innerHTML='<i class="r1"></i><i class="r2"></i>';P.append(d)}}
+const wach=(r,an)=>{r.classList.toggle('auf',an);const n=r.nextElementSibling||r.previousElementSibling;n.classList.toggle('mit',an)};
+P.addEventListener('pointerover',e=>{if(e.pointerType=='mouse'&&e.target.matches('i'))wach(e.target,true)});
+P.addEventListener('pointerout',e=>{if(e.pointerType=='mouse'&&e.target.matches('i'))wach(e.target,false)});
+P.addEventListener('click',e=>{const r=e.target;if(!r.matches('i')||matchMedia('(hover:hover)').matches)return;wach(r,true);clearTimeout(r.z);r.z=setTimeout(()=>wach(r,false),1100)});
+legen();addEventListener('resize',legen)})();
+</script>
 <style id="handy-16-12">
 @media(max-width:760px){.f>span,.zeile,.kn{white-space:normal}.tisch{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.seg{height:auto;min-height:46px}.seg button{min-width:0;min-height:38px;overflow-wrap:anywhere}.kopf .kn{white-space:nowrap}}
 </style>
