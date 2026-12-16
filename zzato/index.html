@@ -15,9 +15,8 @@ body{background:var(--wand);color:var(--schrift);font:400 19px/1.45 Jost,system-
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}p{text-wrap:pretty}
 :focus:not(:focus-visible){outline:none}:focus-visible{outline:3px solid var(--band);outline-offset:3px;border-radius:8px}
 h1,h2{font:italic 700 60px/.95 Kanit,sans-serif;letter-spacing:-.02em}
-.entwurf{background:var(--schrift);color:#cbd5de;font-size:14px;line-height:20px;text-align:center;padding:6px 16px}
-.kabine{display:grid;grid-template-columns:minmax(0,1fr) 470px;height:calc(100svh - 32px);min-height:680px;max-height:1080px;background:var(--blau)}
-.raum{position:relative;overflow:hidden;background:#ccc url(kabine_1000_v3.webp) 50% 40%/cover;user-select:none;-webkit-user-select:none;order:-1}
+.kabine{display:grid;grid-template-columns:minmax(0,1fr) 470px;height:100svh;min-height:620px;max-height:1080px;background:var(--blau)}
+.raum{position:relative;overflow:hidden;background:#ccc url(kabine_1000_v4.webp) 50% 40%/cover;user-select:none;-webkit-user-select:none;order:-1}
 .raum canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
 .satz{position:absolute;left:24px;bottom:24px;background:#fffffff2;border-radius:8px;padding:11px 18px;font-weight:500;font-size:17px;pointer-events:none;box-shadow:0 10px 24px -12px #0008}
 .pult{color:#fff;padding:24px 36px 30px;display:flex;flex-direction:column;min-width:0}
@@ -58,7 +57,7 @@ h2{font-size:clamp(44px,4.6vw,68px);color:var(--blau);margin-bottom:30px}
 @media(max-width:1000px) and (orientation:landscape) and (max-height:520px){
  .kabine{display:grid;grid-template-columns:minmax(0,1fr) min(41vw,372px);grid-template-rows:auto 1fr auto auto auto auto;align-items:start}
  .kopf{grid-row:1}h1{grid-row:2}.ton{grid-row:3}.deckel{grid-row:4}.unten{grid-row:5}.txt{grid-row:6}
- .raum{order:0;grid-area:1/1/6/2;height:calc(100svh - 32px);min-height:330px;width:100%}
+ .raum{order:0;grid-area:1/1/6/2;height:100svh;min-height:330px;width:100%}
  .kopf,h1,.ton,.deckel,.unten{order:0;grid-column:2;margin:0 18px}.kopf{padding:12px 0 4px}h1{padding:10px 0 4px;font-size:min(5.100vw,46px)}.ton{margin:6px 18px 8px;font-size:17px}.deckel{gap:8px}.unten{margin:12px 18px 14px;gap:8px}.seg button{min-height:38px;font-size:17px}.kn{min-height:44px;font-size:17px}
  .txt{order:0;grid-column:1/-1;margin:22px 18px 28px;display:flex;gap:40px;align-items:center;justify-content:space-between}.txt p+p{margin:0;white-space:nowrap}
  .schicht{padding:44px 18px 50px}.si{grid-template-columns:1fr 1fr;gap:20px}.stapel{height:330px;order:0}h2{font-size:38px;margin-bottom:12px}.liste button{padding:8px 12px}
@@ -174,10 +173,13 @@ footer{background:#0b2a57;position:relative}
 .sg figure:before{content:"";position:absolute;z-index:-1;right:-84px;top:-6px;width:250px;height:48px;transform:rotate(40deg);background:linear-gradient(#1b559d 0 28px,#0000 28px 36px,#1b559d 36px 44px,#0000 44px);transition:transform .55s cubic-bezier(.3,.8,.3,1),width .55s}
 .sg figure:after{content:"";position:absolute;z-index:-1;right:-84px;top:-6px;width:250px;height:48px;transform:rotate(40deg);background:linear-gradient(100deg,#fff0 30%,#ffffff8c 45%,#fff0 60%) -260px 0/240px 100% no-repeat;transition:background-position .8s}
 @media(hover:hover){.sg figure:hover:before{transform:rotate(40deg) translateY(4px)}.sg figure:hover:after{transform:rotate(40deg) translateY(4px);background-position:260px 0}}
+/* erster Block passt auch in niedrige Fenster */
+@media(max-height:730px) and (min-width:1001px){.kabine{min-height:580px}.pult{padding-top:18px;padding-bottom:20px}h1{font-size:60px}.txt{margin-top:14px}.ton{margin:14px 0 10px}.unten{margin-top:14px}.satz{left:14px;bottom:12px}}
+footer .von{display:flex;flex-wrap:wrap;gap:0 26px}
+@media(min-width:701px) and (max-width:860px){footer .in{gap:16px}footer nav{gap:16px}footer .von{gap:0 18px}}
 </style>
 </head>
 <body>
-<div class="entwurf">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</div>
 <main>
 <section class="kabine" id="kabine">
  <div class="pult">
@@ -215,7 +217,7 @@ footer{background:#0b2a57;position:relative}
  <div class="tun"><a class="knb" href="tel:+41715559229">Termin anfragen</a><a class="knb hell" href="#kabine">Zurück zur Kabine</a></div></div></div></section>
 </div>
 </main>
-<footer><div class="in"><img src="logo_weiss.webp" width="460" height="120" alt="zZato car surfaces"><nav><a href="https://www.instagram.com/zzato_car_surfaces_gmbh/" target="_blank" rel="noopener">Instagram</a><button data-auf="imp">Impressum</button><button data-auf="dat">Datenschutz</button></nav></div></footer>
+<footer><div class="in"><img src="logo_weiss.webp" width="460" height="120" alt="zZato car surfaces"><p class="von"><span>Website von Julia &amp; Robin Mirku</span><span>nur zur Ansicht</span></p><nav><a href="https://www.instagram.com/zzato_car_surfaces_gmbh/" target="_blank" rel="noopener">Instagram</a><button data-auf="imp">Impressum</button><button data-auf="dat">Datenschutz</button></nav></div></footer>
 
 <dialog class="gross" id="gross"><button class="zu" aria-label="Schliessen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div class="b"><button class="pf" data-d="-1" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4-8 8 8 8"/></svg></button><img alt=""><button class="pf" data-d="1" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4 8 8-8 8"/></svg></button></div><p></p></dialog>
 <dialog class="mn" id="menue" aria-label="Menü"><button class="zu" aria-label="Schliessen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button><a href="#kabine">Lackierkabine</a><a href="#schichten">Schichten</a><a href="#leistung">Leistungen</a><a href="#ablauf">Schadenfall</a><a href="#arbeiten">Arbeiten</a><a href="#kontakt">Kontakt</a><a href="https://www.instagram.com/zzato_car_surfaces_gmbh/" target="_blank" rel="noopener">Instagram</a><a class="kn" href="tel:+41715559229">071 555 92 29</a></dialog>
@@ -259,7 +261,7 @@ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,n
 const tex=(i,s)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);for(const[a,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,v);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,i==2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s)};
 gl.uniform1i(U('b'),0);gl.uniform1i(U('m'),1);gl.uniform1i(U('f'),2);
 let W=1,H=1,bt=[1,1,0,0],neb=[.5,.5,0],nc=[0,0,0],zt=0,farbNeu=true,lauf=0,bereit=false,mk=null,sum=1,fahrt=null;
-const mass=()=>{const r=raum.getBoundingClientRect();W=r.width;H=r.height;const d=Math.min(devicePixelRatio||1,W>700?1.6:2);cv.width=Math.round(W*d);cv.height=Math.round(H*d);const a=W/H,ia=2028/1690;const py=innerWidth<=1000&&innerHeight<=520&&innerWidth>innerHeight?.30:W<700?.46:.40;bt=a>ia?[1,ia/a,0,(1-ia/a)*py]:[a/ia,1,(1-a/ia)*.506,0];
+const mass=()=>{const r=raum.getBoundingClientRect();W=r.width;H=r.height;const d=Math.min(devicePixelRatio||1,W>700?1.6:2);cv.width=Math.round(W*d);cv.height=Math.round(H*d);const a=W/H,ia=2028/1690;const py=innerWidth<=1000&&innerHeight<=520&&innerWidth>innerHeight?.30:W<700?.46:.40;bt=a>ia?[1,ia/a,0,W<700||py==.30?(1-ia/a)*py:Math.min(1-ia/a,Math.max(0,.462-ia/a/2))]:[a/ia,1,(1-a/ia)*.506,0];
  if(innerWidth<=1000&&!(innerHeight<=520&&innerWidth>innerHeight)){/* am Handy naeher heran */const z=.88;bt=[bt[0]*z,bt[1]*z,bt[2]+bt[0]*(1-z)*.5,bt[3]+bt[1]*(1-z)*.45]}};
 const malen=()=>{gl.viewport(0,0,cv.width,cv.height);if(farbNeu){tex(2,pc);farbNeu=false}gl.uniform4f(U('t'),...bt);gl.uniform1f(U('g'),gz);gl.uniform3f(U('nb'),...neb);gl.uniform3f(U('nc'),nc[0]/255,nc[1]/255,nc[2]/255);gl.uniform1f(U('ns'),.062);gl.uniform1f(U('zt'),zt);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
 const R=46;function spritz(x,y,st=1,rr=R){const c=rgb(T[ton][1]),X=x*PW,Y=y*PH,g=p2.createRadialGradient(X,Y,0,X,Y,rr);const f=a=>`rgba(${c},${a})`;g.addColorStop(0,f(.34*st));g.addColorStop(.45,f(.22*st));g.addColorStop(.8,f(.05*st));g.addColorStop(1,f(0));p2.fillStyle=g;p2.beginPath();p2.ellipse(X,Y,rr,rr,0,0,7);p2.fill();
@@ -284,7 +286,7 @@ for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{haelt=fal
 $('#ganz').onclick=ganz;$('#neu').onclick=()=>{fahrt=null;p2.clearRect(0,0,PW,PH);farbNeu=true;neb[2]=0;stand();bereit&&malen()};
 $$('[data-g]').forEach(b=>b.onclick=()=>{$$('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x==b));glanz=+b.dataset.g;if(ruhig){gz=glanz;malen()}else an()});
 const g=innerWidth*Math.min(devicePixelRatio,2)>1100?2028:1000,lade=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s});
-Promise.all([lade(`kabine_${g}_v3.webp`),lade(`maske_${g}_v3.webp`)]).then(([a,m])=>{tex(0,a);tex(1,m);const h=document.createElement('canvas');h.width=PW>>2;h.height=PH>>2;/* grobe Maske fuer den Stand */const x=h.getContext('2d');const hw=PW/4,hh=Math.floor(PH/4);h.width=hw;h.height=hh;x.drawImage(m,0,0,hw,hh);const d=x.getImageData(0,0,hw,hh).data;mk=null;const ar=[];for(let y=0;y<hh;y++)for(let i=0;i<hw;i++)ar.push(d[(y*hw+i)*4]>128);sum=ar.filter(Boolean).length;stand=()=>{const D=p2.getImageData(0,0,PW,PH).data;let s=0;for(let y=0;y<hh;y++)for(let i=0;i<hw;i++)if(ar[y*hw+i]&&D[(y*4*PW+i*4)*4+3]>150)s++;const q=s/sum;$('#satz').textContent=q>.88?T[ton][0]+' steht ihm gut':q>.62?'Fast fertig lackiert':WER};
+Promise.all([lade(`kabine_${g}_v4.webp`),lade(`maske_${g}_v4.webp`)]).then(([a,m])=>{tex(0,a);tex(1,m);const h=document.createElement('canvas');h.width=PW>>2;h.height=PH>>2;/* grobe Maske fuer den Stand */const x=h.getContext('2d');const hw=PW/4,hh=Math.floor(PH/4);h.width=hw;h.height=hh;x.drawImage(m,0,0,hw,hh);const d=x.getImageData(0,0,hw,hh).data;mk=null;const ar=[];for(let y=0;y<hh;y++)for(let i=0;i<hw;i++)ar.push(d[(y*hw+i)*4]>128);sum=ar.filter(Boolean).length;stand=()=>{const D=p2.getImageData(0,0,PW,PH).data;let s=0;for(let y=0;y<hh;y++)for(let i=0;i<hw;i++)if(ar[y*hw+i]&&D[(y*4*PW+i*4)*4+3]>150)s++;const q=s/sum;$('#satz').textContent=q>.88?T[ton][0]+' steht ihm gut':q>.62?'Fast fertig lackiert':WER};
  bereit=true;mass();malen();setTimeout(()=>bahn([[.25,.38],[.30,.40],[.25,.41],...reihe([[.285,.36,.47],[.33,.345,.47],[.385,.30,.47],[.43,.27,.47],[.475,.24,.47],[.52,.21,.47],[.565,.20,.47],[.61,.20,.47],[.655,.20,.47],[.70,.20,.47],[.745,.20,.47],[.79,.22,.47]])],1.9),ruhig?0:500)});
 new ResizeObserver(()=>{if(bereit){mass();malen()}}).observe(raum);
 }
