@@ -309,7 +309,7 @@ $$('.met button').forEach(b=>b.onclick=()=>{metZ=+b.dataset.m;$$('.met button').
 $$('.seg button').forEach(b=>b.onclick=()=>{ober=+b.dataset.o;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x==b));text();los(1200)});
 let zg=0,lx=0,wer=0;cv.addEventListener('pointerdown',e=>{zg=1;lx=e.clientX;wer=gross?+(e.offsetX>cv.clientWidth*.70):+(e.offsetY<cv.clientHeight*.46);cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!zg)return;dz[wer]+=(e.clientX-lx)*.009;lx=e.clientX;los()});for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{if(zg){zg=0;clearTimeout(las);las=setTimeout(()=>{dz=dz.map(v=>Math.round(v/6.28319)*6.28319);los(1600)},2600)}});
-addEventListener('resize',()=>{kamera();passend();los(50)});text();kamera();gravur(0,0);gravur(1,0);
+const mz=()=>cv.clientWidth+'x'+cv.clientHeight+'x'+(innerWidth>1240);let gm=mz();addEventListener('resize',()=>{const m=mz();if(m==gm)return;gm=m;kamera();passend();los(50)});text();kamera();gravur(0,0);gravur(1,0);
 Promise.all([document.fonts.load('40px "Petit Formal Script"'),document.fonts.load('40px "Host Grotesk"')]).then(()=>{passend();if(ruhig){gravur(0);gravur(1)}else{auf=0;dreh=[-1.5,1.7]}los(2600)});
 
 })();
@@ -381,7 +381,7 @@ function bauen(){
   k.c=document.createElement('canvas');k.c.setAttribute('aria-hidden','true');k.c.style.cssText=`top:${k.o}px;width:${W}px;height:${k.u-k.o}px`;k.c.width=k.c.height=0;k.c._k=k;L.append(k.c);
   for(let i=0;i<40;i++)ordnen(k,Math.floor(pu.length/2));k.gut=dehnung(k)<1.05;sicht.observe(k.c);return k});
 }
-const sicht=new IntersectionObserver(es=>es.forEach(e=>{const k=e.target._k;k.da=e.isIntersecting;if(k.da)malen(k);else k.c.width=k.c.height=0}),{rootMargin:'500px 0px'});
+const sicht=new IntersectionObserver(es=>es.forEach(e=>{const k=e.target._k;k.da=e.isIntersecting;if(k.da)malen(k);else if(innerWidth>760)k.c.width=k.c.height=0;else k.da=true}),{rootMargin:'500px 0px'});
 
 /* ---- Kette: Glied folgt Glied, kein Nachschwingen, bleibt liegen ---- */
 function frei(k,i){const q=k.p[i],sc=k.si!=null&&(i==k.si||i==k.si+1),m=sc?k.PL[1]/2+8:16*Z;
@@ -451,7 +451,7 @@ document.addEventListener('pointerleave',lass);
 const einmal=new IntersectionObserver(es=>{if(!es[0].isIntersecting||gezeigt)return;gezeigt=true;einmal.disconnect();const k=K[0],t0=performance.now(),von=k.p.map(q=>[q.x,q.y]),heim=k.heim;let aktiv=!!heim&&!griff;
  const f=t=>{const s=Math.min(1,Math.max(0,(t-t0)/1300)),e=1-(1-s)**3;auf=e;if(griff)aktiv=false;if(aktiv)k.p.forEach((q,i)=>{q.x=von[i][0]+(heim[i][0]-von[i][0])*e;q.y=von[i][1]+(heim[i][1]-von[i][1])*e});malen(k);if(s<1&&K[0]==k)requestAnimationFrame(f);else{auf=1;K.forEach(malen)}};requestAnimationFrame(f)},{threshold:0,rootMargin:'-25% 0px -25% 0px'});
 const marke=document.createElement('i');marke.style.cssText='position:absolute;left:0;width:1px;height:60px;pointer-events:none';L.append(marke);
-function neu(){griff=null;bauen();const k=K[0];
+function neu(){griff=null;bauen();const k=K[0];if(innerWidth<=760)K.forEach((q,n)=>setTimeout(()=>{if(K[n]==q&&!q.c.width){q.da=true;malen(q)}},500+n*180));
  if(!gezeigt){k.heim=k.p.map(q=>[q.x,q.y]);const i=k.si+1,q=k.p[i];for(let j=0;j<8;j++){const a=q.x,b=q.y;q.x+=4;q.y+=6;if(!ordnen(k,i,a,b))break}}
  marke.style.top=k.p[k.si].y-30+'px'}
 const farbe=()=>{const m=+(document.querySelector('.met [aria-pressed=true]')||{dataset:{m:0}}).dataset.m;bild(m).then(()=>{met=m;K.forEach(malen)})};
@@ -464,4 +464,14 @@ window.__kette=()=>K;
 })();
 </script>
 
+<style id="handy-16-12">
+@media(max-width:760px){.f>span,.zeile,.kn{white-space:normal}.tisch{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.seg{height:auto;min-height:46px}.seg button{min-width:0;min-height:38px;overflow-wrap:anywhere}.kopf .kn{white-space:nowrap}}
+</style>
+<script>/* Handy mit grosser Systemschrift: Titel, Kopf und Umschalter passen sich der Breite an */
+(()=>{const $=s=>document.querySelector(s),h=$('.wort h1'),t=$('.kopf .kn'),m=$('.men'),sg=[...document.querySelectorAll('.seg button')];let alt='';
+const px=e=>parseFloat(getComputedStyle(e).fontSize);
+function eng(es,zuBreit){es.forEach(e=>e.style.fontSize='');if(innerWidth>760||!zuBreit())return;let z=px(es[0]);while(z>9&&zuBreit())es.forEach(e=>e.style.fontSize=z+'px'),z-=.5}
+function los(){if(alt==innerWidth)return;alt=innerWidth;jetzt()}
+function jetzt(){eng([h],()=>h.scrollWidth>h.clientWidth+1);eng([t],()=>m.getBoundingClientRect().right>innerWidth-8);eng(sg,()=>sg.some(b=>b.scrollWidth>b.clientWidth+1))}
+jetzt();document.fonts.ready.then(jetzt);addEventListener('load',jetzt);addEventListener('resize',los)})();</script>
 </body></html>
