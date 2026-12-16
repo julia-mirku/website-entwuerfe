@@ -239,8 +239,8 @@ footer .von{display:flex;flex-wrap:wrap;gap:0 26px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const T=[['Perlweiss','#e9e8e2'],['Rennblau','#123f9c'],['Tannengrün','#12553a'],['Sonnengelb','#f2b705'],['Bordeaux','#6d1020'],['Schiefergrau','#59636c'],['Orange','#ea5a24']];
 const WER=matchMedia('(hover:hover) and (pointer:fine)').matches?'Die Maus ist die Spritzpistole':'Der Finger ist die Spritzpistole';$('#satz').textContent=WER;
-let ton=0,glanz=1,gz=1;const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
-T.forEach((t,i)=>{const b=document.createElement('button');b.style.setProperty('--c',t[1]);b.setAttribute('aria-label',t[0]);b.setAttribute('aria-pressed',i==0);b.onclick=()=>{ton=i;$$('#dk button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));$('#tn').textContent=t[0];document.documentElement.style.setProperty('--pc',t[1])};$('#dk').append(b)});
+let nimm=null,dran=false;let ton=0,glanz=1,gz=1;const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+T.forEach((t,i)=>{const b=document.createElement('button');b.style.setProperty('--c',t[1]);b.setAttribute('aria-label',t[0]);b.setAttribute('aria-pressed',i==0);b.onclick=()=>{ton=i;$$('#dk button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));$('#tn').textContent=t[0];document.documentElement.style.setProperty('--pc',t[1]);nimm&&nimm()};$('#dk').append(b)});
 const raum=$('#raum'),cv=$('#c'),gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:true});
 const PW=768,PH=640,pc=document.createElement('canvas');pc.width=PW;pc.height=PH;const p2=pc.getContext('2d');
 if(gl){
@@ -279,25 +279,25 @@ const R=46;function spritz(x,y,st=1,rr=R){const c=rgb(T[ton][1]),X=x*PW,Y=y*PH,g
 const linie=(x0,y0,x1,y1)=>{const n=Math.max(1,Math.hypot((x1-x0)*PW,(y1-y0)*PH)/7|0);for(let i=1;i<=n;i++)spritz(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n)};
 let haelt=false,mx=.5,my=.5,vt=0;
 const tick=t=>{const dt=Math.min(.04,(t-vt)/1000||.016);vt=t;let weiter=false;zt+=dt;
- if(fahrt){let s=fahrt.v*dt;while(s>0&&fahrt){const a=fahrt.p[fahrt.i],b=fahrt.p[fahrt.i+1];if(!b){fahrt=null;stand();break}const l=Math.hypot(b[0]-a[0],b[1]-a[1]),r=l*(1-fahrt.f),d=Math.min(s,r);const x0=a[0]+(b[0]-a[0])*fahrt.f,y0=a[1]+(b[1]-a[1])*fahrt.f;fahrt.f+=d/l;linie(x0,y0,a[0]+(b[0]-a[0])*fahrt.f,a[1]+(b[1]-a[1])*fahrt.f);s-=d;if(fahrt.f>=.999){fahrt.i++;fahrt.f=0}}weiter=true}
+ if(fahrt){let s=fahrt.v*dt;while(s>0&&fahrt){const a=fahrt.p[fahrt.i],b=fahrt.p[fahrt.i+1];if(!b){if(fahrt.alles)rein();fahrt=null;stand();break}const l=Math.hypot(b[0]-a[0],b[1]-a[1]),r=l*(1-fahrt.f),d=Math.min(s,r);const x0=a[0]+(b[0]-a[0])*fahrt.f,y0=a[1]+(b[1]-a[1])*fahrt.f;fahrt.f+=d/l;linie(x0,y0,a[0]+(b[0]-a[0])*fahrt.f,a[1]+(b[1]-a[1])*fahrt.f);s-=d;if(fahrt.f>=.999){fahrt.i++;fahrt.f=0}}weiter=true}
  else if(haelt){spritz(mx,my,.5);weiter=true}else if(neb[2]>.01){neb[2]*=Math.exp(-dt*5);weiter=true}else neb[2]=0;
  if(Math.abs(glanz-gz)>.004){gz+=(glanz-gz)*Math.min(1,dt*6);weiter=true}else gz=glanz;
  malen();lauf=weiter?requestAnimationFrame(tick):0};
 const an=()=>{if(!lauf&&bereit){vt=performance.now();lauf=requestAnimationFrame(tick)}};
-const bahn=(p,v)=>{if(ruhig){for(let k=0;k<2;k++)for(let i=0;i<p.length-1;i++)linie(...p[i],...p[i+1]);neb[2]=0;stand();malen()}else{fahrt={p,v,i:0,f:0};an()}};
+const rein=()=>{p2.save();p2.globalCompositeOperation='source-in';p2.fillStyle=T[ton][1];p2.fillRect(0,0,PW,PH);p2.restore();farbNeu=true};const bahn=(p,v,alles)=>{if(ruhig){for(let k=0;k<2;k++)for(let i=0;i<p.length-1;i++)linie(...p[i],...p[i+1]);if(alles)rein();neb[2]=0;stand();bereit&&malen()}else{fahrt={p,v,i:0,f:0,alles};an()}};
 /* Bahnen der Pistole: Spiegel, Dach, Haube, Schuerze */
 const reihe=z=>z.flatMap(([y,l,r],i)=>i%2?[[r,y],[l,y]]:[[l,y],[r,y]]);
-const ganz=()=>{$('#satz').textContent=WER;bahn([[.25,.38],[.30,.40],[.25,.41],...reihe([[.285,.36,.64],[.33,.345,.655],[.385,.30,.75],[.43,.27,.73],[.475,.24,.76],[.52,.21,.79],[.565,.20,.80],[.61,.20,.80],[.655,.20,.80],[.70,.20,.80],[.745,.20,.80],[.79,.22,.80]]),[.75,.41],[.75,.38]],2.9)};
+const ganz=()=>{dran=true;$('#satz').textContent=WER;bahn([[.25,.38],[.30,.40],[.25,.41],...reihe([[.285,.36,.64],[.33,.345,.655],[.385,.30,.75],[.43,.27,.73],[.475,.24,.76],[.52,.21,.79],[.565,.20,.80],[.61,.20,.80],[.655,.20,.80],[.70,.20,.80],[.745,.20,.80],[.79,.22,.80]]),[.75,.41],[.75,.38]],2.9,true)};nimm=ganz;
 function stand(){if(!mk)return;const d=p2.getImageData(0,0,PW,PH).data;let s=0;for(let i=0;i<mk.length;i+=1)if(mk[i])s+=d[i*16+3]>150?1:0;const a=s/sum;$('#satz').textContent=a>.9?T[ton][0]+' steht ihm gut':a>.3?'Schicht für Schicht zum neuen Ton':WER}
 const ort=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*bt[0]+bt[2],(e.clientY-r.top)/r.height*bt[1]+bt[3]]};
-let wart=0,sx=0,sy=0;const los=()=>{clearTimeout(wart);wart=0;fahrt=null;haelt=true;spritz(mx,my);an()};cv.addEventListener('pointerdown',e=>{[mx,my]=ort(e);sx=e.clientX;sy=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch{}if(e.pointerType=='touch')wart=setTimeout(los,170);else los()});
+let wart=0,sx=0,sy=0;const los=()=>{clearTimeout(wart);wart=0;dran=true;if(!(fahrt&&fahrt.alles))fahrt=null;haelt=true;spritz(mx,my);an()};cv.addEventListener('pointerdown',e=>{[mx,my]=ort(e);sx=e.clientX;sy=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch{}if(e.pointerType=='touch')wart=setTimeout(los,170);else los()});
 cv.addEventListener('pointermove',e=>{if(wart&&Math.abs(e.clientX-sx)>5&&Math.abs(e.clientX-sx)>Math.abs(e.clientY-sy))los();if(!haelt)return;const[x,y]=ort(e);linie(mx,my,x,y);mx=x;my=y;an()});
-for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{if(wart){if(n=='pointerup')los();else{clearTimeout(wart);wart=0;return}}if(!haelt)return;haelt=false;stand();an()});
-$('#ganz').onclick=ganz;$('#neu').onclick=()=>{fahrt=null;p2.clearRect(0,0,PW,PH);farbNeu=true;neb[2]=0;stand();bereit&&malen()};
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{if(wart){if(n=='pointerup')los();else{clearTimeout(wart);wart=0;return}}if(!haelt)return;haelt=false;if(!fahrt)stand();an()});
+$('#ganz').onclick=ganz;$('#neu').onclick=()=>{dran=true;fahrt=null;p2.clearRect(0,0,PW,PH);farbNeu=true;neb[2]=0;stand();bereit&&malen()};
 $$('[data-g]').forEach(b=>b.onclick=()=>{$$('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x==b));glanz=+b.dataset.g;if(ruhig){gz=glanz;malen()}else an()});
 const g=innerWidth*Math.min(devicePixelRatio,2)>1100?2028:1000,lade=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s});
 Promise.all([lade(`kabine_${g}_v5.webp`),lade(`maske_${g}_v5.webp`)]).then(([a,m])=>{tex(0,a);tex(1,m);const h=document.createElement('canvas');h.width=PW>>2;h.height=PH>>2;/* grobe Maske fuer den Stand */const x=h.getContext('2d');const hw=PW/4,hh=Math.floor(PH/4);h.width=hw;h.height=hh;x.drawImage(m,0,0,hw,hh);const d=x.getImageData(0,0,hw,hh).data;mk=null;const ar=[];for(let y=0;y<hh;y++)for(let i=0;i<hw;i++)ar.push(d[(y*hw+i)*4]>128);sum=ar.filter(Boolean).length;stand=()=>{const D=p2.getImageData(0,0,PW,PH).data;const F=T.map(t=>rgb(t[1]));let s=0;for(let y=0;y<hh;y++)for(let i=0;i<hw;i++){const o=(y*4*PW+i*4)*4;if(!ar[y*hw+i]||D[o+3]<=150)continue;let n=0,k=1e9;F.forEach((f,j)=>{const q=(D[o]-f[0])**2+(D[o+1]-f[1])**2+(D[o+2]-f[2])**2;if(q<k){k=q;n=j}});if(n==ton)s++}const q=s/sum;$('#satz').textContent=q>.88?T[ton][0]+' steht ihm gut':q>.62?'Fast fertig lackiert':WER};
- bereit=true;mass();malen();setTimeout(()=>bahn([[.25,.38],[.30,.40],[.25,.41],...reihe([[.285,.36,.47],[.33,.345,.47],[.385,.30,.47],[.43,.27,.47],[.475,.24,.47],[.52,.21,.47],[.565,.20,.47],[.61,.20,.47],[.655,.20,.47],[.70,.20,.47],[.745,.20,.47],[.79,.22,.47]])],1.9),ruhig?0:500)});
+ bereit=true;mass();malen();if(dran){stand();an()}setTimeout(()=>dran||bahn([[.25,.38],[.30,.40],[.25,.41],...reihe([[.285,.36,.47],[.33,.345,.47],[.385,.30,.47],[.43,.27,.47],[.475,.24,.47],[.52,.21,.47],[.565,.20,.47],[.61,.20,.47],[.655,.20,.47],[.70,.20,.47],[.745,.20,.47],[.79,.22,.47]])],1.9),ruhig?0:500)});
 new ResizeObserver(()=>{if(bereit){mass();malen()}}).observe(raum);
 }
 /* Schichten */
