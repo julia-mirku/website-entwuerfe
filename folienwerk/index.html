@@ -208,6 +208,15 @@ footer .von{white-space:nowrap}footer b{white-space:nowrap}
 .hg button{scroll-snap-stop:always}
 html:has(dialog[open]){overflow:hidden}dialog:focus,dialog:focus-visible{outline:none}
 </style>
+<style id="uebergang-16-12">
+/* Die Folie des ersten Blocks laeuft unten weich in die Seite aus, in jeder Farbe */
+:root{--ueb:340px}
+.halle{overflow:visible;z-index:1;clip-path:inset(0 0 calc(var(--ueb)*-1) 0)}
+.flaeche{bottom:calc(var(--ueb)*-1);pointer-events:none;-webkit-mask-image:linear-gradient(rgba(0,0,0,1.000) calc(100% - var(--ueb)*1.000),rgba(0,0,0,0.983) calc(100% - var(--ueb)*0.917),rgba(0,0,0,0.933) calc(100% - var(--ueb)*0.833),rgba(0,0,0,0.854) calc(100% - var(--ueb)*0.750),rgba(0,0,0,0.750) calc(100% - var(--ueb)*0.667),rgba(0,0,0,0.629) calc(100% - var(--ueb)*0.583),rgba(0,0,0,0.500) calc(100% - var(--ueb)*0.500),rgba(0,0,0,0.371) calc(100% - var(--ueb)*0.417),rgba(0,0,0,0.250) calc(100% - var(--ueb)*0.333),rgba(0,0,0,0.146) calc(100% - var(--ueb)*0.250),rgba(0,0,0,0.067) calc(100% - var(--ueb)*0.167),rgba(0,0,0,0.017) calc(100% - var(--ueb)*0.083),rgba(0,0,0,0.000) calc(100% - var(--ueb)*0.000));mask-image:linear-gradient(rgba(0,0,0,1.000) calc(100% - var(--ueb)*1.000),rgba(0,0,0,0.983) calc(100% - var(--ueb)*0.917),rgba(0,0,0,0.933) calc(100% - var(--ueb)*0.833),rgba(0,0,0,0.854) calc(100% - var(--ueb)*0.750),rgba(0,0,0,0.750) calc(100% - var(--ueb)*0.667),rgba(0,0,0,0.629) calc(100% - var(--ueb)*0.583),rgba(0,0,0,0.500) calc(100% - var(--ueb)*0.500),rgba(0,0,0,0.371) calc(100% - var(--ueb)*0.417),rgba(0,0,0,0.250) calc(100% - var(--ueb)*0.333),rgba(0,0,0,0.146) calc(100% - var(--ueb)*0.250),rgba(0,0,0,0.067) calc(100% - var(--ueb)*0.167),rgba(0,0,0,0.017) calc(100% - var(--ueb)*0.083),rgba(0,0,0,0.000) calc(100% - var(--ueb)*0.000))}
+#leistung{padding-top:280px;scroll-margin-top:-190px}
+@media(min-width:901px){.hwalze{clip-path:inset(0 -60px 6px -60px)}}
+@media(max-width:900px){:root{--ueb:240px}#leistung{padding-top:190px;scroll-margin-top:-130px}}
+</style>
 </head>
 <body>
 <main>
