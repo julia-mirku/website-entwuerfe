@@ -245,6 +245,10 @@ dialog{border:0;padding:0;margin:auto;color:var(--creme);background:none;max-wid
 .wand.w2 .st:after,.wand.w3 .st,.wand.w4 .st:before{background-size:1500px 1500px}
 @media(max-width:760px){.wand.w2 .st:after,.wand.w3 .st,.wand.w4 .st:before{background-size:1000px 1000px}}
 </style>
+<style id="kante-16-12">
+.w1 .l{-webkit-mask:linear-gradient(#000 calc(100% - 320px),#0000);mask:linear-gradient(#000 calc(100% - 320px),#0000)}
+.w2{background:linear-gradient(#47392f 0,#806455 240px)}
+</style>
 </head>
 <body>
 <div class="entwurf">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</div>
@@ -372,7 +376,7 @@ function male(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.s,aus[0],aus
 let knopf=null,raf=0;const weich=x=>x<.5?2*x*x:1-2*(1-x)*(1-x);
 function fahre(ms){von={...(knopf||z)};t0=performance.now();dauer=ms;bisT=t0+ms+(ruhig?0:7000);if(!raf)raf=requestAnimationFrame(bild)}
 let tt=0,tl=0;
-function bild(n){raf=0;const x=dauer?Math.min(1,(n-t0)/dauer):1;for(const k in ziel)z[k]=von[k]+(ziel[k]-von[k])*weich(x);knopf={...z};
+function bild(n){raf=0;const x=dauer?Math.max(0,Math.min(1,(n-t0)/dauer)):1;for(const k in ziel)z[k]=von[k]+(ziel[k]-von[k])*weich(x);knopf={...z};
  if(dauer>2000&&x<.7){const f=x*9;z.l=ziel.l*(x<.18?0:(Math.sin(f*7)>.1||x>.45?Math.min(1,(x-.18)*3):.15));z.c=ziel.c*Math.max(0,(x-.4)*1.67)}
  const rest=Math.max(0,Math.min(1,(bisT-n)/1800));tt+=Math.min(.05,(n-(tl||n))/1000)*rest;tl=n;if(fertig==2)male(tt);zeig();if(n<bisT&&(!document.hidden))raf=requestAnimationFrame(bild);else tl=0}
 function zeig(){const q=x<1?z:ziel;var x;$$('.bahn').forEach(e=>{const v=(knopf||z)[e.dataset.k],k=e.querySelector('.kn'),f=e.querySelector('.fl');if(hoch()){k.style.left='';k.style.top=`calc(4px + ${(1-v)*100}% - ${(1-v)*8}px)`;f.style.height=`calc(${v*100}% - ${v*8}px)`;f.style.width=''}else{k.style.left=v*100+'%';f.style.width=v*100+'%';f.style.height=''}e.setAttribute('aria-valuenow',Math.round(v*100))});
@@ -381,8 +385,8 @@ function zeig(){const q=x<1?z:ziel;var x;$$('.bahn').forEach(e=>{const v=(knopf|
 function szene(i){akt=i;ziel={...S[i]};$$('.sz').forEach((e,j)=>e.setAttribute('aria-pressed',j==i));fahre(ruhig?0:1500)}
 $$('.sz').forEach((e,i)=>e.onclick=()=>szene(i));
 $$('.punkt').forEach(e=>e.onclick=()=>{const k=e.dataset.k;if(ziel[k]>.04){merk[k]=ziel[k];ziel[k]=0}else ziel[k]=merk[k]||.8;fahre(ruhig?0:500)});
-function ziehen(e,setz,senk){let an=0;const wo=v=>{const r=e.getBoundingClientRect();return Math.max(0,Math.min(1,senk()?1-(v.clientY-r.top-4)/(r.height-8):(v.clientX-r.left)/r.width))};
- e.addEventListener('pointerdown',v=>{an=1;e.setPointerCapture(v.pointerId);setz(wo(v))});e.addEventListener('pointermove',v=>an&&setz(wo(v)));for(const n of ['pointerup','pointercancel'])e.addEventListener(n,()=>an=0);}
+function ziehen(e,setz,senk){let an=0,st=null;const wo=v=>{const r=e.getBoundingClientRect();return Math.max(0,Math.min(1,senk()?1-(v.clientY-r.top-4)/(r.height-8):(v.clientX-r.left)/r.width))};
+ e.addEventListener('pointerdown',v=>{e.setPointerCapture(v.pointerId);if(v.pointerType=='touch'){st=[v.clientX,v.clientY];return}an=1;setz(wo(v))});e.addEventListener('pointermove',v=>{if(st){const a=Math.abs(v.clientX-st[0]),b=Math.abs(v.clientY-st[1]);if(senk()?b>4&&b>a:a>4&&a>b){an=1;st=null}}an&&setz(wo(v))});e.addEventListener('pointerup',v=>{if(st)setz(wo(v));an=0;st=null});e.addEventListener('pointercancel',()=>{an=0;st=null})}
 $$('.bahn').forEach(e=>{const k=e.dataset.k,s=v=>{ziel[k]=v;z[k]=v;if(knopf)knopf[k]=v;if(k=='h'){ziel.ws=0;ziel.w=Math.max(ziel.w,.5)}$$('.sz').forEach(x=>x.setAttribute('aria-pressed',false));fahre(ruhig?0:350)};ziehen(e,s,hoch);e.setAttribute('aria-valuemin',0);e.setAttribute('aria-valuemax',100);
  e.onkeydown=v=>{const d={ArrowUp:.05,ArrowRight:.05,ArrowDown:-.05,ArrowLeft:-.05}[v.key];if(d){v.preventDefault();s(Math.max(0,Math.min(1,ziel[k]+d)))}}});
 addEventListener('resize',()=>{mass();zeig();plan()});
@@ -405,7 +409,7 @@ function plan(){const q=hoch(),art=(q?'q':'h')+form;if(art!=war){war=art;const W
  <rect width="${W}" height="${H}" rx="6" fill="url(#zg)"/><rect x="16" y="16" width="${W-32}" height="${H-32}" fill="#211a15"/>
  <path d="M${m-190} 16h380v62H${m-190}z" fill="#0d0a08"/><g transform="translate(${m-66} 33) scale(.44)" fill="none" stroke="#ff8f45" stroke-width="6"><path d="M3 49V3h34a12 12 0 0 1 0 25H14M67 3v46h30M112 49l22-45 22 45M160 6h44M182 6v43M222 3v46M245 49V5l44 42V3"/></g>
  <ellipse cx="${m}" cy="${tf.y+tf.h/2}" rx="${tf.w*.95}" ry="${tf.h*.95}" fill="url(#lg)"/><rect x="${tf.x}" y="${tf.y}" width="${tf.w}" height="${tf.h}" rx="4" fill="#0d0a0866" stroke="var(--licht)" stroke-opacity=".5"/>`;
- for(let i=0;i<28;i++){const a=i/28*6.283;s+=`<circle cx="${m+Math.cos(a)*54}" cy="${tf.y+tf.h/2+Math.sin(a)*54}" r="2.600" fill="var(--creme)"/><circle cx="${m+Math.cos(a)*30}" cy="${tf.y+tf.h/2+Math.sin(a)*30}" r="1.800" fill="var(--creme)" opacity=".7"/>`}
+ for(let i=0;i<28;i++){const a=i/28*6.283;s+=`<circle cx="${m+Math.cos(a)*54}" cy="${tf.y+tf.h/2-(q?0:16)+Math.sin(a)*54}" r="2.600" fill="var(--creme)"/><circle cx="${m+Math.cos(a)*30}" cy="${tf.y+tf.h/2-(q?0:16)+Math.sin(a)*30}" r="1.800" fill="var(--creme)" opacity=".7"/>`}
  s+=`<text x="${m}" y="${tf.y+tf.h-14}" fill="var(--creme)" font-size="${q?17:21}" text-anchor="middle" font-family="Instrument Sans">Tanzfläche</text>`;
  const R=q?24:26;for(let i=0;i<(form=='r'?35:18);i++){const t={x:0,y:0,h:q?136:122};s+=`<g class="platz"><g class="tisch weg">`;const n=form=='r'?10:20;
   for(let j=0;j<n;j++){let x,y;if(form=='r'){const a=j/n*6.283+.3;x=t.x+Math.cos(a)*(R+9);y=t.y+Math.sin(a)*(R+9)}else{const e=(t.h-22)/9;x=t.x+(j%2?22:-22);y=t.y-t.h/2+11+(j>>1)*e}s+=`<circle class="st" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#b98a5e"/>`}
