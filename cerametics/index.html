@@ -146,7 +146,19 @@ footer{background:#17191b}
 @media(max-width:700px){.blech{--bh:132px;margin-top:22px}.blech .bildsp{display:flex;gap:12px}.blech .bildsp img{flex:0 0 calc(86% - 0px);width:auto;min-width:0;height:calc((100vw - 36px)*.9)}.masch svg{--ms:.56}}
 </style>
 <style id="julia-16-12">
-.lst{display:block;width:100%;height:74px;margin-top:16px;border-radius:12px;cursor:pointer;touch-action:pan-y}
+.jah{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.jah.zieht{cursor:grabbing}
+.jah button{position:relative;z-index:1;background:none!important;cursor:inherit;transition:color .2s}
+.griff{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/5);border-radius:10px;background:var(--teer);transform:translateX(calc(var(--v,2)*100%));box-shadow:0 4px 10px -3px #15181b99}
+.griff:before,.griff:after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-4px;border:solid #ffffffb0;border-width:0 0 2px 2px;transform:rotate(45deg);left:12px}
+.griff:after{left:auto;right:12px;transform:rotate(225deg)}
+br.gr{display:none}
+@media(min-width:761px){.sz>div:first-child{container-type:inline-size}
+.sz>div:first-child br.gr{display:block}
+.sz>div:first-child h2{font-size:min(17.2cqw,96px);line-height:1.08;white-space:nowrap}
+.sz>div:first-child .lead,.sz>div:first-child h2+p{font-size:min(4.7cqw,24px);line-height:1.45;margin-top:22px;max-width:none}
+.sz .fr{font-size:min(5.2cqw,27px)}.sz .jah{margin-top:16px}.sz .jah button{min-height:68px;font-size:24px}
+.sz .erg{font-size:min(4.4cqw,22px);line-height:1.4}}
+.lst{display:block;width:100%;height:74px;margin-top:16px;border-radius:12px;cursor:ew-resize;touch-action:pan-y}
 .zei.aus{opacity:1}.zei.aus div,.zei.aus p{opacity:.6;transition:opacity .35s}
 .sg figure{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff 45%,#e3f1f7)}
 .sg figure>*{position:relative;z-index:1}.sg figure>canvas{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none}
@@ -177,8 +189,8 @@ footer{background:#17191b}
 <section class="probe" id="politur"><div class="pi"><div class="pk"><h2>Was das Licht verrät</h2><p>Unter der Prüflampe zeigen sich feine Waschkratzer, die im Alltag kaum auffallen.<br>Nach der Politur spiegelt der Lack wieder klar.</p></div>
  <div class="dunkel"><canvas id="k" role="img" aria-label="Blaue Motorhaube unter der Prüflampe"></canvas><div class="seg" role="group" aria-label="Zustand des Lacks"><button data-p="0" aria-pressed="true">Vor der Politur</button><button data-p="1" aria-pressed="false">Nach der Politur</button></div></div></div></section>
 
-<section class="bl" id="schutz"><div class="in sz"><div class="sl"><h2>Schutz auf Jahre</h2><p class="lead">Nicht jedes Auto braucht dasselbe.<br>Entscheidend ist, wie lange Sie es noch fahren möchten.</p>
- <p class="fr" id="fr">Wie viele Jahre fährt es noch mit?</p><div class="jah" role="group" aria-labelledby="fr"><button aria-pressed="false" aria-label="1 Jahr">1</button><button aria-pressed="false" aria-label="2 Jahre">2</button><button aria-pressed="true" aria-label="3 Jahre">3</button><button aria-pressed="false" aria-label="4 Jahre">4</button><button aria-pressed="false" aria-label="5 Jahre">5</button></div><p class="erg" id="erg" aria-live="polite"></p></div>
+<section class="bl" id="schutz"><div class="in sz"><div class="sl"><h2>Schutz <br class="gr">auf Jahre</h2><p class="lead">Nicht jedes Auto braucht dasselbe.<br>Entscheidend ist, wie lange Sie es noch fahren möchten.</p>
+ <p class="fr" id="fr">Wie viele Jahre fährt es noch mit?</p><div class="jah" role="group" aria-labelledby="fr"><i class="griff" aria-hidden="true"></i><button aria-pressed="false" aria-label="1 Jahr">1</button><button aria-pressed="false" aria-label="2 Jahre">2</button><button aria-pressed="true" aria-label="3 Jahre">3</button><button aria-pressed="false" aria-label="4 Jahre">4</button><button aria-pressed="false" aria-label="5 Jahre">5</button></div><p class="erg" id="erg" aria-live="polite"></p></div>
  <div class="sb"><div class="zei" data-j="1"><div><b>Nano</b><em>etwa 1 Jahr</em></div><p>Glatt und glänzend.<br>Insekten und Vogelkot lösen sich leichter.</p><canvas class="lst" data-w="20" aria-hidden="true"></canvas></div><div class="zei" data-j="3"><div><b>Keramik</b><em>etwa 3 Jahre</em></div><p>Tiefer Glanz und Schutz, der den Wert des Autos erhält.</p><canvas class="lst" data-w="60" aria-hidden="true"></canvas></div><div class="zei" data-j="5"><div><b>Gummimembran</b><em>etwa 5 Jahre</em></div><p>Schützt besser vor Waschkratzern, Salz und Wasserflecken.</p><canvas class="lst" data-w="100" aria-hidden="true"></canvas></div></div></div></section>
 
 <section class="bl" id="halle"><div class="in"><div class="hk"><h2>Frisch aus der Halle</h2><a class="zeile" href="https://www.instagram.com/cerametics/" target="_blank" rel="noopener">Mehr Autos auf Instagram</a></div>
@@ -359,7 +371,7 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.quer
 <script>
 (()=>{const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 /* Schutz nach Jahren */
-const T=['Für ein Jahr passt jede der drei Versiegelungen.','Für zwei Jahre passen Keramik und Gummimembran.','Für drei Jahre passen Keramik und Gummimembran.','Für vier Jahre passt die Gummimembran.','Für fünf Jahre passt die Gummimembran.'],J=$$('.jah button'),jahr=n=>{J.forEach((b,i)=>b.setAttribute('aria-pressed',i+1==n));$$('.zei').forEach(z=>z.classList.toggle('aus',+z.dataset.j<n));$('#erg').textContent=T[n-1];dispatchEvent(new CustomEvent('jahr',{detail:n}))};J.forEach((b,i)=>b.onclick=()=>jahr(i+1));jahr(3);
+const T=['Für ein Jahr passt jede der drei Versiegelungen.','Für zwei Jahre passen Keramik und Gummimembran.','Für drei Jahre passen Keramik und Gummimembran.','Für vier Jahre passt die Gummimembran.','Für fünf Jahre passt die Gummimembran.'],J=$$('.jah button'),jahr=n=>{J.forEach((b,i)=>b.setAttribute('aria-pressed',i+1==n));$$('.zei').forEach(z=>z.classList.toggle('aus',+z.dataset.j<n));$('#erg').textContent=T[n-1];dispatchEvent(new CustomEvent('jahr',{detail:n}))};J.forEach((b,i)=>b.onclick=()=>dispatchEvent(new CustomEvent('jahrziel',{detail:i+1})));jahr(3);window.jahrFest=jahr;
 const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'})),d=t.getDay(),h=t.getHours();
 $('#offen').textContent=d&&h>=9&&h<18?'Heute bis 18 Uhr erreichbar':d&&h<9?'Heute ab 9 Uhr erreichbar':d==6||!d?'Montag ab 9 Uhr wieder erreichbar':'Morgen ab 9 Uhr wieder erreichbar';
 const g=$('#gross'),b=$$('#hg button');let i=0;const z=n=>{i=(n+b.length)%b.length;const e=$('em',b[i]).textContent;$('img',g).src=`halle_${i+1}.webp`;$('img',g).alt=e;$('p',g).textContent=e};
@@ -393,25 +405,48 @@ function perle(c,x,y,r,hell,zug=0){c.save();c.translate(x,y);if(zug)c.scale(1-zu
  c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.arc(-r*.06,-r*.63,r*.06,0,7);c.fill();c.restore()}
 const form=(cv)=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c._d=d;c.setTransform(d,0,0,d,0,0);return[c,w,h]};
 
-/* ---- Lackstreifen: fuenf Jahre von links nach rechts ---- */
-let jahr=3;const S=[...document.querySelectorAll('.lst')].map((cv,n)=>{const o={cv,w:+cv.dataset.w/100,P:[],lauf:0,m:null};
- const bau=()=>{[o.c,o.W,o.H]=form(cv);const z=zufall(41+n*97),e=o.W*o.w;o.P=[];
-  for(let v=0;v<900&&o.P.length<o.W/8;v++){const r=2.2+z()**2.4*9,x=r+3+z()*(o.W-2*r-6),y=r+3+z()*(o.H-2*r-8);if(o.w<1&&Math.abs(x-e)<r+5)continue;if(o.P.some(q=>Math.hypot(q.x-x,q.y-y)<q.r+r+2.5))continue;o.P.push({x,y,hx:x,hy:y,r,f:x<e,s:z()*6})}mal()};
- const mal=()=>{const{c,W,H,w}=o,e=W*w;c.clearRect(0,0,W,H);
+/* ---- Lackstreifen: fuenf Jahre von links nach rechts, der Griff folgt der Maus oder dem Finger ---- */
+let v=3,ziel=3,fest=3,lv=0,vt=0;const jah=document.querySelector('.jah');
+const blatt=(w,h,d)=>{const q=document.createElement('canvas');q.width=Math.ceil(w*d);q.height=Math.ceil(h*d);const c=q.getContext('2d');c._d=d;c.setTransform(d,0,0,d,0,0);return[q,c]};
+const S=[...document.querySelectorAll('.lst')].map((cv,n)=>{const o={cv,w:+cv.dataset.w/100,P:[],lauf:0,m:null};
+ const bau=()=>{[o.c,o.W,o.H]=form(cv);const z=zufall(41+n*97),e=o.W*o.w,d=o.c._d;o.P=[];const flach=[];
+  for(let i=0,k=0;i<900&&k<o.W/8;i++){const r=2.2+z()**2.4*9,x=r+3+z()*(o.W-2*r-6),y=r+3+z()*(o.H-2*r-8);if(o.w<1&&Math.abs(x-e)<r+5)continue;if([...o.P,...flach].some(q=>Math.hypot(q.x-x,q.y-y)<q.r+r+2.5))continue;k++;const s=z()*6;
+   if(x<e){const[b,bc]=blatt(r*4,r*4,d);perle(bc,r*2,r*2,r,false);o.P.push({x,y,hx:x,hy:y,r,b})}else flach.push({x,y,r,s})}
+  const[g0,c]=blatt(o.W,o.H,d),W=o.W,H=o.H,w=o.w;o.grund=g0;
   let g=c.createLinearGradient(0,0,W*.2,H);[['#0a4668',0],['#1a86b8',.3],['#0d6590',.5],['#0a4668',1]].forEach(q=>g.addColorStop(q[1],q[0]));c.fillStyle=g;c.fillRect(0,0,e,H);
   g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,255,255,.34)');g.addColorStop(.3,'rgba(255,255,255,.05)');g.addColorStop(1,'rgba(0,16,28,.3)');c.fillStyle=g;c.fillRect(0,0,e,H);
   if(w<1){g=c.createLinearGradient(e,0,W,0);g.addColorStop(0,'#5d7f90');g.addColorStop(.3,'#7893a0');g.addColorStop(1,'#8aa1ac');c.fillStyle=g;c.fillRect(e,0,W-e,H);
-   const z=zufall(5+n);c.lineWidth=.6;for(let i=0;i<(W-e)/5;i++){const x=e+z()*(W-e),y=z()*H,a=z()*6;c.strokeStyle=`rgba(255,255,255,${.06+z()*.14})`;c.beginPath();c.arc(x,y,12+z()*30,a,a+.5);c.stroke()}
+   const y0=zufall(5+n);c.lineWidth=.6;for(let i=0;i<(W-e)/5;i++){const x=e+y0()*(W-e),y=y0()*H,a=y0()*6;c.strokeStyle=`rgba(255,255,255,${.06+y0()*.14})`;c.beginPath();c.arc(x,y,12+y0()*30,a,a+.5);c.stroke()}
    c.fillStyle='rgba(0,20,34,.35)';c.fillRect(e,0,2,H)}
-  for(const q of o.P){if(q.f)perle(c,q.x,q.y,q.r,false);else{c.save();c.translate(q.x,q.y);c.fillStyle='rgba(38,66,80,.34)';c.strokeStyle='rgba(235,245,250,.5)';c.lineWidth=1;c.beginPath();for(let i=0;i<=12;i++){const a=i/12*6.283,k=q.r*(1.25+.38*Math.sin(a*2+q.s)+.22*Math.sin(a*3+q.s*2));c[i?'lineTo':'moveTo'](Math.cos(a)*k*1.2,Math.sin(a)*k*.62)}c.closePath();c.fill();c.stroke();c.restore()}}
-  /* gewaehltes Jahr */
-  const X=Math.min(W-1.5,W*jahr/5);c.fillStyle='rgba(255,255,255,.95)';c.fillRect(X-1.5,0,3,H);c.font='600 13px '+getComputedStyle(document.body).fontFamily;const t=jahr==1?'1 Jahr':jahr+' Jahre',b=c.measureText(t).width+14;c.beginPath();c.roundRect(X-b-5,H-26,b,20,6);c.fill();c.fillStyle='#15181b';c.textBaseline='middle';c.fillText(t,X-b+2,H-15.5)};
- const tick=()=>{let an=false;for(const q of o.P)if(q.f){let tx=q.hx,ty=q.hy;if(o.m){const dx=q.hx-o.m[0],dy=q.hy-o.m[1],d=Math.hypot(dx,dy)||1,k=Math.max(0,1-d/58);tx+=dx/d*k*24;ty+=dy/d*k*12}tx=Math.max(q.r+1,Math.min(o.W*o.w-q.r-2,tx));ty=Math.max(q.r+1,Math.min(o.H-q.r-2,ty));q.x+=(tx-q.x)*.14;q.y+=(ty-q.y)*.14;if(Math.abs(tx-q.x)+Math.abs(ty-q.y)>.15)an=true}mal();o.lauf=an?requestAnimationFrame(tick):0};
- const weck=()=>{if(!o.lauf)o.lauf=requestAnimationFrame(tick)},ort=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- if(!ruhig){cv.addEventListener('pointermove',e=>{o.m=ort(e);weck()});for(const k of['pointerleave','pointerup','pointercancel'])cv.addEventListener(k,e=>{if(k=='pointerup'&&e.pointerType=='mouse')return;o.m=null;weck()})}
- cv.addEventListener('click',e=>{const j=Math.max(1,Math.min(5,Math.ceil(ort(e)[0]/o.W*5)));document.querySelectorAll('.jah button')[j-1].click()});
+  for(const q of flach){c.save();c.translate(q.x,q.y);c.fillStyle='rgba(38,66,80,.34)';c.strokeStyle='rgba(235,245,250,.5)';c.lineWidth=1;c.beginPath();for(let i=0;i<=12;i++){const a=i/12*6.283,k=q.r*(1.25+.38*Math.sin(a*2+q.s)+.22*Math.sin(a*3+q.s*2));c[i?'lineTo':'moveTo'](Math.cos(a)*k*1.2,Math.sin(a)*k*.62)}c.closePath();c.fill();c.stroke();c.restore()}
+  mal()};
+ const mal=()=>{const{c,W,H}=o;c.clearRect(0,0,W,H);c.drawImage(o.grund,0,0,W,H);
+  for(const q of o.P)c.drawImage(q.b,q.x-q.r*2,q.y-q.r*2,q.r*4,q.r*4);
+  /* Griff mit Jahreszahl */
+  const X=Math.max(1.5,Math.min(W-1.5,W*v/5)),B=100,h=34,x=Math.max(5,Math.min(W-B-5,X-B/2)),y=H/2-h/2;
+  c.fillStyle='rgba(255,255,255,.95)';c.fillRect(X-1.5,0,3,H);
+  c.save();c.shadowColor='rgba(0,16,28,.5)';c.shadowBlur=10*c._d;c.shadowOffsetY=3*c._d;c.fillStyle='#fff';c.beginPath();c.roundRect(x,y,B,h,17);c.fill();c.restore();
+  c.fillStyle='#15181b';c.font='600 15px '+getComputedStyle(document.body).fontFamily;c.textAlign='center';c.textBaseline='middle';c.fillText(fest==1?'1 Jahr':fest+' Jahre',x+B/2,H/2+1);
+  c.strokeStyle='#15181b';c.lineWidth=2;c.lineCap=c.lineJoin='round';for(const s of[-1,1]){const p=x+B/2+s*40;c.beginPath();c.moveTo(p-s*3,H/2-4.5);c.lineTo(p+s*1.5,H/2);c.lineTo(p-s*3,H/2+4.5);c.stroke()}};
+ const tick=()=>{let an=false;for(const q of o.P){let tx=q.hx,ty=q.hy;if(o.m){const dx=q.hx-o.m[0],dy=q.hy-o.m[1],d=Math.hypot(dx,dy)||1,k=Math.max(0,1-d/58);tx+=dx/d*k*24;ty+=dy/d*k*12}tx=Math.max(q.r+1,Math.min(o.W*o.w-q.r-2,tx));ty=Math.max(q.r+1,Math.min(o.H-q.r-2,ty));q.x+=(tx-q.x)*.14;q.y+=(ty-q.y)*.14;if(Math.abs(tx-q.x)+Math.abs(ty-q.y)>.15)an=true}mal();o.lauf=an?requestAnimationFrame(tick):0};
+ const weck=()=>{if(!ruhig&&!o.lauf)o.lauf=requestAnimationFrame(tick)},ort=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ let f=null;const hin=e=>{o.m=ort(e);weck();nach(o.m[0]/o.W*5)};
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse')f=[e.clientX,0]});
+ cv.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){hin(e);return}if(!f)return;if(!f[1]&&Math.abs(e.clientX-f[0])<7)return;if(!f[1]){f[1]=1;try{cv.setPointerCapture(e.pointerId)}catch(x){}}hin(e)});
+ for(const k of['pointerleave','pointerup','pointercancel'])cv.addEventListener(k,e=>{if(k=='pointerup'&&e.pointerType=='mouse')return;const war=o.m;f=null;o.m=null;weck();if(war)rast()});
+ cv.addEventListener('click',e=>{nach(ort(e)[0]/o.W*5);rast()});
  o.mal=mal;new ResizeObserver(()=>{if(cv.clientWidth&&cv.clientWidth!=o.W)bau()}).observe(cv);bau();return o});
-addEventListener('jahr',e=>{jahr=e.detail;S.forEach(o=>o.mal())});document.fonts.ready.then(()=>S.forEach(o=>o.mal()));
+/* ein Wert fuer alle drei Streifen und den Schieber links */
+const zeigen=()=>{const n=Math.max(1,Math.min(5,Math.round(v)));if(n!=fest){fest=n;window.jahrFest(n)}jah.style.setProperty('--v',Math.max(0,v-1));S.forEach(o=>o.mal())};
+function lauf(t){const dt=Math.min(.04,(t-vt)/1000||.016);vt=t;v+=(ziel-v)*(ruhig?1:1-Math.exp(-dt*13));if(Math.abs(ziel-v)<.002)v=ziel;zeigen();lv=v==ziel?0:requestAnimationFrame(lauf)}
+function nach(x){ziel=Math.max(1,Math.min(5,x));if(!lv){vt=performance.now();lv=requestAnimationFrame(lauf)}}
+function rast(){nach(Math.round(ziel))}
+addEventListener('jahrziel',e=>nach(e.detail));
+{let f=null;const wo=e=>{const r=jah.getBoundingClientRect();return(e.clientX-r.left-5)/(r.width-10)*5+.5};
+jah.addEventListener('pointerdown',e=>{if(!e.button)f=[e.clientX,0]});
+jah.addEventListener('pointermove',e=>{if(!f)return;if(!f[1]){if(Math.abs(e.clientX-f[0])<5)return;f[1]=1;jah.classList.add('zieht');try{jah.setPointerCapture(e.pointerId)}catch(x){}}nach(wo(e))});
+for(const k of['pointerup','pointercancel'])addEventListener(k,()=>{if(f&&f[1]){rast();jah.classList.remove('zieht')}f=null})}
+zeigen();document.fonts.ready.then(()=>S.forEach(o=>o.mal()));
 
 /* ---- Bewertungen: Perlen sitzen am Rand der Karte, beim Zeigen laufen sie ab ---- */
 document.querySelectorAll('.sg figure').forEach((f,n)=>{const cv=document.createElement('canvas');f.prepend(cv);cv.setAttribute('aria-hidden','true');let c,W=0,H=0,P=[],lauf=0,an=false,vt=0;
