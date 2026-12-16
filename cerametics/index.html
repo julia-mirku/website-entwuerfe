@@ -145,6 +145,13 @@ footer{background:#17191b}
 @media(max-width:1180px){.blech{--bh:156px;margin-top:26px}.blech .bildsp{gap:16px}.blech .bildsp img{height:calc(34vw - 28px)}.masch svg{--ms:.7}}
 @media(max-width:700px){.blech{--bh:132px;margin-top:22px}.blech .bildsp{display:flex;gap:12px}.blech .bildsp img{flex:0 0 calc(86% - 0px);width:auto;min-width:0;height:calc((100vw - 36px)*.9)}.masch svg{--ms:.56}}
 </style>
+<style id="julia-16-12">
+.lst{display:block;width:100%;height:74px;margin-top:16px;border-radius:12px;cursor:pointer;touch-action:pan-y}
+.zei.aus{opacity:1}.zei.aus div,.zei.aus p{opacity:.6;transition:opacity .35s}
+.sg figure{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff 45%,#e3f1f7)}
+.sg figure>*{position:relative;z-index:1}.sg figure>canvas{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:760px){.lst{height:64px}}
+</style>
 </head>
 <body>
 <div class="entwurf">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</div>
@@ -172,20 +179,10 @@ footer{background:#17191b}
 
 <section class="bl" id="schutz"><div class="in sz"><div class="sl"><h2>Schutz auf Jahre</h2><p class="lead">Nicht jedes Auto braucht dasselbe.<br>Entscheidend ist, wie lange Sie es noch fahren möchten.</p>
  <p class="fr" id="fr">Wie viele Jahre fährt es noch mit?</p><div class="jah" role="group" aria-labelledby="fr"><button aria-pressed="false" aria-label="1 Jahr">1</button><button aria-pressed="false" aria-label="2 Jahre">2</button><button aria-pressed="true" aria-label="3 Jahre">3</button><button aria-pressed="false" aria-label="4 Jahre">4</button><button aria-pressed="false" aria-label="5 Jahre">5</button></div><p class="erg" id="erg" aria-live="polite"></p></div>
- <div class="sb"><div class="zei" data-j="1"><div><b>Nano</b><em>etwa 1 Jahr</em></div><p>Glatt und glänzend.<br>Insekten und Vogelkot lösen sich leichter.</p><span class="bah" style="--w:20%;display:block"><i></i></span></div><div class="zei" data-j="3"><div><b>Keramik</b><em>etwa 3 Jahre</em></div><p>Tiefer Glanz und Schutz, der den Wert des Autos erhält.</p><span class="bah" style="--w:60%;display:block"><i></i></span></div><div class="zei" data-j="5"><div><b>Gummimembran</b><em>etwa 5 Jahre</em></div><p>Schützt besser vor Waschkratzern, Salz und Wasserflecken.</p><span class="bah" style="--w:100%;display:block"><i></i></span></div></div></div></section>
+ <div class="sb"><div class="zei" data-j="1"><div><b>Nano</b><em>etwa 1 Jahr</em></div><p>Glatt und glänzend.<br>Insekten und Vogelkot lösen sich leichter.</p><canvas class="lst" data-w="20" aria-hidden="true"></canvas></div><div class="zei" data-j="3"><div><b>Keramik</b><em>etwa 3 Jahre</em></div><p>Tiefer Glanz und Schutz, der den Wert des Autos erhält.</p><canvas class="lst" data-w="60" aria-hidden="true"></canvas></div><div class="zei" data-j="5"><div><b>Gummimembran</b><em>etwa 5 Jahre</em></div><p>Schützt besser vor Waschkratzern, Salz und Wasserflecken.</p><canvas class="lst" data-w="100" aria-hidden="true"></canvas></div></div></div></section>
 
 <section class="bl" id="halle"><div class="in"><div class="hk"><h2>Frisch aus der Halle</h2><a class="zeile" href="https://www.instagram.com/cerametics/" target="_blank" rel="noopener">Mehr Autos auf Instagram</a></div>
- <div class="hg" id="hg"><button aria-label="Audi R8 in Weiß größer ansehen"><span class="r"><img src="halle_1.webp" srcset="halle_1_k.webp 540w, halle_1.webp 1080w" sizes="(max-width:700px) 86vw, 31vw" loading="lazy" alt="Audi R8 in Weiß"></span><em>Audi R8 in Weiß</em></button><button aria-label="BMW-Klassiker größer ansehen"><span class="r"><img src="halle_2.webp" srcset="halle_2_k.webp 500w, halle_2.webp 1000w" sizes="(max-width:700px) 86vw, 31vw" loading="lazy" alt="BMW-Klassiker"></span><em>BMW-Klassiker</em></button><button aria-label="Porsche in Orange größer ansehen"><span class="r"><img src="halle_3.webp" srcset="halle_3_k.webp 600w, halle_3.webp 1200w" sizes="(max-width:700px) 86vw, 31vw" loading="lazy" alt="Porsche in Orange"></span><em>Porsche in Orange</em></button></div>
- <div class="blech" id="blech" aria-hidden="true"><div class="tafel"><div class="sicht"><div class="bildsp"><img src="halle_1.webp" srcset="halle_1_k.webp 540w, halle_1.webp 1080w" sizes="(max-width:700px) 86vw, 31vw" loading="lazy" alt=""><img src="halle_2.webp" srcset="halle_2_k.webp 500w, halle_2.webp 1000w" sizes="(max-width:700px) 86vw, 31vw" loading="lazy" alt=""><img src="halle_3.webp" srcset="halle_3_k.webp 600w, halle_3.webp 1200w" sizes="(max-width:700px) 86vw, 31vw" loading="lazy" alt=""></div></div><canvas></canvas></div><div class="masch"><svg viewBox="0 0 320 180"><defs>
-<radialGradient id="mp"><stop offset=".55" stop-color="#d9d3c6"/><stop offset=".86" stop-color="#f6f1e6"/><stop offset="1" stop-color="#b9b1a2"/></radialGradient>
-<linearGradient id="mk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6167"/><stop offset=".3" stop-color="#31363b"/><stop offset="1" stop-color="#15181b"/></linearGradient>
-<linearGradient id="mr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2534a"/><stop offset=".45" stop-color="#b81f1a"/><stop offset="1" stop-color="#7d110e"/></linearGradient></defs>
-<g class="pad" id="pad"><circle cx="90" cy="90" r="70" fill="url(#mp)"/><g id="waben" fill="#a79e8d"/></g>
-<g class="arm" id="arm"><path d="M276 90c22 0 34 4 60 2" fill="none" stroke="#15181b" stroke-width="8" stroke-linecap="round"/>
-<path d="M90 44c30 0 46 16 66 20h104c14 0 22 10 22 26s-8 26-22 26H156c-20 4-36 20-66 20a46 46 0 0 1 0-92z" fill="url(#mk)"/>
-<path d="M166 72h84c8 0 12 7 12 18s-4 18-12 18h-84c-6-10-6-26 0-36z" fill="url(#mr)"/><path d="M178 79h66" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
-<g stroke="#15181b" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"><path d="M186 92v9M196 92v9M206 92v9M216 92v9M226 92v9"/></g>
-<circle cx="90" cy="90" r="33" fill="#24292d"/><circle cx="90" cy="90" r="33" fill="none" stroke="#6d747a" stroke-width="2"/><path d="M67 80a25 25 0 0 1 30-14" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/><circle cx="90" cy="90" r="13" fill="url(#mr)"/></g></svg></div></div></div></section>
+ <div class="hg" id="hg"><button aria-label="Audi R8 in Weiß größer ansehen"><span class="r"><img src="halle_1.webp" srcset="halle_1_k.webp 540w, halle_1.webp 1080w" sizes="(max-width:700px) 86vw, 31vw" loading="lazy" alt="Audi R8 in Weiß"></span><em>Audi R8 in Weiß</em></button><button aria-label="BMW-Klassiker größer ansehen"><span class="r"><img src="halle_2.webp" srcset="halle_2_k.webp 500w, halle_2.webp 1000w" sizes="(max-width:700px) 86vw, 31vw" loading="lazy" alt="BMW-Klassiker"></span><em>BMW-Klassiker</em></button><button aria-label="Porsche in Orange größer ansehen"><span class="r"><img src="halle_3.webp" srcset="halle_3_k.webp 600w, halle_3.webp 1200w" sizes="(max-width:700px) 86vw, 31vw" loading="lazy" alt="Porsche in Orange"></span><em>Porsche in Orange</em></button></div></div></section>
 
 <section class="bl" id="leistung"><div class="in sv"><div class="bi"><img src="sitz.webp" srcset="sitz_k.webp 600w, sitz.webp 1200w" sizes="(max-width:700px) 96vw, 46vw" loading="lazy" alt="Gereinigter Ledersitz mit Wabennaht"></div><div><h2>Auch innen wie neu</h2><p class="lead">Glanz hört nicht an der Tür auf.<br>Das übernehmen wir rund um Ihr Auto.</p>
  <ul class="li"><li><b>Innenraum</b><span>Polster, Leder und Teppiche werden wieder sauber und angenehm.</span></li><li><b>Gerüche</b><span>Ozon macht unangenehme Gerüche im Innenraum neutral.</span></li><li><b>Leasing und Verkauf</b><span>Aufbereitung vor der Rückgabe oder vor dem Verkaufsfoto.</span></li><li><b>Leder und Stoff</b><span>Abgenutzte Lenkräder und Sitzwangen richtet ein Partnerbetrieb.</span></li><li><b>Abholung</b><span>Auf Wunsch reist das Auto im offenen oder geschlossenen Hänger.</span></li></ul></div></div></section>
@@ -362,7 +359,7 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.quer
 <script>
 (()=>{const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 /* Schutz nach Jahren */
-const T=['Für ein Jahr passt jede der drei Versiegelungen.','Für zwei Jahre passen Keramik und Gummimembran.','Für drei Jahre passen Keramik und Gummimembran.','Für vier Jahre passt die Gummimembran.','Für fünf Jahre passt die Gummimembran.'],J=$$('.jah button'),jahr=n=>{J.forEach((b,i)=>b.setAttribute('aria-pressed',i+1==n));$$('.zei').forEach(z=>z.classList.toggle('aus',+z.dataset.j<n));$('#erg').textContent=T[n-1]};J.forEach((b,i)=>b.onclick=()=>jahr(i+1));jahr(3);
+const T=['Für ein Jahr passt jede der drei Versiegelungen.','Für zwei Jahre passen Keramik und Gummimembran.','Für drei Jahre passen Keramik und Gummimembran.','Für vier Jahre passt die Gummimembran.','Für fünf Jahre passt die Gummimembran.'],J=$$('.jah button'),jahr=n=>{J.forEach((b,i)=>b.setAttribute('aria-pressed',i+1==n));$$('.zei').forEach(z=>z.classList.toggle('aus',+z.dataset.j<n));$('#erg').textContent=T[n-1];dispatchEvent(new CustomEvent('jahr',{detail:n}))};J.forEach((b,i)=>b.onclick=()=>jahr(i+1));jahr(3);
 const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'})),d=t.getDay(),h=t.getHours();
 $('#offen').textContent=d&&h>=9&&h<18?'Heute bis 18 Uhr erreichbar':d&&h<9?'Heute ab 9 Uhr erreichbar':d==6||!d?'Montag ab 9 Uhr wieder erreichbar':'Morgen ab 9 Uhr wieder erreichbar';
 const g=$('#gross'),b=$$('#hg button');let i=0;const z=n=>{i=(n+b.length)%b.length;const e=$('em',b[i]).textContent;$('img',g).src=`halle_${i+1}.webp`;$('img',g).alt=e;$('p',g).textContent=e};
@@ -383,32 +380,50 @@ const los=()=>{const B=b.getBoundingClientRect(),W=B.width,t=parseFloat(getCompu
  r.style.clipPath='polygon('+p.map(q=>q[0].toFixed(2)+'px '+q[1].toFixed(2)+'px').join(',')+')'};
 new ResizeObserver(los).observe(b);addEventListener('resize',los);document.fonts&&document.fonts.ready.then(los);los()})();
 </script>
+
 <script>
-/* Mattes Blech polieren */
-(()=>{const B=document.getElementById('blech'),cv=B.querySelector('canvas'),M=B.querySelector('.masch'),pad=document.getElementById('pad'),S=B.querySelector('.bildsp'),hg=document.getElementById('hg');
-const folge=()=>{S.style.transform=`translateX(${-hg.scrollLeft}px)`};hg.addEventListener('scroll',folge,{passive:true});folge();
-const mq=matchMedia('(prefers-reduced-motion:reduce)');let c=null;try{c=cv.getContext('2d')}catch{}
-const fertig=()=>{B.classList.remove('matt');cv.style.display='none'};
-if(!c||mq.matches){fertig();return}
-mq.addEventListener?.('change',()=>{if(mq.matches)fertig()});cv.addEventListener('contextlost',fertig);
-let s=9;const Z=()=>(s=s*16807%2147483647)/2147483647;
-{let h='';for(let r=44;r<66;r+=9)for(let i=0,n=Math.round(r*.6);i<n;i++){const a=i/n*6.283+r;h+=`<circle cx="${(90+Math.cos(a)*r).toFixed(1)}" cy="${(90+Math.sin(a)*r).toFixed(1)}" r="2.3"/>`}document.getElementById('waben').innerHTML=h}
-const maske=document.createElement('canvas'),mc=maske.getContext('2d');if(!mc){fertig();return}maske.width=1200;maske.height=200;
-let W=0,H=0,d=1,r=45,x0=0,y0=0,dreh=0;
-const tupf=(k,x,y)=>{const R=r*1.28,g=k.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(.84,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');k.fillStyle=g;k.fillRect(x-R,y-R,2*R,2*R)};
-const bahn=(a,b,x,y)=>{const n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/8));c.globalCompositeOperation='destination-out';mc.setTransform(maske.width/W,0,0,maske.height/H,0,0);for(let i=1;i<=n;i++){const u=a+(x-a)*i/n,v=b+(y-b)*i/n;tupf(c,u,v);tupf(mc,u,v)}c.globalCompositeOperation='source-over'};
-const stelle=(x,y)=>{x=Math.max(r*.5,Math.min(W-r*.5,x));y=Math.max(r+3,Math.min(H-r-3,y));dreh+=Math.hypot(x-x0,y-y0)*3;x0=x;y0=y;M.style.transform=`translate(${x}px,${y}px)`;M.style.setProperty('--s',x+r*3.55>W?-1:1);pad.style.transform=`rotate(${dreh}deg)`;return[x,y]};
-/* matter Lack: gleichmaessige Farbe, breiter weicher Schein, sehr feine Kratzer */
-function matt(){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,cv.width,cv.height);c.setTransform(d,0,0,d,0,0);
- let g=c.createLinearGradient(0,0,W,H);for(const[p,f]of[[0,'#2f5a70'],[.4,'#3f6f87'],[.72,'#34627a'],[1,'#2a5268']])g.addColorStop(p,f);c.fillStyle=g;c.fillRect(0,0,W,H);
- g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,255,255,.10)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,20,32,.16)');c.fillStyle=g;c.fillRect(0,0,W,H);
- s=9;c.lineCap='round';for(let i=0,n=W*H/520;i<n;i++){const R=160+Z()*420,a=Z()*6.283,x=Z()*W,y=Z()*H;c.strokeStyle=`rgba(225,240,248,${(.03+Z()*.08).toFixed(3)})`;c.lineWidth=.3+Z()*.3;c.beginPath();c.arc(x-Math.cos(a)*R,y-Math.sin(a)*R,R,a,a+(26+Z()*70)/R);c.stroke()}
- c.globalCompositeOperation='destination-out';c.drawImage(maske,0,0,W,H);c.globalCompositeOperation='source-over'}
-function mass(){const w=B.clientWidth,h=B.clientHeight;if(!w||w==W&&h==H)return;const neu=!W,fx=W?x0/W:0;W=w;H=h;d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*d);cv.height=Math.round(H*d);r=70*parseFloat(getComputedStyle(M.firstElementChild).getPropertyValue('--ms')||.9);B.classList.add('matt');matt();
- if(neu){const e=innerWidth>700?W/3*.74:W*.27;for(let k=0;k<3;k++){bahn(-r,H*.36,e,H*.36);bahn(-r,H*.64,e,H*.64)}stelle(e,H/2)}else stelle(fx*W,H/2);folge()}
-new ResizeObserver(mass).observe(B);mass();
-let p=null;const los=e=>{const q=B.getBoundingClientRect(),n=stelle(e.clientX-q.left,e.clientY-q.top);if(p)bahn(...p,...n);else for(let i=0;i<4;i++)bahn(...n,...n);p=n};
-B.addEventListener('pointerenter',()=>p=null);B.addEventListener('pointerdown',e=>{p=null;los(e)});B.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'||p)los(e)});
-for(const n of['pointerleave','pointerup','pointercancel'])B.addEventListener(n,e=>{if(n!='pointerup'||e.pointerType!='mouse')p=null})})();
+/* Wasser: runde Perlen auf geschuetztem Lack, flache Pfuetzen auf ungeschuetztem */
+(()=>{const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const zufall=s=>()=>(s=s*16807%2147483647)/2147483647;
+/* eine Perle aus klarem Wasser, auf Blau oder auf Weiss */
+function perle(c,x,y,r,hell,zug=0){c.save();c.translate(x,y);if(zug)c.scale(1-zug*.12,1+zug*.28);
+ c.save();c.shadowColor=hell?'rgba(10,66,96,.42)':'rgba(0,18,32,.75)';c.shadowBlur=r*.55*c._d;c.shadowOffsetY=r*.34*c._d;c.shadowOffsetX=r*.1*c._d;c.fillStyle=hell?'#c9e0ea':'#0c4d70';c.beginPath();c.arc(0,0,r*.95,0,7);c.fill();c.restore();
+ let g=c.createRadialGradient(r*.3,r*.42,r*.08,0,0,r);const F=hell?['#ffffff','#e2f2f9','#a9cfe0','#5f9fbc']:['#bfeaff','#4fb2dc','#13658f','#06344f'];[0,.38,.8,1].forEach((p,i)=>g.addColorStop(p,F[i]));c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,7);c.fill();
+ c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.ellipse(-r*.36,-r*.42,r*.25,r*.15,-.7,0,7);c.fill();
+ c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.arc(-r*.06,-r*.63,r*.06,0,7);c.fill();c.restore()}
+const form=(cv)=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c._d=d;c.setTransform(d,0,0,d,0,0);return[c,w,h]};
+
+/* ---- Lackstreifen: fuenf Jahre von links nach rechts ---- */
+let jahr=3;const S=[...document.querySelectorAll('.lst')].map((cv,n)=>{const o={cv,w:+cv.dataset.w/100,P:[],lauf:0,m:null};
+ const bau=()=>{[o.c,o.W,o.H]=form(cv);const z=zufall(41+n*97),e=o.W*o.w;o.P=[];
+  for(let v=0;v<900&&o.P.length<o.W/8;v++){const r=2.2+z()**2.4*9,x=r+3+z()*(o.W-2*r-6),y=r+3+z()*(o.H-2*r-8);if(o.w<1&&Math.abs(x-e)<r+5)continue;if(o.P.some(q=>Math.hypot(q.x-x,q.y-y)<q.r+r+2.5))continue;o.P.push({x,y,hx:x,hy:y,r,f:x<e,s:z()*6})}mal()};
+ const mal=()=>{const{c,W,H,w}=o,e=W*w;c.clearRect(0,0,W,H);
+  let g=c.createLinearGradient(0,0,W*.2,H);[['#0a4668',0],['#1a86b8',.3],['#0d6590',.5],['#0a4668',1]].forEach(q=>g.addColorStop(q[1],q[0]));c.fillStyle=g;c.fillRect(0,0,e,H);
+  g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,255,255,.34)');g.addColorStop(.3,'rgba(255,255,255,.05)');g.addColorStop(1,'rgba(0,16,28,.3)');c.fillStyle=g;c.fillRect(0,0,e,H);
+  if(w<1){g=c.createLinearGradient(e,0,W,0);g.addColorStop(0,'#5d7f90');g.addColorStop(.3,'#7893a0');g.addColorStop(1,'#8aa1ac');c.fillStyle=g;c.fillRect(e,0,W-e,H);
+   const z=zufall(5+n);c.lineWidth=.6;for(let i=0;i<(W-e)/5;i++){const x=e+z()*(W-e),y=z()*H,a=z()*6;c.strokeStyle=`rgba(255,255,255,${.06+z()*.14})`;c.beginPath();c.arc(x,y,12+z()*30,a,a+.5);c.stroke()}
+   c.fillStyle='rgba(0,20,34,.35)';c.fillRect(e,0,2,H)}
+  for(const q of o.P){if(q.f)perle(c,q.x,q.y,q.r,false);else{c.save();c.translate(q.x,q.y);c.fillStyle='rgba(38,66,80,.34)';c.strokeStyle='rgba(235,245,250,.5)';c.lineWidth=1;c.beginPath();for(let i=0;i<=12;i++){const a=i/12*6.283,k=q.r*(1.25+.38*Math.sin(a*2+q.s)+.22*Math.sin(a*3+q.s*2));c[i?'lineTo':'moveTo'](Math.cos(a)*k*1.2,Math.sin(a)*k*.62)}c.closePath();c.fill();c.stroke();c.restore()}}
+  /* gewaehltes Jahr */
+  const X=Math.min(W-1.5,W*jahr/5);c.fillStyle='rgba(255,255,255,.95)';c.fillRect(X-1.5,0,3,H);c.font='600 13px '+getComputedStyle(document.body).fontFamily;const t=jahr==1?'1 Jahr':jahr+' Jahre',b=c.measureText(t).width+14;c.beginPath();c.roundRect(X-b-5,H-26,b,20,6);c.fill();c.fillStyle='#15181b';c.textBaseline='middle';c.fillText(t,X-b+2,H-15.5)};
+ const tick=()=>{let an=false;for(const q of o.P)if(q.f){let tx=q.hx,ty=q.hy;if(o.m){const dx=q.hx-o.m[0],dy=q.hy-o.m[1],d=Math.hypot(dx,dy)||1,k=Math.max(0,1-d/58);tx+=dx/d*k*24;ty+=dy/d*k*12}tx=Math.max(q.r+1,Math.min(o.W*o.w-q.r-2,tx));ty=Math.max(q.r+1,Math.min(o.H-q.r-2,ty));q.x+=(tx-q.x)*.14;q.y+=(ty-q.y)*.14;if(Math.abs(tx-q.x)+Math.abs(ty-q.y)>.15)an=true}mal();o.lauf=an?requestAnimationFrame(tick):0};
+ const weck=()=>{if(!o.lauf)o.lauf=requestAnimationFrame(tick)},ort=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ if(!ruhig){cv.addEventListener('pointermove',e=>{o.m=ort(e);weck()});for(const k of['pointerleave','pointerup','pointercancel'])cv.addEventListener(k,e=>{if(k=='pointerup'&&e.pointerType=='mouse')return;o.m=null;weck()})}
+ cv.addEventListener('click',e=>{const j=Math.max(1,Math.min(5,Math.ceil(ort(e)[0]/o.W*5)));document.querySelectorAll('.jah button')[j-1].click()});
+ o.mal=mal;new ResizeObserver(()=>{if(cv.clientWidth&&cv.clientWidth!=o.W)bau()}).observe(cv);bau();return o});
+addEventListener('jahr',e=>{jahr=e.detail;S.forEach(o=>o.mal())});document.fonts.ready.then(()=>S.forEach(o=>o.mal()));
+
+/* ---- Bewertungen: Perlen sitzen am Rand der Karte, beim Zeigen laufen sie ab ---- */
+document.querySelectorAll('.sg figure').forEach((f,n)=>{const cv=document.createElement('canvas');f.prepend(cv);cv.setAttribute('aria-hidden','true');let c,W=0,H=0,P=[],lauf=0,an=false,vt=0;
+ const bau=()=>{[c,W,H]=form(cv);const z=zufall(311+n*577);P=[];
+  const F=f.getBoundingClientRect(),T=[f.querySelector('.sn'),f.querySelector('blockquote'),...f.querySelectorAll('figcaption')].map(e=>{const g=document.createRange();g.selectNodeContents(e);return[...g.getClientRects()]}).flat().map(r=>[r.left-F.left-5,r.top-F.top-4,r.right-F.left+5,r.bottom-F.top+4]);
+  const frei=(x,y,r)=>!T.some(t=>x+r>t[0]&&x-r<t[2]&&y+r>t[1]&&y-r<t[3]);
+  for(let v=0;v<1600&&P.length<34;v++){const r=2.4+z()**2.2*12.5,u=z(),x=W-r-4-u*u*W*.62,y=r+5+z()*(H-2*r-10);if(!frei(x,y,r)||P.some(q=>Math.hypot(q.x-x,q.y-y)<q.r+r+3))continue;P.push({x,y,hy:y,r,g:r>6.5,w:z()*.9,v:0})}mal()};
+ const mal=()=>{c.clearRect(0,0,W,H);for(const q of P)perle(c,q.x,q.y,q.r,true,Math.min(1,q.v/150))};
+ const tick=t=>{const dt=Math.min(.04,(t-vt)/1000);vt=t;let noch=false;for(const q of P){if(!q.g)continue;if(an||q.v>0){if(q.t>0){q.t-=dt;noch=true;continue}q.v=Math.min(190,q.v+dt*(90+q.r*9));q.y+=q.v*dt;noch=true;if(q.y>H+q.r*2){q.y=-q.r*2;q.auf=true}if(q.auf&&q.y>=q.hy){q.y=q.hy;q.v=0;q.auf=false;q.t=1.4+q.w*3;if(!an)q.t=0}}}mal();lauf=noch?requestAnimationFrame(tick):0};
+ const los=()=>{if(ruhig)return;P.forEach(q=>{if(!q.v)q.t=q.w});an=true;if(!lauf){vt=performance.now();lauf=requestAnimationFrame(tick)}};
+ f.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&los());f.addEventListener('pointerleave',()=>an=false);f.addEventListener('click',()=>{los();an=false;P.forEach(q=>{if(q.g&&!q.v)q.v=1,q.t=q.w*.5})});
+ let b0=0;new ResizeObserver(()=>{const k=f.clientWidth+'x'+f.clientHeight;if(k!=b0){b0=k;bau()}}).observe(f);document.fonts.ready.then(bau)});
+})();
 </script>
 </body></html>
