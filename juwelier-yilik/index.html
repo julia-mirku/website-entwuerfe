@@ -500,20 +500,20 @@ function wlauf(){wr=0;const w=weich;if(!w)return;const a=w.an?.3:.16;w.x+=(w.zx-
  let f=1;wsetz(w,0);const schon=aussen();wsetz(w,1);if(!schon)while(f>.05&&aussen())wsetz(w,f-=.1);
  const still=Math.hypot(w.zx-w.x,w.zy-w.y)<.15;if(still&&!w.an){wsetz(w,0);malen(w.k);weich=null;return}malen(w.k);if(!still)wr=requestAnimationFrame(wlauf)}
 function wlass(){if(weich&&weich.an){weich.an=false;weich.zx=weich.zy=0;if(!wr)wr=requestAnimationFrame(wlauf)}}
-L.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button||inhalt(e.target))return;const[x,y]=ort(e),o=nah(x,y,e.pointerType=='mouse'?24:36);if(!o)return;if(e.pointerType=='mouse'){e.preventDefault();L.classList.add('zieht')}if(auf>=1){wfasse(o,x,y);weich.zug=true}});
+L.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button||inhalt(e.target))return;const[x,y]=ort(e),o=nah(x,y,e.pointerType=='mouse'?24:36);if(!o)return;if(e.pointerType=='mouse'){e.preventDefault();L.classList.add('zieht')}if(auf>=1||o.k.n){wfasse(o,x,y);weich.zug=true}});
 addEventListener('pointermove',e=>{if(!e.isPrimary)return;const[x,y]=ort(e);if(e.pointerType!='mouse'){if(weich&&weich.an)wzieh(x,y);return}
  if(weich&&weich.an&&weich.zug){if(!e.buttons){wlass();L.classList.remove('zieht')}else wzieh(x,y);return}
  if(e.buttons)return;
  const o=!inhalt(e.target)&&L.contains(e.target)?nah(x,y,22):null;L.classList.toggle('nah',!!o);
  /* Streifen: die Kette gibt ein wenig nach und legt sich wieder glatt */
  if(weich&&weich.an){if(Math.hypot(x-weich.sx,y-weich.sy)<40)wzieh(weich.sx+(x-weich.sx)*.45,weich.sy+(y-weich.sy)*.45);else{wlass();pause=true}return}
- if(!o)pause=false;else if(!pause&&!ruhig&&auf>=1)wfasse(o,x,y)});
+ if(!o)pause=false;else if(!pause&&!ruhig&&(auf>=1||o.k.n))wfasse(o,x,y)});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{wlass();L.classList.remove('zieht');pause=true});
 document.addEventListener('pointerleave',()=>{wlass();L.classList.remove('zieht')});
 
 /* Beim ersten Hinsehen rueckt die Kette einmal und die Namen schreiben sich ein */
 const einmal=new IntersectionObserver(es=>{if(!es[0].isIntersecting||gezeigt)return;gezeigt=true;einmal.disconnect();const k=K[0],t0=performance.now(),von=k.p.map(q=>[q.x,q.y]),heim=k.heim;let aktiv=!!heim&&!griff;
- const f=t=>{const s=Math.min(1,Math.max(0,(t-t0)/1300)),e=1-(1-s)**3;auf=e;if(griff)aktiv=false;if(aktiv)k.p.forEach((q,i)=>{q.x=von[i][0]+(heim[i][0]-von[i][0])*e;q.y=von[i][1]+(heim[i][1]-von[i][1])*e});malen(k);if(s<1&&K[0]==k)requestAnimationFrame(f);else{auf=1;K.forEach(malen)}};requestAnimationFrame(f)},{threshold:0,rootMargin:'-25% 0px -25% 0px'});
+ const f=t=>{const s=Math.min(1,Math.max(0,(t-t0)/1300)),e=1-(1-s)**3;auf=e;if(griff)aktiv=false;if(aktiv)k.p.forEach((q,i)=>{q.x=von[i][0]+(heim[i][0]-von[i][0])*e;q.y=von[i][1]+(heim[i][1]-von[i][1])*e});malen(k);if(s<1&&K[0]==k)requestAnimationFrame(f);else{auf=1;K.forEach(malen)}};requestAnimationFrame(f)},{threshold:0,rootMargin:'0px 0px -6% 0px'});
 const marke=document.createElement('i');marke.style.cssText='position:absolute;left:0;width:1px;height:60px;pointer-events:none';L.append(marke);
 function neu(){griff=weich=null;bauen();const k=K[0];if(innerWidth<=760)K.forEach((q,n)=>setTimeout(()=>{if(K[n]==q&&!q.c.width){q.da=true;malen(q)}},500+n*180));
  if(!gezeigt){k.heim=k.p.map(q=>[q.x,q.y]);const i=k.si+1,q=k.p[i];for(let j=0;j<8;j++){const a=q.x,b=q.y;q.x+=4;q.y+=6;if(!ordnen(k,i,a,b))break}}
