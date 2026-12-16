@@ -150,6 +150,26 @@ footer{background:#0b2a57;position:relative}
 @media(max-width:1000px){.delle .wink{position:static;width:max-content;max-width:100%;margin-top:18px;font-size:16px;padding:7px 14px}}
 </style>
 <style id="julia-16-12">
+/* Delle: pulsierender Druckpunkt mit Schild */
+.delle .druck{-webkit-appearance:none;appearance:none;background:none;border:0;padding:0;touch-action:manipulation;color:#123f7a}
+.delle .druck.fertig{visibility:visible;pointer-events:none}
+.druck i{position:absolute;left:50%;top:50%;width:var(--k);height:var(--k);margin:calc(var(--k)/-2) 0 0 calc(var(--k)/-2);border-radius:50%;display:block}
+.druck .knopf{background:#fff;box-shadow:0 8px 22px -6px #04142ecc;transition:transform .25s,background-color .3s,color .3s,opacity .5s}
+.druck svg{position:absolute;left:24%;top:24%;width:52%;height:52%;transition:opacity .25s}
+.druck .hand{left:21%;top:21%;width:58%;height:58%}.druck .haken{opacity:0}
+.druck .ring{border:2px solid #fff;opacity:0}
+.druck.sicht .ring{animation:dr 2.4s cubic-bezier(.2,.6,.4,1) infinite}.druck.sicht .r2{animation-delay:1.2s}
+.druck.sicht .knopf{animation:dk 2.4s ease-in-out infinite}
+@keyframes dr{0%{transform:scale(1);opacity:.85}80%,100%{transform:scale(2.3);opacity:0}}
+@keyframes dk{0%,100%{transform:scale(1)}12%{transform:scale(.88)}26%{transform:scale(1.04)}40%{transform:scale(1)}}
+.druck.druckt .ring,.druck.fertig .ring,.druck.fertig .knopf{animation:none!important}
+.druck.druckt .knopf{animation:none;transform:scale(.9)}.druck.druckt.stoss .knopf{animation:ds .28s ease-out}
+@keyframes ds{0%{transform:scale(1.02)}45%{transform:scale(.78)}100%{transform:scale(.92)}}
+.druck.fertig .hand{opacity:0}.druck.fertig .haken{opacity:1}.druck.fertig .knopf{background:#fff;color:#1b8a4b}
+.druck:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.delle .wink,.delle .wink.gut{position:absolute;margin:0;width:max-content;max-width:none;display:grid;text-align:center;line-height:1.25;padding:10px 18px;transition:none}
+.delle .wink b{font-weight:700;font-size:18px}.delle .wink span{font-size:15.5px}
+@media(max-width:1000px){.delle .wink{padding:8px 13px}.delle .wink b{font-size:16px}.delle .wink span{font-size:14px}}
 .sg figure{position:relative;overflow:hidden;isolation:isolate}
 .sg figure:before{content:"";position:absolute;z-index:-1;right:-84px;top:-6px;width:250px;height:48px;transform:rotate(40deg);background:linear-gradient(#1b559d 0 28px,#0000 28px 36px,#1b559d 36px 44px,#0000 44px);transition:transform .55s cubic-bezier(.3,.8,.3,1),width .55s}
 .sg figure:after{content:"";position:absolute;z-index:-1;right:-84px;top:-6px;width:250px;height:48px;transform:rotate(40deg);background:linear-gradient(100deg,#fff0 30%,#ffffff8c 45%,#fff0 60%) -260px 0/240px 100% no-repeat;transition:background-position .8s}
@@ -280,5 +300,84 @@ b.forEach((x,n)=>x.onclick=()=>{z(n);g.showModal()});$$('.pf',g).forEach(x=>x.on
 $$('[data-auf]').forEach(x=>x.onclick=()=>$('#'+x.dataset.auf).showModal());$$('dialog').forEach(x=>x.addEventListener('click',e=>{if(e.target==x||e.target.closest('.zu,.blatt .knb,.mn a'))x.close()}));
 })();
 </script>
-
+<script id="delle">
+(()=>{
+/* Eine Delle im Lack: die Lampenspiegelung verbiegt sich darin, Maus oder Finger drueckt sie heraus. */
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const lack=document.querySelector('.lack'),sec=document.getElementById('ablauf'),h2=sec.querySelector('h2');
+const cv=document.createElement('canvas');cv.className='spiegel';cv.setAttribute('aria-hidden','true');
+const gl=cv.getContext('webgl2',{antialias:false,alpha:true,preserveDrawingBuffer:true});if(!gl)return;
+const FS=`#version 300 es
+precision highp float;out vec4 o;
+uniform vec2 uM;uniform float uS,uW,uA,uB;uniform vec4 uK,uD;uniform vec3 uL;
+float beule(vec2 p,vec2 c,vec2 r,float w,float d,inout vec2 g){float C=cos(w),N=sin(w);vec2 q=p-c,a=vec2(C*q.x+N*q.y,-N*q.x+C*q.y)/r;float e=1.-dot(a,a);if(e<=0.)return 0.;
+ vec2 v=a*5.*pow(e,1.5)*d/r;g+=vec2(C*v.x-N*v.y,N*v.x+C*v.y);return pow(e,2.5)*d;}
+float kurve(float x){float t=max(x/uK.z,0.);return uK.x+(uK.y-uK.x)*pow(t,1.35);}
+void main(){
+ vec2 p=vec2(gl_FragCoord.x,uM.y-gl_FragCoord.y)/uS;vec2 g=vec2(0.);float m=uD.w;
+ float t=beule(p,uD.xy,vec2(uD.z,uD.z*.70),-.16,uA*m*.33,g);
+ t+=beule(p,uD.xy+vec2(-.22,.05)*uD.z,vec2(.66,.50)*uD.z,-.45,uA*m*.075,g);
+ vec2 q=p+g*vec2(.26,.46)*uD.z;
+ float x=q.x/uW,y=q.y-kurve(q.x),a=0.;
+ float fw=fwidth(y);
+ float hw=uL.x*(1.-.30*clamp(x,0.,1.)),b=max(1.4+.10*hw,fw*.8);
+ float l1=smoothstep(-hw-b,-hw+b,y)*(1.-smoothstep(hw-b,hw+b,y))*.92;
+ float y2=y-uL.y*(1.-.22*clamp(x,0.,1.)),h2=uL.x*.56;b=max(1.4+.10*h2,fw*.8);
+ float l2=smoothstep(-h2-b,-h2+b,y2)*(1.-smoothstep(h2-b,h2+b,y2))*.85;
+ a=max(l1,l2);
+ float halo=.20*exp(-pow(y/(uL.x*2.6),2.))+.10*exp(-pow(y2/(uL.x*2.),2.));
+ float d=y+uL.x*2.1;float sky=smoothstep(-2.,2.,d)*exp(-max(d,0.)/(uL.x*5.5))*.20;
+ a=1.-(1.-a)*(1.-halo)*(1.-sky);
+ vec3 c=mix(vec3(.416,.647,.933),vec3(.965,.98,1.),smoothstep(.12,.6,a));
+ /* Woelbung: oben im Schatten, unten faengt sie Licht */
+ float s=dot(g,vec2(.30,.80));
+ float dk=.74*(1.-exp(-max(-s*1.35+t/uD.z*.5,0.))),li=.72*(1.-exp(-max(s,0.)*max(s,0.)*3.2-max(s,0.)*.2));
+ vec4 f=vec4(vec3(.016,.078,.18)*dk,dk);f=vec4(vec3(.50,.72,.97)*li,li)+f*(1.-li);
+ a*=1.-dk*.30;f=vec4(c*a,a)+f*(1.-a);
+ float rand=smoothstep(0.,uB,p.y)*(1.-smoothstep(uM.y/uS-uB,uM.y/uS,p.y));
+ o=f*rand;}`;
+let U;const init=()=>{const P=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.,0.,1.);}'],[gl.FRAGMENT_SHADER,FS]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);gl.attachShader(P,x)}
+ gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return false;gl.useProgram(P);gl.bindVertexArray(gl.createVertexArray());const m={};U=k=>m[k]??(m[k]=gl.getUniformLocation(P,k));return true};
+if(!init())return;
+const kn=document.createElement('button');kn.className='druck';kn.type='button';kn.setAttribute('aria-label','Delle herausdrücken');
+const wk=document.createElement('div');wk.className='wink';wk.setAttribute('aria-live','polite');const TX='<b>Hier drücken</b><span>und die Delle ist weg</span>';wk.innerHTML=TX;
+kn.setAttribute('aria-label','Hier drücken und die Delle ist weg');
+kn.innerHTML='<i class="ring"></i><i class="ring r2"></i><i class="knopf"><svg class="hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V5.2a1.6 1.6 0 0 1 3.2 0v5.3m0-.6a1.5 1.5 0 0 1 3 0v1.2m0-.5a1.5 1.5 0 0 1 2.9 0v1.3a1.4 1.4 0 0 1 2.7.5v2.9a6 6 0 0 1-6 6h-1.7a6 6 0 0 1-4.7-2.3l-3.6-4.6a1.6 1.6 0 0 1 2.4-2.1L9 14"/></svg><svg class="haken" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.6L19.4 7"/></svg></i>';
+sec.prepend(cv);sec.append(kn,wk);lack.classList.add('delle');
+/* z = Ziel, a = jetzt, v = Schwung */
+let z=1,a=1,v=0,dr=0,drauf=false,haelt=false,vor=1,lauf=0,vt=0,M={};
+const bau=()=>{const W=sec.clientWidth,S=sec.getBoundingClientRect(),hy=h2.getBoundingClientRect().top-S.top,kl=W<=700,mi=W<=1000;
+ const r=kl?Math.min(82,W*.2):mi?104:W<1240?134:160,x=kl?W*.75:mi?W*.80:W<1240?W-200:W/2+440,y=hy+(kl?-67:mi?-58:46);
+ const y0=kl?-50:mi?-63:-166,hw=kl?8:mi?11:17,ab=kl?25:mi?36:60;
+ const top=Math.floor(y0-hw*5),ende=y0+(y-y0)*Math.pow(W/x,1.35),h=Math.ceil(Math.max(y+r*.9,ende+ab)+hw*3-top);
+ dr=Math.min(devicePixelRatio||1,mi?2:1.5);M={W,r,x,y:y-top,h,y0:y0-top,hw,ab};
+ cv.style.top=top+'px';cv.style.height=h+'px';cv.width=Math.round(W*dr);cv.height=Math.round(h*dr);
+ kn.style.cssText=`left:${x-r*.86}px;top:${y-r*.6}px;width:${r*1.72}px;height:${r*1.2}px`;
+ kn.style.setProperty('--k',(kl?50:mi?58:72)+'px');
+ if(mi)wk.style.cssText=`right:${W-x+r*.5}px;top:${y}px;transform:translateY(-50%)`;else wk.style.cssText=`left:${x}px;top:${y+r*.5}px;transform:translateX(-50%)`;
+ male(true)};
+const male=ganz=>{gl.viewport(0,0,cv.width,cv.height);
+ if(ganz)gl.disable(gl.SCISSOR_TEST);else{const q=M.r*1.06*dr;gl.enable(gl.SCISSOR_TEST);gl.scissor(Math.floor(M.x*dr-q),Math.floor(cv.height-M.y*dr-q),Math.ceil(q*2),Math.ceil(q*2))}
+ gl.uniform2f(U('uM'),cv.width,cv.height);gl.uniform1f(U('uS'),dr);gl.uniform1f(U('uW'),M.W);gl.uniform1f(U('uA'),a);gl.uniform1f(U('uB'),M.hw*1.5);
+ gl.uniform4f(U('uK'),M.y0,M.y,M.x,0);gl.uniform4f(U('uD'),M.x,M.y,M.r,M.r);gl.uniform3f(U('uL'),M.hw,M.ab,0);gl.drawArrays(gl.TRIANGLES,0,3)};
+const tick=t=>{const dt=Math.min(.033,(t-vt)/1000||.016);vt=t;
+ if(haelt&&z>0){z-=dt*1.15;if(z<.12)fertig()}
+ const ziel=z>0&&drauf&&!haelt?z*.90:z;
+ for(let i=0;i<3;i++){v+=((ziel-a)*230-v*11)*dt/3;a+=v*dt/3}
+ const ruhe=!haelt&&Math.abs(ziel-a)<.002&&Math.abs(v)<.02;if(ruhe){a=ziel;v=0}
+ male(false);lauf=ruhe?0:requestAnimationFrame(tick)};
+const an=()=>{if(!lauf){vt=performance.now();lauf=requestAnimationFrame(tick)}};
+let lz=[];
+const fertig=()=>{z=0;v=Math.min(v,-1.6);kn.classList.remove('druckt');kn.classList.add('fertig');wk.innerHTML='<b>Wieder glatt</b>';wk.classList.add('gut');an()};
+const los=()=>{if(z<1)return;kn.classList.add('druckt');[.64,.3].forEach((q,i)=>lz.push(setTimeout(()=>{z=q;v-=1.2;kn.classList.remove('stoss');void kn.offsetWidth;kn.classList.add('stoss');an()},i*300)));z=.82;an();lz.push(setTimeout(fertig,640))};
+kn.addEventListener('pointerenter',e=>{if(e.pointerType!='touch'){drauf=true;an()}});
+kn.addEventListener('pointerleave',()=>{drauf=false;an()});
+kn.addEventListener('click',los);
+/* verlaesst der Block das Bild, ist beim naechsten Mal wieder eine Delle da */
+new IntersectionObserver(es=>{const n=es[es.length-1].isIntersecting;kn.classList.toggle('sicht',n);if(!n&&z<1){lz.forEach(clearTimeout);lz=[];z=1;a=1;v=0;wk.innerHTML=TX;wk.classList.remove('gut');kn.classList.remove('fertig','druckt','stoss');male(true)}}).observe(kn);
+let bt=0;new ResizeObserver(()=>{cancelAnimationFrame(bt);bt=requestAnimationFrame(bau)}).observe(sec);bau();document.fonts&&document.fonts.ready.then(bau);
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(lauf);lauf=0;lack.classList.remove('delle')});
+cv.addEventListener('webglcontextrestored',()=>{if(init()){lack.classList.add('delle');bau()}});
+})();
+</script>
 </body></html>
