@@ -207,7 +207,9 @@ dialog{border:0;padding:0;margin:auto;color:var(--tief);background:none;max-widt
 @media(min-width:1241px) and (max-height:660px){.atelier{min-height:590px}.wort{top:128px}.wort h1{font-size:min(6.1vw,12vh)}.wort p{margin-top:14px}.wort .st{margin-top:12px}.tisch{bottom:20px;padding-top:14px;padding-bottom:14px}}
 @media(max-width:760px){#schmuck{--paar:min(74vw,340px)}}
 @media(max-width:760px){.atelier canvas{height:calc(clamp(390px,100svh - 356px,560px) + 36px)}}
-.paar .r2.auf{transform:translateY(-6%) rotate(2deg)}.paar i.mit{transform:translateY(-2%)}
+.paar i.auf{transform:translateY(-4.5%) rotate(-1deg)}.paar .r2.auf{transform:translateY(-5%) rotate(1deg)}.paar i.mit{transform:none}
+.ska{left:50%;right:auto;width:min(100%,400px);transform:translateX(-50%)}.tab{-webkit-user-select:none;user-select:none}.gross :focus-visible{outline-color:#fff}
+@media(min-width:761px) and (max-aspect-ratio:1/1){.gross img{width:74vw;height:auto;max-height:78vh}}
 html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}#schmuck :focus-visible,footer :focus-visible{outline-color:#fff}
 @media(max-width:355px){footer .von{font-size:13px}}
 .sg figure:last-child blockquote{text-wrap:pretty}
@@ -360,7 +362,7 @@ function male(){gl.disable(gl.DEPTH_TEST);gl.useProgram(pg);const L=(p,n)=>gl.ge
   if(i){at('p',Dp);at('n',Dn);gl.disableVertexAttribArray(gl.getAttribLocation(pr,'t'));gl.vertexAttrib3f(gl.getAttribLocation(pr,'t'),0,0,0);gl.uniform1f(L(pr,'st'),1);for(const w of[-.17,0,.17]){const a=Math.PI/2+w;gl.uniformMatrix4fv(L(pr,'O'),false,mul(O,mul(ry(-a),mul(tr(R+DI-.018,0,0),mul(rz(-Math.PI/2),sk(.078))))));gl.drawArrays(gl.TRIANGLES,0,bp.length/3)}}}}
 let raf=0,ende=0;function los(ms=900){ende=Math.max(ende,performance.now()+ms);if(!raf)raf=requestAnimationFrame(bild)}
 function bild(n){raf=0;const k=ruhig?1:.085;for(let i=0;i<2;i++)dreh[i]+=(dz[i]-dreh[i])*k;kipp+=(kz-kipp)*k;for(let i=0;i<3;i++){met[i]+=(M[metZ][i]-met[i])*(ruhig?1:.09);obA[i]+=((i==ober?1:0)-obA[i])*(ruhig?1:.1)}
- if(auf<1){auf=Math.min(1,auf+.012);gravur(0,auf);gravur(1,auf)}male();if(n<ende||auf<1)raf=requestAnimationFrame(bild)}
+ if(auf<1){auf=Math.min(1,auf+.012);gravur(0,auf);gravur(1,auf)}male();if(n<ende||auf<1||[0,1].some(i=>Math.abs(dz[i]-dreh[i])>.004)||[0,1,2].some(i=>Math.abs(M[metZ][i]-met[i])>.004||Math.abs((i==ober?1:0)-obA[i])>.004))raf=requestAnimationFrame(bild)}
 function frei(){return $('#dt').value.trim()}
 function text(){const eig=i=>$(i).value.trim()!==$(i).defaultValue?$(i).value.trim():'',d=eig('#dt'),na=[eig('#n1'),eig('#n2')].filter(Boolean),g=na.length?na.map(n=>[n,d].filter(Boolean).join(' ')):[d].filter(Boolean),u=[...new Set(g)];
  const z=`Guten Tag, wir interessieren uns für Trauringe in ${MN[metZ]}, ${ON[ober]}.`+(u.length?` Gravur: ${u.map(x=>'„'+x+'“').join(' und ')}.`:'');$('#wa').href='https://wa.me/4915204755555?text='+encodeURIComponent(z);passend()}
