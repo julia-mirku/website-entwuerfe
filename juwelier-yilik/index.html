@@ -345,21 +345,23 @@ function vorrat(e,p,v){if(e.seite){const o=[];for(let i=30;i>0;i--)o.push([p[0]+
 function bauen(){
  const b=L.getBoundingClientRect();W=b.width;const handy=innerWidth<=760;Z=handy?.82:innerWidth<1100?.92:1.06;dpr=Math.min(devicePixelRatio||1,2);
  const R=s=>rect($(s),b),ph=$$('#hg .r').map(e=>rect(e,b)),fg=$$('.sg figure').map(e=>rect(e,b)),tab=R('.tab'),b1=R('#service .bi'),b2=R('#kontakt .bi'),h1=R('#schmuck h2'),hg=R('#hg'),h3=R('#stimmen h2'),sv=R('#service .in'),zl=R('#stimmen .zeile'),sm=R('#schmuck'),TA=handy?{l:0,t:sm.t,r:W,b:sm.b-22}:{l:sm.l+44,t:sm.t+6,r:sm.r-44,b:sm.b-34},TK={l:W*.66,t:TA.b-230,r:TA.r-14,b:TA.b-6};h1.t=TA.t-8;
+ /* oben links verschwindet die erste Kette unter dem Tablett */
+ const TL={l:TA.l+10,t:TA.t+8,r:TA.l+(handy?W*.7:340),b:TA.t+230},tu=TA.t+250;
  const eng=e=>{const g=document.createRange();g.selectNodeContents(e);return rect(g,b)},em=$$('.hg em').map(eng),hr=eng($('#stimmen h2')).r,X=1e5,F=(l,t,r,b)=>({l,t,r,b});
  /* Textflaechen: dort kommt die Kette nie hin. Jede Flaeche laeuft bis zum Seitenrand, also kein Umweg */
  const eng4=innerWidth<1000;
- const V=handy?[[F(-X,h1.t,X,X)],[F(-X,-X,X,TA.b)],[F(-X,-X,X,sv.b),F(-X,h3.t,X,X)],[F(-X,-X,X,zl.b)]]:
-  [[F(-X,h1.t,X,X),...(tab.l>W*.3?[F(-X,-X,tab.l-30,R('.schr').b)]:[])],[F(-X,-X,eng4?X:W*.6,TA.b),F(b1.r+10,sv.t,X,X)],[F(b1.r+10,-X,X,sv.b),F(-X,h3.t,hr,X)],[F(-X,-X,zl.r,zl.b),F(b2.r+10,b2.t,X,X)]];
+ const V=handy?[[F(-X,tu,X,X)],[F(-X,-X,X,TA.b)],[F(-X,-X,X,sv.b),F(-X,h3.t,X,X)],[F(-X,-X,X,zl.b)]]:
+  [[F(-X,tu,X,X),...(tab.l>W*.3?[F(-X,-X,tab.l-30,R('.schr').b)]:[])],[F(-X,-X,eng4?X:W*.6,TA.b),F(b1.r+10,sv.t,X,X)],[F(b1.r+10,-X,X,sv.b),F(-X,h3.t,hr,X)],[F(-X,-X,zl.r,zl.b),F(b2.r+10,b2.t,X,X)]];
  const PL=handy?[186,60]:[262,78],G=(o,u)=>(x,y)=>[x*W,o+(u-o)*y];
  const g1=G(tab.b,h1.t),g2=G(TA.b,b1.t),g3=G(sv.b,h3.t),g4=G(zl.b,b2.t),A=[];
  if(handy){
-  A.push({von:{karte:tab},nach:{seite:-1},p:[[W*.6,tab.b-60],g1(.72,.06),g1(.88,.20),g1(.91,.36),g1(.80,.48),g1(.64,.47),g1(.46,.44),g1(.30,.44),g1(.16,.60),g1(.02,.72),g1(-.14,.74)],schild:g1(.48,.445)});
+  A.push({von:{karte:tab},nach:{karte:TL},p:[[W*.6,tab.b-60],g1(.72,.06),g1(.88,.20),g1(.91,.36),g1(.80,.48),g1(.64,.47),g1(.46,.44),g1(.30,.44),g1(.17,.56),g1(.10,.76),[W*.13,TA.t+4],[W*.22,TA.t+60]],schild:g1(.48,.445)});
   A.push({von:{seite:1},nach:{karte:b1},p:[[W+30,TA.b+24],g2(.82,.34),g2(.52,.36),g2(.28,.62),[W*.3,b1.t+70]]});
   A.push({von:{seite:-1},nach:{seite:1},p:[g3(-.1,.34),g3(.16,.36),g3(.42,.62),g3(.70,.52),g3(.90,.28),g3(1.1,.30)]});
   A.push({von:{seite:1},nach:{karte:b2},p:[g4(1.1,.16),g4(.84,.28),g4(.58,.62),g4(.34,.56),[W*.22,b2.t+70]]});
  }else{
   const p4=ph[3],rand=Math.max(34,(W-hg.r)*.46),f3=fg[2];
-  A.push({von:{karte:tab},nach:{seite:-1},p:[[tab.l+170,tab.b-110],[tab.l+250,tab.b+26],g1(.86,.22),g1(.89,.46),g1(.80,.64),g1(.70,.60),g1(.60,.53),g1(.52,.51),g1(.44,.49),g1(.36,.42),g1(.24,.36),g1(.14,.50),g1(.05,.70),g1(-.05,.76)],schild:g1(.52,.51)});
+  A.push({von:{karte:tab},nach:{karte:TL},p:[[tab.l+170,tab.b-110],[tab.l+250,tab.b+26],g1(.86,.22),g1(.89,.46),g1(.80,.64),g1(.70,.60),g1(.60,.53),g1(.52,.51),g1(.44,.49),g1(.36,.42),g1(.24,.36),g1(.14,.46),g1(.078,.62),g1(.058,.82),[TA.l+Math.max(62,W*.045),TA.t+4],[TA.l+120,TA.t+64]],schild:g1(.52,.51)});
   /* schmaler Rand: neben den Fotos ist kein Platz, die Kette kommt von der Seite */
   if(eng4)A.push({von:{seite:1},nach:{karte:b1},p:[g2(1.06,.22),g2(.88,.34),g2(.66,.52),g2(.48,.34),g2(.34,.40),[W*.26,b1.t+120]]});
   else A.push({von:{karte:TK},nach:{karte:b1},p:[[W*.80,TA.b-90],[W*.845,TA.b+6],g2(.85,.40),g2(.76,.66),g2(.64,.50),g2(.52,.30),g2(.38,.34),g2(.28,.66),[W*.25,b1.t+120]]});
