@@ -17,7 +17,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 h1,h2{font:italic 700 60px/.95 Kanit,sans-serif;letter-spacing:-.02em}
 .entwurf{background:var(--schrift);color:#cbd5de;font-size:14px;line-height:20px;text-align:center;padding:6px 16px}
 .kabine{display:grid;grid-template-columns:minmax(0,1fr) 470px;height:calc(100svh - 32px);min-height:680px;max-height:1080px;background:var(--blau)}
-.raum{position:relative;overflow:hidden;background:#ccc url(kabine_1000_gerade.webp) 50% 38%/cover;user-select:none;-webkit-user-select:none;order:-1}
+.raum{position:relative;overflow:hidden;background:#ccc url(kabine_1000_v3.webp) 50% 40%/cover;user-select:none;-webkit-user-select:none;order:-1}
 .raum canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
 .satz{position:absolute;left:24px;bottom:24px;background:#fffffff2;border-radius:8px;padding:11px 18px;font-weight:500;font-size:17px;pointer-events:none;box-shadow:0 10px 24px -12px #0008}
 .pult{color:#fff;padding:24px 36px 30px;display:flex;flex-direction:column;min-width:0}
@@ -188,7 +188,7 @@ footer{background:#0b2a57;position:relative}
   <div class="deckel" role="group" aria-label="Farbton" id="dk"></div>
   <div class="unten"><div class="seg" role="group" aria-label="Oberfläche"><button data-g="1" aria-pressed="true">Glänzend</button><button data-g="0" aria-pressed="false">Seidenmatt</button></div><button class="kn" id="ganz">Ganz lackieren</button><button class="kn leer" id="neu">Von vorn</button></div>
  </div>
- <div class="raum" id="raum"><canvas id="c" role="img" aria-label="BMW in der Lackierkabine von zZato. Der Finger oder die Maus führt die Spritzpistole."></canvas><div class="satz" id="satz" aria-live="polite">Der Finger ist die Spritzpistole</div></div>
+ <div class="raum" id="raum"><canvas id="c" role="img" aria-label="Sportwagen in der Lackierkabine von zZato. Der Finger oder die Maus führt die Spritzpistole."></canvas><div class="satz" id="satz" aria-live="polite">Der Finger ist die Spritzpistole</div></div>
 </section>
 <div class="lack">
 <svg class="fuge" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M735 0V330C735 400 800 420 800 520V720C800 800 735 800 735 870V1000H3000V0z" fill="#04142e" fill-opacity=".13"/><path d="M735 0V330C735 400 800 420 800 520V720C800 800 735 800 735 870V1000" stroke="#8fbcf0" stroke-opacity=".6" stroke-width="2" transform="translate(4 0)"/><path d="M735 0V330C735 400 800 420 800 520V720C800 800 735 800 735 870V1000" stroke="#051733" stroke-width="5"/></svg><section class="schicht" id="schichten"><i class="gl gl1" aria-hidden="true"></i><div class="si"><div><h2>Vier Schichten<br>bis zum Glanz</h2><div class="liste" id="li">
@@ -230,26 +230,28 @@ const WER=matchMedia('(hover:hover) and (pointer:fine)').matches?'Die Maus ist d
 let ton=0,glanz=1,gz=1;const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
 T.forEach((t,i)=>{const b=document.createElement('button');b.style.setProperty('--c',t[1]);b.setAttribute('aria-label',t[0]);b.setAttribute('aria-pressed',i==0);b.onclick=()=>{ton=i;$$('#dk button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));$('#tn').textContent=t[0];document.documentElement.style.setProperty('--pc',t[1])};$('#dk').append(b)});
 const raum=$('#raum'),cv=$('#c'),gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:true});
-const PW=768,PH=677,pc=document.createElement('canvas');pc.width=PW;pc.height=PH;const p2=pc.getContext('2d');
+const PW=768,PH=640,pc=document.createElement('canvas');pc.width=PW;pc.height=PH;const p2=pc.getContext('2d');
 if(gl){
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},P=gl.createProgram();
 gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;uniform vec4 t;void main(){vec2 q=vec2(p.x*.5+.5,.5-p.y*.5);u=q*t.xy+t.zw;gl_Position=vec4(p,0.,1.);}'));
 gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 u;uniform sampler2D b,m,f;uniform float g,zt;uniform vec3 nb,nc;uniform float ns;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
 float n(vec2 p){vec2 i=floor(p),k=fract(p);k=k*k*(3.-2.*k);return mix(mix(h(i),h(i+vec2(1,0)),k.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),k.x),k.y);}
-void main(){vec3 c=texture2D(b,u).rgb;float w=texture2D(m,u).r;vec4 l=texture2D(f,u);
- float d=max(c.r-c.b,0.),di=clamp(d/.80,0.,1.2),sp=max(c.b-.10*d,0.);
- vec3 al=vec3(.918,.353,.141)*(1.-l.a)+l.rgb;
- float nah=l.a*(1.-l.a)*4.;float ko=(h(floor(u*vec2(1500.,1320.)))-.5)*nah*.16;
- /* dunkle und helle Toene behalten Form */
- float lu=dot(al,vec3(.3,.59,.11));
- vec3 gl1=al*(di*mix(.98,1.04,lu)+sp*.25)+vec3(sp)*1.02;
- float wei=smoothstep(.15,.7,sp);vec3 ma=al*(min(di+sp*1.05,1.08)*.80+.10)+vec3(sp*.10);
- float dk=1.-smoothstep(.10,.42,lu);gl1=mix(gl1,al*pow(di,1.35)*.94+vec3(sp)*vec3(.98,.99,1.)*smoothstep(.10,.75,sp)*.9,dk);ma=mix(ma,al*(pow(di,1.2)*.86+.05)+vec3(sp*.07),dk);
- vec3 neu=mix(ma,gl1,g);neu+=ko;
- float ver=clamp(l.a*1.6+(1.-g),0.,1.);vec3 org=mix(c,ma,(1.-g));
- c=mix(c,mix(org,neu,clamp(l.a*3.,0.,1.)),w);
- vec2 q=(u-nb.xy)*vec2(1.,.882);float r=length(q);float ne=exp(-r*r/(ns*ns))*(.55+.75*n(u*26.+vec2(zt*3.,-zt*2.))*n(u*60.-zt*5.));
+void main(){vec3 c=texture2D(b,u).rgb;float mm=texture2D(m,u).r,w=smoothstep(.02,.46,mm),wi=smoothstep(.54,.96,mm);vec2 tx=vec2(1./768.,1./640.);/* 4 x 4 Proben im halben Pixelversatz: das Punktraster der Zeichenflaeche (2 und 4 Pixel) hebt sich auf */
+ vec4 l=vec4(0.);for(int i=0;i<16;i++){float k=float(i),y=floor(k/4.);l+=texture2D(f,u+tx*(vec2(k-4.*y,y)-1.5));}l*=.0625;
+ /* Foto zerlegen: d = wie viel Licht der Lack selbst zeigt, s = Spiegelung obendrauf. Gerechnet in linearem Licht. */
+ vec3 cl=pow(c,vec3(2.2));float d=max(cl.r-cl.b,0.)/.80;vec3 sp=vec3(max(min(cl.b,cl.g)-.020*d,0.));
+ float nah=l.a*(1.-l.a)*4.;nah*=nah*nah;float ko=(h(floor(u*vec2(1500.,1250.)))-.5)*nah*.10;
+ vec3 tn=pow(l.rgb/max(l.a,.004),vec3(2.2));float lu=dot(tn,vec3(.21,.72,.07));
+ /* helle Toene brauchen weniger Belichtung und weichere Schatten, dunkle mehr Tiefe */
+ float hl=smoothstep(.18,.75,lu);float di=mix(pow(d,1.22)*1.02,pow(d,.60)*1.10,hl);
+ vec3 gla=tn*di+sp*mix(1.,.92,hl)+vec3(.010)*d*(1.-hl);
+ float sm=sp.r;vec3 mat=tn*(di*.80+.07*smoothstep(0.,.12,d))+vec3(min(sm,.30)*.34+.012*smoothstep(0.,.12,d))+tn*min(sm,.5)*.45;
+ float gg=mix(1.,g,wi);vec3 neu=mix(mat,gla,gg);
+ vec3 ot=vec3(.80,.125,.012);vec3 om=ot*(d*.84+.05*smoothstep(0.,.12,d))+vec3(min(sm,.30)*.34)+ot*min(sm,.5)*.45;vec3 org=mix(om,cl,gg);
+ vec3 e=pow(clamp(mix(org,neu,smoothstep(0.,.92,l.a)),0.,1.),vec3(1./2.2))+ko;
+ c=mix(c,e,w);
+ vec2 q=(u-nb.xy)*vec2(1.,.833);float r=length(q);float ne=exp(-r*r/(ns*ns))*(.55+.75*n(u*26.+vec2(zt*3.,-zt*2.))*n(u*60.-zt*5.));
  c=mix(c,nc*.75+.25,clamp(ne*nb.z*.62,0.,.8));
  gl_FragColor=vec4(c,1.);}`));
 gl.bindAttribLocation(P,0,'p');gl.linkProgram(P);gl.useProgram(P);const U=k=>U[k]??(U[k]=gl.getUniformLocation(P,k));
@@ -257,11 +259,11 @@ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,n
 const tex=(i,s)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);for(const[a,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,v);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,i==2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s)};
 gl.uniform1i(U('b'),0);gl.uniform1i(U('m'),1);gl.uniform1i(U('f'),2);
 let W=1,H=1,bt=[1,1,0,0],neb=[.5,.5,0],nc=[0,0,0],zt=0,farbNeu=true,lauf=0,bereit=false,mk=null,sum=1,fahrt=null;
-const mass=()=>{const r=raum.getBoundingClientRect();W=r.width;H=r.height;const d=Math.min(devicePixelRatio||1,W>700?1.6:2);cv.width=Math.round(W*d);cv.height=Math.round(H*d);const a=W/H,ia=2268/2000;const py=innerWidth<=1000&&innerHeight<=520&&innerWidth>innerHeight?.30:W<700?.46:.40;bt=a>ia?[1,ia/a,0,(1-ia/a)*py]:[a/ia,1,(1-a/ia)*.506,0];
- if(innerWidth<=1000&&!(innerHeight<=520&&innerWidth>innerHeight)){/* am Handy naeher heran */const z=.80;bt=[bt[0]*z,bt[1]*z,bt[2]+bt[0]*(1-z)*.506,bt[3]+bt[1]*(1-z)*.50]}};
+const mass=()=>{const r=raum.getBoundingClientRect();W=r.width;H=r.height;const d=Math.min(devicePixelRatio||1,W>700?1.6:2);cv.width=Math.round(W*d);cv.height=Math.round(H*d);const a=W/H,ia=2028/1690;const py=innerWidth<=1000&&innerHeight<=520&&innerWidth>innerHeight?.30:W<700?.46:.40;bt=a>ia?[1,ia/a,0,(1-ia/a)*py]:[a/ia,1,(1-a/ia)*.506,0];
+ if(innerWidth<=1000&&!(innerHeight<=520&&innerWidth>innerHeight)){/* am Handy naeher heran */const z=.88;bt=[bt[0]*z,bt[1]*z,bt[2]+bt[0]*(1-z)*.5,bt[3]+bt[1]*(1-z)*.45]}};
 const malen=()=>{gl.viewport(0,0,cv.width,cv.height);if(farbNeu){tex(2,pc);farbNeu=false}gl.uniform4f(U('t'),...bt);gl.uniform1f(U('g'),gz);gl.uniform3f(U('nb'),...neb);gl.uniform3f(U('nc'),nc[0]/255,nc[1]/255,nc[2]/255);gl.uniform1f(U('ns'),.062);gl.uniform1f(U('zt'),zt);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
 const R=46;function spritz(x,y,st=1,rr=R){const c=rgb(T[ton][1]),X=x*PW,Y=y*PH,g=p2.createRadialGradient(X,Y,0,X,Y,rr);const f=a=>`rgba(${c},${a})`;g.addColorStop(0,f(.34*st));g.addColorStop(.45,f(.22*st));g.addColorStop(.8,f(.05*st));g.addColorStop(1,f(0));p2.fillStyle=g;p2.beginPath();p2.ellipse(X,Y,rr,rr,0,0,7);p2.fill();
- p2.fillStyle=f(.5);for(let i=0;i<7;i++){const a=Math.random()*6.283,q=rr*(.7+Math.random()*.55);p2.fillRect(X+Math.cos(a)*q,Y+Math.sin(a)*q,1.200,1.200)}farbNeu=true;nc=c;neb=[x,y,1]}
+ p2.fillStyle=f(.22);for(let i=0;i<7;i++){const a=Math.random()*6.283,q=rr*(.35+Math.random()*.5);p2.fillRect(X+Math.cos(a)*q,Y+Math.sin(a)*q,1.200,1.200)}farbNeu=true;nc=c;neb=[x,y,1]}
 const linie=(x0,y0,x1,y1)=>{const n=Math.max(1,Math.hypot((x1-x0)*PW,(y1-y0)*PH)/7|0);for(let i=1;i<=n;i++)spritz(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n)};
 let haelt=false,mx=.5,my=.5,vt=0;
 const tick=t=>{const dt=Math.min(.04,(t-vt)/1000||.016);vt=t;let weiter=false;zt+=dt;
@@ -271,7 +273,9 @@ const tick=t=>{const dt=Math.min(.04,(t-vt)/1000||.016);vt=t;let weiter=false;zt
  malen();lauf=weiter?requestAnimationFrame(tick):0};
 const an=()=>{if(!lauf&&bereit){vt=performance.now();lauf=requestAnimationFrame(tick)}};
 const bahn=(p,v)=>{if(ruhig){for(let k=0;k<2;k++)for(let i=0;i<p.length-1;i++)linie(...p[i],...p[i+1]);neb[2]=0;stand();malen()}else{fahrt={p,v,i:0,f:0};an()}};
-const ganz=()=>{const p=[];[.335,.385,.435,.480,.525,.565].forEach((y,i)=>{const l=.33-(i>1?.10:0)+(i==0?.0:0),r=.67+(i>1?.18:0);p.push(...(i%2?[[r,y],[l,y]]:[[l,y],[r,y]]))});p.push([.27,.79],[.32,.79],[.32,.82],[.27,.82],[.27,.84],[.32,.80],[.27,.81],[.69,.79],[.75,.79],[.75,.82],[.69,.82],[.69,.80],[.76,.80],[.70,.81]);bahn(p,2.1)};
+/* Bahnen der Pistole: Spiegel, Dach, Haube, Schuerze */
+const reihe=z=>z.flatMap(([y,l,r],i)=>i%2?[[r,y],[l,y]]:[[l,y],[r,y]]);
+const ganz=()=>bahn([[.25,.38],[.30,.40],[.25,.41],...reihe([[.285,.36,.64],[.33,.345,.655],[.385,.30,.75],[.43,.27,.73],[.475,.24,.76],[.52,.21,.79],[.565,.20,.80],[.61,.20,.80],[.655,.20,.80],[.70,.20,.80],[.745,.20,.80],[.79,.22,.80]]),[.75,.41],[.75,.38]],2.9);
 function stand(){if(!mk)return;const d=p2.getImageData(0,0,PW,PH).data;let s=0;for(let i=0;i<mk.length;i+=1)if(mk[i])s+=d[i*16+3]>150?1:0;const a=s/sum;$('#satz').textContent=a>.9?T[ton][0]+' steht ihm gut':a>.3?'Schicht für Schicht zum neuen Ton':WER}
 const ort=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*bt[0]+bt[2],(e.clientY-r.top)/r.height*bt[1]+bt[3]]};
 cv.addEventListener('pointerdown',e=>{fahrt=null;haelt=true;[mx,my]=ort(e);try{cv.setPointerCapture(e.pointerId)}catch{}spritz(mx,my);an()});
@@ -279,9 +283,9 @@ cv.addEventListener('pointermove',e=>{if(!haelt)return;const[x,y]=ort(e);linie(m
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{haelt=false;stand();an()});
 $('#ganz').onclick=ganz;$('#neu').onclick=()=>{fahrt=null;p2.clearRect(0,0,PW,PH);farbNeu=true;neb[2]=0;stand();bereit&&malen()};
 $$('[data-g]').forEach(b=>b.onclick=()=>{$$('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x==b));glanz=+b.dataset.g;if(ruhig){gz=glanz;malen()}else an()});
-const g=innerWidth*Math.min(devicePixelRatio,2)>1100?1600:1000,lade=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s});
-Promise.all([lade(`kabine_${g}_gerade.webp`),lade(`maske_${g}_v2.webp`)]).then(([a,m])=>{tex(0,a);tex(1,m);const h=document.createElement('canvas');h.width=PW>>2;h.height=PH>>2;/* grobe Maske fuer den Stand */const x=h.getContext('2d');const hw=PW/4,hh=Math.floor(PH/4);h.width=hw;h.height=hh;x.drawImage(m,0,0,hw,hh);const d=x.getImageData(0,0,hw,hh).data;mk=null;const ar=[];for(let y=0;y<hh;y++)for(let i=0;i<hw;i++)ar.push(d[(y*hw+i)*4]>128);sum=ar.filter(Boolean).length;stand=()=>{const D=p2.getImageData(0,0,PW,PH).data;let s=0;for(let y=0;y<hh;y++)for(let i=0;i<hw;i++)if(ar[y*hw+i]&&D[(y*4*PW+i*4)*4+3]>150)s++;const q=s/sum;$('#satz').textContent=q>.88?T[ton][0]+' steht ihm gut':q>.62?'Fast fertig lackiert':WER};
- bereit=true;mass();malen();setTimeout(()=>bahn([[.30,.36],[.46,.39],[.23,.44],[.47,.475],[.22,.515],[.46,.56],[.24,.565],[.27,.79],[.32,.79],[.32,.82],[.27,.82],[.27,.84],[.32,.80],[.27,.81]],1.25),ruhig?0:500)});
+const g=innerWidth*Math.min(devicePixelRatio,2)>1100?2028:1000,lade=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s});
+Promise.all([lade(`kabine_${g}_v3.webp`),lade(`maske_${g}_v3.webp`)]).then(([a,m])=>{tex(0,a);tex(1,m);const h=document.createElement('canvas');h.width=PW>>2;h.height=PH>>2;/* grobe Maske fuer den Stand */const x=h.getContext('2d');const hw=PW/4,hh=Math.floor(PH/4);h.width=hw;h.height=hh;x.drawImage(m,0,0,hw,hh);const d=x.getImageData(0,0,hw,hh).data;mk=null;const ar=[];for(let y=0;y<hh;y++)for(let i=0;i<hw;i++)ar.push(d[(y*hw+i)*4]>128);sum=ar.filter(Boolean).length;stand=()=>{const D=p2.getImageData(0,0,PW,PH).data;let s=0;for(let y=0;y<hh;y++)for(let i=0;i<hw;i++)if(ar[y*hw+i]&&D[(y*4*PW+i*4)*4+3]>150)s++;const q=s/sum;$('#satz').textContent=q>.88?T[ton][0]+' steht ihm gut':q>.62?'Fast fertig lackiert':WER};
+ bereit=true;mass();malen();setTimeout(()=>bahn([[.25,.38],[.30,.40],[.25,.41],...reihe([[.285,.36,.47],[.33,.345,.47],[.385,.30,.47],[.43,.27,.47],[.475,.24,.47],[.52,.21,.47],[.565,.20,.47],[.61,.20,.47],[.655,.20,.47],[.70,.20,.47],[.745,.20,.47],[.79,.22,.47]])],1.9),ruhig?0:500)});
 new ResizeObserver(()=>{if(bereit){mass();malen()}}).observe(raum);
 }
 /* Schichten */
