@@ -231,6 +231,11 @@ dialog{border:0;padding:0;margin:auto;color:var(--creme);background:none;max-wid
  .pult{margin-top:-86px;padding:14px 18px 18px;gap:11px}.buehne{grid-template-rows:calc(min(46svh,430px) + 60px) auto}.desk{gap:8px;align-items:stretch}.sz{min-height:44px}.bahn{height:40px}.regler{gap:0}
 }
 </style>
+<style id="julia-16-12">
+.zeit{border-collapse:separate;border-spacing:0}
+.zeit tr.heute td{background:#ffcf8a1f!important;color:#ffe9c8;border:1.5px solid #ffc879!important}
+.zeit tr.heute td:first-child{border-right:0!important}.zeit tr.heute td:last-child{border-left:0!important}
+</style>
 </head>
 <body>
 <div class="entwurf">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</div>
@@ -286,7 +291,7 @@ dialog{border:0;padding:0;margin:auto;color:var(--creme);background:none;max-wid
 
 <section class="bl" id="kueche"><div class="wand w3" aria-hidden="true"><i class="l"></i><i class="st"></i></div><div class="in kg"><div class="kt"><h2>Was auf den Tisch kommt</h2><p class="lead">Das Menü entsteht im Gespräch, passend zu Ihren Gästen und zu Ihrem Fest. Für die besonderen Momente dazwischen gibt es schon ein paar Ideen.</p>
  <ul class="gang"><li><b>Pasta aus dem Parmesanlaib</b><span>Heiß geschwenkt, direkt vor den Augen Ihrer Gäste</span></li><li><b>Strawberry Bar</b><span>Frische Erdbeeren für den süßen Moment</span></li><li><b>Gelato-Bus</b><span>Eis, das zu Ihren Gästen kommt</span></li></ul></div>
- <div class="kb"><img src="kueche.webp" srcset="kueche_k.webp 900w, kueche.webp 1800w" sizes="(max-width:760px) 96vw, 54vw" loading="lazy" alt="Gedeckter Tisch von oben mit Kerzen, Gläsern und Rosenblättern"></div></div></section>
+ <div class="kb"><img src="kueche_v2.webp" srcset="kueche_v2_k.webp 900w, kueche_v2.webp 1800w" sizes="(max-width:760px) 96vw, 54vw" loading="lazy" alt="Gedeckter Tisch von oben mit Kerzen, Gläsern und Rosenblättern"></div></div></section>
 
 <section class="bl warm" id="tische"><div class="wand w4" aria-hidden="true"><i class="l"></i><i class="st"></i></div><div class="in"><h2>Jeder Tisch ein eigenes Bild</h2><div class="tg" id="tg"><button aria-label="Pampasgras vor Backstein größer ansehen"><span class="r"><img src="tisch_1.webp" srcset="tisch_1_k.webp 500w, tisch_1.webp 1000w" sizes="(max-width:760px) 96vw, 31vw" loading="lazy" alt="Pampasgras vor Backstein"></span><em>Pampasgras vor Backstein</em></button><button aria-label="Rosa Blüten in blauem Licht größer ansehen"><span class="r"><img src="tisch_2.webp" srcset="tisch_2_k.webp 500w, tisch_2.webp 1000w" sizes="(max-width:760px) 96vw, 31vw" loading="lazy" alt="Rosa Blüten in blauem Licht"></span><em>Rosa Blüten in blauem Licht</em></button><button aria-label="Goldene Lampions unter weißen Bahnen größer ansehen"><span class="r"><img src="tisch_3.webp" srcset="tisch_3_k.webp 500w, tisch_3.webp 1000w" sizes="(max-width:760px) 96vw, 31vw" loading="lazy" alt="Goldene Lampions unter weißen Bahnen"></span><em>Goldene Lampions unter weißen Bahnen</em></button></div></div></section>
 
@@ -355,13 +360,13 @@ let aus=[1,1,0,0];
 function mass(){const r=Math.min(devicePixelRatio||1,2),W=box.clientWidth,H=box.clientHeight;cv.width=W*r;cv.height=H*r;const ar=2268/2544,v=W/H;let sx=hoch()?1:.74,sy=sx*ar/v;if(sy>.85){sx*=.85/sy;sy=.85}aus=[sx,sy,Math.max(0,Math.min(1-sx,.491-sx/2)),hoch()?.095:.045];
  $$('.punkt').forEach(e=>{e.style.left=((+e.dataset.x-aus[2])/sx*100)+'%';e.style.top=((+e.dataset.y-aus[3])/sy*100)+'%'});if(fertig==2)male(0)}
 function male(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.s,aus[0],aus[1]);gl.uniform2f(U.o,aus[2],aus[3]);gl.uniform3fv(U.wf,farbe(z.h,z.ws));const w=z.cw;gl.uniform3f(U.cf,.80+.2*w,.90-.12*w,1.12-.64*w);for(const k of 'awclkbn')gl.uniform1f(U[k],z[k]);gl.uniform1f(U.t,t);gl.drawArrays(gl.TRIANGLES,0,3)}
-let raf=0;const weich=x=>x<.5?2*x*x:1-2*(1-x)*(1-x);
-function fahre(ms){von={...z};t0=performance.now();dauer=ms;bisT=t0+ms+(ruhig?0:7000);if(!raf)raf=requestAnimationFrame(bild)}
+let knopf=null,raf=0;const weich=x=>x<.5?2*x*x:1-2*(1-x)*(1-x);
+function fahre(ms){von={...(knopf||z)};t0=performance.now();dauer=ms;bisT=t0+ms+(ruhig?0:7000);if(!raf)raf=requestAnimationFrame(bild)}
 let tt=0,tl=0;
-function bild(n){raf=0;const x=dauer?Math.min(1,(n-t0)/dauer):1;for(const k in ziel)z[k]=von[k]+(ziel[k]-von[k])*weich(x);
+function bild(n){raf=0;const x=dauer?Math.min(1,(n-t0)/dauer):1;for(const k in ziel)z[k]=von[k]+(ziel[k]-von[k])*weich(x);knopf={...z};
  if(dauer>2000&&x<.7){const f=x*9;z.l=ziel.l*(x<.18?0:(Math.sin(f*7)>.1||x>.45?Math.min(1,(x-.18)*3):.15));z.c=ziel.c*Math.max(0,(x-.4)*1.67)}
  const rest=Math.max(0,Math.min(1,(bisT-n)/1800));tt+=Math.min(.05,(n-(tl||n))/1000)*rest;tl=n;if(fertig==2)male(tt);zeig();if(n<bisT&&(!document.hidden))raf=requestAnimationFrame(bild);else tl=0}
-function zeig(){const q=x<1?z:ziel;var x;$$('.bahn').forEach(e=>{const v=z[e.dataset.k],k=e.querySelector('.kn'),f=e.querySelector('.fl');if(hoch()){k.style.left='';k.style.top=`calc(4px + ${(1-v)*100}% - ${(1-v)*8}px)`;f.style.height=`calc(${v*100}% - ${v*8}px)`;f.style.width=''}else{k.style.left=v*100+'%';f.style.width=v*100+'%';f.style.height=''}e.setAttribute('aria-valuenow',Math.round(v*100))});
+function zeig(){const q=x<1?z:ziel;var x;$$('.bahn').forEach(e=>{const v=(knopf||z)[e.dataset.k],k=e.querySelector('.kn'),f=e.querySelector('.fl');if(hoch()){k.style.left='';k.style.top=`calc(4px + ${(1-v)*100}% - ${(1-v)*8}px)`;f.style.height=`calc(${v*100}% - ${v*8}px)`;f.style.width=''}else{k.style.left=v*100+'%';f.style.width=v*100+'%';f.style.height=''}e.setAttribute('aria-valuenow',Math.round(v*100))});
  $$('.punkt').forEach(e=>e.setAttribute('aria-pressed',ziel[e.dataset.k]>.04));
  const c=farbe(z.h,z.ws*.6).map(v=>Math.round(Math.pow(Math.min(1,v*1.15+.06),1/2.2)*255));document.documentElement.style.setProperty('--licht',`rgb(${c})`)}
 function szene(i){akt=i;ziel={...S[i]};$$('.sz').forEach((e,j)=>e.setAttribute('aria-pressed',j==i));fahre(ruhig?0:1500)}
@@ -369,7 +374,7 @@ $$('.sz').forEach((e,i)=>e.onclick=()=>szene(i));
 $$('.punkt').forEach(e=>e.onclick=()=>{const k=e.dataset.k;if(ziel[k]>.04){merk[k]=ziel[k];ziel[k]=0}else ziel[k]=merk[k]||.8;fahre(ruhig?0:500)});
 function ziehen(e,setz,senk){let an=0;const wo=v=>{const r=e.getBoundingClientRect();return Math.max(0,Math.min(1,senk()?1-(v.clientY-r.top-4)/(r.height-8):(v.clientX-r.left)/r.width))};
  e.addEventListener('pointerdown',v=>{an=1;e.setPointerCapture(v.pointerId);setz(wo(v))});e.addEventListener('pointermove',v=>an&&setz(wo(v)));for(const n of ['pointerup','pointercancel'])e.addEventListener(n,()=>an=0);}
-$$('.bahn').forEach(e=>{const k=e.dataset.k,s=v=>{ziel[k]=v;z[k]=v;if(k=='h'){ziel.ws=0;ziel.w=Math.max(ziel.w,.5)}$$('.sz').forEach(x=>x.setAttribute('aria-pressed',false));fahre(ruhig?0:350)};ziehen(e,s,hoch);e.setAttribute('aria-valuemin',0);e.setAttribute('aria-valuemax',100);
+$$('.bahn').forEach(e=>{const k=e.dataset.k,s=v=>{ziel[k]=v;z[k]=v;if(knopf)knopf[k]=v;if(k=='h'){ziel.ws=0;ziel.w=Math.max(ziel.w,.5)}$$('.sz').forEach(x=>x.setAttribute('aria-pressed',false));fahre(ruhig?0:350)};ziehen(e,s,hoch);e.setAttribute('aria-valuemin',0);e.setAttribute('aria-valuemax',100);
  e.onkeydown=v=>{const d={ArrowUp:.05,ArrowRight:.05,ArrowDown:-.05,ArrowLeft:-.05}[v.key];if(d){v.preventDefault();s(Math.max(0,Math.min(1,ziel[k]+d)))}}});
 addEventListener('resize',()=>{mass();zeig();plan()});
 $$('.sz')[1].setAttribute('aria-pressed',true);start();zeig();
