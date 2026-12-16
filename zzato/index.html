@@ -175,6 +175,7 @@ footer{background:#0b2a57;position:relative}
 @media(hover:hover){.sg figure:hover:before{transform:rotate(40deg) translateY(4px)}.sg figure:hover:after{transform:rotate(40deg) translateY(4px);background-position:260px 0}}
 /* erster Block passt auch in niedrige Fenster */
 @media(max-height:730px) and (min-width:1001px){.kabine{min-height:580px}.pult{padding-top:18px;padding-bottom:20px}h1{font-size:60px}.txt{margin-top:14px}.ton{margin:14px 0 10px}.unten{margin-top:14px}.satz{left:14px;bottom:12px}}
+.txt p{text-wrap:wrap}.txt .ganz{display:inline-block}
 footer .von{display:flex;flex-wrap:wrap;gap:0 26px}
 @media(min-width:701px) and (max-width:860px){footer .in{gap:16px}footer nav{gap:16px}footer .von{gap:0 18px}}
 </style>
@@ -185,7 +186,7 @@ footer .von{display:flex;flex-wrap:wrap;gap:0 26px}
  <div class="pult">
   <header class="kopf"><a href="#kabine"><img src="logo_weiss.webp" width="460" height="120" alt="zZato car surfaces"></a><div class="kr"><a class="tel" href="tel:+41715559229">071 555 92 29</a><a class="ig" href="https://www.instagram.com/zzato_car_surfaces_gmbh/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a><button class="men" data-auf="menue" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></button></div></header>
   <h1>Farbe bekennen</h1>
-  <div class="txt"><p>Ein Kratzer, ein Unfall oder einfach Lust auf einen neuen Ton.<br>In der Kabine bekommt der Wagen seinen Glanz zurück.</p><p class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei 73 Google-Bewertungen</p></div>
+  <div class="txt"><p>Ein Kratzer, ein Unfall oder einfach <span class="ganz">Lust auf einen neuen Ton.</span><br>In der Kabine bekommt der Wagen <span class="ganz">seinen Glanz zurück.</span></p><p class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei 73 Google-Bewertungen</p></div>
   <div class="ton"><b id="tn">Perlweiss</b><span>Farbton</span></div>
   <div class="deckel" role="group" aria-label="Farbton" id="dk"></div>
   <div class="unten"><div class="seg" role="group" aria-label="Oberfläche"><button data-g="1" aria-pressed="true">Glänzend</button><button data-g="0" aria-pressed="false">Seidenmatt</button></div><button class="kn" id="ganz">Ganz lackieren</button><button class="kn leer" id="neu">Von vorn</button></div>
