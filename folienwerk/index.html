@@ -208,13 +208,40 @@ footer .von{white-space:nowrap}footer b{white-space:nowrap}
 .hg button{scroll-snap-stop:always}
 html:has(dialog[open]){overflow:hidden}dialog:focus,dialog:focus-visible{outline:none}
 </style>
+<style id="runde2-17-12">
+.flaeche{overflow:hidden;background:none;will-change:transform}.flaeche:after{content:none}
+.flaeche i{position:absolute;inset:0;background:linear-gradient(115deg,#d3d3d6,#a9a9ae 70%);will-change:transform}
+.flaeche i:after{content:"";position:absolute;inset:0;background:url(falten.webp) 62% 40%/1350px 1620px;opacity:.26}
+.z{display:block;text-wrap:balance}.g{display:inline-block}.schild{background:#fff}
+#kontakt .lead{text-wrap:balance}
+/* erster Block laesst sich nicht in sich verschieben; Menue ohne runde Ecken; Pfeile der Grossansicht bleiben stehen */
+@supports(overflow:clip){.halle{overflow:clip}}
+dialog.mn,dialog.mn:focus-visible{border-radius:0}
+@media(min-width:901px){.gross .b{display:grid;grid-template-columns:52px min(76vw,calc(min(78vh,860px)*1.03)) 52px;justify-items:center}}
+/* Auto auch auf Tablets in ganzer Breite: das Foto wird nie schmaler als sein Seitenverhaeltnis */
+@media(min-width:901px){.halle{max-height:min(1060px,calc(var(--kopfh) + 66.3vw))}}
+@media(min-width:901px) and (max-width:1180px){.halle{min-height:min(690px,calc(var(--kopfh) + 66.3vw))}}
+/* Telefon quer: erster Block passt auf den Schirm */
+@media(orientation:landscape) and (max-height:500px){
+:root{--kopfh:54px}
+.halle{display:grid;grid-template:var(--kopfh) minmax(0,1fr) auto auto/minmax(0,48%) minmax(0,1fr);grid-template-areas:"k k" "w f" "r f" "t f";height:100svh;min-height:360px;max-height:none}
+.kopf{padding:0 18px}.wort{display:block;padding:0 18px;align-self:center}
+h1{font-size:min(8.6vw,19vh);padding:0}.halle .wort p{padding:0;margin-top:10px;font-size:13.5px;line-height:1.35;max-width:none}
+.foto{height:auto}.regal{padding:0 10px;gap:0}.rl{font-size:12px;gap:5px}.rl span{width:auto;padding-bottom:3px}.rl i{width:26px;height:46px}
+.rl i:before{height:9px}.rl[aria-pressed=true] i{transform:translateY(-5px)}
+.tat,.halle .tat{padding:8px 18px 12px;gap:14px;flex-wrap:nowrap}.halle .tat .kn{min-height:40px;padding:0 16px;font-size:15px;flex:none}.halle .stern{font-size:13px}
+.hwalze{top:var(--kopfh);bottom:-6px;height:auto;width:34px}.hwalze .griff{width:44px;height:44px;margin:-22px 0 0 -22px}
+}
+@media(min-width:901px) and (max-width:1023px) and (min-height:501px){.rl i{height:72px}.wort p{margin-top:14px}.tat{padding-top:20px;padding-bottom:22px}}
+@media(orientation:landscape) and (max-height:500px) and (max-width:760px){.rl i{height:36px}.tat,.halle .tat{padding-left:14px;padding-right:8px;gap:10px}.halle .tat .kn{padding:0 12px;font-size:14px}.halle .stern{font-size:12px}h1{font-size:min(8.6vw,17vh)}.halle .wort p{font-size:12.5px;line-height:1.3;margin-top:7px}}
+</style>
 </head>
 <body>
 <main>
 <section class="halle" id="folierung">
  <header class="kopf"><a class="marke" href="#folierung">Folienwerk Heilbronn</a><nav><a href="#leistung">Leistungen</a><a href="#sternenhimmel">Sternenhimmel</a><a href="#kontakt">Kontakt</a><a href="tel:+491773860166">0177 3860166</a></nav><a class="ig" href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a><button class="men" data-auf="menue" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></button></header>
- <div class="flaeche" aria-hidden="true"></div>
- <div class="wort"><h1>Neu<br>angezogen</h1><p>Eine Folie ändert die Farbe und schützt den Lack darunter.<br>Wer sich daran sattgesehen hat, lässt sie wieder abziehen.</p></div>
+ <div class="flaeche" aria-hidden="true"><i></i></div>
+ <div class="wort"><h1>Neu<br>angezogen</h1><p><span class="z">Eine Folie ändert die Farbe und schützt den Lack darunter.</span><span class="z">Wer sich daran sattgesehen hat, <span class="g">lässt sie wieder abziehen.</span></span></p></div>
  <div class="foto" id="bu"><img src="auto_s.webp" width="1000" height="1196" alt="Mercedes S-Klasse mit Folie im Studio von Folienwerk"><canvas id="c" aria-hidden="true"></canvas></div>
  <div class="regal" id="fo" role="group" aria-label="Folie"></div>
  <div class="tat"><a class="kn" href="tel:+491773860166">Folierung anfragen</a><div class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei<br>71 Google-Bewertungen</div></div>
@@ -222,7 +249,7 @@ html:has(dialog[open]){overflow:hidden}dialog:focus,dialog:focus-visible{outline
 </section>
 
 <div class="bahn"><div class="grund" aria-hidden="true"><div class="lage"><div class="schimmer"></div></div><div class="walze"></div></div>
-<section class="bl" id="leistung"><div class="in"><div class="kopfz"><div><h2>Was wir folieren</h2><p class="lead">Jede Folie wird passgenau für das Fahrzeug zugeschnitten, in präziser Handarbeit.<br>Auch Fahrzeugaufbereitung bieten wir an.</p></div><div class="traegt"><p>Diese Seite trägt gerade <b>Eisblau</b></p><div class="proben" role="group" aria-label="Folie der Seite"></div></div></div>
+<section class="bl" id="leistung"><div class="in"><div class="kopfz"><div><h2>Was wir folieren</h2><p class="lead"><span class="z">Jede Folie wird passgenau für das Fahrzeug zugeschnitten, <span class="g">in präziser Handarbeit.</span></span><span class="z">Auch Fahrzeugaufbereitung bieten wir an.</span></p></div><div class="traegt"><p>Diese Seite trägt gerade <b>Eisblau</b></p><div class="proben" role="group" aria-label="Folie der Seite"></div></div></div>
  <ul class="lk"><li><i></i><b>Vollfolierung</b><span>Eine neue Farbe für das ganze Auto, der Lack darunter bleibt geschützt.</span></li><li><i></i><b>Teilfolierung</b><span>Dach, Spiegel, Chrom oder Embleme in einem neuen Ton.</span></li><li><i></i><b>Scheibentönung</b><span>Tönungsfolie für die hinteren Seitenscheiben und die Heckscheibe, passgenau zugeschnitten.</span></li><li><i></i><b>Lackschutzfolie</b><span>Eine klare Folie schützt den Lack vor kleinen Steinschlägen und Kratzern.</span></li><li><i></i><b>Sternenhimmel</b><span>Feine Lichtpunkte im Dachhimmel für Fahrten bei Nacht.</span></li><li><i></i><b>Beschriftung</b><span>Schrift und Logo für das Geschäftsauto.</span></li></ul></div></section>
 <section class="himmel" id="sternenhimmel"><div class="hi"><div><h2>Sterne über<br>dem Lenkrad</h2><p>Feine Lichtpunkte im Dachhimmel machen aus jeder Nachtfahrt einen Ausflug unter freiem Himmel.</p>
  <div class="reg"><label>Sterne<span id="sn">420</span></label><div class="zug" id="zu" role="slider" tabindex="0" aria-label="Anzahl der Sterne" aria-valuemin="100" aria-valuemax="900"><b></b></div></div>
@@ -262,16 +289,17 @@ const W0=document.documentElement,halle=$('.halle'),fo=$('#fo'),bu=$('#bu'),cv=$
 const farbe=i=>{const f=F[i];wz.style.setProperty('--wa',f[3]);W0.style.setProperty('--kt',f[5])};
 F.forEach((f,i)=>{const b=document.createElement('button');b.className='rl';b.innerHTML=`<i></i><span>${f[0].replace('Farbw','Farb\u00adw').replace('Steing','Stein\u00adg')}</span>`;b.setAttribute('aria-label',f[0]);b.firstChild.style.setProperty('--f',f[3]);b.setAttribute('aria-pressed',i==0);b.onclick=()=>waehle(i);fo.append(b)});
 const oben=a=>{const hc=1000/a,frei=hc-510;return Math.max(0,Math.min(1196-hc,340-Math.max(frei*.55,14)))};
-const mass=()=>{const a=halle.getBoundingClientRect(),b=bu.getBoundingClientRect(),k=innerWidth<=900;mass0={l:b.left-a.left,w:b.width,h:b.height};{const v=b.width/b.height;bu.querySelector('img').style.objectPosition=v>1000/1196?`50% ${-oben(v)*b.width/1000}px`:'50% 50%'}if(k){wz.style.top=b.top-a.top-6+'px';wz.style.height=b.height+16+'px'}else wz.style.top=wz.style.height='';const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(b.width*d);cv.height=Math.round(b.height*d)};
+const mass=()=>{const a=halle.getBoundingClientRect(),b=bu.getBoundingClientRect(),k=innerWidth<=900&&!matchMedia('(orientation:landscape) and (max-height:500px)').matches;mass0={l:b.left-a.left,w:b.width,h:b.height};{const v=b.width/b.height;bu.querySelector('img').style.objectPosition=v>1000/1196?`50% ${-oben(v)*b.width/1000}px`:'50% 50%'}if(k){wz.style.top=b.top-a.top-6+'px';wz.style.height=b.height+16+'px'}else wz.style.top=wz.style.height='';const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(b.width*d);cv.height=Math.round(b.height*d)};
 const start=()=>-(mass0.l+wz.offsetWidth+30)/mass0.w;
+const schn=(f,p)=>{f.style.transform=p<1?`translateX(${(p-1)*100}%)`:'';f.firstChild.style.transform=p<1?`translateX(${(1-p)*100}%)`:''};
 const stell=()=>{const px=mass0.l+u*mass0.w;wz.style.transform=`translateX(${px}px)`;gr.setAttribute('aria-valuenow',Math.round(Math.max(0,u)*100));
- if(neuFl){const H=halle.clientWidth,l=mass0.l,hw=wz.offsetWidth/2,p=l>40?(px<=l?(px+hw)/H:(l+hw)/H+(1-(l+hw)/H)*(px-l)/(ziel*mass0.w)):(u-start())/(ziel-start());neuFl.style.clipPath=`inset(0 ${100-100*Math.max(0,Math.min(1,p))}% 0 0)`}malen()};
-const fest=()=>{if(neuFl){neuFl.style.clipPath='';$$('.flaeche').forEach(f=>f!=neuFl&&f.remove());fl=neuFl;neuFl=null}alte=[]};
+ if(neuFl){const H=halle.clientWidth,l=mass0.l,hw=wz.offsetWidth/2,p=l>40?(px<=l?(px+hw)/H:(l+hw)/H+(1-(l+hw)/H)*(px-l)/(ziel*mass0.w)):(u-start())/(ziel-start());schn(neuFl,Math.max(0,Math.min(1,p)))}malen()};
+const fest=()=>{if(neuFl){schn(neuFl,1);$$('.flaeche').forEach(f=>f!=neuFl&&f.remove());fl=neuFl;neuFl=null}alte=[]};
 /* ein Zug: die Rolle laeuft vom linken Rand ueber die Flaeche aufs Auto */
 const zug=ms=>{cancelAnimationFrame(lauf);const a=start(),t0=performance.now();let um=false;const s=t=>{const q=Math.min(1,Math.max(0,(t-t0)/ms)),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;u=a+(ziel-a)*e;stell();if(q<1)lauf=requestAnimationFrame(s);else{lauf=0;fest();stell()}};if(ruhig){u=ziel;stell();fest();stell()}else{u=a;stell();lauf=requestAnimationFrame(s)}};
-const waehle=i=>{if(i==akt)return;if(kaputt){akt=i;window.__seite(i);return}if(!bereit&&neuFl){akt=i;$$('#fo button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));neuFl.style.background=F[i][4];farbe(i);window.__seite&&window.__seite(i);return}erst=false;if(neuFl){fl=neuFl;neuFl=null}alte.unshift([akt,Math.max(u,-1)]);ziel=Math.max(u>.35&&!lauf?u:.70,.35,...alte.map(a=>a[1]));akt=i;$$('#fo button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));
- neuFl=fl.cloneNode();neuFl.style.background=F[i][4];neuFl.style.clipPath='inset(0 100% 0 0)';fl.after(neuFl);farbe(i);bereit&&hol(i);zug(2100);window.__seite&&window.__seite(i)};window.__waehle=waehle;
-let erst=true;{const g='linear-gradient(115deg,#d3d3d6,#a9a9ae 70%)';fl.style.background=g;neuFl=fl.cloneNode();neuFl.style.background=F[0][4];neuFl.style.clipPath='inset(0 100% 0 0)';fl.after(neuFl);farbe(0)}
+const waehle=i=>{if(i==akt)return;if(kaputt){akt=i;window.__seite(i);return}if(!bereit&&neuFl){akt=i;$$('#fo button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));neuFl.firstChild.style.background=F[i][4];farbe(i);window.__seite&&window.__seite(i);return}erst=false;if(neuFl){fl=neuFl;neuFl=null}alte.unshift([akt,Math.max(u,-1)]);ziel=Math.max(u>.35&&!lauf?u:.70,.35,...alte.map(a=>a[1]));akt=i;$$('#fo button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));
+ neuFl=fl.cloneNode(true);neuFl.firstChild.style.background=F[i][4];schn(neuFl,0);fl.after(neuFl);farbe(i);bereit&&hol(i);zug(2100);window.__seite&&window.__seite(i)};window.__waehle=waehle;
+let erst=true;{const g='linear-gradient(115deg,#d3d3d6,#a9a9ae 70%)';fl.firstChild.style.background=g;neuFl=fl.cloneNode(true);neuFl.firstChild.style.background=F[0][4];schn(neuFl,0);fl.after(neuFl);farbe(0)}
 /* Auto: Maske trennt lackierte Flaechen von Glas, Scheinwerfer, Grill und Raedern */
 const cx=cv.getContext('2d',{alpha:false}),lade=s=>new Promise((r,x)=>{const i=new Image;i.onload=()=>r(i);i.onerror=x;i.src=s});
 const BW=1000,BH=1196,bild=[];let C0=null,M0=null;const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},mx=(a,b,t)=>a+(b-a)*t;
@@ -290,11 +318,11 @@ malen=()=>{if(!bereit)return;const a=mass0.w/mass0.h,ia=BW/BH,q=a>ia?[0,oben(a),
  const X=u+R;teil(hol(akt),0,X);let v=X;for(const[i,a]of alte){const y=Math.max(v,a+R);teil(hol(i),v,y);v=y}teil(hol(-1),v,1)};
 mass();u=start();stell();
 Promise.all([lade('auto_s.webp'),lade('auto_s_maske.webp')]).then(([a,m])=>{const k=document.createElement('canvas');k.width=BW;k.height=BH;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(a,0,0,BW,BH);C0=x.getImageData(0,0,BW,BH).data;x.drawImage(m,0,0,BW,BH);M0=x.getImageData(0,0,BW,BH).data;bereit=true;malen();cv.style.opacity=1;setTimeout(()=>{if(erst&&!lauf){erst=false;zug(2300)}},ruhig?0:300);
- /* uebrige Folien in Ruhe vorbereiten */let n=1;const vor=()=>{if(n<F.length){hol(n++);setTimeout(vor,120)}};setTimeout(vor,2900)}).catch(()=>{fest();kaputt=true;akt=5;fl.style.background=F[5][4];farbe(5);fo.style.visibility='hidden';window.__seite&&window.__seite(5);const b=bu.querySelector('img');b.style.filter='none';if(b.complete&&!b.naturalWidth)b.style.visibility='hidden';cv.remove();wz.style.display='none'});
+ /* uebrige Folien in Ruhe vorbereiten */let n=1;let gebl=0;addEventListener('scroll',()=>gebl=performance.now(),{passive:true});const vor=()=>{if(performance.now()-gebl<350)return void setTimeout(vor,250);if(n<F.length){hol(n++);setTimeout(vor,250)}};setTimeout(vor,2900)}).catch(()=>{fest();kaputt=true;akt=5;fl.firstChild.style.background=F[5][4];farbe(5);fo.style.visibility='hidden';window.__seite&&window.__seite(5);const b=bu.querySelector('img');b.style.filter='none';if(b.complete&&!b.naturalWidth)b.style.visibility='hidden';cv.remove();wz.style.display='none'});
 let zieht=false,x0=0,u0=0,wart=null;const los=(el,x)=>{if(lauf){cancelAnimationFrame(lauf);lauf=0}erst=false;fest();zieht=true;x0=x;if(el==cv){const r=cv.getBoundingClientRect();u=gz((x-r.left-wz.offsetWidth/2)/r.width)}u=gz(u);u0=u;stell()};const gz=v=>Math.max(.02,Math.min(1-wz.offsetWidth/mass0.w-.01,v));
 for(const el of[cv,wz]){el.addEventListener('pointerdown',e=>{if(!bereit)return;if(e.pointerType=='touch')wart=e.clientX;else los(el,e.clientX);try{el.setPointerCapture(e.pointerId)}catch{}});
  el.addEventListener('pointermove',e=>{if(wart!=null&&Math.abs(e.clientX-wart)>6){wart=null;los(el,e.clientX)}if(zieht){u=gz(u0+(e.clientX-x0)/mass0.w);stell()}});for(const n of['pointerup','pointercancel'])el.addEventListener(n,e=>{if(wart!=null&&n=='pointerup'&&el==cv)los(el,e.clientX);wart=null;zieht=false})}
-gr.addEventListener('keydown',e=>{const s={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(s&&!lauf){e.preventDefault();u=gz(u+s);stell()}});
+gr.addEventListener('keydown',e=>{const s={ArrowLeft:-.05,ArrowRight:.05}[e.key];const pe={Home:0,End:1}[e.key];if((s||pe!=null)&&!lauf){e.preventDefault();u=gz(s?u+s:pe);stell()}});
 new ResizeObserver(()=>{if(bu.clientWidth<200)return;mass();if(!lauf&&bereit)u=gz(u);stell()}).observe(halle);
 /* Sternenhimmel */
 (()=>{
@@ -383,7 +411,7 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){schuss(W*.22,H*.10);o.d
 (()=>{const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const g=$('#gross'),b=$$('#hg button');let i=0;const z=n=>{i=(n+b.length)%b.length;const e=$('em',b[i]).textContent;$('img',g).src=$('img',b[i]).getAttribute('src');$('img',g).alt=e;$('p',g).textContent=e};
 b.forEach((x,n)=>x.onclick=()=>{z(n);g.showModal()});$$('.pf',g).forEach(x=>x.onclick=()=>z(i+ +x.dataset.d));g.addEventListener('keydown',e=>{if(e.key=='ArrowRight')z(i+1);if(e.key=='ArrowLeft')z(i-1)});{const gi=$('img',g);let sx=null;gi.draggable=false;gi.style.touchAction='pan-y';gi.addEventListener('pointerdown',e=>{sx=e.clientX;try{gi.setPointerCapture(e.pointerId)}catch{}});gi.addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40)z(i+(e.clientX<sx?1:-1));sx=null});gi.addEventListener('pointercancel',()=>sx=null)}
-$$('[data-auf]').forEach(x=>x.onclick=()=>$('#'+x.dataset.auf).showModal());$$('dialog').forEach(x=>{x.tabIndex=-1;x.autofocus=true});$$('dialog').forEach(x=>x.addEventListener('click',e=>{const r=x.getBoundingClientRect(),drin=x.matches('.blatt')&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;if(e.target==x&&!drin||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
+$$('[data-auf]').forEach(x=>x.onclick=()=>{const d=$('#'+x.dataset.auf);d.showModal();d.scrollTop=0});$$('dialog').forEach(x=>{x.tabIndex=-1;x.autofocus=true});$$('dialog').forEach(x=>x.addEventListener('click',e=>{const r=x.getBoundingClientRect(),drin=x.matches('.blatt')&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;if(e.target==x&&!drin||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
 })();
 </script>
 <script id="ideen-auto-js">
@@ -395,7 +423,7 @@ const T=F.map((f,i)=>[f[6],N[i][0],f[5],N[i].slice(1)]);
 const gr=$('.grund'),wa=$('.walze'),pr=$('.proben'),na=$('.traegt b');let unten=$('.lage'),lauf=null,akt=0;
 const ton=(e,t)=>t[0].forEach((c,i)=>e.style.setProperty('--s'+(i+1),c));
 const setz=i=>{if(i==akt)return;akt=i;const t=T[i];
- [...pr.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));na.textContent=F[i][0];
+ [...pr.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));na.textContent=i==4?'Farbwechselfolie':F[i][0];
  t[3].forEach((c,j)=>W.style.setProperty('--r'+(j+1),c));W.style.setProperty('--k',t[1]);
  if(lauf)lauf();
  const neu=unten.cloneNode(true);ton(neu,t);unten.after(neu);
