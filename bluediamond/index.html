@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="de" translate="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate"><meta name="robots" content="noindex,nofollow">
+<title>BlueDiamond Fahrzeugpflege</title>
+<meta name="description" content="Keramikversiegelung, Politur und Lackschutzfolie bei BlueDiamond Fahrzeugpflege.">
+<link rel="preload" as="image" href="lack_bd1.webp">
+<style>
+@font-face{font-family:"Krona One";src:url(krona-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(schibsted-grotesk.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--halle:#eceef0;--hell:#f7f8f9;--teer:#15181b;--grau:#565d64;--rot:#b81f1a;--lack:#0b5f86;--linie:#d3d8dc}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--halle);color:var(--teer);font:400 18px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus:not(:focus-visible){outline:none}:focus-visible{outline:2px solid var(--rot);outline-offset:3px;border-radius:8px}
+h1,h2{font-family:"Krona One",sans-serif;font-weight:400;line-height:1.12;letter-spacing:-.035em}
+.buehne{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);height:100svh;min-height:640px;max-height:1040px}
+.links{display:flex;flex-direction:column;padding:22px 40px 40px 44px;min-width:0}
+.kopf{display:flex;align-items:center;gap:26px}.logo img{display:block;width:172px;height:auto}
+.kopf nav{display:flex;gap:24px;margin-left:auto;font-size:16px;font-weight:500}.kopf nav a{padding:8px 0;background:linear-gradient(var(--rot),var(--rot)) 0 100%/0 2px no-repeat;transition:background-size .25s;white-space:nowrap}
+.wort{margin:clamp(34px,8.5svh,96px) 0 auto}
+.schnitt{margin-top:26px}.schnitt svg{display:block;width:100%;height:auto;max-height:17svh;overflow:visible}.schnitt .tr{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 100%}.schnitt div{display:grid;grid-template-columns:1fr 1fr;font-size:16px;font-weight:600;margin-top:12px}.schnitt span{font-weight:400;color:var(--grau);display:block}
+h1{font-size:clamp(46px,5.9vw,108px)}
+p{text-wrap:pretty}.wort p{margin-top:28px;max-width:520px;color:var(--grau)}
+.reihe{display:flex;align-items:center;gap:24px;margin-top:30px;flex-wrap:wrap}
+.kn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:10px;padding:0 24px;font-weight:600;background:var(--rot);color:#fff;transition:background .2s,box-shadow .2s;white-space:nowrap}.kn svg{width:18px;height:18px;flex:none}
+.stern{font-size:16px;line-height:1.35}.stern svg{width:15px;height:15px;vertical-align:-2px;fill:#d79a1e}
+.lack{position:relative;min-width:0;overflow:hidden;background:#0b4f70 url(lack_bd1.webp) 50% 0/cover;border-radius:34px 0 0 34px;user-select:none;-webkit-user-select:none}
+.lack canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:none}
+.tuch{position:absolute;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;pointer-events:none;border:2px solid #fff;background:#ffffff1f;opacity:0;transition:opacity .2s}
+.marke{position:absolute;bottom:104px;color:#fff;font-weight:600;font-size:16px;line-height:1.25;background:#06283acc;border-radius:12px;padding:9px 15px;pointer-events:none;transition:opacity .5s}.marke.a{left:28px}.marke.b{right:28px;text-align:right}
+.pult{position:absolute;left:24px;right:24px;bottom:24px;display:flex;align-items:center;gap:14px;background:#fffffff2;border-radius:16px;padding:10px 10px 10px 22px;box-shadow:0 14px 34px -14px #00283c99}
+.pult p{flex:1;min-width:0;font-weight:500;font-size:17px;line-height:1.3}
+.pult .kn{min-height:48px;background:var(--lack)}.zur{min-height:48px;padding:0 14px;font-weight:600;color:var(--grau);border-radius:10px;transition:.2s;visibility:hidden}.zur.an{visibility:visible}
+
+.probe{padding:110px 44px 120px}.pi{max-width:1352px;margin:auto}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:40px}
+h2{font-size:clamp(32px,3.3vw,54px)}.pk p{color:var(--grau);max-width:520px;justify-self:end}
+.dunkel{position:relative;height:540px;border-radius:28px;overflow:hidden;background:#0b4f70}
+.dunkel canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:none}
+.seg{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;background:#fffffff2;border-radius:14px;padding:5px}.seg button{min-height:46px;padding:0 24px;border-radius:10px;font-weight:600;color:var(--grau);transition:.2s;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--teer);color:#fff}
+@media(hover:hover){.schnitt .tr:hover{transform:scale(1.04,.92)}.kopf nav a:hover{background-size:100% 2px}.kn:hover{background:#95130f;box-shadow:0 0 0 4px #b81f1a26}.pult .kn:hover{background:#084966;box-shadow:0 0 0 4px #0b5f8633}.zur:hover{background:#0b5f8614;color:var(--lack)}.seg button:not([aria-pressed=true]):hover{color:var(--teer);background:#15181b12}}
+@media(max-width:1180px) and (min-width:901px){.kopf nav{display:none}.links{padding:20px 28px 32px}.reihe{gap:18px}.pult p{font-size:16px}.zur{display:none}.zur.an{display:block}h2{font-size:3.1vw;white-space:nowrap}.pult{padding-left:18px}.marke{bottom:112px}}
+@media(max-width:900px){
+ .buehne{display:flex;flex-direction:column;height:auto;max-height:none;min-height:0}.links{display:contents}
+ .kopf{order:0;padding:12px 18px}.logo img{width:142px}.kopf nav{margin-left:auto}.kopf nav a{display:flex;align-items:center;min-height:42px;padding:0 16px;border-radius:10px;background:var(--rot);color:#fff;font-weight:600}
+ .wort{display:contents}.schnitt{order:5;padding:6px 18px 28px;max-width:560px}h1{order:1;padding:14px 18px 20px;font-size:min(13.4vw,84px);line-height:1.04}
+ .lack{order:2;height:clamp(420px,60svh,620px);border-radius:26px 26px 0 0;margin:0 0 0}
+ .wort p{order:3;padding:0 18px;margin-top:26px;max-width:620px}.reihe{order:4;padding:0 18px;margin-top:22px}
+ .marke{bottom:144px;font-size:15px;padding:8px 12px}.marke.a{left:12px}.marke.b{right:12px}
+ .pult{left:12px;right:12px;bottom:12px;flex-wrap:wrap;padding:12px;gap:10px}.pult p{flex:1 0 100%;padding:2px 6px 0}.pult .kn{flex:1}.zur{display:none}.zur.an{display:block}
+ .probe{padding:70px 18px 80px}.pk{grid-template-columns:1fr;gap:18px;margin-bottom:26px}.pk p{justify-self:start}.dunkel{height:440px;margin:0 -6px;border-radius:22px}.seg{left:12px;right:12px;bottom:12px;transform:none}.seg button{flex:1;padding:0 8px}h2{font-size:min(6.9vw,46px);white-space:nowrap}
+}
+@media(max-width:360px){.kopf{gap:10px}.logo img{width:116px}.kopf nav a{padding:0 11px;font-size:15px}.seg button{font-size:15.500px}}
+
+/* ===== weitere Bloecke ===== */
+.bl{padding:104px 44px}.in{max-width:1352px;margin:auto}.lead{color:var(--grau);margin-top:22px;max-width:520px}
+.probe{background:linear-gradient(var(--halle),var(--hell))}#schutz{background:var(--hell)}#halle{background:linear-gradient(var(--hell),var(--halle))}#stimmen{background:linear-gradient(var(--halle),var(--hell))}#kontakt{background:linear-gradient(var(--hell),var(--halle))}.bl h2{text-wrap:balance}
+.ig,.men{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#fff;transition:.2s;flex:none}.ig svg,.men svg{width:21px;height:21px}.men{display:none}.kopf nav .tl{font-weight:700}
+/* Schutz nach Jahren */
+.sz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:76px;align-items:stretch}.sl{display:flex;flex-direction:column}
+.fr{font-weight:600;margin-top:auto;padding-top:34px}.jah{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-radius:14px;padding:5px;margin-top:12px}.jah button{min-height:52px;border-radius:10px;font:400 18px/1 "Krona One",sans-serif;color:var(--grau);transition:.2s}.jah button[aria-pressed=true]{background:var(--teer);color:#fff}
+.erg{margin-top:18px;min-height:56px;line-height:1.5;text-wrap:balance}
+.sb{background:#fff;border-radius:28px;padding:34px 38px 30px}.zei{border-bottom:1px solid var(--linie);padding-bottom:26px;margin-bottom:24px;transition:opacity .35s}.zei.aus{opacity:.28}.zei:last-of-type{border:0;margin-bottom:8px;padding-bottom:8px}
+.zei div{display:flex;justify-content:space-between;align-items:baseline;gap:20px}.zei b{font:400 21px/1.2 "Krona One",sans-serif;letter-spacing:-.03em}.zei em{font-style:normal;font-weight:600;white-space:nowrap}.zei p{color:var(--grau);margin-top:6px;font-size:17px}
+.bah{position:relative;height:16px;border-radius:8px;background:var(--halle);margin-top:16px}.bah i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:8px;background:linear-gradient(#8fd2ea,#1681b0 46%,#0b5f86)}.bah i:after{content:"";position:absolute;right:-4px;top:-9px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 12%,#cfe6ef 26%,#4f9dbb 74%);box-shadow:0 3px 8px #00283c55}
+/* Halle */
+.hk{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}.zeile{display:inline-block;white-space:nowrap;font-weight:600;padding-bottom:4px;background:linear-gradient(var(--rot),var(--rot)) 0 100%/100% 2px no-repeat;transition:background-size .25s}
+.hg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px;align-items:start}.hg button{padding:0;display:block;width:100%;text-align:left}.hg .r{display:block;height:min(33.500vw - 48px,455px);border-radius:22px;overflow:hidden;background:#cfd4d8}.hg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.hg em{display:block;font-style:normal;font-weight:600;margin-top:14px}
+/* Leistungen, Kontakt */
+#leistung{background:var(--halle)}.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:76px;align-items:stretch}.bi{position:relative;border-radius:28px;overflow:hidden;min-height:620px;background:#cfd4d8}.bi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.bi.ob img{object-position:50% 0}
+.li{list-style:none;padding:0;margin-top:36px}.li li{border-top:1px solid #c6ccd1;padding:19px 0;transition:border-color .25s}.li li:last-child{padding-bottom:0}.li b{display:block;font:400 21px/1.25 "Krona One",sans-serif;letter-spacing:-.03em}.li span{display:block;color:var(--grau);margin-top:5px;text-wrap:balance}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:44px 0 36px}.sg figure{background:#fff;border-radius:22px;padding:30px 30px 28px;display:flex;flex-direction:column;transition:box-shadow .25s}.sg blockquote{font-size:21px;line-height:1.42;font-weight:500;text-wrap:balance}.sg figcaption{margin-top:auto;padding-top:24px;color:var(--grau);font-size:16px}.sg figcaption b{display:block;color:var(--teer)}.sn{display:flex;gap:3px;margin-bottom:16px}.sn svg{width:17px;height:17px;fill:#d79a1e}
+.ok{display:flex;flex-direction:column}.schild{position:absolute;left:18px;right:18px;bottom:18px;background:#fffffff5;border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:18px}.schild div{flex:1;line-height:1.4}.schild b{display:block;font:400 20px/1.3 "Krona One",sans-serif;letter-spacing:-.03em}
+.offen{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:28px}.offen:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rot)}.dt{width:100%;border-collapse:collapse;margin-top:18px}.dt td{padding:14px 0;border-top:1px solid #c6ccd1}.dt td:first-child{color:var(--grau);width:150px;padding-right:14px}.dt td:last-child{font-weight:600}.dt a{transition:color .2s}
+.tun{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:32px}.kn.hell{background:#fff;color:var(--teer)}
+footer{background:var(--teer);color:#c9ced2;padding:20px 44px;font-size:15px}footer .in{display:flex;align-items:center;gap:28px}footer b{font:400 17px/1 "Krona One",sans-serif;color:#fff;letter-spacing:-.03em}footer nav{margin-left:auto;display:flex;gap:26px}footer a,footer button{padding:6px 0;transition:color .2s}
+dialog{border:0;padding:0;margin:auto;color:var(--teer);background:none;max-width:none;max-height:none}dialog::backdrop{background:#0d1012ff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.gross{width:min(96vw,1100px)}.gross .b{display:flex;align-items:center;justify-content:center;gap:24px}.gross img{display:block;height:min(78vh,860px);max-width:76vw;object-fit:contain;border-radius:20px}.gross p{color:#fff;text-align:center;margin-top:14px;font-weight:600}
+.pf,.zu{width:52px;height:52px;flex:none;border-radius:12px;background:#fff;display:grid;place-items:center;transition:background .2s}.pf svg,.zu svg{width:21px;height:21px}.zu{position:fixed;right:20px;top:20px;z-index:2}
+.blatt{background:#fff;border-radius:22px;padding:34px 36px;width:min(92vw,540px)}.blatt h2{font-size:28px;margin-bottom:16px}.blatt p{color:var(--grau)}.blatt .kn{margin-top:24px}
+.mn{position:fixed;inset:0;width:100vw;height:100dvh;background:var(--halle);padding:96px 24px 30px}.mn a:not(.kn){display:block;font:400 24px/1.2 "Krona One",sans-serif;letter-spacing:-.03em;padding:17px 0;border-top:1px solid #c6ccd1}.mn .kn{width:100%;margin-top:26px}
+@media(hover:hover){.ig:hover,.men:hover{background:var(--teer);color:#fff}.jah button:not([aria-pressed=true]):hover{background:#15181b12;color:var(--teer)}.hg button:hover img,.bi:hover img{transform:scale(1.04)}.zeile:hover{background-size:38% 2px}.li li:hover{border-color:var(--rot)}.sg figure:hover{box-shadow:0 22px 46px -30px #15181b99}.dt a:hover{color:var(--rot)}.kn.hell:hover{background:var(--teer);color:#fff;box-shadow:none}footer a:hover,footer button:hover{color:#fff}.pf:hover,.zu:hover{background:var(--linie)}}
+@media(max-width:1680px){.kopf nav a:not(.tl){display:none}.men{display:grid}}
+@media(max-width:1280px){.kopf{gap:14px}.kopf .ig{display:none}.kopf nav{display:flex!important}}
+@media(max-width:1180px) and (min-width:901px){.probe{padding-left:28px;padding-right:28px}footer{padding:20px 28px}}
+@media(max-width:1180px){.bl{padding:84px 28px}.sz,.sv{gap:38px}.sb{padding:26px 26px 22px}.zei b,.li b{font-size:18px}.sg,.hg{gap:16px}.sg figure{padding:24px 22px}.sg blockquote{font-size:18.500px}.hg .r{height:calc(34vw - 28px)}.bl h2{white-space:normal}.schild{flex-wrap:wrap;gap:12px}.schild div{flex:1 1 100%}.dt td:first-child{width:104px}.schild b{font-size:18px}}
+@media(max-width:900px){.bl{padding:64px 18px}footer{padding:20px 18px}.kopf nav a.tl{display:flex}.men{width:42px;height:42px}.kopf{gap:10px}
+ .sz{grid-template-columns:minmax(0,1fr);gap:28px}.fr{padding-top:26px}.erg{min-height:0}.sb{margin:0 -6px;padding:26px 22px 20px;border-radius:22px}}
+@media(max-width:700px){
+ .lead{margin-top:16px}.hk{display:block}.hk .zeile{margin-top:18px}.hg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:26px -18px 0;padding:0 18px;scrollbar-width:none;scroll-padding:18px}.hg::-webkit-scrollbar{display:none}.hg button{flex:0 0 86%;scroll-snap-align:start}.hg .r{height:calc((100vw - 36px)*.9)}
+ .sv{grid-template-columns:minmax(0,1fr);gap:30px}.bi{min-height:0;height:calc(112vw - 26px);margin:0 -6px;border-radius:22px;order:-1}.li{margin-top:26px}
+ .sg{grid-template-columns:minmax(0,1fr);gap:12px;margin:26px 0 28px}.sg figure{margin:0 -6px}.sg blockquote{font-size:20px}
+ .schild{left:12px;right:12px;bottom:12px;padding:16px 18px;flex-wrap:nowrap}.schild div{flex:1}.tun .kn{flex:1;padding:0 14px}.dt td{padding:12px 0}
+ footer{padding:18px}footer .in{flex-wrap:wrap;gap:8px 22px}footer b{flex:1 1 100%}footer nav{margin:0;gap:22px}
+ .gross .b{display:flex;gap:8px}.gross .pf{display:grid;width:42px;height:42px}.gross img{width:calc(100vw - 116px);max-width:none;height:auto;max-height:74vh}
+}
+@media(max-width:360px){.logo img{width:104px!important}.kopf{padding:12px 14px!important;gap:8px}.men{width:40px;height:40px}.kopf nav a.tl{padding:0 10px}.tun{flex-direction:column}.tun .kn{flex:none}.zei b{font-size:16px}.dt{font-size:16px}.dt td:first-child{width:92px;white-space:nowrap}.schild{flex-wrap:wrap}.schild div{flex:1 1 100%}.zeile{font-size:16px}footer nav{gap:16px}.li b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style id="ideen-auto">
+/* Hallenboden: Klickplatten in Anthrazit mit roter Bahn, wie in der eigenen Halle */
+.boden{--t:72px;--x:calc(min(50vw + 676px,100vw - 44px) + 12px);--rotl:#8fd6f2;position:relative;isolation:isolate;color:#fff;overflow:clip;
+ background:#0d425e url(boden_v3.webp) var(--x) 0/calc(var(--t)*4) calc(var(--t)*6)}
+/* Rote Platten: schmale Bahn ausserhalb der Inhalte, dazu je eine Buchtmarkierung in der Luecke zwischen zwei Bloecken.
+   Die Form (clip-path) setzt das Skript am Seitenende auf ganze Platten. */
+.rot{position:absolute;z-index:-1;inset:0;pointer-events:none;background:#1074a0 url(bahn_v3.webp) var(--x) 0/calc(var(--t)*4) calc(var(--t)*6);clip-path:inset(0 0 0 100%)}
+/* Schatten der Wand am Uebergang */
+.boden:after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:150px;background:linear-gradient(#06283a99,#06283a00);pointer-events:none}
+.boden>section{position:relative;background:none!important}
+/* Licht der Hallenroehren: gleiche Platten, nur heller, weich ausgeblendet */
+.licht{position:absolute;z-index:-1;pointer-events:none;left:0;right:0;height:calc(var(--t)*12);background:url(boden_licht_v3.webp) var(--x) 0/calc(var(--t)*4) calc(var(--t)*6);-webkit-mask:var(--m);mask:var(--m)}
+.rot .licht{z-index:auto;background-image:url(bahn_licht_v3.webp)}
+.boden .pk p,.boden .lead,.boden .li span,.boden .dt td:first-child{color:#e6f1f6}
+.boden .li li,.boden .dt td{border-color:#ffffff30}
+.boden .sb,.boden .sg figure,.boden .jah,.boden .schild,.boden .blatt{color:var(--teer)}
+.boden .sb,.boden .sg figure,.boden .dunkel,.boden .bi,.boden .hg .r{box-shadow:0 2px 3px #00000059,0 26px 46px -18px #000000b3}
+.boden .jah{box-shadow:0 14px 28px -14px #000000a6}
+.boden .zeile{background-image:linear-gradient(var(--rotl),var(--rotl))}
+.boden .offen:before{background:var(--rotl)}
+.boden .kn:not(.hell){box-shadow:0 10px 22px -12px #000000b3}
+.boden :focus-visible{outline-color:#fff}
+footer{background:#17191b}
+@media(hover:hover){.boden .li li:hover{border-color:var(--rotl)}.boden .ok .dt a:hover{color:var(--rotl)}.boden .kn:not(.hell):hover{box-shadow:0 0 0 4px #ffffff2e}.boden .sg figure:hover{box-shadow:0 2px 3px #00000059,0 34px 54px -16px #000000d9}}
+@media(max-width:900px){.boden{--t:44px;--x:100vw}}
+@media(max-width:700px){.boden:after{height:90px}}
+/* 16.12 Julia: Tropfen im ersten Block immer ganz sichtbar, nichts darf sie abschneiden */
+@media(min-width:901px){.buehne{height:auto;min-height:max(600px,min(100svh,1040px));max-height:none}}
+@media(min-width:901px) and (max-height:840px){h1{font-size:clamp(46px,min(5.9vw,9.6svh),108px)}.links{padding:18px 40px 24px 44px}.wort{margin-top:clamp(18px,4svh,34px)}.wort p{margin-top:18px}.reihe{margin-top:18px}.schnitt{margin-top:18px}.schnitt svg{max-height:13svh}}
+</style>
+<style id="ideen-blech">
+/* Lackiertes Blech unter den drei Autos. Grundzustand ist poliert (ohne Skript, bei reduzierter Bewegung), das Skript legt den matten Lack darueber. */
+.blech{--bh:204px;position:relative;height:var(--bh);margin-top:30px;border-radius:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 2px 3px #0000008c,0 22px 34px -12px #000000bf}
+.blech .tafel{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:linear-gradient(100deg,#0a4562,#0c5d84 38%,#0a4b6b 70%,#083b55)}
+.blech .tafel:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1.5px 0 #ffffff80,inset 1px 0 0 #ffffff2e,inset -1px 0 0 #0000004d,inset 0 -3px 3px #00000073;pointer-events:none}
+.blech .sicht{position:absolute;inset:0;opacity:.8;-webkit-mask:linear-gradient(#000 60px,#0009 var(--bh));mask:linear-gradient(#000 60px,#0009 var(--bh))}
+.blech .bildsp{position:absolute;left:0;right:0;top:9px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;pointer-events:none}
+.blech .bildsp img{display:block;width:100%;height:min(33.500vw - 48px,455px);object-fit:cover;border-radius:22px;transform:scaleY(-1)}
+.blech canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.blech.matt{cursor:none}.masch{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;display:none}.matt .masch{display:block}
+.masch svg{position:absolute;left:-90px;top:-90px;width:320px;height:180px;overflow:visible;transform:scale(var(--ms,.9));transform-origin:90px 90px;filter:drop-shadow(0 9px 8px #000000a6)}
+.masch .arm{transform-origin:90px 90px;transform:scaleX(var(--s,1)) rotate(7deg);transition:transform .3s}.masch .pad{transform-origin:90px 90px}
+@media(max-width:1180px){.blech{--bh:156px;margin-top:26px}.blech .bildsp{gap:16px}.blech .bildsp img{height:calc(34vw - 28px)}.masch svg{--ms:.7}}
+@media(max-width:700px){.blech{--bh:132px;margin-top:22px}.blech .bildsp{display:flex;gap:12px}.blech .bildsp img{flex:0 0 calc(86% - 0px);width:auto;min-width:0;height:calc((100vw - 36px)*.9)}.masch svg{--ms:.56}}
+</style>
+<style id="julia-16-12">
+.jah{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.jah.zieht{cursor:grabbing}
+.jah button{position:relative;z-index:1;background:none!important;cursor:inherit;transition:color .2s}
+.griff{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/5);border-radius:10px;background:var(--teer);transform:translateX(calc(var(--v,2)*100%));box-shadow:0 4px 10px -3px #15181b99}
+.griff:before,.griff:after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-4px;border:solid #ffffffb0;border-width:0 0 2px 2px;transform:rotate(45deg);left:12px}
+.griff:after{left:auto;right:12px;transform:rotate(225deg)}
+.griff{z-index:2;overflow:hidden;pointer-events:none;transition:transform .3s cubic-bezier(.3,.7,.3,1)}
+.griff span{display:flex;width:500%;height:100%;transform:translateX(calc(var(--v,2)*-20%));transition:inherit}
+.griff b{flex:1;display:flex;align-items:center;justify-content:center;color:#fff;font:400 18px/1 "Krona One",sans-serif}
+@media(min-width:761px){.griff b{font-size:26px}}
+.griff:before,.griff:after{z-index:1;transition:opacity .15s}
+.jah.zieht .griff{transition:none}.jah.zieht .griff:before,.jah.zieht .griff:after{opacity:0}
+.jah button[aria-pressed=true]{color:var(--grau)}
+@media(prefers-reduced-motion:reduce){.griff{transition:none}}
+footer .von{white-space:nowrap}
+.lack>*:not(canvas){z-index:2}
+@media(min-width:901px){.schnitt{width:min(100%,85svh)}}@media(min-width:901px) and (max-height:840px){.schnitt{width:min(100%,65svh)}}
+@media(max-width:900px){footer .in{flex-wrap:wrap;row-gap:8px}footer .von{flex:1 1 100%;order:1}}@media(max-width:700px){footer .von{order:0;font-size:min(15px,3.8vw)}}
+@media(min-width:1181px){.pk{grid-template-columns:auto minmax(0,1fr)}.pk h2{white-space:nowrap}}
+@media(max-width:400px){.zei div{gap:10px}.zei b{font-size:min(18px,4.3vw)}}@media(max-width:340px){.zei div{flex-direction:column;gap:4px}.zei b{font-size:16px}}
+.schnitt{container-type:inline-size}@media(min-width:341px){.schnitt span{font-size:clamp(13px,4.5cqw,16px);white-space:nowrap}}
+html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}.boden .jah button:focus-visible,.boden .seg button:focus-visible{outline:3px solid var(--rot);outline-offset:0}
+@media(min-width:901px) and (max-width:960px) and (max-height:840px){.links{padding-left:24px;padding-right:22px}.kopf{gap:10px}}@media(max-width:900px){.schnitt{width:min(100%,85svh + 36px)}}@media(max-width:400px){.pult .kn{padding:0 10px;font-size:16px}.pult .zur{padding:0 8px;font-size:16px}}@media(min-width:701px) and (max-width:900px){.sg figcaption{min-height:calc(24px + 3lh)}}
+@media(max-width:700px) and (orientation:portrait){.gross{width:100vw}.gross .b{gap:4px;justify-content:space-between;padding:0 2px}.gross .pf{width:34px;flex:none}.gross img{height:auto;width:calc(100vw - 80px);max-width:none;max-height:78vh}}.boden .schild :focus-visible{outline-color:var(--rot)}footer :focus-visible{outline-color:#fff}@media(min-width:901px) and (max-height:500px){.schnitt{width:min(100%,310px)}.schnitt svg{max-height:62px}}
+.logo{flex:0 1 212px;min-width:0}.logo img{width:100%}
+#kontakt img{object-position:75% 50%}
+br.gr{display:none}
+@media(min-width:761px){.sz>div:first-child{container-type:inline-size}
+.sz>div:first-child br.gr{display:block}
+.sz>div:first-child h2{font-size:min(17.2cqw,96px);line-height:1.08;white-space:nowrap}
+.sz>div:first-child .lead,.sz>div:first-child h2+p{font-size:min(5.4cqw,28px);line-height:1.5;margin-top:auto;padding-top:20px;max-width:none}
+.sz .fr{font-size:min(5.2cqw,27px)}.sz .jah{margin-top:16px}.sz .jah button{min-height:84px;font-size:26px}
+.sz .erg{font-size:min(4.4cqw,22px);line-height:1.4}}
+.lst{display:block;width:100%;height:74px;margin-top:16px;border-radius:12px;cursor:ew-resize;touch-action:pan-y}
+.zei.aus{opacity:1}.zei.aus p{opacity:.85}.zei.aus div,.zei.aus p{transition:opacity .35s}.zei.aus div{opacity:.6;transition:opacity .35s}
+.sg figure{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff 45%,#e3f1f7)}
+.sg figure>*{position:relative;z-index:1}.sg figure>canvas{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:760px){.lst{height:64px}}
+</style>
+</head>
+<body>
+<main>
+<section class="buehne" id="versiegelung">
+ <div class="links">
+  <header class="kopf"><a class="logo" href="#versiegelung"><img src="logo.svg" width="302" height="48" alt="BlueDiamond"></a><nav><a href="#leistung">Leistungen</a><a href="#kontakt">Kontakt</a><a class="tl" href="tel:+4971112151233">0711 12151233</a></nav><a class="ig" href="https://www.instagram.com/bluediamond.fahrzeugpflege/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a><button class="men" data-auf="menue" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></button></header>
+  <div class="wort"><h1>Da perlt<br>alles ab</h1>
+   <p>Eine Keramikversiegelung legt sich schützend auf&nbsp;den&nbsp;Lack.<br>Wasser zieht sich zu Perlen zusammen und nimmt den Schmutz&nbsp;gleich&nbsp;mit.</p>
+   <div class="reihe"><a class="kn" href="tel:+4971112151233">Versiegelung anfragen</a><div class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei<br>192 Google-Bewertungen</div></div></div>
+  <figure class="schnitt" aria-label="Ein Tropfen im Schnitt"><svg viewBox="0 0 520 104" preserveAspectRatio="xMinYMax meet"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ef"/><stop offset="1" stop-color="#4f9dbb"/></linearGradient></defs>
+   <g class="tr"><path d="M6 92C22 70 66 66 102 66s82 4 98 26z" fill="url(#tg)"/><path d="M36 79c20-7 44-8 62-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+   <g class="tr"><path d="M291 92a42 42 0 1 1 46 0z" fill="url(#tg)"/><path d="M286 48a30 30 0 0 1 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+   <path d="M0 92h232" stroke="#15181b" stroke-width="4"/><path d="M262 92h258" stroke="#15181b" stroke-width="4"/><path d="M262 98h258" stroke="#b81f1a" stroke-width="4"/></svg><div><p>Ohne Schutz<span>Wasser läuft breit aus</span></p><p>Mit Keramik<span>Wasser bleibt rund</span></p></div></figure>
+ </div>
+ <div class="lack" id="lack"><canvas id="w" role="img" aria-label="Blaue Motorhaube, in der sich der Schriftzug BlueDiamond spiegelt, mit Wasser. Links ohne Schutz bleibt es flach liegen, rechts mit Keramik perlt es ab."></canvas><i class="tuch" id="tuch"></i>
+  <span class="marke a" id="ma">Ohne Schutz<br>bleibt Wasser liegen</span><span class="marke b" id="mb">Mit Keramik<br>rollt es ab</span>
+  <div class="pult"><p id="satz" aria-live="polite">Ein Wisch zeigt den Unterschied</p><button class="zur" id="zur">Noch einmal</button><button class="kn" id="wasser"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500s7 7.600 7 12.300a7 7 0 0 1-14 0C5 10.100 12 2.500 12 2.500z"/></svg>Wasser marsch</button></div></div>
+</section>
+<div class="boden" id="boden">
+<i class="licht" style="top:calc(var(--t)*0);--m:radial-gradient(46% 48% at 30% 50%,#000,#0000)"></i><i class="licht" style="top:calc(var(--t)*12);--m:radial-gradient(44% 46% at 78% 50%,#000,#0000)"></i><i class="licht" style="top:calc(var(--t)*24);--m:radial-gradient(46% 48% at 24% 50%,#000,#0000)"></i><i class="licht" style="top:calc(var(--t)*36);--m:radial-gradient(46% 48% at 74% 50%,#000,#0000)"></i><i class="licht" style="top:calc(var(--t)*48);--m:radial-gradient(46% 48% at 30% 50%,#000,#0000)"></i><i class="licht" style="top:calc(var(--t)*60);--m:radial-gradient(44% 46% at 78% 50%,#000,#0000)"></i><i class="licht" style="top:calc(var(--t)*72);--m:radial-gradient(46% 48% at 24% 50%,#000,#0000)"></i><i class="licht" style="top:calc(var(--t)*84);--m:radial-gradient(46% 48% at 74% 50%,#000,#0000)"></i>
+<div class="rot" id="rot"><i class="licht" style="top:calc(var(--t)*0);--m:radial-gradient(46% 48% at 30% 50%,#000,#0000)"></i><i class="licht" style="top:calc(var(--t)*12);--m:radial-gradient(44% 46% at 78% 50%,#000,#0000)"></i><i class="licht" style="top:calc(var(--t)*24);--m:radial-gradient(46% 48% at 24% 50%,#000,#0000)"></i><i class="licht" style="top:calc(var(--t)*36);--m:radial-gradient(46% 48% at 74% 50%,#000,#0000)"></i><i class="licht" style="top:calc(var(--t)*48);--m:radial-gradient(46% 48% at 30% 50%,#000,#0000)"></i><i class="licht" style="top:calc(var(--t)*60);--m:radial-gradient(44% 46% at 78% 50%,#000,#0000)"></i><i class="licht" style="top:calc(var(--t)*72);--m:radial-gradient(46% 48% at 24% 50%,#000,#0000)"></i><i class="licht" style="top:calc(var(--t)*84);--m:radial-gradient(46% 48% at 74% 50%,#000,#0000)"></i></div>
+<section class="probe" id="politur"><div class="pi"><div class="pk"><h2>Was das Licht verrät</h2><p>Unter der Prüflampe zeigen sich feine Waschkratzer, die im Alltag kaum auffallen.<br>Nach der Politur spiegelt der Lack&nbsp;wieder&nbsp;klar.</p></div>
+ <div class="dunkel"><canvas id="k" role="img" aria-label="Blaue Motorhaube unter der Prüflampe"></canvas><div class="seg" role="group" aria-label="Zustand des Lacks"><button data-p="0" aria-pressed="true">Vor der Politur</button><button data-p="1" aria-pressed="false">Nach der Politur</button></div></div></div></section>
+
+<section class="bl" id="schutz"><div class="in sz"><div class="sl"><h2>Schutz <br class="gr">nach Maß</h2><p class="lead">Nicht jedes Auto braucht dasselbe.<br>Entscheidend ist, was der Lack im&nbsp;Alltag&nbsp;aushalten&nbsp;soll.</p>
+ <p class="fr" id="fr">Wie stark soll der Schutz sein?</p><div class="jah" role="group" aria-labelledby="fr"><i class="griff" aria-hidden="true"><span><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b></span></i><button aria-pressed="false" aria-label="Stufe 1">1</button><button aria-pressed="false" aria-label="Stufe 2">2</button><button aria-pressed="true" aria-label="Stufe 3">3</button><button aria-pressed="false" aria-label="Stufe 4">4</button><button aria-pressed="false" aria-label="Stufe 5">5</button></div><p class="erg" id="erg" aria-live="polite"></p></div>
+ <div class="sb"><div class="zei" data-j="1"><div><b>Politur</b><em>Stufe 1</em></div><p>Nimmt feine Kratzer heraus.<br>Der Lack glänzt wieder tief.</p><canvas class="lst" data-w="20" aria-hidden="true"></canvas></div><div class="zei" data-j="3"><div><b>Keramik</b><em>bis Stufe 3</em></div><p>Wasser perlt ab und Schmutz löst&nbsp;sich&nbsp;leichter.</p><canvas class="lst" data-w="60" aria-hidden="true"></canvas></div><div class="zei" data-j="5"><div><b>Schutzfolie</b><em>bis Stufe 5</em></div><p>Fängt Steinschlag und Waschkratzer&nbsp;ab.</p><canvas class="lst" data-w="100" aria-hidden="true"></canvas></div></div></div></section>
+
+<section class="bl" id="halle"><div class="in"><div class="hk"><h2>Frisch aus der Halle</h2><a class="zeile" href="https://www.instagram.com/bluediamond.fahrzeugpflege/" target="_blank" rel="noopener">Mehr Autos auf Instagram</a></div>
+ <div class="hg" id="hg"><button aria-label="Ferrari in Rot größer ansehen"><span class="r"><img src="halle_1.webp" srcset="halle_1_k.webp 600w, halle_1.webp 1080w" sizes="(max-width:700px) 86vw, 31vw" loading="lazy" alt="Ferrari in Rot"></span><em>Ferrari in Rot</em></button><button aria-label="Mercedes G-Klasse in Dunkelgrün größer ansehen"><span class="r"><img src="halle_2.webp" srcset="halle_2_k.webp 600w, halle_2.webp 1080w" sizes="(max-width:700px) 86vw, 31vw" loading="lazy" alt="Mercedes G-Klasse in Dunkelgrün"></span><em>Mercedes G-Klasse in Dunkelgrün</em></button><button aria-label="Lamborghini in Hellblau größer ansehen"><span class="r"><img src="halle_3.webp" srcset="halle_3_k.webp 600w, halle_3.webp 1080w" sizes="(max-width:700px) 86vw, 31vw" loading="lazy" alt="Lamborghini in Hellblau"></span><em>Lamborghini in Hellblau</em></button></div></div></section>
+
+<section class="bl" id="leistung"><div class="in sv"><div class="bi"><img src="innen.webp" srcset="innen_k.webp 600w, innen.webp 1080w" sizes="(max-width:700px) 96vw, 46vw" loading="lazy" alt="Gereinigter Innenraum mit hellen Ledersitzen"></div><div><h2>Auch innen wie neu</h2><p class="lead">Glanz hört nicht an der Tür auf.<br>Das übernehmen wir rund um Ihr Auto.</p>
+ <ul class="li"><li><b>Innenraum</b><span>Sitze, Teppiche und Lenkrad werden gründlich gereinigt.</span></li><li><b>Leder</b><span>Reinigung und Pflege für Sitze und Verkleidungen.</span></li><li><b>Folierung</b><span>Chromteile in Schwarz, einzelne Teile oder das ganze Auto.</span></li><li><b>Bremssättel</b><span>Lackierung in Ihrer Wunschfarbe.</span></li><li><b>Motorwäsche</b><span>Auch unter der Haube wird es wieder sauber.</span></li></ul></div></div></section>
+
+<section class="bl" id="stimmen"><div class="in"><h2>Was Fahrer erzählen</h2><div class="sg"><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Der Lack glänzt wieder richtig und alle kleinen Kratzer sind verschwunden.“</blockquote><figcaption><b>Müslüm</b>Politur</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Nach seiner Arbeit war das Auto wirklich sauber. Sitze wie neu. Lenkrad sauber.“</blockquote><figcaption><b>Marvin Leidl</b>Schutzfolie, Keramik und Innenraum</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Von der Termin-Vereinbarung bis zur Ausführung hat alles perfekt geklappt.“</blockquote><figcaption><b>Christian Mjörnell</b>Keramikversiegelung</figcaption></figure></div><a class="zeile" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=BlueDiamond+Fahrzeugpflege+Neuhausen+auf+den+Fildern">4,9 bei 192 Bewertungen auf Google</a></div></section>
+
+<section class="bl" id="kontakt"><div class="in sv"><div class="bi ob"><img src="kontakt.webp" srcset="kontakt_k.webp 600w, kontakt.webp 1080w" sizes="(max-width:700px) 96vw, 46vw" loading="lazy" alt="Dunkelgrauer Sportwagen vor der Halle mit dem Schriftzug BlueDiamond"><div class="schild"><div><b>BlueDiamond</b>Robert-Bosch-Straße 39<br>73765 Neuhausen<br>auf den Fildern</div><a class="kn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=BlueDiamond+Fahrzeugpflege%2C+Robert-Bosch-Stra%C3%9Fe+39%2C+73765+Neuhausen+auf+den+Fildern">Route</a></div></div>
+ <div class="ok"><h2>Platz in der Halle</h2><p class="lead">Ein kurzer Anruf genügt, dann finden wir den&nbsp;passenden&nbsp;Termin.<br>Wir freuen uns auf Ihr Auto.</p>
+ <div class="offen" id="offen">Montag bis Samstag erreichbar</div><table class="dt"><tbody><tr><td>Mo bis Do</td><td>9:30 bis 17 Uhr</td></tr><tr><td>Fr und Sa</td><td>9:30 bis 15 Uhr</td></tr><tr><td>Sonntag</td><td>geschlossen</td></tr><tr><td>Telefon</td><td><a href="tel:+4971112151233">0711 12151233</a></td></tr></tbody></table>
+ <div class="tun"><a class="kn" href="tel:+4971112151233">Termin anfragen</a><a class="kn hell" href="#versiegelung">Zurück zum Lack</a></div></div></div></section>
+</div>
+</main>
+<footer><div class="in"><b>BlueDiamond</b><span class="von">Website von Julia &amp; Robin Mirku · nur zur Ansicht</span><nav><a href="https://www.instagram.com/bluediamond.fahrzeugpflege/" target="_blank" rel="noopener">Instagram</a><button data-auf="imp">Impressum</button><button data-auf="dat">Datenschutz</button></nav></div></footer>
+
+<dialog class="gross" id="gross"><button class="zu" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div class="b"><button class="pf" data-d="-1" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4-8 8 8 8"/></svg></button><img alt=""><button class="pf" data-d="1" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4 8 8-8 8"/></svg></button></div><p></p></dialog>
+<dialog class="mn" id="menue" aria-label="Menü"><button class="zu" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button><a href="#versiegelung">Versiegelung</a><a href="#politur">Politur</a><a href="#schutz">Schutz</a><a href="#halle">Halle</a><a href="#leistung">Leistungen</a><a href="#kontakt">Kontakt</a><a href="https://www.instagram.com/bluediamond.fahrzeugpflege/" target="_blank" rel="noopener">Instagram</a><a class="kn" href="tel:+4971112151233">0711 12151233</a></dialog>
+<dialog class="blatt" id="imp"><h2>Impressum</h2><p>BlueDiamond Fahrzeugpflege, Robert-Bosch-Straße 39, 73765 Neuhausen auf den Fildern. Telefon 0711 12151233. Die vollständigen Angaben ergänzt der Betrieb vor der Veröffentlichung.</p><button class="kn">Schließen</button></dialog>
+<dialog class="blatt" id="dat"><h2>Datenschutz</h2><p>Dieser Entwurf setzt keine Cookies. Beim Aufruf erhält GitHub Pages (USA) als Hoster Ihre IP-Adresse. Die endgültige Erklärung folgt vor der Veröffentlichung.</p><button class="kn">Schließen</button></dialog>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sh=(gl,t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const pr=(gl,v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl,gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl,gl.FRAGMENT_SHADER,f));gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);const u={};return{p,u:n=>u[n]??(u[n]=gl.getUniformLocation(p,n))}};
+let sd=7;const Z=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+/* ===== Wasser auf Lack ===== */
+(()=>{
+new ResizeObserver(()=>{const l=$('#lack'),u=l.clientHeight-$('.pult').offsetTop+10;for(const m of[$('#ma'),$('#mb')]){m.style.bottom='';if(parseFloat(getComputedStyle(m).bottom)<u)m.style.bottom=u+'px'}}).observe($('.pult'));
+const box=$('#lack'),cv=$('#w'),gl=cv.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:false});if(!gl)return;
+const hf=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float');if(!hf)return;
+const GX=96,GY=96,coat=new Float32Array(GX*GY),cb=new Uint8Array(GX*GY);
+let W=1,H=1,S=1,dpr=1,dr=[],spritz=0,lauf=0,vt=0,bereit=false,fertig=false,coatNeu=true;
+const V='#version 300 es\nin vec2 p;out vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+const DV=`#version 300 es
+in vec2 p;layout(location=1) in vec4 d;layout(location=2) in vec3 e;uniform vec2 R;out vec2 q;out vec2 k;
+void main(){q=p;k=vec2(e.x,d.z);vec2 a=vec2(p.x,p.y*e.y);vec2 c=vec2(d.x,d.y)+a*d.w;gl_Position=vec4(c.x/R.x*2.-1.,1.-c.y/R.y*2.,0.,1.);}`;
+const DF='#version 300 es\nprecision highp float;in vec2 q;in vec2 k;out vec4 o;void main(){float a=max(0.,1.-dot(q,q));a*=a;o=vec4(a,a*k.x,a*k.y,a);}';
+const F=`#version 300 es
+precision highp float;in vec2 u;out vec4 o;uniform sampler2D f,b,c,g1,g2;uniform vec2 R;uniform vec4 bt;uniform float px,dp;
+float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float ns(vec2 p){vec2 i=floor(p),g=fract(p);g=g*g*(3.-2.*g);return mix(mix(hs(i),hs(i+vec2(1,0)),g.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),g.x),g.y);}
+vec3 bild(vec2 s){return texture(b,vec2(s.x,1.-s.y)*bt.xy+bt.zw).rgb;}
+float hoch(vec2 s,out float k){vec3 w=texture(f,s).rgb;k=w.g/max(w.r,1e-4);if(w.r<.2)return 0.;float r=w.b/max(w.r,1e-4);
+ float kante=mix((ns(s*R/px/9.)-.5)*.16,0.,k);float m=1.-sqrt(clamp(w.r+kante,0.,1.));float v=1.-m/.452;
+ float perl=sqrt(max(0.,v))*r*.95;float film=smoothstep(0.,.34,v)*3.2*px+smoothstep(.2,1.,v)*1.6*px;return v<=0.?0.:mix(film,perl,smoothstep(.25,.8,k));}
+void main(){vec2 e=1.25/R;float k,z;float h=hoch(u,k);
+ float gx=hoch(u+vec2(e.x,0),z)-hoch(u-vec2(e.x,0),z),gy=hoch(u+vec2(0,e.y),z)-hoch(u-vec2(0,e.y),z);
+ vec3 n=normalize(vec3(-vec2(gx,gy)/2.5,1.));float ct=texture(c,vec2(u.x,1.-u.y)).r;ct=smoothstep(.3,.7,ct);
+ float nass=step(.001,h);vec3 l=normalize(vec3(-.35,.75,.55));
+ ivec2 ip=ivec2(gl_FragCoord.xy);vec3 st=texelFetch(g1,ip,0).rgb,gl_=texelFetch(g2,ip,0).rgb;
+ vec3 col=mix(st,gl_,ct);
+ /* Schatten */
+ float k2;float s1=hoch(u+vec2(-2.,5.)*px/R,k2);col*=1.-(1.-nass)*smoothstep(0.,7.*px,s1)*.42;
+ if(nass>.5){float kb=smoothstep(.25,.8,k);vec2 dv=n.xy;
+  vec3 t=bild(clamp(u+dv*mix(.008,.085,kb),0.,1.));t=mix(t,pow(t,vec3(.94)),.5);t=mix(vec3(dot(t,vec3(.3,.59,.11))),t,mix(1.02,1.16,kb));
+  float geg=-dot(dv,normalize(l.xy));
+  vec3 perl=t*(.62+.95*smoothstep(-.35,.95,geg))+vec3(.75,.92,1.)*pow(smoothstep(.45,.97,geg),2.)*.26;
+  perl*=1.-.45*smoothstep(.55,.95,-geg);
+  vec3 film=mix(t,vec3(dot(t,vec3(.3,.59,.11)))*.9+.07,.25)*(.9+.55*geg)+vec3(.8,.9,.95)*smoothstep(.12,.5,geg)*.25;
+  col=mix(film,perl,kb);
+  vec3 hv=normalize(l+vec3(0,0,1));float sp=max(dot(n,hv),0.);col+=vec3(1.)*(smoothstep(.972,.988,sp)*.9*kb+pow(sp,60.)*.22*kb);
+  col+=vec3(1.)*(1.-kb)*smoothstep(.94,.99,max(dot(n,normalize(vec3(-.2,.5,.9))),0.))*.12;}
+ float ek=length(vec2(gl_FragCoord.x,R.y-gl_FragCoord.y))/dp;vec3 es=ek<110.?mix(vec3(95,120,133),vec3(140,159,169),ek/110.):ek<230.?mix(vec3(140,159,169),vec3(201,210,215),(ek-110.)/120.):mix(vec3(201,210,215),vec3(255),min((ek-230.)/130.,1.));
+ o=vec4(clamp(col,0.,1.)*es/255.,1.);}`.replace(/gl_=|gl_,|gl_\)/g,m=>m.replace('gl_','gz'));
+const G=F.slice(0,F.indexOf('float hoch(')).replace('out vec4 o;','layout(location=0) out vec4 o;layout(location=1) out vec4 o2;')+`void main(){
+ vec3 tr=bild(u);
+ /* stumpfer Lack: Schleier, Kalkflecken, Wischspuren */
+ vec2 P=u*R/px;float lu=dot(tr,vec3(.3,.59,.11));vec3 st=mix(tr,vec3(lu*.72+.12),.52);
+ float fl=0.;for(int i=0;i<3;i++){vec2 g=P/(26.+float(i)*21.)+float(i)*7.3;vec2 ci=floor(g);vec2 cf=fract(g)-.5-(vec2(hs(ci),hs(ci+9.))-.5)*.5;float rr=.12+.22*hs(ci+3.);float dd=length(cf)+(ns(g*5.)-.5)*.07;fl+=step(.45,hs(ci+5.))*(smoothstep(.05,.0,abs(dd-rr))*.55+smoothstep(rr,rr*.5,dd)*.16);}
+ st+=fl*.13+(ns(P/3.)-.5)*.035+(ns(P/60.)-.5)*.07;
+ vec3 gl_=pow(tr,vec3(1.1));gl_=mix(vec3(dot(gl_,vec3(.3,.59,.11))),gl_,1.22)*1.06;
+ o=vec4(st,1.);o2=vec4(gl_,1.);}`.replace(/gl_=|gl_,|gl_\)/g,m=>m.replace('gl_','gz'));
+const A=pr(gl,DV,DF),B=pr(gl,V,F),C=pr(gl,V,G);
+const q=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const ib=gl.createBuffer(),ID=new Float32Array(1600*7);
+const v1=gl.createVertexArray();gl.bindVertexArray(v1);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,ID.byteLength,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,28,0);gl.vertexAttribDivisor(1,1);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,3,gl.FLOAT,false,28,16);gl.vertexAttribDivisor(2,1);
+const v2=gl.createVertexArray();gl.bindVertexArray(v2);gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const tx=(lin)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const a of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,a,gl.CLAMP_TO_EDGE);for(const a of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,a,gl.LINEAR);return t};
+const tf=tx(),tb=tx(),tc=tx(),fb=gl.createFramebuffer(),t1=tx(),t2=tx(),fg=gl.createFramebuffer();let bt=[1,1,0,0],fw=1,fh=1;
+const bild=new Image;bild.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tb);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,bild);bereit=true;mass();start()};bild.src='lack_bd1.webp';
+function mass(){const r=box.getBoundingClientRect();const alt=W;W=r.width;H=r.height;S=Math.max(.62,Math.min(1.25,W/820));pultO=$('.pult').offsetTop;dpr=Math.min(devicePixelRatio||1,W>700?1.5:2)*qu;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ fw=Math.round(cv.width*.75);fh=Math.round(cv.height*.75);gl.bindTexture(gl.TEXTURE_2D,tf);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,fw,fh,0,gl.RGBA,gl.HALF_FLOAT,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tf,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ const a=W/H,ia=1080/1300;bt=a>ia?[1,ia/a,0,0]:[a/ia,1,(1-a/ia)*.25,0];if(bt[1]<.85)bt[3]=Math.min(1-bt[1],.015);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fg);[t1,t2].forEach((x,i)=>{gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,cv.width,cv.height,0,gl.RGBA,gl.HALF_FLOAT,null);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,x,0)});gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1]);
+ gl.disable(gl.BLEND);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(C.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tb);gl.uniform1i(C.u('b'),0);gl.uniform2f(C.u('R'),cv.width,cv.height);gl.uniform1f(C.u('px'),dpr*S);gl.uniform4f(C.u('bt'),bt[0],bt[1],bt[2],bt[3]);gl.bindVertexArray(v2);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
+const cAt=(x,y)=>{const i=Math.max(0,Math.min(GX-1,x/W*GX|0)),j=Math.max(0,Math.min(GY-1,y/H*GY|0));return coat[j*GX+i]};
+function neuCoat(){for(let j=0;j<GY;j++)for(let i=0;i<GX;i++){const x=(i+.5)/GX,y=(j+.5)/GY;coat[j*GX+i]=Math.max(0,Math.min(1,(x-.5-.10*Math.sin(y*3.1+.4)+.04)*9+.5))}coatNeu=true}
+let qu=1,quv=1,vor=0,fest=false,ruhe9=0,mitt=16,zaehl=0;const MAX=()=>(W>700?460:330)*qu|0;
+/* Spiegelbild des Schriftzugs bleibt lesbar */const aufSchrift=(x,y,r)=>{const i=(x/W*bt[0]+bt[2])*1080,j=(y/H*bt[1]+bt[3])*1300,t=Math.max(0,Math.min(1,((i-482)*405+(j-231)*444)/361161)),m=1080*bt[0]/W*r*2;return Math.hypot(i-482-t*405,j-231-t*444)<46+m};
+function tropfen(x,y,r){if(dr.length>=MAX()){let bi=-1,bv=9e9;for(let i=0;i<dr.length;i++)if(dr[i].r<bv){bv=dr[i].r;bi=i}dr.splice(bi,1)}const c=cAt(x,y);if((c<=.5||r>5*S)&&aufSchrift(x,y,r))return;dr.push({x,y,r,v:0,vx:0,k:c>.5?1:0,s:Z(),al:0,tr:0})}
+function regen(n){for(let i=0;i<n;i++){const z=Z();tropfen(Z()*W,Z()*H,(2.4+Math.pow(z,3.2)*13)*S)}}
+function schritt(dt){let ruhe=true;const rc=11.500*S;
+ if(spritz>0){spritz-=dt;regen(W>700?4:3);ruhe=false}
+ for(const d of dr){const c=cAt(d.x,d.y)>.5?1:0;if(Math.abs(c-d.k)>.01){d.k+=(c-d.k)*Math.min(1,dt*5);ruhe=false}else d.k=c;if(d.al<1){d.al=Math.min(1,d.al+dt*7);ruhe=false}
+  if(d.k>.6&&d.r>rc){const g=(d.r/rc-.97)*620*S;d.v+=(g-d.v*1.500)*dt}else d.v*=Math.max(0,1-dt*(d.k>.6?5:14));
+  if(Math.abs(d.vx)>.5){d.x+=d.vx*dt;d.vx*=Math.max(0,1-dt*6);ruhe=false}
+  if(d.v>1.500){const s=d.v*dt;d.y+=s;d.x+=s*.12+Math.sin(d.y*.03/S+d.s*20)*s*.10;d.tr+=s;ruhe=false;if(d.tr>d.r*2.6&&d.r>8*S){d.tr=0;const t=d.r*(.13+Z()*.16);d.r=Math.sqrt(Math.max(1,d.r*d.r-t*t*.8));neu.push([d.x+(Z()-.5)*d.r*.5,d.y-d.r*1.300,t])}}}
+ while(neu.length){const t=neu.pop();if(dr.length<MAX())tropfen(...t)}
+ for(let i=0;i<dr.length;i++){const a=dr[i];if(a.k<.5)continue;for(let j=i+1;j<dr.length;j++){const b=dr[j];if(b.k<.5)continue;const dx=a.x-b.x,dy=a.y-b.y,m=(a.r+b.r)*.86;if(dx*dx+dy*dy<m*m){const g=a.r>=b.r?a:b,kl=g===a?b:a,w=kl.r*kl.r/(g.r*g.r+kl.r*kl.r);{const X=(kl.x-g.x)*w,Y=(kl.y-g.y)*w;g.ar=g.ar||g.r;g.x+=X;g.y+=Y;g.ox=(g.ox||0)-X;g.oy=(g.oy||0)-Y}g.r=Math.min(30*S,Math.cbrt(g.r**3+kl.r**3));g.v=Math.max(g.v,kl.v)*.96;dr.splice(g===a?j:i,1);ruhe=false;if(g===b){i--;break}j--}}}
+ {const m=Math.exp(-dt*13);for(const d of dr){if(d.ox||d.oy){d.ox*=m;d.oy*=m;if(Math.abs(d.ox)+Math.abs(d.oy)<.2)d.ox=d.oy=0;else ruhe=false}if(d.ar){d.ar+=(d.r-d.ar)*(1-m);if(Math.abs(d.r-d.ar)<.05)d.ar=0;else ruhe=false}}}
+ dr=dr.filter(d=>d.y<H+40*S&&d.x>-40&&d.x<W+40);return ruhe}
+const neu=[];
+function malen(){let n=0;const px=S;for(const d of dr){const dx=d.x+(d.ox||0),dy=d.y+(d.oy||0),dr_=d.ar||d.r,k=d.k,R=dr_*(1.5+ (1-k)*1.35)*(.4+.6*d.al);const str=1+Math.min(.45,d.v/900);
+  const put=(x,y,rr,e)=>{if(n>=1600)return;const i=n++*7;ID[i]=x;ID[i+1]=y;ID[i+2]=dr_*(.4+.6*d.al);ID[i+3]=rr;ID[i+4]=k;ID[i+5]=e;ID[i+6]=0};
+  if(k>.97)put(dx,dy,R,str);else{const a=d.s*6.283,f=(1-k)*R*.62;put(dx,dy,R,1);put(dx+Math.cos(a)*f,dy+Math.sin(a)*f*.8,R*(.55+.3*d.s),1);put(dx+Math.cos(a+2.4)*f*.9,dy+Math.sin(a+2.4)*f,R*(.8-.35*d.s),1)}}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,fw,fh);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(A.p);gl.uniform2f(A.u('R'),W,H);gl.bindVertexArray(v1);gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferSubData(gl.ARRAY_BUFFER,0,ID.subarray(0,n*7));if(n)gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.BLEND);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(B.p);
+ if(coatNeu){for(let i=0;i<cb.length;i++)cb[i]=coat[i]*255;gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tc);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,GX,GY,0,gl.RED,gl.UNSIGNED_BYTE,cb);coatNeu=false}
+ [tf,tb,tc,t1,t2].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t)});gl.uniform1i(B.u('f'),0);gl.uniform1i(B.u('b'),1);gl.uniform1i(B.u('c'),2);gl.uniform1i(B.u('g1'),3);gl.uniform1i(B.u('g2'),4);gl.uniform1f(B.u('dp'),cv.width/W);gl.uniform2f(B.u('R'),cv.width,cv.height);gl.uniform1f(B.u('px'),dpr*S);gl.uniform4f(B.u('bt'),bt[0],bt[1],bt[2],bt[3]);
+ gl.bindVertexArray(v2);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.activeTexture(gl.TEXTURE0)}
+function bildlauf(t){const ft=t-vt,dt=Math.min(.033,ft/1000||.016);vt=t;
+ /* Nur sparen, wenn es wirklich schneller wird, sonst volle Schaerfe zurueck */
+ if(ft>0&&ft<400&&!fest){mitt+=(ft-mitt)*.12;if(++zaehl>20){if(vor&&mitt>vor*.86){qu=quv;fest=true;mass()}else if(mitt>27&&qu>.55){vor=mitt;quv=qu;qu=Math.max(.55,qu*.75);mass();if(dr.length>MAX()){dr.sort((a,b)=>b.r-a.r);dr.length=MAX()}}else if(++ruhe9>4)fest=true;zaehl=0}}
+ abarb();const r=schritt(dt);malen();lauf=r&&!zieht||!sicht?0:requestAnimationFrame(bildlauf)}
+let sicht=true;new IntersectionObserver(E=>{sicht=E[E.length-1].isIntersecting;if(sicht)an()}).observe(box);
+function an(){if(!lauf&&bereit&&sicht){vt=performance.now();lauf=requestAnimationFrame(bildlauf)}}
+function sofort(n){for(let i=0;i<n;i++)schritt(.016);malen()}
+function start(){PU=[];neuCoat();dr=[];sd=11;regen(MAX()*.72|0);for(let i=0;i<(W>700?60:34);i++)tropfen(W*(.48+Z()*.5),Z()*H*.95,(6.5+Z()*4.6)*S);fertig=false;stand();if(ruhig){sofort(240)}else{sofort(50);an()}}
+const setz=(()=>{const m={};return(k,w,f)=>{if(m[k]!==w){m[k]=w;f(w)}}})();let pultO=1e4;new ResizeObserver(()=>{pultO=$('.pult').offsetTop}).observe($('.pult'));
+function stand(){let s=0;const N=GX*Math.max(1,Math.min(GY,pultO/H*GY|0));for(let i=0;i<N;i++)s+=coat[i]>.5;s/=N;setz('a',s>.72?0:1,w=>$('#ma').style.opacity=w);setz('z',s>.62,w=>$('#zur').classList.toggle('an',w));
+ setz('t',s>.97?'Rundum versiegelt, jetzt perlt alles ab':s>.62?'Fast der ganze Lack ist geschützt':'Ein Wisch zeigt den Unterschied',w=>$('#satz').textContent=w);if(s>.93&&!fertig){fertig=true;coat.fill(1);coatNeu=true;spritz=ruhig?0:.8;stand()}}
+let zieht=false,lx=0,ly=0;const tuch=$('#tuch');
+function wisch(x,y,x0,y0){wischen(x,y,x0,y0);coatNeu=true;stand();if(ruhig)sofort(90);else an()}
+function wischen(x,y,x0,y0){const R=Math.max(46,62*S),n=Math.max(1,Math.hypot(x-x0,y-y0)/12|0),gx=W/GX,gy=H/GY;for(let s=1;s<=n;s++){const cx=x0+(x-x0)*s/n,cy=y0+(y-y0)*s/n;
+  for(let j=Math.max(0,(cy-R*1.3)/gy|0);j<=Math.min(GY-1,(cy+R*1.3)/gy|0);j++)for(let i=Math.max(0,(cx-R*1.3)/gx|0);i<=Math.min(GX-1,(cx+R*1.3)/gx|0);i++){const d=Math.hypot((i+.5)*gx-cx,(j+.5)*gy-cy)/R,v=Math.max(0,Math.min(1,(1.25-d)*2.2));if(v>coat[j*GX+i])coat[j*GX+i]=v}}
+ for(const d of dr){if(Math.hypot(d.x-x,d.y-y)<R){d.vx+=Math.max(-260,Math.min(260,(x-x0)*5));d.v=Math.max(d.v,Math.max(0,y-y0)*6)}}}
+const ort=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+let PU=[];const abarb=()=>{const p=PU;PU=[];for(const[x,y]of p){wischen(x,y,lx,ly);lx=x;ly=y}if(p.length){coatNeu=true;stand()}};const dazu=p=>{PU.push(p);if(ruhig){abarb();sofort(90)}else an()};
+cv.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse'&&!PU.length)[lx,ly]=ort(e)});
+cv.addEventListener('pointerdown',e=>{zieht=true;const p=ort(e);if(e.pointerType!='mouse'){PU=[];lx=p[0]-1;ly=p[1]}try{cv.setPointerCapture(e.pointerId)}catch{}dazu(p)});
+cv.addEventListener('pointermove',e=>{const[x,y]=ort(e);tuch.style.transform=`translate(${x}px,${y}px)`;tuch.style.opacity=e.pointerType=='mouse'||zieht?1:0;if(zieht||e.pointerType=='mouse')dazu([x,y])});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{zieht=false;if(e.pointerType!='mouse')tuch.style.opacity=0});cv.addEventListener('pointerleave',()=>{if(!zieht)tuch.style.opacity=0});
+$('#wasser').onclick=()=>{if(ruhig){regen(120);sofort(240)}else{spritz=1.1;an()}};$('#zur').onclick=start;
+let bw=0;new ResizeObserver(()=>{if(!bereit)return;const b=box.clientWidth;if(Math.abs(b-bw)<2&&Math.abs(box.clientHeight-H)<90)return;const a=W,h=H;bw=b;mass();for(const d of dr){d.x*=W/a;d.y*=H/h}malen()}).observe(box);
+window.__w={dauer:(q)=>{const a=qu;qu=q;mass();const z=new Uint8Array(4),t=performance.now();for(let i=0;i<20;i++){schritt(.016);malen();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,z)}const e=(performance.now()-t)/20;qu=a;mass();malen();return +e.toFixed(1)},stand:()=>({qu,fest,mitt:Math.round(mitt),n:dr.length,breit:cv.width}),wisch:(a)=>{for(let i=0;i<a.length-1;i++)wisch(a[i+1][0]*W,a[i+1][1]*H,a[i][0]*W,a[i][1]*H)}};
+})();
+/* ===== Kontrolllampe ===== */
+(()=>{
+const cv=$('#k'),gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:false});if(!gl){$('.dunkel').style.display='none';return}
+const N=1024,t=document.createElement('canvas');t.width=t.height=N;const c=t.getContext('2d');c.fillStyle='rgb(128,128,0)';c.fillRect(0,0,N,N);sd=23;
+const strich=(x,y,a,l,kr,w,h)=>{const st=9;for(let i=0;i<st;i++){const w2=2*a,col=`rgb(${128+127*Math.cos(w2)|0},${128+127*Math.sin(w2)|0},${h*255|0})`;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);x+=Math.cos(a)*l/st;y+=Math.sin(a)*l/st;c.lineTo(x,y);c.stroke();a+=kr/st}};
+for(let i=0;i<5200;i++)strich(Z()*N,Z()*N,Z()*6.283,30+Z()*120,(Z()-.5)*1.1,.7+Z()*.7,.25+Z()*.6);
+for(let i=0;i<26;i++)strich(Z()*N,Z()*N,Z()*6.283,90+Z()*190,(Z()-.5)*.5,1.8,1);
+gl.getExtension('OES_standard_derivatives');
+const P=pr(gl,'attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}',`#extension GL_OES_standard_derivatives:enable
+precision highp float;varying vec2 u;uniform sampler2D t;uniform vec2 R,L;uniform float g,px;
+/* Haube: ueberall nach aussen gewoelbt, deshalb laufen die Spiegelungen ohne Bruch */
+float tanhh(float x){x=clamp(x,-6.,6.);float e=exp(2.*x);return (e-1.)/(e+1.);}
+vec2 neig(vec2 p,float w){float x=p.x/w;float k=.085*(1.+.5*p.y);
+ float sx=.34*x+.17*tanhh((x-.60-.06*p.y)/k)+.17*tanhh((x+.60+.06*p.y)/k)+.5*max(0.,abs(x)-1.05)*sign(x);
+ return vec2(sx,.30*p.y+.10*p.y*p.y*p.y+.05*x*x);}
+float band(float x,float m,float b,float w){return smoothstep(b+w,b-w,abs(x-m));}
+void main(){vec2 P=vec2(u.x,1.-u.y)*R/px,l=L;float mi=min(R.x,R.y)/px;vec2 d=P-l;float r=length(d);
+ float a=R.x/R.y;vec2 q=(u*2.-1.)*vec2(a,1.);q*=a<1.1?1.12:.80;float per=1.-.20*q.y;
+ vec3 s=texture2D(t,P/(N_)).rgb;vec2 zw=s.rg*2.-1.;float alt=1.-g;
+ vec2 ng=neig(q,per);ng+=(vec2(texture2D(t,P/610.).r,texture2D(t,P/610.+.37).g)-.5)*.02*alt;
+ vec2 hp=ng*2.+vec2(q.x*.22+.20*q.y*q.y-.16*q.y,q.y*.35)-(l*px/R-.5)*vec2(.22,-.16);
+ /* Deckenleuchten der Halle: fuenf lange Roehren und ein Querlicht */
+ float we=mix(.085,.007+.5*fwidth(hp.x),g),lang=smoothstep(-1.15-we,-1.15+we,hp.y)*smoothstep(.98+we,.98-we,hp.y);float li=0.,hof=0.;
+ for(int i=0;i<5;i++){float m=(float(i)-2.)*.50;float b=i==2?.050:.036;li+=band(hp.x,m,b,we);hof+=exp(-pow((hp.x-m)/.16,2.));}
+ li*=lang;hof*=lang;float quer=band(hp.y,1.30,.07,we)*smoothstep(1.35+we,1.35-we,abs(hp.x));
+ float fr=clamp(.10+.55*pow(length(ng)*.9,2.),0.,1.);
+ vec3 blau=mix(vec3(.004,.055,.100),vec3(.010,.270,.420),clamp(.55+.42*hp.y-.10*abs(hp.x),0.,1.));
+ vec3 col=blau*(.55+.65*exp(-dot(hp-vec2(0.,.2),hp-vec2(0.,.2))*.5))+vec3(.35,.55,.66)*fr*.22;
+ col=mix(col,vec3(dot(col,vec3(.3,.59,.11)))*.75+vec3(.060,.075,.085),alt*.55);
+ col+=vec3(.86,.95,1.)*(li*(.62+.38*smoothstep(-1.1,.7,hp.y))+quer)*mix(.40,.95,g)+vec3(.10,.42,.60)*hof*mix(.10,.30,g);
+ /* Fugen zum Kotfluegel */
+ float fx=abs(q.x/per)-1.30;float fw=fwidth(fx)+.002;col*=1.-smoothstep(.014+fw,.014-fw,abs(fx))*.93;col+=vec3(.5,.7,.8)*smoothstep(fw*1.6,0.,abs(fx+.020))*.38;
+ /* Kratzer quer zum Licht leuchten ringfoermig auf */
+ vec2 ee=d/max(r,1.);vec2 k=vec2(ee.y,-ee.x);vec2 k2=vec2(k.x*k.x-k.y*k.y,2.*k.x*k.y);float al=dot(zw,k2)/max(length(zw),.2);
+ float kr=s.b*pow(clamp(al*.5+.5,0.,1.),26.);col+=vec3(1.,.97,.9)*kr*exp(-r/(mi*.40))*alt*2.2;col+=vec3(.6,.68,.74)*s.b*li*alt*.22;
+ col+=vec3(.75,.8,.85)*exp(-r/(mi*.21))*mix(.15,.05,g);
+ float kk=smoothstep(mix(40.,25.,g),mix(17.,23.,g),r);col=mix(col,vec3(1.,.985,.95),kk);col+=vec3(1.,.95,.85)*exp(-max(r-23.,0.)/mix(32.,9.,g))*mix(.5,.32,g);
+ gl_FragColor=vec4(pow(min(col,1.),vec3(.80)),1.);}`.replace('N_','760.'));
+const q=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.useProgram(P.p);
+const tt=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tt);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,t);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+let W=1,H=1,d=1,L=[.36,.48],Z1=[.36,.48],g=0,gz=0,lauf=0;
+const malen=()=>{gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(P.u('R'),cv.width,cv.height);gl.uniform2f(P.u('L'),L[0]*W,L[1]*H);gl.uniform1f(P.u('g'),g);gl.uniform1f(P.u('px'),d);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+const tick=()=>{L[0]+=(Z1[0]-L[0])*.22;L[1]+=(Z1[1]-L[1])*.22;g+=(gz-g)*.07;const fertig=Math.abs(Z1[0]-L[0])+Math.abs(Z1[1]-L[1])<.0005&&Math.abs(gz-g)<.003;if(fertig||ruhig){L=[...Z1];g=gz}malen();lauf=fertig||ruhig?0:requestAnimationFrame(tick)};const an=()=>{if(!lauf)lauf=requestAnimationFrame(tick)};
+new ResizeObserver(()=>{const r=cv.getBoundingClientRect();W=r.width;H=r.height;d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;malen()}).observe(cv);
+const ort=e=>{const r=cv.getBoundingClientRect();Z1=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];an()};cv.addEventListener('pointermove',ort);cv.addEventListener('pointerdown',ort);
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));gz=+b.dataset.p;an()});
+})();
+})();
+</script>
+<script>
+(()=>{const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+/* Schutz nach Jahren */
+const T=['Für frischen Glanz genügt die Politur.','Damit Wasser abperlt, passen Keramik und Schutzfolie.','Damit sich Schmutz leichter löst, passen Keramik und Schutzfolie.','Gegen Waschkratzer passt die Schutzfolie.','Gegen Steinschlag passt die Schutzfolie.'],J=$$('.jah button'),jahr=n=>{J.forEach((b,i)=>b.setAttribute('aria-pressed',i+1==n));$$('.zei').forEach(z=>z.classList.toggle('aus',+z.dataset.j<n));$('#erg').textContent=T[n-1];dispatchEvent(new CustomEvent('jahr',{detail:n}))};J.forEach((b,i)=>b.onclick=()=>dispatchEvent(new CustomEvent('jahrziel',{detail:i+1})));jahr(3);window.jahrFest=jahr;
+const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'})),d=t.getDay(),h=t.getHours()+t.getMinutes()/60,zu=d>4?15:17;
+const frei=x=>{const j=x.getFullYear(),a=j%19,b=j/100|0,c=j%100,k=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c/4|0)-k-c%4)%7,m=(a+11*k+22*l)/451|0,n=k+l-7*m+114,o=new Date(j,(n/31|0)-1,n%31+1),r=Math.round((new Date(j,x.getMonth(),x.getDate())-o)/864e5);return[-2,1,39,50,60].includes(r)||['1.1','6.1','1.5','3.10','1.11','24.12','25.12','26.12','31.12'].includes(x.getDate()+'.'+(x.getMonth()+1))},tag=n=>{const x=new Date(t);x.setDate(x.getDate()+n);return x};
+if(!frei(h>=zu||!d?tag(d==6?2:1):t))$('#offen').textContent=d&&h>=9.5&&h<zu?'Heute bis '+zu+' Uhr erreichbar':d&&h<9.5?'Heute ab 9:30 Uhr erreichbar':d==6||!d?'Montag ab 9:30 Uhr wieder erreichbar':'Morgen ab 9:30 Uhr wieder erreichbar';
+const g=$('#gross'),b=$$('#hg button');let i=0;const z=n=>{i=(n+b.length)%b.length;const e=$('em',b[i]).textContent;$('img',g).src=`halle_${i+1}.webp`;$('img',g).alt=e;$('p',g).textContent=e};
+b.forEach((x,n)=>x.onclick=()=>{z(n);g.showModal()});$$('.pf',g).forEach(x=>x.onclick=()=>z(i+ +x.dataset.d));g.addEventListener('keydown',e=>{if(e.key=='ArrowRight')z(i+1);if(e.key=='ArrowLeft')z(i-1)});{const gi=$('img',g);let sx=null;gi.draggable=false;gi.style.touchAction='pan-y';gi.addEventListener('pointerdown',e=>{sx=e.clientX;try{gi.setPointerCapture(e.pointerId)}catch{}});gi.addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40)z(i+(e.clientX<sx?1:-1));sx=null});gi.addEventListener('pointercancel',()=>sx=null)}
+let auf=0;$$('[data-auf]').forEach(x=>x.onclick=()=>{const m=$('#'+x.dataset.auf);auf=performance.now();m.showModal();m.scrollTop=0});$$('dialog').forEach(x=>x.addEventListener('click',e=>{if(performance.now()-auf<450&&!e.target.closest('.mn a'))return;if((e.target==x||x==g&&!e.target.closest('img,.pf'))&&e.detail<2||e.target!=x&&e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
+})();
+</script>
+<script>
+/* Rote Platten nur dort, wo kein Text steht: auf das Plattenraster gerundet */
+(()=>{const b=document.getElementById('boden'),r=document.getElementById('rot');
+const los=()=>{const B=b.getBoundingClientRect(),W=B.width,t=parseFloat(getComputedStyle(b).getPropertyValue('--t')),breit=innerWidth>900;
+ const I=[...b.querySelectorAll(':scope>section>div')].map(e=>{const q=e.getBoundingClientRect();return{o:q.top-B.top,u:q.bottom-B.top,r:q.right-B.left}});
+ const x0=I[0].r+(W>1180?12:10),x=breit&&x0+2*t<=W?x0:W,a=W-x-2*t<t/2?W:x+2*t,n=breit?(W>1180?6:5):W>700?7:4,P=[];
+ b.style.setProperty('--x',x+'px');
+ /* Punkte: rechts hinunter, links mit den Buchten wieder hinauf */
+ for(let i=0;i<I.length-1;i++){const m=(I[i].u+I[i+1].o)/2,z=Math.round(m/t-.5)*t;if(z-I[i].u>=10&&I[i+1].o-z-t>=10)P.push(z)}
+ const p=[[a,0],[a,B.height],[x,B.height]];for(const z of P.reverse())p.push([x,z+t],[x-n*t,z+t],[x-n*t,z],[x,z]);p.push([x,0]);
+ r.style.clipPath='polygon('+p.map(q=>q[0].toFixed(2)+'px '+q[1].toFixed(2)+'px').join(',')+')'};
+new ResizeObserver(los).observe(b);addEventListener('resize',los);document.fonts&&document.fonts.ready.then(los);los()})();
+</script>
+
+<script>
+/* Wasser: runde Perlen auf geschuetztem Lack, flache Pfuetzen auf ungeschuetztem */
+(()=>{const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const zufall=s=>()=>(s=s*16807%2147483647)/2147483647;
+/* eine Perle aus klarem Wasser, auf Blau oder auf Weiss */
+function perle(c,x,y,r,hell,zug=0){c.save();c.translate(x,y);if(zug)c.scale(1-zug*.12,1+zug*.28);
+ c.save();c.shadowColor=hell?'rgba(10,66,96,.42)':'rgba(0,18,32,.75)';c.shadowBlur=r*.55*c._d;c.shadowOffsetY=r*.34*c._d;c.shadowOffsetX=r*.1*c._d;c.fillStyle=hell?'#c9e0ea':'#0c4d70';c.beginPath();c.arc(0,0,r*.95,0,7);c.fill();c.restore();
+ let g=c.createRadialGradient(r*.3,r*.42,r*.08,0,0,r);const F=hell?['#ffffff','#e2f2f9','#a9cfe0','#5f9fbc']:['#bfeaff','#4fb2dc','#13658f','#06344f'];[0,.38,.8,1].forEach((p,i)=>g.addColorStop(p,F[i]));c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,7);c.fill();
+ c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.ellipse(-r*.36,-r*.42,r*.25,r*.15,-.7,0,7);c.fill();
+ c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.arc(-r*.06,-r*.63,r*.06,0,7);c.fill();c.restore()}
+const form=(cv)=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c._d=d;c.setTransform(d,0,0,d,0,0);return[c,w,h]};
+
+/* ---- Lackstreifen: fuenf Jahre von links nach rechts, der Griff folgt der Maus oder dem Finger ---- */
+let v=3,ziel=3,fest=3,lv=0,vt=0;const jah=document.querySelector('.jah');
+const blatt=(w,h,d)=>{const q=document.createElement('canvas');q.width=Math.ceil(w*d);q.height=Math.ceil(h*d);const c=q.getContext('2d');c._d=d;c.setTransform(d,0,0,d,0,0);return[q,c]};
+const S=[...document.querySelectorAll('.lst')].map((cv,n)=>{const o={cv,w:+cv.dataset.w/100,P:[],lauf:0,m:null};
+ const bau=()=>{[o.c,o.W,o.H]=form(cv);o.gr=0;const z=zufall(41+n*97),e=o.W*o.w,d=o.c._d;o.P=[];const flach=[];
+  for(let i=0,k=0;i<900&&k<o.W/8;i++){const r=2.2+z()**2.4*9,x=r+3+z()*(o.W-2*r-6),y=r+3+z()*(o.H-2*r-8);if(o.w<1&&Math.abs(x-e)<r+5)continue;if([...o.P,...flach].some(q=>Math.hypot(q.x-x,q.y-y)<q.r+r+2.5))continue;k++;const s=z()*6;
+   if(x<e){const[b,bc]=blatt(r*4,r*4,d);perle(bc,r*2,r*2,r,false);o.P.push({x,y,hx:x,hy:y,r,b})}else flach.push({x,y,r,s})}
+  const[g0,c]=blatt(o.W,o.H,d),W=o.W,H=o.H,w=o.w;o.grund=g0;
+  let g=c.createLinearGradient(0,0,W*.2,H);[['#0a4668',0],['#1a86b8',.3],['#0d6590',.5],['#0a4668',1]].forEach(q=>g.addColorStop(q[1],q[0]));c.fillStyle=g;c.fillRect(0,0,e,H);
+  g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,255,255,.34)');g.addColorStop(.3,'rgba(255,255,255,.05)');g.addColorStop(1,'rgba(0,16,28,.3)');c.fillStyle=g;c.fillRect(0,0,e,H);
+  if(w<1){g=c.createLinearGradient(e,0,W,0);g.addColorStop(0,'#5d7f90');g.addColorStop(.3,'#7893a0');g.addColorStop(1,'#8aa1ac');c.fillStyle=g;c.fillRect(e,0,W-e,H);
+   const y0=zufall(5+n);c.lineWidth=.6;for(let i=0;i<(W-e)/5;i++){const x=e+y0()*(W-e),y=y0()*H,a=y0()*6;c.strokeStyle=`rgba(255,255,255,${.06+y0()*.14})`;c.beginPath();c.arc(x,y,12+y0()*30,a,a+.5);c.stroke()}
+   c.fillStyle='rgba(0,20,34,.35)';c.fillRect(e,0,2,H)}
+  for(const q of flach){c.save();c.translate(q.x,q.y);c.fillStyle='rgba(38,66,80,.34)';c.strokeStyle='rgba(235,245,250,.5)';c.lineWidth=1;c.beginPath();for(let i=0;i<=12;i++){const a=i/12*6.283,k=q.r*(1.25+.38*Math.sin(a*2+q.s)+.22*Math.sin(a*3+q.s*2));c[i?'lineTo':'moveTo'](Math.cos(a)*k*1.2,Math.sin(a)*k*.62)}c.closePath();c.fill();c.stroke();c.restore()}
+  mal()};
+ const mal=()=>{const{c,W,H}=o;c.clearRect(0,0,W,H);c.drawImage(o.grund,0,0,W,H);
+  for(const q of o.P)c.drawImage(q.b,q.x-q.r*2,q.y-q.r*2,q.r*4,q.r*4);
+  /* Griff mit Jahreszahl */
+  const X=Math.max(1.5,Math.min(W-1.5,W*v/5)),B=100,h=34,x=Math.max(5,Math.min(W-B-5,X-B/2)),y=H/2-h/2;
+  c.fillStyle='rgba(255,255,255,.95)';c.fillRect(X-1.5,0,3,H);
+  if(!o.gr){const[b,g]=blatt(B+40,h+40,c._d);g.shadowColor='rgba(0,16,28,.5)';g.shadowBlur=10*c._d;g.shadowOffsetY=3*c._d;g.fillStyle='#fff';g.beginPath();g.roundRect(20,20,B,h,17);g.fill();o.gr=b;o.sf='600 15px '+getComputedStyle(document.body).fontFamily}c.drawImage(o.gr,x-20,y-20,B+40,h+40);
+  c.fillStyle='#15181b';c.font=o.sf;c.textAlign='center';c.textBaseline='middle';c.fillText('Stufe '+fest,x+B/2,H/2+1);
+  c.strokeStyle='#15181b';c.lineWidth=2;c.lineCap=c.lineJoin='round';for(const s of[-1,1]){const p=x+B/2+s*40;c.beginPath();c.moveTo(p-s*3,H/2-4.5);c.lineTo(p+s*1.5,H/2);c.lineTo(p-s*3,H/2+4.5);c.stroke()}};
+ const tick=()=>{let an=false;for(const q of o.P){let tx=q.hx,ty=q.hy;if(o.m){const dx=q.hx-o.m[0],dy=q.hy-o.m[1],d=Math.hypot(dx,dy)||1,k=Math.max(0,1-d/58);tx+=dx/d*k*24;ty+=dy/d*k*12}tx=Math.max(q.r+1,Math.min(o.W*o.w-q.r-2,tx));ty=Math.max(q.r+1,Math.min(o.H-q.r-2,ty));q.x+=(tx-q.x)*.14;q.y+=(ty-q.y)*.14;if(Math.abs(tx-q.x)+Math.abs(ty-q.y)>.15)an=true}mal();o.lauf=an?requestAnimationFrame(tick):0};
+ const weck=()=>{if(!ruhig&&!o.lauf)o.lauf=requestAnimationFrame(tick)},ort=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ let f=null;const hin=e=>{o.m=ort(e);weck();nach(o.m[0]/o.W*5)};
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse')f=[e.clientX,0]});
+ cv.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){hin(e);return}if(!f)return;if(!f[1]&&Math.abs(e.clientX-f[0])<7)return;if(!f[1]){f[1]=1;try{cv.setPointerCapture(e.pointerId)}catch(x){}}hin(e)});
+ for(const k of['pointerleave','pointerup','pointercancel'])cv.addEventListener(k,e=>{if(k=='pointerup'&&e.pointerType=='mouse')return;const war=o.m;f=null;o.m=null;weck();if(war)rast()});
+ cv.addEventListener('click',e=>{nach(ort(e)[0]/o.W*5);rast()});
+ o.mal=mal;new ResizeObserver(()=>{if(cv.clientWidth&&cv.clientWidth!=o.W)bau()}).observe(cv);bau();return o});
+/* ein Wert fuer alle drei Streifen und den Schieber links */
+const zeigen=()=>{const n=Math.max(1,Math.min(5,Math.round(v)));if(n!=fest){fest=n;window.jahrFest(n)}jah.style.setProperty('--v',jah.classList.contains('zieht')?Math.max(0,v-1):fest-1);S.forEach(o=>o.lauf||o.mal())};
+function lauf(t){const dt=Math.min(.04,(t-vt)/1000||.016);vt=t;v+=(ziel-v)*(ruhig?1:1-Math.exp(-dt*13));if(Math.abs(ziel-v)<.002)v=ziel;zeigen();lv=v==ziel?0:requestAnimationFrame(lauf)}
+function nach(x){ziel=Math.max(1,Math.min(5,x));if(!lv){vt=performance.now();lv=requestAnimationFrame(lauf)}}
+function rast(){nach(Math.round(ziel))}
+addEventListener('jahrziel',e=>nach(e.detail));
+{let f=null;const wo=e=>{const r=jah.getBoundingClientRect();return(e.clientX-r.left-5)/(r.width-10)*5+.5};
+jah.addEventListener('pointerdown',e=>{if(!e.button)f=[e.clientX,0]});
+jah.addEventListener('pointermove',e=>{if(!f){if(e.pointerType=='mouse')nach(wo(e));return}if(!f[1]){if(Math.abs(e.clientX-f[0])<5)return;f[1]=1;jah.classList.add('zieht');try{jah.setPointerCapture(e.pointerId)}catch(x){}}nach(wo(e))});
+jah.addEventListener('pointerleave',()=>{if(!f)rast()});
+for(const k of['pointerup','pointercancel'])addEventListener(k,()=>{if(f&&f[1]){jah.classList.remove('zieht');rast();zeigen()}f=null})}
+zeigen();document.fonts.ready.then(()=>S.forEach(o=>o.mal()));
+
+/* ---- Bewertungen: Perlen sitzen am Rand der Karte, beim Zeigen laufen sie ab ---- */
+document.querySelectorAll('.sg figure').forEach((f,n)=>{const cv=document.createElement('canvas');f.prepend(cv);cv.setAttribute('aria-hidden','true');let c,W=0,H=0,P=[],lauf=0,an=false,vt=0;
+ const bau=()=>{[c,W,H]=form(cv);const z=zufall(311+n*577);P=[];
+  const F=f.getBoundingClientRect(),T=[f.querySelector('.sn'),f.querySelector('blockquote'),...f.querySelectorAll('figcaption')].map(e=>{const g=document.createRange();g.selectNodeContents(e);return[...g.getClientRects()]}).flat().map(r=>[r.left-F.left-5,r.top-F.top-4,r.right-F.left+5,r.bottom-F.top+4]);
+  const frei=(x,y,r)=>!T.some(t=>x+r>t[0]&&x-r<t[2]&&y+r>t[1]&&y-r<t[3]);
+  for(let v=0;v<1600&&P.length<34;v++){const r=2.4+z()**2.2*12.5,u=z(),x=W-r-4-u*u*W*.62,y=r+5+z()*(H-2*r-10);if(!frei(x,y,r)||P.some(q=>Math.hypot(q.x-x,q.y-y)<q.r+r+3))continue;P.push({x,y,hy:y,r,g:r>6.5,w:z()*.9,v:0})}mal()};
+ const mal=()=>{c.clearRect(0,0,W,H);for(const q of P){if(!q.b){const[b,g]=blatt(q.r*5,q.r*5,c._d);perle(g,q.r*2.5,q.r*2.5,q.r,true);q.b=b}const z=Math.min(1,q.v/150),w=q.r*5*(1-z*.12),h=q.r*5*(1+z*.28);c.drawImage(q.b,q.x-w/2,q.y-h/2,w,h)}};
+ const tick=t=>{const dt=Math.min(.04,(t-vt)/1000);vt=t;let noch=false;for(const q of P){if(!q.g)continue;if(an||q.v>0){if(q.t>0){q.t-=dt;noch=true;continue}q.v=Math.min(190,q.v+dt*(90+q.r*9));q.y+=q.v*dt;noch=true;if(q.y>H+q.r*2){q.y=-q.r*2;q.auf=true}if(q.auf&&q.y>=q.hy){q.y=q.hy;q.v=0;q.auf=false;q.t=1.4+q.w*3;if(!an)q.t=0}}}mal();lauf=noch?requestAnimationFrame(tick):0};
+ const los=()=>{if(ruhig)return;P.forEach(q=>{if(!q.v)q.t=q.w});an=true;if(!lauf){vt=performance.now();lauf=requestAnimationFrame(tick)}};
+ f.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&los());f.addEventListener('pointerleave',()=>an=false);f.addEventListener('click',()=>{los();an=false;P.forEach(q=>{if(q.g&&!q.v)q.v=1,q.t=q.w*.5})});
+ let b0=0;new ResizeObserver(()=>{const k=f.clientWidth+'x'+f.clientHeight;if(k!=b0){b0=k;bau()}}).observe(f);document.fonts.ready.then(bau)});
+})();
+</script>
+</body></html>
