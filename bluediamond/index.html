@@ -170,7 +170,7 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}.boden .jah butto
 @media(max-width:700px) and (orientation:portrait){.gross{width:100vw}.gross .b{gap:4px;justify-content:space-between;padding:0 2px}.gross .pf{width:34px;flex:none}.gross img{height:auto;width:calc(100vw - 80px);max-width:none;max-height:78vh}}.boden .schild :focus-visible{outline-color:var(--rot)}footer :focus-visible{outline-color:#fff}@media(min-width:901px) and (max-height:500px){.schnitt{width:min(100%,310px)}.schnitt svg{max-height:62px}}
 .logo{flex:0 1 212px;min-width:0}.logo img{width:100%}
 .buehne{background:var(--halle) url(bg_putz_grau_v2.webp) 0 0/640px 640px}
-.sz .jah button,.griff b{font:600 clamp(11.5px,3.5cqw,16px)/1 "Schibsted Grotesk",sans-serif!important;padding:0}.griff:before{left:5px}.griff:after{right:5px}@media(max-width:1180px){.griff:before,.griff:after{display:none}}@media(min-width:361px) and (max-width:411px){.schild{font-size:15px;padding:14px 14px 14px 16px}}
+.sz .jah button,.griff b{font:600 clamp(11.5px,3.5cqw,16px)/1 "Schibsted Grotesk",sans-serif!important;padding:0}.griff:before{left:5px}.griff:after{right:5px}@media(max-width:1180px){.griff:before,.griff:after{display:none}}@media(min-width:361px) and (max-width:411px){.schild{font-size:15px;padding:14px 14px 14px 16px}}@media(min-width:761px){.sz .jah button,.griff b{font-size:clamp(13px,3.5cqw,16px)!important}}@media(min-width:901px) and (max-width:1180px){.pult{gap:8px;padding-left:16px}.pult p{font-size:15px}.pult .kn{padding:0 14px;font-size:16px}.pult .zur{padding:0 6px;font-size:15px}}
 #kontakt img{object-position:75% 0}
 br.gr{display:none}
 @media(min-width:761px){.sz>div:first-child{container-type:inline-size}
@@ -457,11 +457,11 @@ const S=[...document.querySelectorAll('.lst')].map((cv,n)=>{const o={cv,w:+cv.da
  const mal=()=>{const{c,W,H}=o;c.clearRect(0,0,W,H);c.drawImage(o.grund,0,0,W,H);
   for(const q of o.P)c.drawImage(q.b,q.x-q.r*2,q.y-q.r*2,q.r*4,q.r*4);
   /* Griff mit Jahreszahl */
-  const X=Math.max(1.5,Math.min(W-1.5,W*v/5)),B=100,h=34,x=Math.max(5,Math.min(W-B-5,X-B/2)),y=H/2-h/2;
+  const X=Math.max(1.5,Math.min(W-12,W*v/5)),B=112,h=34,x=Math.max(5,Math.min(W-B-5,X-B/2)),y=H/2-h/2;
   c.fillStyle='rgba(255,255,255,.95)';c.fillRect(X-1.5,0,3,H);
   if(!o.gr){const[b,g]=blatt(B+40,h+40,c._d);g.shadowColor='rgba(0,16,28,.5)';g.shadowBlur=10*c._d;g.shadowOffsetY=3*c._d;g.fillStyle='#fff';g.beginPath();g.roundRect(20,20,B,h,17);g.fill();o.gr=b;o.sf='600 15px '+getComputedStyle(document.body).fontFamily}c.drawImage(o.gr,x-20,y-20,B+40,h+40);
   c.fillStyle='#15181b';c.font=o.sf;c.textAlign='center';c.textBaseline='middle';c.fillText(['Glanz','Wasser','Schmutz','Kratzer','Steine'][fest-1],x+B/2,H/2+1);
-  c.strokeStyle='#15181b';c.lineWidth=2;c.lineCap=c.lineJoin='round';for(const s of[-1,1]){const p=x+B/2+s*40;c.beginPath();c.moveTo(p-s*3,H/2-4.5);c.lineTo(p+s*1.5,H/2);c.lineTo(p-s*3,H/2+4.5);c.stroke()}};
+  c.strokeStyle='#15181b';c.lineWidth=2;c.lineCap=c.lineJoin='round';for(const s of[-1,1]){const p=x+B/2+s*45;c.beginPath();c.moveTo(p-s*3,H/2-4.5);c.lineTo(p+s*1.5,H/2);c.lineTo(p-s*3,H/2+4.5);c.stroke()}};
  const tick=()=>{let an=false;for(const q of o.P){let tx=q.hx,ty=q.hy;if(o.m){const dx=q.hx-o.m[0],dy=q.hy-o.m[1],d=Math.hypot(dx,dy)||1,k=Math.max(0,1-d/58);tx+=dx/d*k*24;ty+=dy/d*k*12}tx=Math.max(q.r+1,Math.min(o.W*o.w-q.r-2,tx));ty=Math.max(q.r+1,Math.min(o.H-q.r-2,ty));q.x+=(tx-q.x)*.14;q.y+=(ty-q.y)*.14;if(Math.abs(tx-q.x)+Math.abs(ty-q.y)>.15)an=true}mal();o.lauf=an?requestAnimationFrame(tick):0};
  const weck=()=>{if(!ruhig&&!o.lauf)o.lauf=requestAnimationFrame(tick)},ort=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
  let f=null;const hin=e=>{o.m=ort(e);weck();nach(o.m[0]/o.W*5)};
