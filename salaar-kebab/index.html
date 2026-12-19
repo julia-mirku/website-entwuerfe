@@ -15,14 +15,12 @@
 <style>
 :root{
   --tile:#F6F4EE; --paper:#FFFFFF; --line:#E2DDD2;
-  /* Rot nur noch als feine Linie (Rosen). Flächen: Terrakotta, Altgold, Creme, İznik-Türkis */
+  /* Flächen: Terrakotta, Altgold, Creme, Petrol */
   --terra:#B4532A; --terra-dk:#963F1C; --terra-hi:#C8642F; --pome:#A23B30; --turq:#147C80; --gold:#B8893B;
   --green:#1E7A5A; --cobalt:#2356B5; --sun:#F2B26A; --star:#F0BE3C;
   --papier:#F8F0E1; --soot:#2A1D17; --soot-2:#3A2A22; --muted:#6A5B52; --cream:#FBF3E4;
   --f-d:"Caprasimo","Cooper Black",Georgia,serif;
   --f-t:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --tileimg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23FBFCFA'/%3E%3Cg stroke='%232A1D17' stroke-width='1.1' stroke-linejoin='round'%3E%3Cg transform='translate(-14,-4)'%3E%3Cpath d='M48,64 L48,84' fill='none' stroke='%231E7A5A' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M48,84 C37,82 29,73 27,60 C36,63 44,71 48,84z' fill='%231E7A5A'/%3E%3Cpath d='M48,84 C37,82 29,73 27,60 C36,63 44,71 48,84z' transform='translate(96,0) scale(-1,1)' fill='%231E7A5A'/%3E%3Cpath d='M48,66 C33,62 29,44 35,22 C39,31 44,35 48,18 C52,35 57,31 61,22 C67,44 63,62 48,66z' fill='%232356B5'/%3E%3Cpath d='M48,60 C44,50 44,40 48,30 C52,40 52,50 48,60z' fill='%2386A8EC' stroke='none'/%3E%3C/g%3E%3Cpath transform='translate(80,24)' d='M0,-9 C4.6,-4 4.6,4 0,9 C-4.6,4 -4.6,-4 0,-9z' fill='%231E7A5A'/%3E%3Cpath transform='translate(80,72)' d='M0,-9 C4.6,-4 4.6,4 0,9 C-4.6,4 -4.6,-4 0,-9z' fill='%231E7A5A'/%3E%3Ccircle cx='80' cy='48' r='9' fill='%232356B5'/%3E%3Ccircle cx='80' cy='48' r='5' fill='%23C2694B'/%3E%3C/g%3E%3C/svg%3E");
-  --roseimg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='48' viewBox='0 0 72 48'%3E%3Crect width='72' height='48' fill='%23FBF8F1'/%3E%3Cpath d='M29.9,13.2 L32.2,9.9' fill='none' stroke='%236E8A68' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M34.7,28.1 L38.5,29.4' fill='none' stroke='%236E8A68' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M22.0,37.4 L22.0,41.4' fill='none' stroke='%236E8A68' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M9.3,28.1 L5.5,29.4' fill='none' stroke='%236E8A68' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M14.1,13.2 L11.8,9.9' fill='none' stroke='%236E8A68' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='22.0' cy='16.6' r='6' fill='%23FBF8F1' stroke='%23A23B30' stroke-width='1.3'/%3E%3Ccircle cx='29.0' cy='21.7' r='6' fill='%23FBF8F1' stroke='%23A23B30' stroke-width='1.3'/%3E%3Ccircle cx='26.3' cy='30.0' r='6' fill='%23FBF8F1' stroke='%23A23B30' stroke-width='1.3'/%3E%3Ccircle cx='17.7' cy='30.0' r='6' fill='%23FBF8F1' stroke='%23A23B30' stroke-width='1.3'/%3E%3Ccircle cx='15.0' cy='21.7' r='6' fill='%23FBF8F1' stroke='%23A23B30' stroke-width='1.3'/%3E%3Ccircle cx='24.1' cy='21.2' r='3.3' fill='%23FBF8F1' stroke='%23A23B30' stroke-width='1.1'/%3E%3Ccircle cx='25.3' cy='25.1' r='3.3' fill='%23FBF8F1' stroke='%23A23B30' stroke-width='1.1'/%3E%3Ccircle cx='22.0' cy='27.5' r='3.3' fill='%23FBF8F1' stroke='%23A23B30' stroke-width='1.1'/%3E%3Ccircle cx='18.7' cy='25.1' r='3.3' fill='%23FBF8F1' stroke='%23A23B30' stroke-width='1.1'/%3E%3Ccircle cx='19.9' cy='21.2' r='3.3' fill='%23FBF8F1' stroke='%23A23B30' stroke-width='1.1'/%3E%3Ccircle cx='22' cy='24' r='1.5' fill='%23A23B30'/%3E%3Cpath transform='translate(56,24) rotate(90)' d='M0,-7 C3.2,-3 3.2,3 0,7 C-3.2,3 -3.2,-3 0,-7z' fill='none' stroke='%236E8A68' stroke-width='1.3'/%3E%3Cpath d='M43,24 H48 M64,24 H69' fill='none' stroke='%236E8A68' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
   --r:14px;
 }
 *{box-sizing:border-box}
@@ -48,15 +46,10 @@ button{font:inherit;color:inherit}
 html[lang="de"] .l[data-l="en"],html[lang="en"] .l[data-l="de"]{visibility:hidden}
 .tr{font-family:var(--f-d);font-weight:400;letter-spacing:.01em}   /* Zeilen in der Schildschrift */
 
-/* ---------- Kachelband: Tulpe ---------- */
-.tiles{height:64px;background:var(--tileimg) center/64px 64px space #FBFCFA;border-top:2px solid var(--soot);border-bottom:2px solid var(--soot)}
-.tiles.two{height:128px}
-.no-tiles .tiles{display:none}
-/* Rosenband: fein gezeichnet, nur über und unter der Karte */
-/* Das ganze Band wird proportional verkleinert (Einheit 72x48 -> 30x20): Rosen bleiben ganz, nichts wird abgeschnitten oder gestaucht. */
-.roses{height:20px;background:var(--roseimg) center/30px 20px space var(--papier);border-top:1px solid rgba(184,137,59,.5);border-bottom:1px solid rgba(184,137,59,.5)}
+
+/* Trennlinie */ .roses{height:7px;background:var(--papier);border-top:1px solid rgba(184,137,59,.5);border-bottom:1px solid rgba(184,137,59,.5)}
 .no-roses .roses{display:none}
-@media (max-width:620px){.tiles{height:48px;background-size:48px 48px}.tiles.two{height:96px}}
+
 
 /* ---------- Kopfleiste ---------- */
 /* Regel 22: Hinweis «Entwurf» über der Kopfzeile. Liegt im Seitenfluss, rollt beim ersten Scrollen mit weg und wird danach entfernt (ohne Sprung). */
@@ -86,7 +79,7 @@ html[lang="de"] .l[data-l="en"],html[lang="en"] .l[data-l="de"]{visibility:hidde
 .callbtn svg{width:17px;height:17px}
 @media (max-width:620px){.callbtn .num{display:none}.callbtn{padding:9px 12px}.brand svg{height:38px}}
 
-/* ---------- Erster Bildschirm: Tabela links, Brot-Film rechts ---------- */
+/* ---------- Erster Bildschirm: Schrift links, Brot-Film rechts ---------- */
 .hero{position:relative;overflow:hidden;background:#1F1612;color:var(--cream)}
 /* Übergang dunkel → hell: harte Kante, kein Verlauf (Julia 28.11) */
 .hero+section{padding-top:70px}
@@ -249,7 +242,7 @@ html.still .ill .fl,html.still .ill .dt,html.still .ill .st{animation:none!impor
 @media (hover:hover){.settled .card:hover{transform:translate(-2px,-3px);box-shadow:7px 8px 0 var(--soot)}}
 @media (max-width:820px){.cards{grid-template-columns:1fr;gap:16px}.card .art{padding:16px 12px 2px}.card .ill{width:min(78%,290px)}.card .txt{padding:6px 20px 20px}}
 
-/* ---------- Karte auf Dönerpapier ---------- */
+/* ---------- Karte auf Papier ---------- */
 .menu{padding-bottom:40px}
 @media (max-width:620px){.menu{padding-bottom:22px}}
 .mhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px}
@@ -515,7 +508,7 @@ button.rb{cursor:pointer}
   .settled .addr:hover{box-shadow:6px 7px 0 var(--soot)}.settled .mini:hover{background:var(--soot-2)}}
 .addr,.mini{transition:box-shadow .2s ease,background-color .2s ease}
 .kwrap{min-width:0;display:flex}
-/* Rahmen wie in einer illuminierten Handschrift: Gold, feine dunkle Linie, Türkis; Tulpen in den Ecken */
+
 .karte{position:relative;display:block;flex:1;min-height:360px;border:3px solid var(--gold);border-radius:14px;background:#FBF6EC;box-shadow:5px 6px 0 var(--soot);transition:box-shadow .25s ease,transform .25s ease;overflow:hidden}
 .karte::before,.karte::after{content:"";position:absolute;pointer-events:none;z-index:2;border-radius:9px}
 .karte::before{inset:5px;border:1px solid var(--soot)}
@@ -577,7 +570,7 @@ html.neu .mbild{position:absolute;right:34px;top:96px;width:var(--bildw);max-wid
 html.neu .mbild img{width:100%;height:auto;opacity:0;transform:translateY(8px) rotate(-2deg);transition:opacity .35s ease,transform .35s ease;position:absolute;left:0;top:0}
 html.neu .mbild img.on{opacity:1;transform:none;position:relative}
 @media (max-width:900px){html.neu .mbild{display:none!important}}
-/* 2 Döner bauen */
+/* 2 Kebab zusammenstellen */
 .bau{padding:10px 0 40px}
 .bau .bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;background:#fff;border:2px solid var(--soot);border-radius:var(--r);box-shadow:4px 4px 0 var(--soot);padding:24px 28px}
 .bau .schritt{margin:0 0 16px}
@@ -594,10 +587,10 @@ html.neu .mbild img.on{opacity:1;transform:none;position:relative}
 .bau .bbild .ly.on{opacity:1;transform:none}
 @media (max-width:820px){.bau .bgrid{grid-template-columns:minmax(0,1fr);padding:18px}.bau .bbild{order:-1}}
 /* 3 Nacht-Plakette */
-.nacht{align-items:center;gap:8px;font-weight:700;color:#FBF3E4;background:#3A2A22;border:1.5px solid var(--sun);border-radius:999px;padding:4px 12px 4px 10px;font-size:14.5px}
+.nacht{align-items:center;gap:8px;padding-left:12px!important;font-weight:700;color:#FBF3E4;background:#3A2A22;border:1.5px solid var(--sun);border-radius:999px;padding:4px 12px 4px 10px;font-size:14.5px}
 .nacht i{font-style:normal}
 html[lang="de"] .nacht .l[data-l="en"],html[lang="en"] .nacht .l[data-l="de"]{display:none}
-/* 4 Gäste von weit her + 6 Platz am Bach */
+
 .weit{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;align-items:center}
 .weit .gkarte{width:100%;height:auto;border:2px solid var(--gold);border-radius:14px}
 .weit h3,.bachplatz h3{font-family:var(--f-d);font-weight:400;font-size:clamp(24px,2.6vw,32px);margin:0 0 10px}
@@ -682,7 +675,7 @@ html.neu .chili{display:inline-flex}
       </div>
       <div class="facts">
         <a class="gchip" href="https://www.google.com/maps/search/?api=1&amp;query=SALAAR+KEBAB+Haselstrasse+19B+5400+Baden" target="_blank" rel="noopener"><span>Google</span> <b class="dual-i"><span class="l" data-l="de" lang="de">4,6</span></b> <span class="st" aria-hidden="true">★★★★★</span> <span data-i18n="reviews">712 Bewertungen</span></a>
-        <span class="nacht nu nu-in" id="nacht" hidden><span aria-hidden="true">🌙</span><i></i></span><span class="status" id="heroStatus"><span class="dot"></span><span class="txt dual-i">Täglich geöffnet</span></span>
+        <span class="nacht nu nu-in" id="nacht" hidden><i></i></span><span class="status" id="heroStatus"><span class="dot"></span><span class="txt dual-i">Täglich geöffnet</span></span>
       </div>
     </div>
   </div>
@@ -745,7 +738,7 @@ html.neu .chili{display:inline-flex}
 <div class="roses" aria-hidden="true"></div>
 
 
-<!-- ===== NEW: Döner bauen ===== -->
+<!-- ===== Kebab zusammenstellen ===== -->
 <section class="bau nu" id="bau" aria-label="Kebab zusammenstellen">
   <div class="wrap">
     <p class="eyebrow"><span class="gl"><span class="dual-i"><span class="l" data-l="de" lang="de">Zum Ausprobieren</span></span></span></p>
@@ -1083,7 +1076,7 @@ html.neu .chili{display:inline-flex}
     });
   }
 
-  // ---- Dönerpapier: Aufdruck oben
+  // ---- Papier: Aufdruck oben
   (function(){ var h=''; for(var i=0;i<14;i++) h+='<span>En Guete</span><span>Kebab · Gyros · Falafel</span>'; $('print').innerHTML=h; })();
   // ---- Speisekarte: Reiter zeigen ihren Teil, Zeilen mit Zusatz klappen auf
   var sheet=$('sheet'),tabs=[].slice.call(document.querySelectorAll('.mtab')),pans=[].slice.call(document.querySelectorAll('.panel'));
@@ -1138,7 +1131,7 @@ html.neu .chili{display:inline-flex}
     // 1 Bild zur Karte folgt dem Reiter
     var imgs=[].slice.call(document.querySelectorAll('.mbild img'));
     $('mtabs').addEventListener('click',function(e){var t=e.target.closest('.mtab');if(!t)return;imgs.forEach(function(im){im.classList.toggle('on',im.dataset.t===t.dataset.tab)})});
-    // 2 Döner bauen
+    // 2 Kebab zusammenstellen
     var bau={basis:'brot',sauce:'kebab'},bb=$('bbild');
     var SATZ={brotkebab:'Original Kebab im hausgemachten Taschenbrot.',brotfalafel:'Hausgemachtes Falafel im hausgemachten Taschenbrot, mit Hummus.',duerumkebab:'Dürüm im Fladenbrot, ab 14 Uhr erhältlich.',duerumfalafel:'Hausgemachtes Falafel im Fladenbrot, mit Hummus. Ab 14 Uhr erhältlich.'};
     function zeig(){ if(!bb)return; var L=bb.querySelectorAll('.ly');[].forEach.call(L,function(l){l.classList.remove('on')});
