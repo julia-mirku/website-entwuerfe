@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "MT Autowerkstatt", "telephone": "+41798185848", "address": {"@type": "PostalAddress", "streetAddress": "Brauerstrasse 40", "postalCode": "9016", "addressLocality": "St. Gallen", "addressCountry": "CH"}, "openingHours": ["Mo,Tu,Th,Fr 08:00-12:00", "Mo,Tu,Th,Fr 13:30-18:00", "We 08:00-12:00", "We 13:00-18:00"]}</script>
 <style>
-@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 700;font-stretch:100% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:300 700;font-stretch:100% 125%;font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{--blau:#001636;--tief:#00112a;--blau2:#0b2346;--blau3:#1b355a;--creme:#e4c49d;--creme2:#f0d8b9;--grund:#f1f3f4;--linie:#d9dee0;--text:#0c1420;--leise:#4d5661;--hell:#eef2f4;--hell2:#b4bfc9;
 --kopf:Archivo,"Arial",sans-serif;--lauf:Figtree,system-ui,sans-serif;--r:14px;--kopfh:68px}
@@ -291,7 +291,15 @@ main{position:relative}
 .h-text p,.stu p,.stu blockquote,.schild blockquote{text-wrap:balance}
 </style>
 <style id="mt">
-.logo{gap:11px}.logo b{font:700 25px/1 var(--kopf);font-stretch:125%;letter-spacing:-.02em;color:#fff}
+/* Auftritt der Firma: Blau aus ihrem Logo, Schriftzug wie im Logo (MT fett, Autowerkstatt leicht) */
+:root{--marke:#0a4dc2;--marke2:#2b6be0}
+.logo{gap:9px;align-items:baseline;color:#d5dae1}.logo b{font:700 25px/1 var(--kopf);font-stretch:125%;letter-spacing:-.02em;color:#fff}
+.logo span{font:300 21px/1 var(--kopf);font-stretch:125%;letter-spacing:-.01em;text-transform:none}
+@media(max-width:480px){.logo b{font-size:22px}.logo span{font-size:17px}}
+.schildl{display:block;width:clamp(200px,21vw,300px);height:auto;background:#fff;border-radius:12px;padding:10px 16px 12px;margin-bottom:clamp(14px,3.4svh,34px);box-shadow:0 14px 26px -12px rgba(0,0,0,.65)}
+@media(max-height:560px) and (min-width:821px){.schildl{width:150px;padding:6px 10px 8px;margin-bottom:10px}}
+.dunkel .k1,.hero .k1,.kopf .tel,.tage [aria-selected=true]{background:var(--marke);color:#fff}
+@media(hover:hover){.dunkel .k1:hover,.hero .k1:hover,.kopf .tel:hover{background:var(--marke2);color:#fff}}
 .h-leiste{text-decoration:none}
 .hero h1{font-size:clamp(40px,min(4.5vw,11svh),70px)}
 /* Leistungen als Karten, Regler wie ein Drehzahlmesser */
@@ -316,7 +324,7 @@ main{position:relative}
 <body>
 <script>document.documentElement.classList.add("js")</script>
 <header class="kopf"><div class="w">
-  <a class="logo" href="#top" aria-label="MT Autowerkstatt, zum Seitenanfang"><b>MT</b><span>AUTOWERKSTATT</span></a>
+  <a class="logo" href="#top" aria-label="MT Autowerkstatt, zum Seitenanfang"><b>MT</b><span>Autowerkstatt</span></a>
   <nav class="nav" id="nav" aria-label="Hauptnavigation"><a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#termin">Termin</a><a href="#bewertungen">Bewertungen</a><a href="#kontakt">Kontakt</a></nav>
   <a class="k tel" href="tel:+41798185848" aria-label="Anrufen: 079 818 58 48"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.600 4.400L8.400 10a12 12 0 0 0 5.600 5.600l1.600-2.200L20 15v4a1.500 1.500 0 0 1-1.600 1.500C10.600 20 4 13.400 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></svg><span>079 818 58 48</span></a>
   <button type="button" class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -325,8 +333,9 @@ main{position:relative}
 
 <section class="hero" aria-label="MT Autowerkstatt">
   <div class="h-text">
-    <h1><span>Alle Marken,</span><span>eine Garage</span></h1>
-    <p>Service, Reparaturen und Diagnose. Mit ehrlicher Beratung und fairen&nbsp;Preisen.</p>
+    <img class="schildl" src="img/logo_mt.webp" width="600" height="222" alt="Logo der MT Autowerkstatt">
+    <h1><span>Reparaturen</span><span>aller Marken</span></h1>
+    <p>Zuverlässig und bodenständig. Mit einer ehrlichen Kundenbeziehung, die auf gegenseitigem Vertrauen&nbsp;basiert.</p>
     <div class="reihe"><a class="k k1" href="#leistungen">Zu den Leistungen</a><a class="k k2" href="https://wa.me/41798185848?text=Gr%C3%BCezi%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20Termin%20in%20Ihrer%20Werkstatt." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.800zM9 8.600c-.6 2.600 3.800 7 6.400 6.400l.5-1.700-2-1-1 .9c-1-.5-1.600-1.100-2.100-2.100l.9-1-1-2z"/></svg> WhatsApp</a></div>
     <div class="fakten"><a href="#bewertungen"><b>5,0</b> <span class="st" aria-hidden="true">★★★★★</span> 90 Bewertungen</a><a class="stat" style="margin:0;font-weight:400" href="#kontakt"><i class="punktl"></i><span class="stx">Öffnungszeiten</span></a></div>
   </div>
