@@ -5,519 +5,563 @@
 <meta name="google" content="notranslate"><meta name="robots" content="noindex,nofollow">
 <title>Tailor Shop Sayed Zürich</title>
 <meta name="description" content="Tailor Shop Sayed in Zürich: Express-Schneiderei, Textilreinigung, Waschen und Bügeln.">
+<link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--tuch:#23262b;--tuch2:#2a2e34;--karo:#353a42;--kreide:#f1ede4;--text:#d9d5cc;--leise:#a9a69d;--papier:#e9e1d0;--tinte:#1e2024;--band:#e8c547;--bandtext:#3a2f05;--garn:#9c2a3c;--garn2:#5b3a6b;--garn3:#c9b89a;--garn4:#4d6f96;
---eng:"Avenir Next Condensed","Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow","Roboto Condensed",sans-serif-condensed,"Helvetica Neue",Arial,sans-serif;
---satz:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-i.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--creme:#F3EDE2;--papier:#FBF8F2;--tinte:#1B1F1C;--leise:#5d6259;--gruen:#2C6652;--gruen2:#1F4A3D;--messing:#8f6f31;--linie:#d8cdb9;--zinnober:#D2492F;
+--serif:Cormorant,"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:17px/1.55 var(--satz);color:var(--text);background-color:var(--tuch);
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
-repeating-linear-gradient(0deg,transparent 0 55px,var(--karo) 55px 56px),
-repeating-linear-gradient(90deg,transparent 0 55px,var(--karo) 55px 56px),
-repeating-linear-gradient(45deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px);
-overflow-x:hidden}
-img{display:block;max-width:100%}
+body{font:17px/1.6 var(--sans);color:var(--tinte);background:var(--creme);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 .in{width:min(1240px,100% - 48px);margin-inline:auto}
-h1,h2,h3{font-family:var(--eng);font-weight:600;color:var(--kreide);letter-spacing:.02em;text-transform:uppercase;line-height:1.04}
-h2{font-size:clamp(34px,4.2vw,54px)}
-.unter{color:var(--leise);margin-top:10px;max-width:60ch}
-section{padding:92px 0 0}
-:focus-visible{outline:3px solid var(--band);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--gruen);outline-offset:3px}
 
-/* Kopf */
-.kopf{position:fixed;inset:0 0 auto 0;z-index:30;height:64px;background:rgba(35,38,43,.94);border-bottom:1px dashed rgba(241,237,228,.28);transition:transform .45s ease}
-.kopf.weg{transform:translateY(-100%)}
-.kopf .in{height:100%;display:flex;align-items:center;gap:26px}
-.marke{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 21px/1 var(--eng);letter-spacing:.07em;color:var(--kreide);white-space:nowrap}
-.marke svg{width:30px;height:30px;flex:none}
-.kopf nav{margin-left:auto;display:flex;gap:22px}
-.kopf nav a{text-decoration:none;font-size:15px;color:var(--text);padding:8px 0;background:linear-gradient(var(--band),var(--band)) 0 100%/0 2px no-repeat;transition:background-size .3s,color .3s}
-.kopf nav a:hover{color:var(--kreide);background-size:100% 2px}
-.kn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:4px;border:2px solid var(--band);background:var(--band);color:var(--bandtext);font:600 17px/1 var(--satz);text-decoration:none;white-space:nowrap;transition:transform .25s,box-shadow .25s,background .25s}
-.kn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.4);background:#f2d566}
-.kn.hohl{background:transparent;color:var(--kreide);border:2px solid rgba(241,237,228,.6)}
-.kn.hohl:hover{background:rgba(241,237,228,.1);border-color:var(--kreide)}
-.kopf .kn{min-height:42px;padding:0 16px;font-size:15px}
-.kn svg{width:18px;height:18px;flex:none}
+.kopf{position:absolute;inset:0 0 auto 0;z-index:5}
+.kopf .in{display:flex;align-items:center;gap:28px;height:84px}
+.marke{font:500 27px/1 var(--serif);letter-spacing:.01em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.kopf nav{display:flex;gap:26px}
+.kopf nav a{text-decoration:none;font-size:15.5px;font-weight:500;padding:8px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.kopf nav a:hover{border-color:var(--tinte)}
+.tel{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:999px;background:var(--papier);border:1px solid var(--linie);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s}
+.tel:hover{background:#fff;border-color:var(--gruen)}
+.tel svg{width:17px;height:17px}
 
-/* Erster Bildschirm */
-.erst{padding:88px 0 0}
-.erst .in{display:grid;grid-template-columns:minmax(300px,430px) minmax(0,1fr) 236px;gap:34px;align-items:center}
-h1{font-size:clamp(40px,3.95vw,60px)}
-h1 span{display:block;white-space:nowrap}
-.erst p.lead{margin-top:18px;font-size:18px;color:var(--text)}
-.note{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--kreide);font-weight:600}
-.sterne{display:inline-flex;gap:3px}
-.sterne svg{width:20px;height:20px}
-.erst .knr{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
-.tisch{position:relative}
-.szene{position:relative;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;border-radius:6px}
-.szene svg{display:block;width:100%;height:auto;overflow:visible}
-.szene input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
-.szene:focus-within{outline:3px solid var(--band);outline-offset:4px}
-.szene.fest{cursor:default}
-#strich{stroke:var(--kreide);stroke-width:3;stroke-dasharray:9 6;stroke-linecap:round}
-#kreide{transition:transform .12s linear}
-.wackel #kreidestueck{animation:wackel 2.2s ease-in-out infinite;transform-origin:0 0}
-@keyframes wackel{0%,60%,100%{transform:translateX(0)}70%{transform:translateX(-16px)}85%{transform:translateX(4px)}}
-#masstext{font:600 22px var(--eng);fill:var(--kreide);letter-spacing:.04em}
-#schere{opacity:0;transition:transform .7s cubic-bezier(.5,0,.5,1),opacity .2s}
-.schnitt #schere{opacity:1}
-#abw{transition:transform .65s cubic-bezier(.4,0,.8,.4),opacity .65s}
-.ab #abw{transform:translate(46px,70px) rotate(9deg);opacity:0}
-.ab #schere{opacity:0}
-#umschlag{opacity:0;transition:opacity .4s}
-#naht{stroke:var(--kreide);stroke-width:2.4;stroke-dasharray:7 5;stroke-dashoffset:260;transition:stroke-dashoffset .7s ease-out;opacity:0}
-.naht #umschlag{opacity:1}.naht #naht{opacity:1;stroke-dashoffset:0}
-.naht #strich,.naht #kreide{opacity:0}
-#sitzt{font:600 25px var(--eng);fill:var(--bandtext);letter-spacing:.08em;opacity:0;transition:opacity .5s}
-#zieh{font:600 22px var(--eng);fill:var(--kreide);letter-spacing:.04em;opacity:0;transition:opacity .3s}
-.wackel #zieh{opacity:1}
-.fertig #teil{opacity:0}#teil{transition:opacity .4s}
-.fertig #sitzt{opacity:1}
-.szleiste{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
-.szleiste .wahl{display:flex;gap:8px}
-.wahl button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(241,237,228,.45);background:transparent;color:var(--text);font-size:15px;transition:background .25s,color .25s,border-color .25s}
-.wahl button:hover{background:rgba(241,237,228,.1);color:var(--kreide)}
-.wahl button[aria-pressed=true]{background:var(--kreide);color:var(--tinte);border:1.5px solid var(--kreide);font-weight:600}
-.szhin{color:var(--text);font-size:15.5px;margin-left:auto}
-#nochmal{display:none;margin-left:auto;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--band);color:var(--bandtext);font-weight:600;font-size:15px}
-.fertig ~ .szleiste #nochmal{display:inline-block}
-.fertig ~ .szleiste .szhin{display:none}
-.portrait{position:relative;width:236px;height:420px;justify-self:end}
-.portrait img{width:236px;height:420px;object-fit:cover;object-position:38% 40%;border-radius:2px;transition:transform .5s}
-.portrait::after{content:"";position:absolute;inset:-9px;border:2px dashed rgba(241,237,228,.55);border-radius:3px;pointer-events:none;transition:inset .3s}
-.portrait:hover::after{inset:-13px}
-.portrait:hover img{transform:scale(1.02)}
+.erst{position:relative;overflow:hidden;height:max(610px,min(100svh,780px));padding:84px 0 0}
+.erst .in{height:100%;display:grid;grid-template-columns:minmax(0,41%) 1fr;grid-template-rows:auto auto;align-content:center;row-gap:26px;padding-bottom:26px}
+.eA,.eB{grid-column:1}
+.vor{font:600 13px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--messing);margin-bottom:20px}
+h1{font:500 clamp(50px,min(6.5vw,13.6vh),100px)/.94 var(--serif);letter-spacing:-.012em;display:grid}
+h1>span{grid-area:1/1;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+h1 .hb{font-style:italic;color:var(--gruen);opacity:0;transform:translateY(14px);align-self:center}
+.fertig h1 .ha{opacity:0;transform:translateY(-14px)}
+.fertig h1 .hb{opacity:1;transform:none}
+.lead{margin-top:24px;font-size:18.5px;line-height:1.5;color:#3a3f3a;max-width:25em}
+.stern{display:flex;align-items:center;gap:8px;font-size:15.5px}
+.stern svg{width:15px;height:15px;fill:var(--messing);flex:none}
+.stern b{font-weight:600}
+.knr{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:20px}
+.kn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;background:var(--gruen);color:#fff;font-weight:600;text-decoration:none;transition:background .2s,transform .2s}
+.kn:hover{background:var(--gruen2);transform:translateY(-1px)}
+.kn svg{width:18px;height:18px}
+.tx{font-weight:600;text-underline-offset:6px;text-decoration-thickness:1px}
+.tx:hover{color:var(--gruen)}
 
-/* Schnittlinie zwischen Blöcken */
-.schnittlinie{display:flex;align-items:center;gap:12px;margin-top:92px;color:rgba(241,237,228,.5)}
-.schnittlinie::before,.schnittlinie::after{content:"";flex:1;border-top:2px dashed currentColor}
-.schnittlinie svg{width:26px;height:26px;flex:none}
-.schnittlinie + section{padding-top:64px}
-.erst + .schnittlinie{margin-top:56px}
+.buehne{position:absolute;left:44%;right:-70px;top:124px;bottom:118px}
+.tuch{position:absolute;inset:0;transform:rotate(-3deg);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;
+box-shadow:0 34px 60px -22px rgba(70,52,20,.5),0 5px 12px rgba(70,52,20,.16);--naht:#dccb9c;--futter:#D2492F;--futter2:#e2674c;--band:#1b4136}
+.tuch.zieht{cursor:grabbing}
+.tuch svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.wolle{background-color:#2C6652;background-image:radial-gradient(ellipse 70% 80% at 28% 12%,rgba(255,255,255,.17),transparent 70%),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Cpath d='M0 10L12 0M0 5L6 0M6 10L12 5M12 0L24 10M12 5L18 10M18 0L24 5' stroke='%23fff' stroke-opacity='.1' stroke-width='1.25' fill='none'/%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0 0 0 -.38'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 .8 0 0 -.33'/%3E%3C/filter%3E%3Crect width='190' height='190' filter='url(%23n)'/%3E%3C/svg%3E")}
+.jeans{--naht:#e3a04e;--futter:#d9dfe8;--futter2:#eef1f5;--band:#22355a;background-color:#3b588c;background-image:radial-gradient(ellipse 70% 80% at 28% 12%,rgba(255,255,255,.2),transparent 70%),
+repeating-linear-gradient(-58deg,rgba(255,255,255,.2) 0 1.1px,rgba(0,0,0,.07) 1.1px 3.3px),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .25' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 .1 1.3 0 0 0 -.42'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.3 1.2' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 1 0 0 -.36'/%3E%3C/filter%3E%3Crect width='190' height='190' filter='url(%23n)'/%3E%3C/svg%3E")}
+.leder{--naht:#f0dfbd;--futter:#23483c;--futter2:#2f5e4f;--band:#5a3018;background-color:#a8673c;background-image:radial-gradient(ellipse 60% 70% at 26% 10%,rgba(255,235,200,.3),transparent 70%),radial-gradient(ellipse 50% 60% at 80% 95%,rgba(255,235,200,.12),transparent 70%),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='.22' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .1 0 0 0 0 0 .75 0 0 0 -.12'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .7 0 .7 0 0 -.3'/%3E%3C/filter%3E%3Crect width='190' height='190' filter='url(%23n)'/%3E%3C/svg%3E")}
+#futter{fill:var(--futter)}
+#band{fill:none;stroke:var(--band)}
+#naht,#saum{fill:none;stroke:var(--naht);stroke-linecap:round}
+.et rect{fill:#FBF8F2}
+.et text{font:600 10.5px var(--sans);letter-spacing:.2em;fill:#1B1F1C}
+.et .kl{font-size:7.5px;letter-spacing:.26em;fill:#6d6a60}
+.tipp{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;font:600 12px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:#fff;white-space:nowrap;pointer-events:none;transition:opacity .4s;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.tipp svg{position:static;width:30px;height:10px;overflow:visible}
+.beruehrt .tipp{opacity:0}
+.tuch input{position:absolute;left:0;top:50%;width:100%;height:60px;margin:-30px 0 0;opacity:0;pointer-events:none}
+.tuch:has(input:focus-visible){outline:2px solid var(--gruen);outline-offset:6px}
+.stoffe{position:absolute;left:44%;bottom:44px;display:flex;align-items:center;gap:8px;margin-left:22px}
+.stoffe>span{font:600 12px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--leise);margin-right:8px}
+.stoffe button{display:flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 7px;border-radius:999px;border:1px solid transparent;font-size:15px;font-weight:500;transition:border-color .2s,background .2s}
+.stoffe button i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),inset 0 3px 5px rgba(255,255,255,.3),0 2px 4px rgba(70,52,20,.25)}
+.stoffe button[aria-pressed=true]{border-color:var(--tinte);background:var(--papier)}
+.stoffe button:hover{background:var(--papier)}
 
-/* Express-Schneiderei */
-.schn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;margin-top:40px;align-items:stretch}
-.rahmen{position:relative}
-.rahmen img{width:100%;height:100%;object-fit:cover;border-radius:2px}
-.rahmen::after{content:"";position:absolute;inset:-9px;border:2px dashed rgba(241,237,228,.5);pointer-events:none;transition:inset .3s,border-color .3s}
-.rahmen:hover::after{inset:-13px;border-color:var(--kreide)}
-.schn .rahmen{min-height:420px}
-.schn .rahmen img{position:absolute;inset:0;object-position:50% 30%}
-.listen{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;align-content:start}
-.grp{margin-bottom:22px}
-.grp h3{display:flex;align-items:center;gap:12px;font-size:26px;margin-bottom:6px}
-.spule{width:30px;height:38px;flex:none;transition:transform .4s}
-.grp:hover .spule{transform:rotate(-14deg)}
-.grp li{list-style:none;position:relative;padding:11px 0 11px 2px;font-size:18px;color:var(--text);transition:padding-left .3s,color .3s;cursor:default}
-.grp li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:repeating-linear-gradient(90deg,var(--c) 0 9px,transparent 9px 15px);transform:scaleX(0);transform-origin:0 50%;transition:transform .55s ease-out}
-.grp li::before{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:1px solid rgba(241,237,228,.14)}
-.grp li:hover,.grp li.an{padding-left:10px;color:var(--kreide)}
-.grp li:hover::after,.grp li.an::after{transform:scaleX(1)}
-.grp ul{padding:0}
-.tafelhinweis{color:var(--leise);font-size:15px;margin-top:2px}
+section{padding:clamp(70px,9vw,128px) 0}
+.nr{font:600 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--messing);display:flex;align-items:center;gap:14px}
+.nr::after{content:"";width:56px;height:1px;background:var(--messing);opacity:.6}
+h2{font:500 clamp(40px,5.2vw,72px)/1 var(--serif);letter-spacing:-.01em;margin-top:18px}
+h2 i{color:var(--gruen)}
+.unter{margin-top:16px;color:var(--leise);max-width:34em}
+.hell{background:var(--papier)}
 
-/* Preisblatt */
-.blattw{margin-top:44px;position:relative}
-.preisblatt{position:relative;background-color:var(--papier);color:var(--tinte);padding:44px 48px 38px;border-radius:2px;box-shadow:0 14px 34px rgba(0,0,0,.42);transform:rotate(-.35deg);
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-.nadel{position:absolute;top:12px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4b3bd,var(--garn) 55%,#5e1522);box-shadow:2px 4px 5px rgba(0,0,0,.35)}
-.nadel.l{left:16px}.nadel.r{right:16px}
-.spalten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px}
-.spalten h3{color:var(--garn);font-size:25px;margin-bottom:8px}
-.spalten h3.a{grid-column:1/3;grid-row:1}.spalten .s1{grid-column:1;grid-row:2}.spalten .s2{grid-column:2;grid-row:2}.spalten h3.b{grid-column:3;grid-row:1}.spalten .sp3{grid-column:3;grid-row:2}
-.spalten ul{padding:0;list-style:none}
-.pz{display:flex;align-items:baseline;gap:8px;padding:8px 6px;border-radius:3px;transition:background .25s;cursor:default}
-.pz i{flex:1;height:0;border-bottom:2px dashed rgba(30,32,36,.3);transform:translateY(-4px);transition:border-color .25s}
-.pz b{font-weight:700;color:var(--garn);font-variant-numeric:tabular-nums;white-space:nowrap}
-.pz:hover,.pz.an{background:rgba(30,32,36,.06)}
-.pz:hover i,.pz.an i{border-bottom:2px solid var(--garn)}
-.blattfuss{margin-top:18px;font-size:14.5px;color:#55514a}
+.schn{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(36px,5vw,64px);align-items:start}
+.teil{border-top:1px solid var(--linie);padding-top:22px}
+.teil h3{font:500 31px/1.1 var(--serif)}
+.teil svg{width:min(100%,250px);margin:8px auto 4px;display:block}
+.zg{fill:none;stroke:var(--tinte);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.zg .fein{stroke-width:1;opacity:.55}
+.hl{fill:none;stroke:var(--gruen);stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .7s cubic-bezier(.3,.6,.2,1),opacity .2s}
+.hl.an{stroke-dashoffset:0;opacity:1}
+.teil ul{list-style:none;padding:0;display:flex;flex-direction:column}
+.teil li button{width:100%;text-align:left;display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 0;border-bottom:1px solid var(--linie);font-size:16.5px;transition:color .2s}
+.teil li button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--gruen);flex:none;transition:background .2s}
+.teil li button[aria-pressed=true]{font-weight:600;color:var(--gruen2)}
+.teil li button[aria-pressed=true]::before{background:var(--gruen)}
+.anfr{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;font:500 italic 26px/1.2 var(--serif)}
+.anfr a{font:600 16.5px var(--sans);text-underline-offset:6px;text-decoration-thickness:1px}
 
-/* Karussell */
-.kar{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:10px;margin-top:40px}
-.bahn{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.pfl{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(24px,4vw,64px);align-items:start;margin-top:clamp(36px,5vw,64px)}
+.eti{position:relative;background:#fff;padding:54px clamp(22px,3vw,44px) 34px;box-shadow:0 22px 40px -24px rgba(70,52,20,.4),0 2px 5px rgba(70,52,20,.1);
+border-left:4px double var(--linie);border-right:4px double var(--linie)}
+.eti::before{content:"";position:absolute;left:14px;right:14px;top:18px;height:0;border-top:2px dashed var(--gruen);opacity:.75}
+.eti::after{content:"";position:absolute;left:14px;right:14px;top:25px;height:0;border-top:2px dashed var(--gruen);opacity:.3}
+.sym{display:flex;gap:14px;margin-bottom:14px}
+.sym svg{width:26px;height:26px;fill:none;stroke:var(--tinte);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.eti h3{font:500 34px/1.1 var(--serif);margin-bottom:12px}
+.eti dl div{display:flex;align-items:baseline;gap:10px;padding:8.5px 0}
+.eti dt{font-size:16.5px}
+.eti dl div::after{content:"";order:1;flex:1;border-bottom:1.5px dotted #b9ad97;transform:translateY(-4px);min-width:16px}
+.eti dd{order:2;font-weight:600;font-variant-numeric:tabular-nums}
+.re{display:grid;gap:clamp(24px,3vw,40px)}
+.tafel{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center}
+.tafel .bild{aspect-ratio:1;overflow:hidden;border-radius:50%}
+.tafel img{width:100%;height:100%;object-fit:cover;object-position:68% 30%}
+.tafel p{font-size:15px;color:var(--leise)}
+
+.arb{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,84px);align-items:center;margin-top:clamp(36px,5vw,64px)}
+.bogen{position:relative;max-width:420px;margin:12px}
+.bogen .bild{aspect-ratio:3/4.1;border-radius:999px 999px 0 0;overflow:hidden;background:var(--linie);box-shadow:0 0 0 11px var(--papier),0 0 0 12px rgba(143,111,49,.6)}
+.bogen img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.bogen figcaption{margin-top:36px}
+.w figcaption{margin-top:26px}
+figcaption b{display:block;font:500 italic 27px/1.15 var(--serif)}
+figcaption span{font-size:15px;color:var(--leise)}
+.kar{min-width:0}
+.bahn{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .bahn::-webkit-scrollbar{display:none}
-.bahn[data-hoch]{align-items:flex-start;transition:height .45s ease}
-.bahn > *{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;min-width:0}
-.pf{width:48px;height:48px;border-radius:50%;border:2px solid rgba(241,237,228,.5);background:transparent;display:grid;place-items:center;transition:background .25s,border-color .25s,transform .25s}
-.pf:hover:not(:disabled){background:rgba(241,237,228,.12);border-color:var(--kreide);transform:scale(1.06)}
+.w{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;padding:4px 18px 30px}
+.bahn{margin:0 -18px}
+.pp{background:#fff;padding:clamp(14px,2.2vw,26px);box-shadow:0 22px 40px -24px rgba(70,52,20,.45),0 2px 5px rgba(70,52,20,.1);width:min(100%,520px)}
+.pp .bild{aspect-ratio:5/4.4;overflow:hidden;background:var(--linie)}
+.pp img{width:100%;height:100%;object-fit:cover;filter:saturate(.86) contrast(1.03)}
+.steu{display:flex;align-items:center;gap:16px;margin-top:22px}
+.kar .steu{margin-top:0}
+.pf{width:50px;height:50px;border-radius:50%;border:1px solid var(--tinte);display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s}
+.pf svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pf:hover:not(:disabled){background:var(--tinte);color:var(--creme)}
 .pf:disabled{opacity:.28;cursor:default}
-.pf svg{width:20px;height:20px}
-.punkte{display:flex;justify-content:center;gap:4px;margin-top:14px}
-.punkte button{width:34px;height:34px;border:0;background:transparent;display:grid;place-items:center}
-.punkte button::after{content:"";width:11px;height:11px;border-radius:50%;border:2px solid rgba(241,237,228,.7);transition:background .25s,transform .25s}
-.punkte button:hover::after{transform:scale(1.25)}
-.punkte button[aria-current=true]::after{background:var(--band);border-color:var(--band)}
-.werk{display:flex;flex-direction:column;align-items:center;gap:20px;padding:14px;text-align:center}
-.werk .rahmen{height:460px;width:min(760px,100%)}
-.werk .rahmen img{position:absolute;inset:0}
-.werk h3{font-size:34px}
-.werk p{margin-top:4px;color:var(--text)}
+.zahl{font:500 22px/1 var(--serif);font-variant-numeric:lining-nums;min-width:3.2em;text-align:center}
 
-/* Stimmen */
-.etikett{padding:16px}
-.etikett > div{position:relative;background:var(--papier);color:var(--tinte);max-width:860px;margin:0 auto;padding:40px 52px 34px;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.4);transition:transform .3s,box-shadow .3s}
-.etikett > div::before{content:"";position:absolute;inset:10px;border:2px dashed rgba(156,42,60,.55);border-radius:2px;pointer-events:none}
-.etikett > div:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(0,0,0,.5)}
-.etikett .sterne svg{width:26px;height:26px}
-.etikett blockquote{margin-top:14px;font-size:18px;line-height:1.6;white-space:pre-line}
-.etikett cite{display:block;margin-top:16px;font-style:normal;font-weight:700}
-.etikett cite span{font-weight:400;color:#55514a}
-.sterne svg{fill:var(--band);stroke:#8a6d0a;stroke-width:1.4;stroke-dasharray:3 2.4;overflow:visible}
-.neu .sterne svg{animation:stich .5s both}
-.neu .sterne svg:nth-child(2){animation-delay:.1s}.neu .sterne svg:nth-child(3){animation-delay:.2s}.neu .sterne svg:nth-child(4){animation-delay:.3s}.neu .sterne svg:nth-child(5){animation-delay:.4s}
-@keyframes stich{from{opacity:0;transform:scale(.4) rotate(-30deg)}to{opacity:1;transform:none}}
+.bew{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,6vw,110px);align-items:start;margin-top:clamp(20px,3vw,40px)}
+.gross{font:500 clamp(150px,21vw,300px)/.84 var(--serif);padding-bottom:.11em;color:var(--gruen);letter-spacing:-.03em;font-variant-numeric:lining-nums;margin-left:-.04em}
+.bewl p{margin-top:14px;font-weight:600}
+.bewl small{display:block;font-size:14px;font-weight:400;color:var(--leise);margin-top:4px}
+.zit{padding-top:clamp(6px,2vw,30px);min-width:0}
+.zit blockquote{display:none;font:500 italic clamp(23px,2.5vw,34px)/1.3 var(--serif);white-space:pre-line}
+.zit blockquote.lang{font-size:clamp(20px,1.95vw,27px)}
+.zit blockquote.da{display:block;animation:ein .5s both}
+@keyframes ein{from{opacity:0;transform:translateY(8px)}}
+.zit cite{display:block;margin-top:22px;font:600 15.5px var(--sans);font-style:normal}
+.zit cite span{font-weight:400;color:var(--leise)}
 
-/* Zeiten und Kontakt */
-.kont{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:40px;align-items:stretch}
-.massw{position:relative;height:74px;margin-bottom:10px}
-.skala{position:absolute;left:0;right:0;bottom:0;height:26px;display:flex;justify-content:space-between;font:600 14px var(--eng);color:var(--leise)}
-.skala span{width:0;display:flex;justify-content:center;position:relative;padding-top:9px}
-.skala span::before{content:"";position:absolute;top:0;height:7px;border-left:1.5px solid rgba(241,237,228,.5)}
-.mass{position:absolute;left:0;top:6px;height:36px;width:0;background:var(--band);border-radius:0 3px 3px 0;transition:width .6s cubic-bezier(.3,.9,.3,1);
-background-image:repeating-linear-gradient(90deg,rgba(58,47,5,.75) 0 1.5px,transparent 1.5px 10%),repeating-linear-gradient(90deg,rgba(58,47,5,.5) 0 1px,transparent 1px 5%);background-size:100% 15px,100% 9px;background-repeat:no-repeat;background-position:0 0,0 0}
-#massname{position:absolute;left:12px;bottom:3px;font:600 15px/1 var(--eng);letter-spacing:.06em;text-transform:uppercase;color:var(--bandtext);white-space:nowrap}
-#zuname{position:absolute;left:56px;top:14px;font:600 17px/1 var(--eng);letter-spacing:.06em;text-transform:uppercase;color:var(--kreide);opacity:0;transition:opacity .4s}.zu #zuname{opacity:1}.zu #massname{opacity:0}
-.mass.offen{clip-path:polygon(0 0,100% 0,97.5% 25%,100% 50%,97.5% 75%,100% 100%,0 100%)}
-.rolle{position:absolute;left:0;top:2px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,var(--tuch) 0 5px,#b99a22 6px 9px,var(--band) 10px 15px,#b99a22 16px 17px,var(--band) 18px);opacity:0;transition:opacity .4s}
-.zu .rolle{opacity:1}
-.tage{list-style:none;padding:0}
-.tage button{width:100%;display:flex;justify-content:space-between;gap:16px;min-height:46px;align-items:center;padding:0 12px;border:0;border-bottom:1px solid rgba(241,237,228,.14);background:transparent;font-size:17.5px;color:var(--text);text-align:left;transition:background .25s,color .25s,padding .25s}
-.tage button:hover{background:rgba(241,237,228,.07);color:var(--kreide)}
-.tage button[aria-pressed=true]{background:rgba(232,197,71,.14);color:var(--kreide);font-weight:600;padding-left:18px;box-shadow:inset 4px 0 0 var(--band)}
-.tage small{font-size:13px;font-weight:600;color:var(--bandtext);background:var(--band);border-radius:999px;padding:2px 9px;margin-left:10px}
-.ort{display:flex;flex-direction:column;gap:22px}
-.ort .rahmen{flex:1;min-height:230px}
-.ort .rahmen img{position:absolute;inset:0;object-position:40% 50%}
-.adr{font-style:normal;font-size:19px;color:var(--kreide);line-height:1.45}
-.adr b{font-family:var(--eng);font-size:26px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
-.ort .knr{display:flex;gap:12px;flex-wrap:wrap}
+.kno{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:clamp(36px,5vw,60px);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:34px 0}
+.kno li{display:grid;justify-items:center;text-align:center;gap:4px;align-content:start}
+.kno svg{width:clamp(56px,6.4vw,84px);height:auto;margin-bottom:10px;overflow:visible}
+.kno b{font:500 25px/1 var(--serif)}
+.kno span{font-size:14.5px;color:var(--leise);font-variant-numeric:tabular-nums}
+.kno span i{font-style:normal}
+.kno .faden{stroke:#efe4c8}
+.kno .heute .faden{stroke:var(--zinnober)}
+.kno .heute b{color:var(--gruen2);font-weight:600}
+.kno em{display:none;font:600 11.5px/1 var(--sans);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--zinnober);margin-top:4px}
+.kno .heute em{display:block}
+.kon{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(40px,5vw,70px)}
+.num a{display:block;font:500 clamp(40px,5vw,68px)/1.08 var(--serif);font-variant-numeric:lining-nums;text-decoration:none;transition:color .2s;white-space:nowrap}
+.num a:hover{color:var(--gruen)}
+.num a+a{color:#5a5f58}
+address{font-style:normal;margin-top:26px;line-height:1.55}
+address b{font-weight:600}
+.kon .tx{display:inline-block;margin-top:18px}
+.fenster{overflow:hidden;box-shadow:0 22px 40px -24px rgba(70,52,20,.45)}
+.fenster img{width:100%}
 
-footer{margin-top:92px;border-top:2px dashed rgba(241,237,228,.3);padding:16px 0;font-size:14.5px;color:var(--leise)}
-footer .in{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}
-footer b{color:var(--kreide);font-family:var(--eng);letter-spacing:.06em;text-transform:uppercase;font-weight:600;font-size:17px}
-footer nav{margin-left:auto;display:flex;gap:18px}
-footer button{border:0;background:none;color:var(--text);padding:6px 0;text-decoration:underline;text-underline-offset:3px}
-footer button:hover{color:var(--kreide)}
-dialog.blatt{border:0;border-radius:4px;background:var(--papier);color:var(--tinte);padding:30px 32px;max-width:min(520px,92vw);margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-dialog.blatt::backdrop{background:rgba(20,22,25,.7)}
-dialog.blatt h2{color:var(--tinte);font-size:30px;margin-bottom:12px}
-dialog.blatt .kn{margin-top:18px;border-color:var(--tinte);background:var(--tinte);color:var(--papier)}
+footer{background:var(--gruen2);color:#e9e3d4;padding:38px 0;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+footer .marke{color:#fff;margin-right:0}
+footer .von{margin-right:auto;opacity:.85}
+footer button{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;min-height:44px}
+footer nav{display:flex;gap:22px}
+dialog{border:0;padding:38px 34px 30px;max-width:min(560px,100% - 40px);background:var(--papier);color:var(--tinte);box-shadow:0 30px 80px rgba(30,25,10,.35)}
+dialog::backdrop{background:rgba(31,74,61,.45)}
+dialog h2{font-size:38px;margin:0 0 14px}
+dialog p{font-size:16px;margin-bottom:22px}
 
-@media (max-width:1180px){
-.erst .in{grid-template-columns:minmax(0,1fr) 236px;gap:30px 34px}
-.erst .wort{grid-column:1}.portrait{grid-column:2;grid-row:1}.tisch{grid-column:1/-1}
-.kopf nav{gap:16px}
+@media (max-width:1100px){.kopf nav{gap:18px}.kopf nav a{font-size:15px}.stoffe>span{display:none}}
+@media (max-width:899px){
+.kopf nav{display:none}
+.kopf .in{height:68px}
+.marke{font-size:24px}
+.tel{height:44px;padding:0 16px;font-size:15px}
+.erst{height:auto;padding:86px 0 34px}
+.erst .in{display:block;height:auto;padding-bottom:0}
+.erst{display:flex;flex-direction:column}
+.erst>.in{display:contents}
+.eA,.eB,.stoffe{width:min(1240px,100% - 48px);margin-inline:auto}
+.eA{order:1}.buehne{order:2}.stoffe{order:3}.eB{order:4}
+.vor{margin-bottom:14px;font-size:12px}
+h1{font-size:clamp(46px,13.2vw,76px)}
+.lead{margin-top:16px;font-size:17px}
+.buehne{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:36px -14px 0;height:clamp(236px,52vw,340px)}
+.tuch{transform:rotate(-2deg)}
+.stoffe{position:static;margin-top:30px;justify-content:center;gap:4px}
+.stoffe button{padding:0 12px 0 6px}
+.eB{margin-top:26px}
+.eB .knr{margin-top:16px}
+.schn{grid-template-columns:1fr;gap:34px}
+.teil{display:grid;grid-template-columns:128px 1fr;column-gap:18px;align-items:start}
+.teil h3{grid-column:1/-1;margin-bottom:6px}
+.teil svg{width:128px;margin:6px 0 0}
+.pfl,.arb,.bew,.kon{grid-template-columns:minmax(0,1fr)}
+.bogen{max-width:300px;margin:12px auto 0;width:calc(100% - 24px)}
+.gross{font-size:clamp(130px,40vw,200px)}
+.bewl{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.bewl p{margin:0 0 8px}
+.kno{grid-template-columns:repeat(4,1fr);row-gap:26px}
+.kno svg{width:58px}
+.kno b{font-size:22px}
+.kno span i{display:block}
+.fenster{order:-1}
+footer .von{margin-right:0;flex-basis:100%}
 }
-@media (max-width:900px){
-section{padding-top:68px}.schnittlinie{margin-top:68px}.schnittlinie + section{padding-top:48px}
-.kopf{height:56px}.kopf nav{display:none}.kopf .kn{margin-left:auto}
-.erst{padding-top:74px}
-.schn,.kont{grid-template-columns:minmax(0,1fr);gap:34px}
-.schn .rahmen{min-height:0;height:300px}
-.spalten{grid-template-columns:1fr 1fr}
-.spalten h3.a{grid-column:1/-1}.spalten h3.b{grid-column:1/-1;grid-row:3;margin-top:18px}
-.spalten .sp3{grid-column:1/-1;grid-row:4}
-.werk .rahmen{height:380px}
-.ort .rahmen{flex:none;height:230px}
-}
-@media (max-width:640px){
-body{font-size:16.5px}
-.in{width:calc(100% - 36px)}
-.marke{font-size:18px;letter-spacing:.05em}.marke svg{width:26px;height:26px}
-.kopf .kn span{display:none}.kopf .kn{padding:0;width:44px}
-.erst .in{grid-template-columns:minmax(0,1fr);gap:22px}
-.portrait{grid-column:1;grid-row:auto;width:100%;height:380px;justify-self:stretch}
-.portrait img{width:100%;height:380px;object-position:50% 62%}
-h1{font-size:44px}
-.erst .knr .kn{flex:1}
-.szhin{margin-left:0;width:100%;order:-1}#nochmal{width:100%;order:-1}
-.szleiste .wahl{flex:1}.wahl button{flex:1;padding:0 8px}
-#masstext{font-size:34px}#sitzt{font-size:27px}#zieh{font-size:30px}
-#teil .z1{display:none}#teil .z5{font-size:19px}
-.listen{grid-template-columns:1fr}
-.preisblatt{padding:40px 20px 28px;transform:none}
-.spalten{display:block}.spalten h3.b{margin-top:18px}
-.kar{grid-template-columns:36px minmax(0,1fr) 36px;gap:0}
-.pf{width:36px;height:36px}
-.werk{padding:10px}.werk .rahmen{height:300px}.werk h3{font-size:32px}
-.etikett{padding:10px 4px}.etikett > div{padding:28px 20px 24px}.etikett blockquote{font-size:16.5px}
-footer nav{margin-left:0}
-}
-@media (max-height:520px) and (orientation:landscape){
-.erst .in{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
-.erst .wort{grid-column:1}.tisch{grid-column:2;grid-row:1}.portrait{grid-column:1/-1;grid-row:auto;width:100%;height:260px}
-.portrait img{width:100%;height:260px;object-position:50% 34%}
-h1{font-size:36px}.erst p.lead{font-size:16px;margin-top:10px}.erst .knr{margin-top:14px}
-}
-@media (max-width:350px){h1{font-size:37px}.marke{font-size:16px}.werk h3{font-size:28px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:400px){.in,.eA,.eB,.stoffe{width:calc(100% - 36px)}.tel span{display:none}.tel{width:44px;padding:0;justify-content:center}.stoffe button{font-size:14px;padding:0 9px 0 5px;gap:6px}.stoffe button i{width:26px;height:26px}.eti dt{font-size:15.5px}.kno span{font-size:13px}}
+@media (max-width:899px) and (orientation:landscape) and (max-height:520px){.buehne{height:210px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="stern" viewBox="0 0 24 24"><path d="M12 2.6l2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.2 6.2 20.4l1.3-6.5L2.7 9.4l6.5-.8z"/></symbol>
-<symbol id="tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></symbol>
-<symbol id="schereb" viewBox="0 0 26 26"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="7" r="3.2"/><circle cx="6" cy="19" r="3.2"/><path d="M8.6 8.8L24 19M8.6 17.2L24 7"/></g></symbol>
-<symbol id="spule" viewBox="0 0 30 38"><path d="M4 2h22l-2 5H6z" fill="#b08a5a"/><path d="M4 36h22l-2-5H6z" fill="#b08a5a"/><rect x="6" y="7" width="18" height="24" rx="2" fill="var(--c)"/><path d="M6 11h18M6 15h18M6 19h18M6 23h18M6 27h18" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/><path d="M24 25c5 2 5 8 1 11" fill="none" stroke="var(--c)" stroke-width="1.6" stroke-linecap="round"/></symbol>
-</defs></svg>
-
-<header class="kopf" id="kopf"><div class="in">
-<a class="marke" href="#oben" aria-label="Tailor Shop Sayed, zum Anfang"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="none" stroke="#f1ede4" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M8 22L21 9" stroke="#e8c547" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="20.2" cy="9.8" rx="1.1" ry="2" transform="rotate(45 20.2 9.8)" fill="#23262b"/><path d="M21 9c3 1 3 6-1 8s-8 1-9 5" fill="none" stroke="#f1ede4" stroke-width="1.3" stroke-linecap="round"/></svg>Tailor Shop Sayed</a>
-<nav aria-label="Seite"><a href="#schneiderei">Schneiderei</a><a href="#reinigung">Reinigung</a><a href="#arbeiten">Arbeiten</a><a href="#stimmen">Bewertungen</a><a href="#kontakt">Kontakt</a></nav>
-<a class="kn" href="tel:+41765318510" aria-label="Anrufen: 076 531 85 10"><svg aria-hidden="true"><use href="#tel"/></svg><span>076 531 85 10</span></a>
+<header class="kopf"><div class="in">
+<a class="marke" href="#oben">Tailor Shop <i>Sayed</i></a>
+<nav aria-label="Seite"><a href="#aenderungen">Änderungen</a><a href="#reinigung">Reinigung</a><a href="#arbeiten">Arbeiten</a><a href="#stimmen">Bewertungen</a><a href="#kontakt">Kontakt</a></nav>
+<a class="tel" href="tel:+41765318510" aria-label="Anrufen: 076 531 85 10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>076 531 85 10</span></a>
 </div></header>
 
 <main id="oben">
-<section class="erst"><div class="in">
-<div class="wort">
-<h1><span>Zu lang?</span><span>Zu weit?</span><span>Wir ändern das.</span></h1>
-<p class="lead">Kürzen, enger oder weiter machen, Reissverschlüsse. Dazu Textilreinigung, Waschen und Bügeln.</p>
-<p class="note"><span class="sterne" aria-hidden="true"><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg></span><a href="#stimmen" style="text-decoration:none">5,0 bei 224 Google-Rezensionen</a></p>
-<div class="knr"><a class="kn" href="tel:+41765318510"><svg aria-hidden="true"><use href="#tel"/></svg>Anrufen</a><a class="kn hohl" href="#reinigung">Reinigungspreise</a></div>
+<section class="erst" id="erst">
+<div class="in">
+<div class="eA">
+<p class="vor">Schneiderei und Textilreinigung</p>
+<h1><span class="ha">Klemmt.<br>Zu lang.<br>Zu weit.</span><span class="hb" aria-hidden="true">Sitzt wieder.</span></h1>
+<p class="lead">Reissverschluss ersetzen, kürzen, enger machen, reinigen. Auch wenn es eilt.</p>
 </div>
-
-<div class="tisch">
-<div class="szene wackel" id="szene">
-<input type="range" id="regler" min="0" max="12" step="1" value="0" aria-label="Wie viele Zentimeter kürzer? Mit Enter schneiden.">
-<svg viewBox="0 14 720 322" role="img" aria-label="Ein Kleidungsstück auf dem Zuschneidetisch mit Massband und Kreidelinie">
+<div class="eB">
+<p class="stern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><span><b>5,0</b> bei 224 Google-Rezensionen</span></p>
+<div class="knr"><a class="kn" href="tel:+41765318510"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Anrufen</a><a class="tx" href="#reinigung">Preise der Reinigung</a></div>
+</div>
+</div>
+<div class="buehne">
+<div class="tuch wolle" id="tuch">
+<svg id="zip" aria-hidden="true">
 <defs>
-<path id="form" d=""/>
-<clipPath id="cform"><use href="#form"/></clipPath>
-<clipPath id="cbleibt"><rect id="rbleibt" x="0" y="0" width="600" height="340"/></clipPath>
-<clipPath id="cab"><rect id="rab" x="600" y="0" width="200" height="340"/></clipPath>
-<pattern id="koeper" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="6" fill="rgba(255,255,255,.07)"/></pattern>
+<linearGradient id="ms" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f8ebbe"/><stop offset=".42" stop-color="#d6b166"/><stop offset="1" stop-color="#94712f"/></linearGradient>
+<linearGradient id="mk" gradientUnits="userSpaceOnUse" x1="0" y1="-28" x2="0" y2="28"><stop offset="0" stop-color="#fbf0c8"/><stop offset=".3" stop-color="#dcb96e"/><stop offset=".62" stop-color="#b08a40"/><stop offset=".86" stop-color="#8a6a2c"/><stop offset="1" stop-color="#c4a058"/></linearGradient>
+<linearGradient id="mb" gradientUnits="userSpaceOnUse" x1="0" y1="-8" x2="0" y2="8"><stop offset="0" stop-color="#8f6f30"/><stop offset=".5" stop-color="#e8d08f"/><stop offset="1" stop-color="#7c5e26"/></linearGradient>
+<linearGradient id="mz" gradientUnits="userSpaceOnUse" x1="-12" y1="0" x2="12" y2="0"><stop offset="0" stop-color="#a07c36"/><stop offset=".3" stop-color="#f6e6b4"/><stop offset=".6" stop-color="#d0aa5e"/><stop offset="1" stop-color="#84652a"/></linearGradient>
+<filter id="schatten" x="-60%" y="-60%" width="220%" height="260%"><feDropShadow dx="3" dy="6" stdDeviation="4" flood-color="#000" flood-opacity=".4"/></filter>
+<clipPath id="spalt"><path id="cps"/></clipPath>
+<clipPath id="hinten"><rect id="cph" x="-20" y="-20" width="0" height="2000"/></clipPath>
+<g id="zo"><rect x="-2.3" y="-1.4" width="7" height="13.5" rx="2.2" fill="#000" opacity=".3"/><rect x="-3.5" y="-3" width="7" height="13.5" rx="2.2" fill="url(#ms)" stroke="#6d5220" stroke-width=".45"/><rect x="-2.2" y="-1.2" width="1.4" height="8.5" rx=".7" fill="#fff" opacity=".6"/></g>
+<g id="zu"><rect x="-2.3" y="-9.1" width="7" height="13.5" rx="2.2" fill="#000" opacity=".3"/><rect x="-3.5" y="-10.5" width="7" height="13.5" rx="2.2" fill="url(#ms)" stroke="#6d5220" stroke-width=".45"/><rect x="-2.2" y="-8.7" width="1.4" height="8.5" rx=".7" fill="#fff" opacity=".6"/></g>
 </defs>
-<!-- Massband -->
-<g id="band"><rect x="14" y="34" width="692" height="34" rx="3" fill="#e8c547"/><g id="teil" stroke="#3a2f05" fill="#3a2f05"></g></g>
-<!-- Kleidungsstück -->
-<g clip-path="url(#cbleibt)"><g clip-path="url(#cform)"><use href="#form" id="f1"/><use href="#form" fill="url(#koeper)"/><g id="det1"></g>
-<g id="umschlag"><rect id="urect" x="0" y="60" width="13" height="270" fill="rgba(0,0,0,.26)"/></g>
-<line id="naht" x1="0" y1="80" x2="0" y2="300"/></g></g>
-<g id="abw" style="transform-origin:600px 180px"><g clip-path="url(#cab)"><g clip-path="url(#cform)"><use href="#form" id="f2"/><use href="#form" fill="url(#koeper)"/><g id="det2"></g></g></g></g>
-<!-- Kreide -->
-<g id="kreide"><line id="strich" x1="0" y1="74" x2="0" y2="304"/><g id="kreidestueck"><path d="M-17 0h34l-17 32z" fill="#f1ede4" stroke="#23262b" stroke-width="1.5"/><path d="M-17 0h34l-4 7h-26z" fill="#cfcabf"/></g><text id="masstext" x="0" y="330" text-anchor="middle"></text></g>
-<g id="schere" color="#f1ede4"><use href="#schereb" x="-17" y="-17" width="34" height="34" transform="rotate(90)"/></g>
-<text id="sitzt" x="300" y="60" text-anchor="middle">Sitzt.</text>
-<text id="zieh" x="614" y="150">← ziehen</text>
+<rect id="saum" x="16" y="16" width="10" height="10" stroke-width="2.2" stroke-dasharray="8 6.5" opacity=".75"/>
+<path id="mitte" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.6"/>
+<path id="futter"/>
+<g clip-path="url(#spalt)">
+<g class="et" id="et"><rect x="-92" y="-19" width="184" height="38" rx="1.5"/><path d="M-84-13v26M84-13v26" stroke="#2C6652" stroke-width="1.6" stroke-dasharray="3.5 3" fill="none"/><text text-anchor="middle" y="-1.5">TAILOR SHOP SAYED</text><text class="kl" text-anchor="middle" y="11">ZÜRICH · SEIT 2023</text></g>
+<path class="sch" fill="none" stroke="#000" stroke-opacity=".055"/>
+<path class="sch" fill="none" stroke="#000" stroke-opacity=".055"/>
+<path class="sch" fill="none" stroke="#000" stroke-opacity=".055"/>
+<path class="sch" fill="none" stroke="#000" stroke-opacity=".055"/>
+<path class="sch" fill="none" stroke="#000" stroke-opacity=".055"/>
+<path class="sch" fill="none" stroke="#000" stroke-opacity=".055"/>
+</g>
+<path id="band"/>
+<path id="kd" fill="none" stroke="#000" stroke-opacity=".42" stroke-width="1.8"/>
+<path id="kl" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.2"/>
+<g clip-path="url(#hinten)"><path id="naht" stroke-width="2.4" stroke-dasharray="8 6.5"/></g>
+<g id="zaehne"></g>
+<g id="stop"><rect x="-4" y="-10.5" width="10" height="24" rx="2.5" fill="#000" opacity=".3"/><rect x="-5.5" y="-12" width="10" height="24" rx="2.5" fill="url(#ms)" stroke="#6d5220" stroke-width=".5"/></g>
+<g id="schieber" filter="url(#schatten)">
+<path d="M-30-11C-35-11-35 11-30 11L4 11C14 11 22 26 34 27L42 27C47 27 48 22 48 18L48 8 30 0 48-8 48-18C48-22 47-27 42-27L34-27C22-26 14-11 4-11Z" fill="url(#mk)" stroke="#6a4f1d" stroke-width=".8"/>
+<path d="M-27-7.5C-30-7.5-30 7.5-27 7.5L5 7.5C15 8 23 22 34 23L41 23C43.5 23 44 20 44 18L44 10.5 24 0 44-10.5 44-18C44-20 43.5-23 41-23L34-23C23-22 15-8 5-7.5Z" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>
+<rect x="-8" y="-7" width="30" height="14" rx="6" fill="url(#mb)" stroke="#5f4719" stroke-width=".7"/>
+<g id="zug" transform="translate(7,0)"><path fill-rule="evenodd" d="M-11 0C-11-8-6-11 0-11S11-8 11 0L12.5 80C12.5 90 7 94 0 94S-12.5 90-12.5 80ZM-5.5 1C-5.5 6-3 8 0 8S5.5 6 5.5 1 3-5 0-5-5.5-3.5-5.5 1Z" fill="url(#mz)" stroke="#6a4f1d" stroke-width=".8"/><rect x="-5.5" y="36" width="11" height="44" rx="5.5" fill="none" stroke="#6a4f1d" stroke-opacity=".55" stroke-width="1"/><rect x="-4.5" y="37.5" width="11" height="44" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/></g>
+</g>
 </svg>
-</div>
-<div class="szleiste">
-<div class="wahl" role="group" aria-label="Kleidungsstück"><button type="button" data-f="hose" aria-pressed="true">Hose</button><button type="button" data-f="jupe" aria-pressed="false">Jupe</button><button type="button" data-f="hemd" aria-pressed="false">Hemdärmel</button></div>
-<span class="szhin">Kreide ziehen und loslassen</span>
-<button type="button" id="nochmal">Nochmal anzeichnen</button>
+<span class="tipp" id="tipp">Am Schieber ziehen <svg viewBox="0 0 30 10"><path d="M0 5h28M23 1l5 4-5 4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<input type="range" id="regler" min="0" max="100" step="4" value="30" aria-label="Reissverschluss schliessen">
 </div>
 </div>
+<div class="stoffe" role="group" aria-label="Stoff wählen"><span>Stoff</span>
+<button type="button" data-stoff="wolle" aria-pressed="true"><i style="background:#2C6652"></i>Wolle</button>
+<button type="button" data-stoff="jeans" aria-pressed="false"><i style="background:#3b588c"></i>Jeans</button>
+<button type="button" data-stoff="leder" aria-pressed="false"><i style="background:#a8673c"></i>Leder</button>
+</div>
+<p class="vh" aria-live="polite" id="sag"></p>
+</section>
 
-<div class="portrait"><img src="img/g1.webp" width="1080" height="1920" alt="Schneider mit Massband um den Hals bei der Arbeit am Zuschneidetisch"></div>
-</div></section>
-
-<div class="in schnittlinie" aria-hidden="true"><svg><use href="#schereb"/></svg></div>
-
-<section id="schneiderei"><div class="in">
-<h2>Express-Schneiderei</h2>
-<p class="unter">Die Arbeiten von der Tafel im Geschäft.</p>
+<section id="aenderungen" class="hell"><div class="in">
+<p class="nr">N° 01</p>
+<h2>Express-<i>Schneiderei</i></h2>
+<p class="unter">Tippen Sie auf eine Änderung, die Naht zeigt die Stelle.</p>
 <div class="schn">
-<div class="rahmen"><img src="img/g4.webp" width="1400" height="1867" alt="Blick ins Geschäft: Kleiderständer, Garnspulen an der Wand und Preistafeln"></div>
-<div class="listen">
-<div>
-<div class="grp" style="--c:#4d6f96"><h3><svg class="spule" aria-hidden="true"><use href="#spule"/></svg>Hosen</h3><ul><li>Kürzen</li><li>Bund enger</li><li>Bund weiter</li><li>Reissverschluss</li><li>Seiten enger</li></ul></div>
-<div class="grp" style="--c:#b08a5a"><h3><svg class="spule" aria-hidden="true"><use href="#spule"/></svg>Leder</h3><ul><li>Hosen kürzen</li></ul></div>
-<p class="tafelhinweis">Preise auf Anfrage.</p>
+<div class="teil" data-teil>
+<h3>Hosen</h3>
+<svg viewBox="0 0 200 244" role="img" aria-label="Zeichnung einer Hose">
+<g class="zg"><path d="M50 18H150V32H50Z"/><path d="M50 32 38 226 88 229 100 84 112 229 162 226 150 32"/><path class="fein" d="M100 32V70M108 32V58Q108 72 100 74M58 32Q60 54 49 60M142 32Q140 54 151 60M70 18v14M130 18v14"/></g>
+<path class="hl" data-k="kurz" pathLength="1" d="M38 226 88 229M112 229 162 226"/>
+<path class="hl" data-k="bund" pathLength="1" d="M50 18H150V32H50Z"/>
+<path class="hl" data-k="rv" pathLength="1" d="M100 32V74"/>
+<path class="hl" data-k="seit" pathLength="1" d="M50 32 38 226M150 32 162 226"/>
+</svg>
+<ul>
+<li><button type="button" data-k="kurz" aria-pressed="true">Kürzen</button></li>
+<li><button type="button" data-k="bund" aria-pressed="false">Bund enger</button></li>
+<li><button type="button" data-k="bund" aria-pressed="false">Bund weiter</button></li>
+<li><button type="button" data-k="rv" aria-pressed="false">Reissverschluss</button></li>
+<li><button type="button" data-k="seit" aria-pressed="false">Seiten enger</button></li>
+<li><button type="button" data-k="kurz" aria-pressed="false">Lederhosen kürzen</button></li>
+</ul>
 </div>
-<div>
-<div class="grp" style="--c:#c9b89a"><h3><svg class="spule" aria-hidden="true"><use href="#spule"/></svg>T-Shirts</h3><ul><li>Saum kürzen</li><li>Seiten enger</li></ul></div>
-<div class="grp" style="--c:#8d5aa6"><h3><svg class="spule" aria-hidden="true"><use href="#spule"/></svg>Hemden</h3><ul><li>Ärmel kürzen</li><li>Saum kürzen</li><li>Seiten enger</li></ul></div>
-<div class="grp" style="--c:#c4475b"><h3><svg class="spule" aria-hidden="true"><use href="#spule"/></svg>Jupes</h3><ul><li>Kürzen</li></ul></div>
+<div class="teil" data-teil>
+<h3>Hemden und T-Shirts</h3>
+<svg viewBox="0 0 200 244" role="img" aria-label="Zeichnung eines Hemds">
+<g class="zg"><path d="M84 20 100 34 116 20"/><path d="M84 20 56 32 20 188 42 196 66 86 64 224Q100 234 136 224L134 86 158 196 180 188 144 32 116 20"/><path class="fein" d="M100 34V229M84 20Q100 12 116 20M24 172 46 180M176 172 154 180"/><g class="fein"><circle cx="100" cy="62" r="1.5"/><circle cx="100" cy="98" r="1.5"/><circle cx="100" cy="134" r="1.5"/><circle cx="100" cy="170" r="1.5"/><circle cx="100" cy="206" r="1.5"/></g></g>
+<path class="hl" data-k="arm" pathLength="1" d="M20 188 42 196M180 188 158 196"/>
+<path class="hl" data-k="saum" pathLength="1" d="M64 224Q100 234 136 224"/>
+<path class="hl" data-k="seit" pathLength="1" d="M66 86 64 224M134 86 136 224"/>
+</svg>
+<ul>
+<li><button type="button" data-k="arm" aria-pressed="true">Ärmel kürzen</button></li>
+<li><button type="button" data-k="saum" aria-pressed="false">Saum kürzen</button></li>
+<li><button type="button" data-k="seit" aria-pressed="false">Seiten enger</button></li>
+</ul>
+</div>
+<div class="teil" data-teil>
+<h3>Jupes</h3>
+<svg viewBox="0 0 200 244" role="img" aria-label="Zeichnung eines Jupes">
+<g class="zg"><path d="M62 30H138V43H62Z"/><path d="M62 43 30 206Q100 224 170 206L138 43"/><path class="fein" d="M100 43V70M86 43 78 212M114 43 122 212"/></g>
+<path class="hl" data-k="kurz" pathLength="1" d="M30 206Q100 224 170 206"/>
+</svg>
+<ul>
+<li><button type="button" data-k="kurz" aria-pressed="true">Kürzen</button></li>
+</ul>
 </div>
 </div>
-</div>
+<p class="anfr">Preise auf Anfrage. <a href="tel:+41765318510">076 531 85 10</a></p>
 </div></section>
-
-<div class="in schnittlinie" aria-hidden="true"><svg><use href="#schereb"/></svg></div>
 
 <section id="reinigung"><div class="in">
-<h2>Preistafel</h2>
-<div class="blattw"><div class="preisblatt"><i class="nadel l"></i><i class="nadel r"></i>
-<div class="spalten">
-<h3 class="a">Textilreinigung</h3>
-<ul class="s1">
-<li class="pz"><span>Pullover</span><i></i><b>Fr. 12.00</b></li>
-<li class="pz"><span>Bluse</span><i></i><b>Fr. 12.00</b></li>
-<li class="pz"><span>Hose</span><i></i><b>Fr. 12.00</b></li>
-<li class="pz"><span>Jupe</span><i></i><b>Fr. 12.00</b></li>
-<li class="pz"><span>Wolljacke</span><i></i><b>Fr. 12.00</b></li>
-<li class="pz"><span>Schal</span><i></i><b>Fr. 12.00</b></li>
-<li class="pz"><span>Krawatte</span><i></i><b>Fr. 12.00</b></li>
-<li class="pz"><span>Veston</span><i></i><b>Fr. 15.00</b></li>
-</ul>
-<ul class="s2">
-<li class="pz"><span>Anzug 2-teilig</span><i></i><b>Fr. 26.00</b></li>
-<li class="pz"><span>Damenkleid</span><i></i><b>Fr. 20.00</b></li>
-<li class="pz"><span>Mantel kurz</span><i></i><b>Fr. 23.00</b></li>
-<li class="pz"><span>Mantel</span><i></i><b>Fr. 28.00</b></li>
-<li class="pz"><span>Skihose</span><i></i><b>Fr. 17.00</b></li>
-<li class="pz"><span>Skijacke</span><i></i><b>Fr. 23.00</b></li>
-<li class="pz"><span>Daunenjacke</span><i></i><b>Fr. 25.00</b></li>
-</ul>
-<h3 class="b">Waschen und Bügeln</h3>
-<div class="sp3"><ul>
-<li class="pz"><span>T-Shirt waschen, von Hand bügeln</span><i></i><b>Fr. 5.50</b></li>
-<li class="pz"><span>Hemd waschen, von Hand bügeln</span><i></i><b>Fr. 5.50</b></li>
-<li class="pz"><span>Damenhemd waschen und bügeln</span><i></i><b>Fr. 7.50</b></li>
-<li class="pz"><span>Hose nur bügeln</span><i></i><b>Fr. 8.50</b></li>
-<li class="pz"><span>Jupe nur bügeln</span><i></i><b>Fr. 8.50</b></li>
-<li class="pz"><span>Vesten nur bügeln</span><i></i><b>Fr. 12.50</b></li>
-</ul>
-<p class="blattfuss">Preise in Franken, abgelesen von der Preistafel im Geschäft (Foto vom Juni 2026).</p></div>
+<p class="nr">N° 02</p>
+<h2>Reinigen, waschen, <i>bügeln</i></h2>
+<div class="pfl">
+<div class="eti">
+<div class="sym" aria-hidden="true"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10"/><path d="M10 18V8h3.5a3 3 0 0 1 0 6H10"/></svg><svg viewBox="0 0 26 26"><path d="M13 4 23 21H3Z"/></svg><svg viewBox="0 0 26 26"><rect x="3.5" y="3.5" width="19" height="19"/><circle cx="13" cy="13" r="6.5"/></svg></div>
+<h3>Textilreinigung</h3>
+<dl>
+<div><dt>Pullover</dt><dd>12.00</dd></div>
+<div><dt>Bluse</dt><dd>12.00</dd></div>
+<div><dt>Hose</dt><dd>12.00</dd></div>
+<div><dt>Jupe</dt><dd>12.00</dd></div>
+<div><dt>Wolljacke</dt><dd>12.00</dd></div>
+<div><dt>Schal</dt><dd>12.00</dd></div>
+<div><dt>Krawatte</dt><dd>12.00</dd></div>
+<div><dt>Veston</dt><dd>15.00</dd></div>
+<div><dt>Anzug 2-teilig</dt><dd>26.00</dd></div>
+<div><dt>Damenkleid</dt><dd>20.00</dd></div>
+<div><dt>Mantel kurz</dt><dd>23.00</dd></div>
+<div><dt>Mantel</dt><dd>28.00</dd></div>
+<div><dt>Skihose</dt><dd>17.00</dd></div>
+<div><dt>Skijacke</dt><dd>23.00</dd></div>
+<div><dt>Daunenjacke</dt><dd>25.00</dd></div>
+</dl>
 </div>
-</div></div>
+<div class="re">
+<div class="eti">
+<div class="sym" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M3 9l2 12h16l2-12M3 9q2.5-2.5 5 0t5 0 5 0 5 0"/></svg><svg viewBox="0 0 26 26"><path d="M3 20h20V15a5 5 0 0 0-5-5H8M3 20q0-7 5-10M3 15.5h20"/></svg></div>
+<h3>Waschen und Bügeln</h3>
+<dl>
+<div><dt>T-Shirt waschen, von Hand bügeln</dt><dd>5.50</dd></div>
+<div><dt>Hemd waschen, von Hand bügeln</dt><dd>5.50</dd></div>
+<div><dt>Damenhemd waschen und bügeln</dt><dd>7.50</dd></div>
+<div><dt>Hose nur bügeln</dt><dd>8.50</dd></div>
+<div><dt>Jupe nur bügeln</dt><dd>8.50</dd></div>
+<div><dt>Vesten nur bügeln</dt><dd>12.50</dd></div>
+</dl>
+</div>
+<div class="tafel"><div class="bild"><img src="img/g4.webp" width="1400" height="1867" alt="Geschäft mit Kleiderstangen, Garnrollen an der Wand und Preistafel"></div><p>Preise in Franken, abgelesen von der Preistafel im Geschäft (Foto vom Juni 2026).</p></div>
+</div>
+</div>
 </div></section>
 
-<div class="in schnittlinie" aria-hidden="true"><svg><use href="#schereb"/></svg></div>
-
-<section id="arbeiten"><div class="in">
-<h2>Vom Arbeitstisch</h2>
-<p class="unter">Fotos aus dem Geschäft.</p>
+<section id="arbeiten" class="hell"><div class="in">
+<p class="nr">N° 03</p>
+<h2>Vom <i>Arbeitstisch</i></h2>
+<div class="arb">
+<figure class="bogen"><div class="bild"><img src="img/g1.webp" width="1080" height="1920" alt="Schneider mit Massband um den Hals bei der Arbeit am Tisch"></div><figcaption><b>An der Arbeit</b><span>Foto aus dem Geschäft.</span></figcaption></figure>
 <div class="kar" data-kar>
-<button class="pf" type="button" data-r="-1" aria-label="Vorheriges Foto"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 3.5L6 10l6.5 6.5" fill="none" stroke="#f1ede4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="bahn" tabindex="0" aria-label="Fotos von Arbeiten">
-<div class="werk"><div class="rahmen"><img src="img/g9.webp" width="1200" height="1600" alt="Jeans mit Riss über der Gesässtasche" style="object-position:40% 62%"></div><div><h3>Jeans</h3><p>Ein Riss über der Gesässtasche.</p></div></div>
-<div class="werk"><div class="rahmen"><img src="img/g2_v2.webp" width="1400" height="1320" alt="Schwarze Daunenjacke mit offener Stelle auf dem Arbeitstisch" style="object-position:60% 70%"></div><div><h3>Daunenjacke</h3><p>Eine offene Stelle im Stoff.</p></div></div>
-<div class="werk"><div class="rahmen"><img src="img/g3.webp" width="1200" height="1600" alt="Lederjacke mit dunklem Kragen auf dem Arbeitstisch" style="object-position:50% 62%"></div><div><h3>Lederjacke</h3><p>Leder, Kragen und Futter.</p></div></div>
-<div class="werk"><div class="rahmen"><img src="img/g6.webp" width="1400" height="1050" alt="Schwarze Umhängetasche auf dem Arbeitstisch"></div><div><h3>Tasche</h3><p>Auch Taschen liegen auf dem Tisch.</p></div></div>
+<figure class="w"><div class="pp"><div class="bild"><img src="img/g9.webp" width="1200" height="1600" alt="Jeans mit Riss über der Gesässtasche" style="object-position:40% 66%"></div></div><figcaption><b>Jeans</b><span>Ein Riss über der Gesässtasche.</span></figcaption></figure>
+<figure class="w"><div class="pp"><div class="bild"><img src="img/g2_v2.webp" width="1400" height="1320" alt="Schwarze Daunenjacke mit offener Stelle auf dem Arbeitstisch" style="object-position:60% 70%"></div></div><figcaption><b>Daunenjacke</b><span>Eine offene Stelle im Stoff.</span></figcaption></figure>
+<figure class="w"><div class="pp"><div class="bild"><img src="img/g3.webp" width="1200" height="1600" alt="Lederjacke mit dunklem Kragen auf dem Arbeitstisch" style="object-position:50% 64%"></div></div><figcaption><b>Lederjacke</b><span>Leder, Kragen und Futter.</span></figcaption></figure>
+<figure class="w"><div class="pp"><div class="bild"><img src="img/g6.webp" width="1400" height="1050" alt="Schwarze Umhängetasche auf dem Arbeitstisch"></div></div><figcaption><b>Tasche</b><span>Auch Taschen liegen auf dem Tisch.</span></figcaption></figure>
 </div>
-<button class="pf" type="button" data-r="1" aria-label="Nächstes Foto"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3.5L14 10l-6.5 6.5" fill="none" stroke="#f1ede4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="steu"><button class="pf" type="button" data-r="-1" aria-label="Vorheriges Foto"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="zahl" data-zahl>1 / 4</span><button class="pf" type="button" data-r="1" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </div>
-<div class="punkte" data-punkte></div>
+</div>
 </div></section>
-
-<div class="in schnittlinie" aria-hidden="true"><svg><use href="#schereb"/></svg></div>
 
 <section id="stimmen"><div class="in">
-<h2>Das sagen Kundinnen und Kunden</h2>
-<p class="unter">Eine Auswahl aus den Rezensionen auf Google, Stand 19.12.2026.</p>
-<div class="kar" data-kar>
-<button class="pf" type="button" data-r="-1" aria-label="Vorherige Bewertung"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 3.5L6 10l6.5 6.5" fill="none" stroke="#f1ede4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="bahn" data-hoch tabindex="0" aria-label="Bewertungen">
-<div class="etikett"><div><span class="sterne" role="img" aria-label="5 von 5 Sternen"><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg></span><blockquote>Herr Sayed ist absolut zu empfehlen! Er hat die Daunenjacke von meinem Mann blitzschnell und perfekt repariert. Grosse Überraschung! Vielen Dank!</blockquote><cite>Jun Aikens <span>· Google</span></cite></div></div>
-<div class="etikett"><div><span class="sterne" role="img" aria-label="5 von 5 Sternen"><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg></span><blockquote>Ich bringe meine Kleider immer zu Syed und er macht seine Arbeit super und effizient. Er ist ein sympathischer Typ und man merkt, dass ihm seine Arbeit wichtig ist.
+<p class="nr">N° 04</p>
+<h2 class="vh">Bewertungen</h2>
+<div class="bew">
+<div class="bewl"><div class="gross" aria-hidden="true">5,0</div><p>5,0 bei 224 Google-Rezensionen<small>Stand 19.12.2026</small></p></div>
+<div class="zit" id="zit">
+<blockquote class="da">Herr Sayed ist absolut zu empfehlen! Er hat die Daunenjacke von meinem Mann blitzschnell und perfekt repariert. Grosse Überraschung! Vielen Dank!<cite>Jun Aikens <span>· Google</span></cite></blockquote>
+<blockquote class="lang">Ich bringe meine Kleider immer zu Syed und er macht seine Arbeit super und effizient. Er ist ein sympathischer Typ und man merkt, dass ihm seine Arbeit wichtig ist.
 
 Besonders schätze ich, dass er auch kurzfristige Aufträge gut hinbekommt, wenn man die Kleider mal schnell wieder braucht.
 
-Kann ich auf jeden Fall weiterempfehlen!</blockquote><cite>Sai Charan Balaji <span>· Google</span></cite></div></div>
-<div class="etikett"><div><span class="sterne" role="img" aria-label="5 von 5 Sternen"><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg></span><blockquote>Hervorragender Service! Ich war bei Tailor Shop Sayed, um meine Masse für ein traditionelles Hochzeitsoutfit nehmen zu lassen, und Herr Sayed hat alle meine Erwartungen übertroffen. Er war sofort verfügbar, unglaublich freundlich und professionell und hat sich für jede Massaufnahme Zeit genommen  mit grosser Sorgfalt und Fachkompetenz. Hochzeitskleidung kennt er in- und auswendig. Erstklassiger Service von Anfang bis Ende […] Absolut empfehlenswert!</blockquote><cite>V. P. <span>· Google</span></cite></div></div>
-<div class="etikett"><div><span class="sterne" role="img" aria-label="5 von 5 Sternen"><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg></span><blockquote>Ich habe mein Kostüm anpassen lassen, weil es mir zu groß war. Er hat darauf geachtet, dass es gut passt, und ich bin sehr zufrieden mit dem Ergebnis! Ich komme auf jeden Fall wieder. Er wirkt sehr leidenschaftlich bei seiner Arbeit. Er ist sehr nett und hilfsbereit. Der Preis ist auch sehr günstig 💓</blockquote><cite>Mitsuha Miyamizu <span>· Google</span></cite></div></div>
-<div class="etikett"><div><span class="sterne" role="img" aria-label="5 von 5 Sternen"><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg><svg><use href="#stern"/></svg></span><blockquote>Hervorragende Arbeit Man merkt, dass hier mit viel Sorgfalt gearbeitet wird.
+Kann ich auf jeden Fall weiterempfehlen!<cite>Sai Charan Balaji <span>· Google</span></cite></blockquote>
+<blockquote class="lang">Hervorragender Service! Ich war bei Tailor Shop Sayed, um meine Masse für ein traditionelles Hochzeitsoutfit nehmen zu lassen, und Herr Sayed hat alle meine Erwartungen übertroffen. Er war sofort verfügbar, unglaublich freundlich und professionell und hat sich für jede Massaufnahme Zeit genommen  mit grosser Sorgfalt und Fachkompetenz. Hochzeitskleidung kennt er in- und auswendig. Erstklassiger Service von Anfang bis Ende […] Absolut empfehlenswert!<cite>V. P. <span>· Google</span></cite></blockquote>
+<blockquote class="lang">Ich habe mein Kostüm anpassen lassen, weil es mir zu groß war. Er hat darauf geachtet, dass es gut passt, und ich bin sehr zufrieden mit dem Ergebnis! Ich komme auf jeden Fall wieder. Er wirkt sehr leidenschaftlich bei seiner Arbeit. Er ist sehr nett und hilfsbereit. Der Preis ist auch sehr günstig 💓<cite>Mitsuha Miyamizu <span>· Google</span></cite></blockquote>
+<blockquote>Hervorragende Arbeit Man merkt, dass hier mit viel Sorgfalt gearbeitet wird.
 Die Qualität ist ausgezeichnet und der Service sehr freundlich. Gerne wieder.
-Ich würde meine Kleidung jederzeit wieder hier ändern lassen. Das Ergebnis war perfekt.</blockquote><cite>Rali Djdkfj <span>· Google</span></cite></div></div>
+Ich würde meine Kleidung jederzeit wieder hier ändern lassen. Das Ergebnis war perfekt.<cite>Rali Djdkfj <span>· Google</span></cite></blockquote>
+<div class="steu"><button class="pf" type="button" data-r="-1" aria-label="Vorherige Bewertung"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="zahl" id="zzahl">1 / 5</span><button class="pf" type="button" data-r="1" aria-label="Nächste Bewertung"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </div>
-<button class="pf" type="button" data-r="1" aria-label="Nächste Bewertung"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3.5L14 10l-6.5 6.5" fill="none" stroke="#f1ede4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
-<div class="punkte" data-punkte></div>
 </div></section>
 
-<div class="in schnittlinie" aria-hidden="true"><svg><use href="#schereb"/></svg></div>
-
-<section id="kontakt"><div class="in">
-<h2>Öffnungszeiten und Kontakt</h2>
-<div class="kont">
-<div>
-<div class="massw" id="massw" aria-hidden="true"><div class="mass" id="mass"><span id="massname"></span></div><span id="zuname">Sonntag: geschlossen</span><div class="rolle"></div>
-<div class="skala"><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span></div></div>
-<ul class="tage" id="tage">
-<li><button type="button" data-d="1" data-bis="19"><span>Montag</span><span>09:00 bis 19:00 Uhr</span></button></li>
-<li><button type="button" data-d="2" data-bis="19"><span>Dienstag</span><span>09:00 bis 19:00 Uhr</span></button></li>
-<li><button type="button" data-d="3" data-bis="offen"><span>Mittwoch</span><span>ab 09:00 Uhr</span></button></li>
-<li><button type="button" data-d="4" data-bis="19"><span>Donnerstag</span><span>09:00 bis 19:00 Uhr</span></button></li>
-<li><button type="button" data-d="5" data-bis="19"><span>Freitag</span><span>09:00 bis 19:00 Uhr</span></button></li>
-<li><button type="button" data-d="6" data-bis="18"><span>Samstag</span><span>09:00 bis 18:00 Uhr</span></button></li>
-<li><button type="button" data-d="0" data-bis="zu"><span>Sonntag</span><span>geschlossen</span></button></li>
+<section id="kontakt" class="hell"><div class="in">
+<p class="nr">N° 05</p>
+<h2>Öffnungszeiten und <i>Kontakt</i></h2>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="kg" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#4c8a74"/><stop offset=".55" stop-color="#2C6652"/><stop offset="1" stop-color="#1c4337"/></radialGradient>
+</defs></svg>
+<ul class="kno" id="kno">
+<li data-d="Mon"><b>Mo</b><span>09:00 <i>bis 19:00</i></span><em>heute</em></li>
+<li data-d="Tue"><b>Di</b><span>09:00 <i>bis 19:00</i></span><em>heute</em></li>
+<li data-d="Wed"><b>Mi</b><span>ab 09:00</span><em>heute</em></li>
+<li data-d="Thu"><b>Do</b><span>09:00 <i>bis 19:00</i></span><em>heute</em></li>
+<li data-d="Fri"><b>Fr</b><span>09:00 <i>bis 19:00</i></span><em>heute</em></li>
+<li data-d="Sat"><b>Sa</b><span>09:00 <i>bis 18:00</i></span><em>heute</em></li>
+<li data-d="Sun" data-zu><b>So</b><span>geschlossen</span><em>heute</em></li>
 </ul>
+<div class="kon">
+<div>
+<div class="num"><a href="tel:+41765318510">076 531 85 10</a><a href="tel:+41522284543">052 228 45 43</a></div>
+<address><b>Tailor Shop Sayed GmbH</b><br>Schaffhauserstrasse 453, 8052 Zürich</address>
+<a class="tx" href="https://www.google.com/maps/dir/?api=1&destination=Tailor+Shop+Sayed+GmbH%2C+Schaffhauserstrasse+453%2C+8052+Z%C3%BCrich" target="_blank" rel="noopener">Route in Google Maps</a>
 </div>
-<div class="ort">
-<div class="rahmen"><img src="img/g0.webp" width="1920" height="888" alt="Schaufenster mit Abendkleidern und Hosenanzug an Schaufensterpuppen"></div>
-<address class="adr"><b>Tailor Shop Sayed GmbH</b><br>Schaffhauserstrasse 453, 8052 Zürich</address>
-<div class="knr"><a class="kn" href="tel:+41765318510"><svg aria-hidden="true"><use href="#tel"/></svg>076 531 85 10</a><a class="kn hohl" href="tel:+41522284543"><svg aria-hidden="true"><use href="#tel"/></svg>052 228 45 43</a><a class="kn hohl" href="https://www.google.com/maps/dir/?api=1&destination=Tailor+Shop+Sayed+GmbH%2C+Schaffhauserstrasse+453%2C+8052+Z%C3%BCrich" target="_blank" rel="noopener">Route in Google Maps</a></div>
-</div>
+<div class="fenster"><img src="img/g0.webp" width="1920" height="888" alt="Schaufenster mit Abendkleidern und Hosenanzug an Schaufensterpuppen"></div>
 </div>
 </div></section>
 </main>
 
-<footer><div class="in"><b>Tailor Shop Sayed</b><span class="von">Website von Julia &amp; Robin Mirku · nur zur Ansicht</span><nav><button type="button" data-auf="imp">Impressum</button><button type="button" data-auf="dat">Datenschutz</button></nav></div></footer>
-<dialog class="blatt" id="imp"><h2>Impressum</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku, info@webstudio-mirku.ch, und nicht die offizielle Website des Betriebs.<br>Gezeigter Betrieb: Tailor Shop Sayed GmbH, Schaffhauserstrasse 453, 8052 Zürich. Telefon 076 531 85 10.<br>Fotos und Kundenstimmen: öffentliches Google-Profil des Betriebs.</p><button class="kn" type="button">Schliessen</button></dialog>
-<dialog class="blatt" id="dat"><h2>Datenschutz</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies und lädt nichts von anderen Servern. Ein Klick auf eine Telefonnummer oder auf die Route öffnet Ihre Telefon-App oder Google Maps.</p><button class="kn" type="button">Schliessen</button></dialog>
+<footer><div class="in"><span class="marke">Tailor Shop <i>Sayed</i></span><span class="von">Website von Julia &amp; Robin Mirku · nur zur Ansicht</span><nav><button type="button" data-auf="imp">Impressum</button><button type="button" data-auf="dat">Datenschutz</button></nav></div></footer>
+<dialog id="imp"><h2>Impressum</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku, info@webstudio-mirku.ch, und nicht die offizielle Website des Betriebs.<br>Gezeigter Betrieb: Tailor Shop Sayed GmbH, Schaffhauserstrasse 453, 8052 Zürich. Telefon 076 531 85 10.<br>Fotos und Kundenstimmen: öffentliches Google-Profil des Betriebs.</p><button class="kn" type="button">Schliessen</button></dialog>
+<dialog id="dat"><h2>Datenschutz</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies und lädt nichts von anderen Servern. Ein Klick auf eine Telefonnummer oder auf die Route öffnet Ihre Telefon-App oder Google Maps.</p><button class="kn" type="button">Schliessen</button></dialog>
 
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-/* Kopf: runter weg, hoch wieder da */
-var kopf=$('#kopf'),ly=scrollY;
-addEventListener('scroll',function(){var y=scrollY;if(y>ly+6&&y>120)kopf.classList.add('weg');else if(y<ly-6||y<120)kopf.classList.remove('weg');ly=y},{passive:true});
-kopf.addEventListener('focusin',function(){kopf.classList.remove('weg')});
+var NS='http://www.w3.org/2000/svg',ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* Szene: Kreide, Massband, Schnitt */
-var HEM=600,CM=24,MAXCM=12,sz=$('#szene'),svg=$('svg',sz),reg=$('#regler'),cm=0,vorher=0,fest=false,zieht=false,uhr=[];
-var F={
- hose:{c:'#4d6f96',d:'M40 92 L600 104 L600 180 L236 190 L600 200 L600 276 L40 288 Z',det:'<rect x="40" y="88" width="20" height="204" fill="rgba(0,0,0,.28)"/><path d="M60 92 V288" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M70 108 C110 112 128 128 132 150" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-dasharray="6 5" fill="none"/><path d="M70 272 C110 268 128 252 132 230" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-dasharray="6 5" fill="none"/><path d="M60 190 H236" stroke="rgba(0,0,0,.3)" stroke-width="2"/><circle cx="50" cy="190" r="4.5" fill="#e8c547"/><path d="M588 104 V180 M588 200 V276" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M60 142 L600 142 M60 238 L600 238" stroke="rgba(0,0,0,.14)" stroke-width="2"/>'},
- jupe:{c:'#9c2a3c',d:'M150 138 C300 124 470 100 600 84 L600 294 C470 276 300 254 150 240 Z',det:'<rect x="150" y="120" width="22" height="130" fill="rgba(0,0,0,.25)"/><path d="M586 84 V294" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M172 168 C330 158 470 146 600 138 M172 210 C330 216 470 228 600 238" stroke="rgba(0,0,0,.2)" stroke-width="2" fill="none"/>'},
- hemd:{c:'#6b4a8c',d:'M40 96 C240 106 420 130 600 140 L600 240 C420 252 240 274 40 288 Z',det:'<rect x="556" y="130" width="44" height="120" fill="rgba(0,0,0,.22)"/><circle cx="578" cy="222" r="5" fill="#f1ede4"/><path d="M556 136 V246" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M40 192 L556 190" stroke="rgba(0,0,0,.16)" stroke-width="2" fill="none"/>'}
-};
-var tk='';for(var k=-4;k<=24;k++){var x=HEM-k*CM;if(x<22||x>700)continue;tk+='<path d="M'+x+' 34v'+(k%5===0?16:11)+'" stroke-width="1.6"/>';if(x-CM/2>22)tk+='<path d="M'+(x-CM/2)+' 34v6" stroke-width="1"/>';if(k>=0&&k<=24&&x>30)tk+='<text class="'+(k%5===0?'z5':'z1')+'" x="'+x+'" y="63" text-anchor="middle" font-size="11" font-weight="700" stroke="none" font-family="Arial,sans-serif">'+k+'</text>';}
-$('#teil').innerHTML=tk;
-function form(n){var f=F[n];$('#form').setAttribute('d',f.d);$('#f1').setAttribute('fill',f.c);$('#f2').setAttribute('fill',f.c);$('#det1').innerHTML=f.det;$('#det2').innerHTML=f.det;
- $$('.wahl button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===n?'true':'false')});neu()}
-function zeig(){var x=HEM-cm*CM;$('#kreide').style.transform='translateX('+x+'px)';$('#rbleibt').setAttribute('width',x);$('#rab').setAttribute('x',x);
- $('#masstext').textContent=cm?cm+' cm kürzer':'';$('#masstext').setAttribute('x',cm>10?40:0);reg.value=cm;
- $('#schere').style.transform='translate('+x+'px,84px)';$('#urect').setAttribute('x',x-13);var n=$('#naht');n.setAttribute('x1',x-7);n.setAttribute('x2',x-7)}
-function neu(){uhr.forEach(clearTimeout);uhr=[];fest=false;cm=0;sz.classList.remove('schnitt','ab','naht','fertig','fest');zeig()}
-function schnitt(){if(fest||cm<1)return;fest=true;sz.classList.add('fest','schnitt');sz.classList.remove('wackel');
- var x=HEM-cm*CM;requestAnimationFrame(function(){requestAnimationFrame(function(){$('#schere').style.transform='translate('+x+'px,300px)'})});
- uhr.push(setTimeout(function(){sz.classList.add('ab')},720));
- uhr.push(setTimeout(function(){sz.classList.add('naht')},1250));
- uhr.push(setTimeout(function(){sz.classList.add('fertig')},1900))}
-function vonX(cx){var r=svg.getBoundingClientRect(),vx=(cx-r.left)/r.width*720;cm=Math.max(0,Math.min(MAXCM,Math.round((HEM-vx)/CM)));zeig()}
-sz.addEventListener('pointerdown',function(e){if(fest||e.button>0)return;zieht=true;vorher=cm;sz.classList.remove('wackel');try{sz.setPointerCapture(e.pointerId)}catch(_){ }vonX(e.clientX)});
-sz.addEventListener('pointermove',function(e){if(zieht&&!fest)vonX(e.clientX)});
-sz.addEventListener('pointerup',function(){if(!zieht)return;zieht=false;schnitt()});
-sz.addEventListener('pointercancel',function(){zieht=false;if(!fest){cm=vorher;zeig()}});
-reg.addEventListener('input',function(){if(fest)return;sz.classList.remove('wackel');cm=+reg.value;zeig()});
-reg.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();fest?neu():schnitt()}});
-sz.addEventListener('click',function(){if(!fest)reg.focus({preventScroll:true})});
-$$('.wahl button').forEach(function(b){b.addEventListener('click',function(){form(b.dataset.f)})});
-$('#nochmal').addEventListener('click',neu);
-form('hose');
+/* Knöpfe der Wochentage */
+$$('#kno li').forEach(function(li){var zu=li.hasAttribute('data-zu');
+ li.insertAdjacentHTML('afterbegin',zu?'<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="31" fill="none" stroke="#b9ad97" stroke-width="1.5" stroke-dasharray="3 5"/><g fill="#b9ad97"><circle cx="33" cy="33" r="2"/><circle cx="47" cy="33" r="2"/><circle cx="33" cy="47" r="2"/><circle cx="47" cy="47" r="2"/></g></svg>':
+ '<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="42" cy="46" rx="33" ry="32" fill="#463414" opacity=".2"/><circle cx="40" cy="40" r="34" fill="url(#kg)"/><circle cx="40" cy="40" r="33.3" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.2"/><circle cx="40" cy="40" r="23" fill="#1F4A3D" opacity=".55"/><circle cx="40" cy="40" r="23" fill="none" stroke="#fff" stroke-opacity=".16"/><g fill="#10271f"><circle cx="32.5" cy="32.5" r="4"/><circle cx="47.5" cy="32.5" r="4"/><circle cx="32.5" cy="47.5" r="4"/><circle cx="47.5" cy="47.5" r="4"/></g><path class="faden" d="M32.5 32.5 47.5 47.5M47.5 32.5 32.5 47.5" stroke-width="3.6" stroke-linecap="round" fill="none"/></svg>')});
+try{var tag=new Intl.DateTimeFormat('en-GB',{weekday:'short',timeZone:'Europe/Zurich'}).format(new Date());var li=$('#kno [data-d="'+tag+'"]');if(li)li.classList.add('heute')}catch(_){}
 
-/* Karussells: eins nach dem anderen, kein Autolauf */
-$$('[data-kar]').forEach(function(k){var bahn=$('.bahn',k),teile=[].slice.call(bahn.children),pk=k.nextElementSibling,pf=$$('.pf',k),akt=0;
- teile.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+' von '+teile.length);b.addEventListener('click',function(){geh(i)});pk.appendChild(b)});
- function geh(i){i=Math.max(0,Math.min(teile.length-1,i));bahn.scrollTo({left:i*bahn.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
- function stand(){var i=Math.round(bahn.scrollLeft/Math.max(1,bahn.clientWidth));if(i!==akt){teile[i]&&teile[i].classList.remove('neu');void bahn.offsetWidth;teile[i]&&teile[i].classList.add('neu')}akt=i;
-  [].forEach.call(pk.children,function(b,j){b.setAttribute('aria-current',j===i?'true':'false')});if(bahn.hasAttribute('data-hoch')&&teile[i])bahn.style.height=teile[i].offsetHeight+'px';pf[0].disabled=i<=0;pf[1].disabled=i>=teile.length-1}
- pf.forEach(function(p){p.addEventListener('click',function(){geh(akt+(+p.dataset.r))})});
- bahn.addEventListener('scroll',function(){requestAnimationFrame(stand)},{passive:true});
- bahn.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();geh(akt+1)}if(e.key==='ArrowLeft'){e.preventDefault();geh(akt-1)}});
- addEventListener('resize',function(){bahn.scrollLeft=akt*bahn.clientWidth;stand()});stand()});
+/* Reissverschluss */
+var erst=$('#erst'),tuch=$('#tuch'),svg=$('#zip'),regler=$('#regler'),tipp=$('#tipp'),zg=$('#zaehne'),sch=$$('.sch');
+var W=0,H=0,yc=0,x0=0,G=0,L=0,P=0,K=1,O=0,smin=0,smax=1,rot=0,t=.3,s=0,oben=[],unten=[],fertig=false,beruehrt=false;
+function spalt(x){return x<=s?0:G*(1-Math.exp(-(x-s)/L))}
+function linie(off,sg,von){var d='M'+von+','+(yc+sg*off);if(s>von)d+='L'+s.toFixed(1)+','+(yc+sg*off);for(var x=Math.max(s,von);x<=W+14;x+=9){d+='L'+x.toFixed(1)+','+(yc+sg*(spalt(x)+off)).toFixed(1)}return d}
+function mass(){
+ W=tuch.clientWidth;H=tuch.clientHeight;if(!W||!H)return;var mob=W<600;
+ K=mob?.9:1.25;yc=Math.round(H*.5);x0=mob?30:64;G=mob?44:78;L=mob?112:190;P=15*K;O=15*K;rot=(mob?-2:-3)*Math.PI/180;
+ var links=tuch.parentNode.getBoundingClientRect().left-erst.getBoundingClientRect().left,sicht=Math.min(W,erst.clientWidth-links);
+ smin=x0+(mob?44:70);smax=sicht-(mob?64:124);
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ var sm=$('#saum');sm.setAttribute('width',W+20);sm.setAttribute('height',H-32);
+ $('#stop').setAttribute('transform','translate('+x0+','+yc+') scale('+K+')');
+ $('#mitte').setAttribute('d','M0,'+yc+'H'+(x0-12));
+ $('#band').setAttribute('stroke-width',2*O);
+ sch.forEach(function(e,i){e.setAttribute('stroke-width',2*O+(34-i*5.5)*K)});
+ while(zg.firstChild)zg.removeChild(zg.firstChild);oben=[];unten=[];
+ for(var x=x0+10*K;x<W+P;x+=P){var a=document.createElementNS(NS,'use');a.setAttribute('href','#zo');zg.appendChild(a);oben.push([x,a]);var c=document.createElementNS(NS,'use');c.setAttribute('href','#zu');zg.appendChild(c);unten.push([x+P/2,c])}
+ var ex=Math.min(sicht-(mob?86:150),smin+.3*(smax-smin)+(mob?160:370));
+ $('#et').setAttribute('transform','translate('+ex+','+yc+') rotate(-2) scale('+(mob?.74:1)+')');
+ zeichne();
+}
+function zeichne(){
+ s=smin+t*(smax-smin);
+ var o='',u=[],x,g;
+ for(x=s;x<=W+14;x+=9){g=spalt(x);o+=(x===s?'M':'L')+x.toFixed(1)+','+(yc-g).toFixed(1);u.push(x.toFixed(1)+','+(yc+g).toFixed(1))}
+ var poly=o+'L'+u.reverse().join('L')+'Z';
+ $('#futter').setAttribute('d',poly);$('#cps').setAttribute('d',poly);
+ var kanten=linie(0,-1,x0-12)+linie(0,1,x0-12);
+ $('#band').setAttribute('d',kanten);
+ sch.forEach(function(e){e.setAttribute('d',kanten)});
+ $('#kd').setAttribute('d',linie(O,-1,x0-12)+linie(O,1,x0-12)+'M'+(x0-12)+','+(yc-O)+'V'+(yc+O));
+ $('#kl').setAttribute('d',linie(O+1.6,-1,x0-12)+linie(O+1.6,1,x0-12));
+ $('#naht').setAttribute('d',linie(O+7*K,-1,x0-19*K)+linie(O+7*K,1,x0-19*K)+'M'+(x0-19*K)+','+(yc-O-7*K)+'V'+(yc+O+7*K));
+ $('#cph').setAttribute('width',Math.max(0,s+20));
+ var i,z,st;
+ for(i=0;i<oben.length;i++){z=oben[i];x=z[0];g=spalt(x);st=x>s?(G/L)*Math.exp(-(x-s)/L):0;z[1].setAttribute('transform','translate('+x.toFixed(1)+','+(yc-g).toFixed(1)+') rotate('+(-Math.atan(st)*57.3).toFixed(1)+') scale('+K+')');
+  z=unten[i];x=z[0];g=spalt(x);st=x>s?(G/L)*Math.exp(-(x-s)/L):0;z[1].setAttribute('transform','translate('+x.toFixed(1)+','+(yc+g).toFixed(1)+') rotate('+(Math.atan(st)*57.3).toFixed(1)+') scale('+K+')')}
+ $('#schieber').setAttribute('transform','translate('+s.toFixed(1)+','+yc+') scale('+(K*1.1).toFixed(2)+')');
+ tipp.style.left=Math.max(8,s-34*K)+'px';tipp.style.top=(yc-62*K-12)+'px';
+ var f=t>=.985;if(f!==fertig){fertig=f;erst.classList.toggle('fertig',f);$('#sag').textContent=f?'Sitzt wieder.':''}
+}
+var wi=0,wv=0,ziel=0,lauf=false;
+function pendel(){wv+=(ziel-wi)*.09;wv*=.86;wi+=wv;ziel*=.8;$('#zug').setAttribute('transform','translate(7,0) rotate('+wi.toFixed(2)+')');if(Math.abs(wi)>.08||Math.abs(wv)>.08||Math.abs(ziel)>.08){requestAnimationFrame(pendel)}else{lauf=false;$('#zug').setAttribute('transform','translate(7,0)')}}
+function stoss(dx){if(ruhig)return;ziel=Math.max(-42,Math.min(42,ziel+dx*2.2));if(!lauf){lauf=true;requestAnimationFrame(pendel)}}
+function setze(n,leise){n=Math.max(0,Math.min(1,n));var dx=(n-t)*(smax-smin);t=n;regler.value=Math.round(t*100);zeichne();if(!leise)stoss(dx)}
+function lokal(e){var r=tuch.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),c=Math.cos(-rot),n=Math.sin(-rot);return {x:dx*c-dy*n+W/2,y:dx*n+dy*c+H/2}}
+var zieh=null;
+tuch.addEventListener('pointerdown',function(e){if(e.button)return;var p=lokal(e);if(Math.abs(p.y-yc)>Math.max(74,H*.3)&&!(Math.abs(p.x-s)<40*K&&p.y>yc&&p.y<yc+110*K))return;zieh={id:e.pointerId,ab:p.x-s,alt:t};try{tuch.setPointerCapture(e.pointerId)}catch(_){}beruehrt=true;tuch.classList.add('zieht','beruehrt')});
+tuch.addEventListener('pointermove',function(e){if(!zieh||e.pointerId!==zieh.id)return;var p=lokal(e);setze((p.x-zieh.ab-smin)/(smax-smin))});
+function ende(e){if(!zieh||e.pointerId!==zieh.id)return;if(e.type==='pointercancel')setze(zieh.alt,true);zieh=null;tuch.classList.remove('zieht')}
+tuch.addEventListener('pointerup',ende);tuch.addEventListener('pointercancel',ende);
+regler.addEventListener('input',function(){beruehrt=true;tuch.classList.add('beruehrt');setze(regler.value/100)});
+mass();
+if('ResizeObserver' in window){new ResizeObserver(function(){if(tuch.clientWidth!==W||tuch.clientHeight!==H)mass()}).observe(tuch)}
+addEventListener('resize',mass);
+if(!ruhig)setTimeout(function(){if(beruehrt)return;var a=t,z0=performance.now();requestAnimationFrame(function f(n){if(beruehrt)return;var q=Math.min(1,Math.max(0,(n-z0)/1100));setze(a+.07*Math.sin(q*Math.PI));if(q<1)requestAnimationFrame(f)})},1100);
+$$('.stoffe button').forEach(function(b){b.addEventListener('click',function(){$$('.stoffe button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});tuch.classList.remove('wolle','jeans','leder');tuch.classList.add(b.dataset.stoff)})});
 
-/* Zeiten als Massband */
-var mass=$('#mass'),mw=$('#massw'),tb=$$('#tage button'),heute=new Date().getDay();
-function tag(b){tb.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});var v=b.dataset.bis;mw.classList.toggle('zu',v==='zu');mass.classList.toggle('offen',v==='offen');
- $('#massname').textContent=b.firstElementChild.firstChild.textContent;mass.style.width=v==='zu'?'0':v==='offen'?'100%':((+v-9)*10)+'%'}
-tb.forEach(function(b){b.addEventListener('click',function(){tag(b)});if(+b.dataset.d===heute){var s=document.createElement('small');s.textContent='heute';b.firstElementChild.appendChild(s)}});
-var hb=tb.filter(function(b){return +b.dataset.d===heute})[0];
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){tag(hb);io.disconnect()}},{threshold:.4});io.observe(mw)}else tag(hb);
+/* Änderungen: Naht zeigen */
+$$('[data-teil]').forEach(function(tl){var kn=$$('button',tl);function zeig(b){kn.forEach(function(o){o.setAttribute('aria-pressed',o===b)});$$('.hl',tl).forEach(function(h){h.classList.toggle('an',h.dataset.k===b.dataset.k)})}
+ kn.forEach(function(b){b.addEventListener('click',function(){zeig(b)});b.addEventListener('mouseenter',function(){zeig(b)});b.addEventListener('focus',function(){zeig(b)})});
+ if('IntersectionObserver' in window&&!ruhig){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){zeig(kn[0]);io.disconnect()}},{threshold:.4});io.observe(tl)}else zeig(kn[0])});
 
-/* Tippen statt Hover auf dem Telefon */
-$$('.grp li,.pz').forEach(function(l){l.addEventListener('click',function(){var a=l.classList.contains('an');$$('.grp li.an,.pz.an').forEach(function(x){x.classList.remove('an')});if(!a)l.classList.add('an')})});
+/* Fotos */
+$$('[data-kar]').forEach(function(k){var b=$('.bahn',k),n=$$('.w',b).length,z=$('[data-zahl]',k),pf=$$('.pf',k);
+ function akt(){var i=Math.round(b.scrollLeft/b.clientWidth);z.textContent=(i+1)+' / '+n;pf[0].disabled=i<=0;pf[1].disabled=i>=n-1}
+ pf.forEach(function(p){p.addEventListener('click',function(){b.scrollBy({left:+p.dataset.r*b.clientWidth,behavior:ruhig?'auto':'smooth'})})});
+ b.addEventListener('scroll',function(){requestAnimationFrame(akt)},{passive:true});
+ b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();pf[1].click()}if(e.key==='ArrowLeft'){e.preventDefault();pf[0].click()}});akt()});
 
-/* Blätter */
-$$('[data-auf]').forEach(function(b){b.addEventListener('click',function(){$('#'+b.dataset.auf).showModal()})});
-$$('dialog').forEach(function(d){$('.kn',d).addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+/* Bewertungen */
+(function(){var z=$('#zit'),q=$$('blockquote',z),pf=$$('.pf',z),i=0;function akt(){q.forEach(function(e,j){e.classList.toggle('da',j===i)});$('#zzahl').textContent=(i+1)+' / '+q.length;pf[0].disabled=i===0;pf[1].disabled=i===q.length-1}
+ pf.forEach(function(p){p.addEventListener('click',function(){i=Math.max(0,Math.min(q.length-1,i+ +p.dataset.r));akt()})});akt()})();
+
+/* Dialoge */
+$$('[data-auf]').forEach(function(b){b.addEventListener('click',function(){var d=$('#'+b.dataset.auf);d.showModal?d.showModal():d.setAttribute('open','')})});
+$$('dialog').forEach(function(d){$('button',d).addEventListener('click',function(){d.close?d.close():d.removeAttribute('open')});d.addEventListener('click',function(e){if(e.target===d&&d.close)d.close()})});
 })();
 </script>
 </body>
