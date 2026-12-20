@@ -457,7 +457,7 @@ const S=[...document.querySelectorAll('.lst')].map((cv,n)=>{const o={cv,w:+cv.da
   mal()};
  const mal=()=>{const{c,W,H}=o;c.clearRect(0,0,W,H);c.drawImage(o.grund,0,0,W,H);
   for(const q of o.P)c.drawImage(q.b,q.x-q.r*2,q.y-q.r*2,q.r*4,q.r*4);
-  /* Linie folgt nur den Knoepfen, Streifen selbst nicht ziehbar (Julia 20.12) */
+  /* Linie: Knoepfe setzen sie, auf dem Streifen laesst sie sich ziehen, beim Loslassen rastet sie ein (Julia 20.12) */
   const X=Math.max(1.5,Math.min(W-12,W*(v-.5)/5)),B=112,h=34,x=Math.max(5,Math.min(W-B-5,X-B/2)),y=H/2-h/2;
   c.fillStyle='rgba(255,255,255,.95)';c.fillRect(X-1.5,0,3,H);
   if(!o.gr){const[b,g]=blatt(B+40,h+40,c._d);g.shadowColor='rgba(0,16,28,.5)';g.shadowBlur=10*c._d;g.shadowOffsetY=3*c._d;g.fillStyle='#fff';g.beginPath();g.roundRect(20,20,B,h,17);g.fill();o.gr=b;o.sf='600 15px '+getComputedStyle(document.body).fontFamily}c.drawImage(o.gr,x-20,y-20,B+40,h+40);
@@ -465,11 +465,7 @@ const S=[...document.querySelectorAll('.lst')].map((cv,n)=>{const o={cv,w:+cv.da
   c.strokeStyle='#15181b';c.lineWidth=2;c.lineCap=c.lineJoin='round';for(const s of[-1,1]){const p=x+B/2+s*45;c.beginPath();c.moveTo(p-s*3,H/2-4.5);c.lineTo(p+s*1.5,H/2);c.lineTo(p-s*3,H/2+4.5);c.stroke()}};
  const tick=()=>{let an=false;for(const q of o.P){let tx=q.hx,ty=q.hy;if(o.m){const dx=q.hx-o.m[0],dy=q.hy-o.m[1],d=Math.hypot(dx,dy)||1,k=Math.max(0,1-d/58);tx+=dx/d*k*24;ty+=dy/d*k*12}tx=Math.max(q.r+1,Math.min(o.W*o.w-q.r-2,tx));ty=Math.max(q.r+1,Math.min(o.H-q.r-2,ty));q.x+=(tx-q.x)*.14;q.y+=(ty-q.y)*.14;if(Math.abs(tx-q.x)+Math.abs(ty-q.y)>.15)an=true}mal();o.lauf=an?requestAnimationFrame(tick):0};
  const weck=()=>{if(!ruhig&&!o.lauf)o.lauf=requestAnimationFrame(tick)},ort=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- if(0){let f=null;const hin=(e,s)=>{o.m=ort(e);weck();if(s)nach(o.m[0]/o.W*5+.5)};
- cv.addEventListener('pointerdown',e=>{if(!e.button)f=[e.clientX,0]});
- cv.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&!(f&&e.buttons)){hin(e);return}if(!f)return;if(!f[1]&&Math.abs(e.clientX-f[0])<7)return;if(!f[1]){f[1]=1;try{cv.setPointerCapture(e.pointerId)}catch(x){}}hin(e,1)});
- for(const k of['pointerleave','pointerup','pointercancel'])cv.addEventListener(k,e=>{if(k=='pointerup'&&e.pointerType=='mouse'&&!(f&&f[1])){f=null;return}const war=o.m;f=null;o.m=null;weck();if(war)rast()});
- cv.addEventListener('click',e=>{nach(ort(e)[0]/o.W*5+.5);rast()})}
+ {let f=null;cv.style.cursor='ew-resize';const ziehe=x=>{v=ziel=Math.max(.5,Math.min(5.5,x/o.W*5+.5));if(lv){cancelAnimationFrame(lv);lv=0}zeigen()};cv.addEventListener('pointerdown',e=>{if(e.button)return;const x=ort(e)[0],X=o.W*(v-.5)/5;f={x0:e.clientX,y0:e.clientY,id:e.pointerId,an:0,off:Math.abs(x-X)<64?X-x:0}});cv.addEventListener('pointermove',e=>{if(!f||e.pointerId!=f.id)return;if(e.pointerType=='mouse'&&!e.buttons){f=null;return}if(!f.an){const dx=Math.abs(e.clientX-f.x0),dy=Math.abs(e.clientY-f.y0);if(dx<6||dx<dy){if(dy>10&&dy>dx)f=null;return}f.an=1;try{cv.setPointerCapture(e.pointerId)}catch(q){}}e.preventDefault();ziehe(ort(e)[0]+f.off)});for(const k of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,e=>{if(!f||e.pointerId!=f.id)return;const war=f.an;f=null;if(war)rast()})}
  o.mal=mal;new ResizeObserver(()=>{if(cv.clientWidth&&cv.clientWidth!=o.W)bau()}).observe(cv);bau();return o});
 /* ein Wert fuer alle drei Streifen und den Schieber links */
 const zeigen=()=>{const n=Math.max(1,Math.min(5,Math.round(v)));if(n!=fest){fest=n;window.jahrFest(n)}jah.style.setProperty('--v',jah.classList.contains('zieht')?Math.max(0,v-1):fest-1);S.forEach(o=>o.lauf||o.mal())};
