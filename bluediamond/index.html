@@ -443,7 +443,7 @@ const form=(cv)=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio
 /* ---- Lackstreifen: fuenf Jahre von links nach rechts, der Griff folgt der Maus oder dem Finger ---- */
 let v=3,ziel=3,fest=3,lv=0,vt=0;const jah=document.querySelector('.jah');
 const blatt=(w,h,d)=>{const q=document.createElement('canvas');q.width=Math.ceil(w*d);q.height=Math.ceil(h*d);const c=q.getContext('2d');c._d=d;c.setTransform(d,0,0,d,0,0);return[q,c]};
-const S=[...document.querySelectorAll('.lst')].map((cv,n)=>{const o={cv,w:+cv.dataset.w/100,P:[],lauf:0,m:null};
+const S=[...document.querySelectorAll('.lst')].map((cv,n)=>{const o={cv,w:+cv.dataset.w/100,P:[],lauf:0,m:null,a:v,zl:null,zieht:0};
  const bau=()=>{[o.c,o.W,o.H]=form(cv);o.gr=0;const z=zufall(41+n*97),e=o.W*o.w,d=o.c._d;o.P=[];const flach=[];
   for(let i=0,k=0;i<900&&k<o.W/8;i++){const r=2.2+z()**2.4*9,x=r+3+z()*(o.W-2*r-6),y=r+3+z()*(o.H-2*r-8);if(o.w<1&&Math.abs(x-e)<r+5)continue;if([...o.P,...flach].some(q=>Math.hypot(q.x-x,q.y-y)<q.r+r+2.5))continue;k++;const s=z()*6;
    if(x<e){if(!n)continue;const[b,bc]=blatt(r*4,r*4,d);perle(bc,r*2,r*2,r,false);o.P.push({x,y,hx:x,hy:y,r,b})}else flach.push({x,y,r,s})}
@@ -458,19 +458,22 @@ const S=[...document.querySelectorAll('.lst')].map((cv,n)=>{const o={cv,w:+cv.da
  const mal=()=>{const{c,W,H}=o;c.clearRect(0,0,W,H);c.drawImage(o.grund,0,0,W,H);
   for(const q of o.P)c.drawImage(q.b,q.x-q.r*2,q.y-q.r*2,q.r*4,q.r*4);
   /* Linie: Knoepfe setzen sie, auf dem Streifen laesst sie sich ziehen, beim Loslassen rastet sie ein (Julia 20.12) */
-  const X=Math.max(1.5,Math.min(W-12,W*(v-.5)/5)),B=112,h=34,x=Math.max(5,Math.min(W-B-5,X-B/2)),y=H/2-h/2;
+  const X=Math.max(1.5,Math.min(W-12,W*(o.a-.5)/5)),B=112,h=34,x=Math.max(5,Math.min(W-B-5,X-B/2)),y=H/2-h/2;
   c.fillStyle='rgba(255,255,255,.95)';c.fillRect(X-1.5,0,3,H);
   if(!o.gr){const[b,g]=blatt(B+40,h+40,c._d);g.shadowColor='rgba(0,16,28,.5)';g.shadowBlur=10*c._d;g.shadowOffsetY=3*c._d;g.fillStyle='#fff';g.beginPath();g.roundRect(20,20,B,h,17);g.fill();o.gr=b;o.sf='600 15px '+getComputedStyle(document.body).fontFamily}c.drawImage(o.gr,x-20,y-20,B+40,h+40);
-  c.fillStyle='#15181b';c.font=o.sf;c.textAlign='center';c.textBaseline='middle';c.fillText(['Glanz','Wasser','Schmutz','Kratzer','Steine'][fest-1],x+B/2,H/2+1);
+  c.fillStyle='#15181b';c.font=o.sf;c.textAlign='center';c.textBaseline='middle';c.fillText(['Glanz','Wasser','Schmutz','Kratzer','Steine'][Math.max(1,Math.min(5,Math.round(o.a)))-1],x+B/2,H/2+1);
   c.strokeStyle='#15181b';c.lineWidth=2;c.lineCap=c.lineJoin='round';for(const s of[-1,1]){const p=x+B/2+s*45;c.beginPath();c.moveTo(p-s*3,H/2-4.5);c.lineTo(p+s*1.5,H/2);c.lineTo(p-s*3,H/2+4.5);c.stroke()}};
  const tick=()=>{let an=false;for(const q of o.P){let tx=q.hx,ty=q.hy;if(o.m){const dx=q.hx-o.m[0],dy=q.hy-o.m[1],d=Math.hypot(dx,dy)||1,k=Math.max(0,1-d/58);tx+=dx/d*k*24;ty+=dy/d*k*12}tx=Math.max(q.r+1,Math.min(o.W*o.w-q.r-2,tx));ty=Math.max(q.r+1,Math.min(o.H-q.r-2,ty));q.x+=(tx-q.x)*.14;q.y+=(ty-q.y)*.14;if(Math.abs(tx-q.x)+Math.abs(ty-q.y)>.15)an=true}mal();o.lauf=an?requestAnimationFrame(tick):0};
  const weck=()=>{if(!ruhig&&!o.lauf)o.lauf=requestAnimationFrame(tick)},ort=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- {let f=null;cv.style.cursor='ew-resize';const ziehe=x=>{v=ziel=Math.max(.5,Math.min(5.5,x/o.W*5+.5));if(lv){cancelAnimationFrame(lv);lv=0}zeigen()};cv.addEventListener('pointerdown',e=>{if(e.button)return;const x=ort(e)[0],X=o.W*(v-.5)/5;f={x0:e.clientX,y0:e.clientY,id:e.pointerId,an:0,off:Math.abs(x-X)<64?X-x:0}});cv.addEventListener('pointermove',e=>{if(!f||e.pointerId!=f.id)return;if(e.pointerType=='mouse'&&!e.buttons){f=null;return}if(!f.an){const dx=Math.abs(e.clientX-f.x0),dy=Math.abs(e.clientY-f.y0);if(dx<6||dx<dy){if(dy>10&&dy>dx)f=null;return}f.an=1;try{cv.setPointerCapture(e.pointerId)}catch(q){}}e.preventDefault();ziehe(ort(e)[0]+f.off)});for(const k of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,e=>{if(!f||e.pointerId!=f.id)return;const war=f.an;f=null;if(war)rast()})}
+ {let f=null;cv.style.cursor='ew-resize';const ziehe=x=>{o.zieht=1;o.a=o.zl=Math.max(.5,Math.min(5.5,x/o.W*5+.5));o.mal()};cv.addEventListener('pointerdown',e=>{if(e.button)return;const x=ort(e)[0],X=o.W*(o.a-.5)/5;f={x0:e.clientX,y0:e.clientY,id:e.pointerId,an:0,off:Math.abs(x-X)<64?X-x:0}});cv.addEventListener('pointermove',e=>{if(!f||e.pointerId!=f.id)return;if(e.pointerType=='mouse'&&!e.buttons){f=null;return}if(!f.an){const dx=Math.abs(e.clientX-f.x0),dy=Math.abs(e.clientY-f.y0);if(dx<6||dx<dy){if(dy>10&&dy>dx)f=null;return}f.an=1;try{cv.setPointerCapture(e.pointerId)}catch(q){}}e.preventDefault();ziehe(ort(e)[0]+f.off)});for(const k of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,e=>{if(!f||e.pointerId!=f.id)return;const war=f.an;f=null;if(war){o.zieht=0;o.zl=Math.max(1,Math.min(5,Math.round(o.a)));sw()}})}
  o.mal=mal;new ResizeObserver(()=>{if(cv.clientWidth&&cv.clientWidth!=o.W)bau()}).observe(cv);bau();return o});
+/* jede Linie hat ihren eigenen Stand: gezogen bleibt sie fuer sich, ein Knopf holt alle drei zurueck (Julia 20.12) */
+let sl=0,st0=0;function lz(t){const dt=Math.min(.04,(t-st0)/1000||.016);st0=t;let an=0;for(const o of S){if(o.zieht)continue;const z=o.zl??v,d=z-o.a;if(Math.abs(d)>.002&&!ruhig){o.a+=d*(1-Math.exp(-dt*13));an=1}else o.a=z;o.mal()}sl=an?requestAnimationFrame(lz):0}
+const sw=()=>{if(!sl){st0=performance.now();sl=requestAnimationFrame(lz)}};
 /* ein Wert fuer alle drei Streifen und den Schieber links */
-const zeigen=()=>{const n=Math.max(1,Math.min(5,Math.round(v)));if(n!=fest){fest=n;window.jahrFest(n)}jah.style.setProperty('--v',jah.classList.contains('zieht')?Math.max(0,v-1):fest-1);S.forEach(o=>o.lauf||o.mal())};
+const zeigen=()=>{const n=Math.max(1,Math.min(5,Math.round(v)));if(n!=fest){fest=n;window.jahrFest(n)}jah.style.setProperty('--v',jah.classList.contains('zieht')?Math.max(0,v-1):fest-1);sw()};
 function lauf(t){const dt=Math.min(.04,(t-vt)/1000||.016);vt=t;v+=(ziel-v)*(ruhig?1:1-Math.exp(-dt*13));if(Math.abs(ziel-v)<.002)v=ziel;zeigen();lv=v==ziel?0:requestAnimationFrame(lauf)}
-function nach(x){ziel=Math.max(1,Math.min(5,x));if(!lv){vt=performance.now();lv=requestAnimationFrame(lauf)}}
+function nach(x){S.forEach(o=>{if(!o.zieht)o.zl=null});sw();ziel=Math.max(1,Math.min(5,x));if(!lv){vt=performance.now();lv=requestAnimationFrame(lauf)}}
 function rast(){nach(Math.round(ziel))}
 addEventListener('jahrziel',e=>nach(e.detail));
 {let f=null;const wo=e=>{const r=jah.getBoundingClientRect();return(e.clientX-r.left-5)/(r.width-10)*5+.5};
