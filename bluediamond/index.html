@@ -457,7 +457,7 @@ const S=[...document.querySelectorAll('.lst')].map((cv,n)=>{const o={cv,w:+cv.da
   mal()};
  const mal=()=>{const{c,W,H}=o;c.clearRect(0,0,W,H);c.drawImage(o.grund,0,0,W,H);
   for(const q of o.P)c.drawImage(q.b,q.x-q.r*2,q.y-q.r*2,q.r*4,q.r*4);
-  /* Streifen bleiben ruhig: keine Linie, kein Schild (Julia 20.12) */return;
+  /* Linie folgt nur den Knoepfen, Streifen selbst nicht ziehbar (Julia 20.12) */
   const X=Math.max(1.5,Math.min(W-12,W*(v-.5)/5)),B=112,h=34,x=Math.max(5,Math.min(W-B-5,X-B/2)),y=H/2-h/2;
   c.fillStyle='rgba(255,255,255,.95)';c.fillRect(X-1.5,0,3,H);
   if(!o.gr){const[b,g]=blatt(B+40,h+40,c._d);g.shadowColor='rgba(0,16,28,.5)';g.shadowBlur=10*c._d;g.shadowOffsetY=3*c._d;g.fillStyle='#fff';g.beginPath();g.roundRect(20,20,B,h,17);g.fill();o.gr=b;o.sf='600 15px '+getComputedStyle(document.body).fontFamily}c.drawImage(o.gr,x-20,y-20,B+40,h+40);
