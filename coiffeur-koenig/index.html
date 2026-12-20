@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coiffeur König, Zürich · Haar und Bart</title>
+<meta name="description" content="Coiffeur König in Zürich: Haar, Bart und Augenbrauen. Familienbetrieb von drei Brüdern.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Anton";src:url(fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-i.woff2) format("woff2");font-style:italic;font-weight:500;font-display:swap}
+:root{--krem:#f7f1e3;--weiss:#fffdf7;--schwarz:#151310;--gold:#9e761e;--goldtief:#7a5a12;--putz:#f2e3b4;--grau:#5f5b54;--linie:#e3d9c2;--rand:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--krem);color:var(--schwarz);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,figure,blockquote{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+.in{width:min(1240px,100% - 2*var(--rand));margin-inline:auto}
+.anton{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.012em;line-height:1.02}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Kopf */
+.kopf{position:fixed;inset:0 0 auto 0;z-index:30;background:rgba(255,253,247,.93);border-bottom:1px solid var(--linie);transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.kopf.weg{transform:translateY(-102%)}
+.kopf .in{display:flex;align-items:center;gap:24px;height:60px}
+.marke{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.marke img{width:34px;height:auto}
+.marke span{font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:21px;letter-spacing:.03em;line-height:1}
+.marke small{display:block;font:600 9.5px/1 "Instrument Sans",sans-serif;letter-spacing:.42em;margin-bottom:3px}
+.kopf nav{display:flex;gap:26px}
+.kopf nav a{text-decoration:none;font-weight:600;font-size:15px;padding:6px 0;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat;transition:background-size .3s}
+.kopf nav a:hover{background-size:100% 2px}
+.kn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:4px;border:1.5px solid var(--schwarz);background:var(--schwarz);color:var(--weiss);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.kn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(21,19,16,.7)}
+.kn.hell{background:transparent;color:var(--schwarz)}
+.kn.hell:hover{background:var(--schwarz);color:var(--weiss)}
+.kn.klein{min-height:40px;padding:0 18px;font-size:15px}
+.kn svg{width:17px;height:17px;flex:none}
+
+/* Erster Bildschirm */
+.erst{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);min-height:min(100svh,860px);padding-top:60px;background:var(--weiss)}
+.schild{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(14px,3vh,36px) clamp(18px,3vw,48px);background:radial-gradient(120% 90% at 50% 38%,#fffefa 0%,#fbf5e6 62%,#f4ecd8 100%)}
+.schild::after{content:"";position:absolute;inset:14px;border:1px solid rgba(158,118,30,.35);pointer-events:none}
+.nest1{width:var(--kb);height:calc(var(--kb)*.847);flex:none}
+.schild{--kb:clamp(84px,15vh,132px)}
+.krone{position:absolute;left:0;top:0;width:var(--kb);height:calc(var(--kb)*.847);padding:0;border:0;background:none;cursor:grab;touch-action:none;transform-origin:50% 100%;z-index:3;-webkit-tap-highlight-color:transparent;visibility:hidden}
+.krone.da{visibility:visible}
+.krone.sanft{transition:transform .6s cubic-bezier(.34,1.3,.5,1)}
+.krone:active{cursor:grabbing}
+.krone img{width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;user-select:none;filter:drop-shadow(0 5px 6px rgba(21,19,16,.16));transition:filter .3s,transform .3s}
+.krone:hover img{transform:rotate(-4deg);filter:drop-shadow(0 9px 9px rgba(21,19,16,.22))}
+.krone.wink img{animation:wink 1.5s ease-in-out 1}
+@keyframes wink{0%,100%{transform:none}35%{transform:translate(6px,16px) rotate(5deg)}70%{transform:translate(0,-3px)}}
+.coif{font-weight:600;font-size:clamp(13px,2.1vh,18px);letter-spacing:.62em;margin:clamp(6px,1.4vh,14px) 0 0 .62em}
+.koenig{font-size:clamp(84px,21vh,176px);line-height:1.2;margin:.07em 0 -.1em;letter-spacing:.005em}
+.erst h1{font-size:clamp(25px,5.2vh,40px);margin-top:clamp(34px,7vh,58px);letter-spacing:.02em;white-space:nowrap}
+.kunde{position:relative;display:inline-block;transition:color .4s}
+.kunde::before{content:"";position:absolute;left:50%;bottom:calc(100% + 3px);width:108%;height:.72em;transform:translateX(-50%);border:1.5px dashed var(--gold);border-radius:5px;opacity:.75;transition:opacity .3s}
+.gekroent .kunde::before{opacity:0}
+.gekroent .kunde{color:var(--goldtief)}
+.spruch{display:grid;margin-top:12px;min-height:3.1em;font-size:15px;color:var(--grau);max-width:400px}
+.spruch>*{grid-area:1/1;transition:opacity .45s,transform .45s}
+.spruch .zitat{opacity:0;transform:translateY(6px);font:italic 500 20px/1.3 "Cormorant",Georgia,serif;color:var(--schwarz)}
+.spruch .zitat small{display:block;font:400 13px/1.5 "Instrument Sans",sans-serif;color:var(--grau);margin-top:2px}
+.gekroent .spruch .tipp{opacity:0;transform:translateY(-6px)}
+.gekroent .spruch .zitat{opacity:1;transform:none}
+.tipp svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
+.erst .tat{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(10px,2.2vh,22px)}
+.sterne{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(8px,1.8vh,16px);font-weight:600;font-size:15px;text-decoration:none}
+.sterne i{font-style:normal;color:var(--gold);letter-spacing:2px}
+.sterne:hover{color:var(--goldtief)}
+.bild1{position:relative;overflow:hidden;background:#d9c389}
+.bild1 img{width:100%;height:100%;object-fit:cover;object-position:46% 40%}
+
+/* Umhang-Streifen, einmal */
+.streif{height:12px;background:repeating-linear-gradient(90deg,var(--schwarz) 0 2px,var(--weiss) 2px 9px)}
+
+/* Abschnitte */
+section{padding:clamp(64px,9vw,112px) 0}
+.kopfz{margin-bottom:clamp(28px,4vw,48px)}
+p,blockquote,figcaption,.witz{text-wrap:pretty}
+.kopfz .ober{display:block;font-weight:700;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--goldtief);margin-bottom:12px}
+h2{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,5vw,60px);line-height:1.05;letter-spacing:.012em;text-wrap:balance}
+.kopfz p{margin-top:14px;color:var(--grau);font-size:18px}
+
+/* Preise auf der Wand des Salons */
+.preise{background:#f3e5b8 url(img/putz_wand_v3.webp) 0 0/482px auto;position:relative}
+.preise::before,.preise::after{content:"";position:absolute;left:0;right:0;height:90px;pointer-events:none}
+.preise::before{top:0;background:linear-gradient(var(--weiss),rgba(255,253,247,0))}
+.preise::after{bottom:0;background:linear-gradient(rgba(247,241,227,0),var(--krem))}
+.preise .in{position:relative;z-index:1}
+.spiegel{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px)}
+.sp{position:relative;display:flex;flex-direction:column;padding:8px;background:linear-gradient(145deg,#2b2722,#0f0d0b);border-radius:3px;box-shadow:0 22px 30px -22px rgba(60,42,6,.75),0 2px 0 rgba(255,255,255,.25) inset;transition:transform .35s cubic-bezier(.3,.7,.2,1),box-shadow .35s;cursor:default}
+.sp .glas{position:relative;flex:1;display:flex;flex-direction:column;overflow:hidden;padding:clamp(20px,2.4vw,30px) clamp(16px,1.8vw,24px) clamp(18px,2vw,26px);background:linear-gradient(160deg,#fffefb 0%,#f6f1e6 55%,#fffdf8 100%);box-shadow:0 0 0 1px rgba(158,118,30,.55) inset}
+.sp .glas::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:38%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.95),rgba(255,255,255,0));transform:skewX(-18deg);transition:left .8s ease;pointer-events:none}
+.sp:hover,.sp.an{transform:translateY(-8px);box-shadow:0 34px 36px -24px rgba(60,42,6,.8),0 2px 0 rgba(255,255,255,.25) inset}
+.sp:hover .glas::after,.sp.an .glas::after{left:125%}
+.sp h3{font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase;min-height:2.7em;line-height:1.3}
+.sp .preis{font-family:"Anton",Impact,sans-serif;font-size:clamp(46px,4.6vw,66px);line-height:1;margin:6px 0 16px;white-space:nowrap}
+.sp .preis small{font:600 14px/1 "Instrument Sans",sans-serif;letter-spacing:.14em;margin-right:8px;vertical-align:.95em;color:var(--goldtief)}
+.sp .witz{margin-top:auto;padding-top:14px;border-top:1px solid var(--linie);font-size:14.5px;line-height:1.45;font-style:italic;color:var(--grau)}
+.stand{margin-top:26px;font-size:14.5px;color:#4d4433}
+
+/* Brüder */
+.brueder{background:radial-gradient(70% 60% at 85% 10%,#fffdf6 0%,rgba(255,253,246,0) 70%),var(--krem)}
+.paar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:stretch}
+.rahmen{padding:8px;background:linear-gradient(145deg,#2b2722,#0f0d0b);border-radius:3px;box-shadow:0 26px 34px -26px rgba(21,19,16,.7);overflow:hidden;transition:transform .4s cubic-bezier(.3,.7,.2,1),box-shadow .4s}
+.rahmen:hover{transform:translateY(-6px);box-shadow:0 36px 40px -26px rgba(21,19,16,.75)}
+.rahmen img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.rahmen:hover img{transform:scale(1.035)}
+.paar .rahmen{position:relative;min-height:500px}.paar .rahmen img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-position:50% 22%}
+.wort{display:flex;flex-direction:column;justify-content:center;padding:clamp(8px,2vw,28px) 0}
+.wort blockquote{font:italic 500 clamp(28px,3.3vw,44px)/1.16 "Cormorant",Georgia,serif}
+.wort p{margin-top:20px;max-width:34em}
+.wort p strong{font-weight:700}
+.wort .schluss{font-weight:700;font-size:19px;padding-top:20px;border-top:1px solid var(--linie)}
+.reihe{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(28px,4vw,56px)}
+.reihe .rahmen{aspect-ratio:3/4}
+
+/* Stimmen */
+.stimmen{background:var(--weiss);position:relative;overflow:hidden}
+.stimmen .wz{position:absolute;right:-70px;top:30px;width:520px;opacity:.07;pointer-events:none}
+.zahl{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:clamp(26px,4vw,44px)}
+.zahl b{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:clamp(76px,11vw,150px);line-height:.86}
+.zahl span{font-size:18px;line-height:1.4;padding-bottom:4px}
+.zahl span i{display:block;font-style:normal;color:var(--gold);letter-spacing:4px;font-size:22px}
+.kar{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:clamp(6px,1.6vw,22px);align-items:center}
+.kar .bahn{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.kar .bahn::-webkit-scrollbar{display:none}
+.kar figure{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,3.4vw,44px);background:var(--krem);border:1px solid var(--linie);border-top:3px solid var(--schwarz);min-height:250px}
+.kar blockquote{font:italic 500 clamp(22px,2.5vw,32px)/1.28 "Cormorant",Georgia,serif}
+.kar figcaption{margin-top:18px;font-weight:700;font-size:15px}
+.kar figcaption span{font-weight:400;color:var(--grau)}
+.pf{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--schwarz);background:var(--weiss);display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s,transform .25s;padding:0;justify-self:center}
+.pf:hover{background:var(--schwarz);color:var(--weiss);transform:scale(1.07)}
+.pf:disabled{opacity:.28;cursor:default;transform:none;background:var(--weiss);color:var(--schwarz)}
+.pf svg{width:18px;height:18px}
+.punkte{display:flex;justify-content:center;gap:9px;margin-top:20px}
+.punkte i{width:8px;height:8px;border-radius:50%;background:#d8cdb4;transition:background .3s,transform .3s}
+.punkte i.an{background:var(--schwarz);transform:scale(1.3)}
+
+/* Besuch */
+.besuch{background:linear-gradient(var(--weiss),var(--krem) 30%);padding-top:clamp(28px,4vw,48px)}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);align-items:stretch}
+.karte{background:var(--weiss);border:1px solid var(--linie);box-shadow:0 26px 40px -34px rgba(60,42,6,.6);transition:transform .35s,box-shadow .35s}
+.karte:hover{transform:translateY(-5px);box-shadow:0 36px 44px -32px rgba(60,42,6,.65)}
+.zeiten{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column}
+.jetzt{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font-weight:700;font-size:18px;margin-bottom:20px}
+.jetzt::before{content:"";width:11px;height:11px;border-radius:50%;background:#b8b1a2}
+.jetzt.offen::before{background:#2f8f4a;box-shadow:0 0 0 5px rgba(47,143,74,.16)}
+.zeiten li{display:flex;justify-content:space-between;gap:16px;padding:11px 12px;border-bottom:1px solid var(--linie);transition:background .25s,padding .25s}
+.zeiten li:hover{background:var(--krem);padding-left:18px}
+.zeiten li.zu{color:#8b8576}
+.zeiten li.heute{background:var(--schwarz);color:var(--weiss);font-weight:700;border-bottom-color:var(--schwarz)}
+.zeiten li.heute:hover{padding-left:12px}
+.ort{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.ort .foto{overflow:hidden;min-height:260px}
+.ort .foto img{width:100%;height:100%;object-fit:cover;object-position:62% 38%;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.ort:hover .foto img{transform:scale(1.04)}
+.ort .text{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.ort address{font-style:normal;font-size:19px;line-height:1.5}
+.ort address b{display:block;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:4px}
+.ort .tat{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Fuss */
+footer{background:var(--schwarz);color:#d9d2c2;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:16px 0}
+footer img{width:74px}
+footer .von{margin-right:auto}
+footer nav{display:flex;gap:20px}
+footer button{background:none;border:0;padding:4px 0;cursor:pointer;color:#d9d2c2;text-decoration:underline;text-underline-offset:3px}
+footer button:hover{color:#fff}
+dialog{max-width:min(560px,calc(100% - 32px));border:0;border-top:4px solid var(--gold);padding:28px;background:var(--weiss);color:var(--schwarz);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(21,19,16,.55)}
+dialog h2{font-size:30px;margin-bottom:12px}
+dialog p{margin-bottom:20px;font-size:16px}
+
+/* sanftes Erscheinen */
+.js .auf{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.3,.7,.2,1)}
+.js .auf.drin{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .spiegel{grid-template-columns:repeat(2,1fr)}
+  .sp h3{min-height:0}
+  .kopf nav{display:none}
+}
+@media (max-width:860px){
+  body{font-size:16.5px}
+  .erst{grid-template-columns:1fr;min-height:0}
+  .bild1{order:-1;height:min(75vw,46svh)}
+  .schild{--kb:84px;padding:20px 18px 30px;margin-top:-22px;border-radius:14px 14px 0 0;z-index:2}
+  .schild::after{inset:9px;border-radius:9px 9px 0 0;border-bottom:0}
+  .koenig{font-size:clamp(84px,27vw,112px)}
+  .coif{font-size:13px}
+  .erst h1{font-size:clamp(23px,6.9vw,31px);margin-top:44px}
+  .paar,.zwei{grid-template-columns:1fr}
+  .paar .rahmen{min-height:0}.paar .rahmen img{position:static;width:100%;height:auto;aspect-ratio:5/6}
+  .reihe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*var(--rand));padding:6px var(--rand) 22px;scrollbar-width:none}
+  .reihe::-webkit-scrollbar{display:none}
+  .reihe .rahmen{flex:0 0 74%;scroll-snap-align:center}
+  .kar{grid-template-columns:38px minmax(0,1fr) 38px;gap:6px}
+  .pf{width:38px;height:38px}
+  .kar figure{padding:20px 18px;min-height:300px}
+  .stimmen .wz{width:300px;right:-60px}
+}
+@media (max-width:560px){
+  .spiegel{grid-template-columns:1fr}
+  .sp .glas{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:18px 16px}
+  .sp .preis{margin:0;font-size:46px}
+  .sp .witz{grid-column:1/-1;margin-top:12px;padding-top:12px}
+  .ort{grid-template-columns:1fr}
+  .ort .foto{aspect-ratio:16/10;min-height:0}
+  .marke small{letter-spacing:.34em}
+  footer .von{margin-right:0;flex-basis:100%}
+}
+@media (max-width:860px) and (orientation:portrait) and (max-height:700px){
+  .bild1{height:27svh}
+  .schild{--kb:70px;padding-bottom:22px}
+  .erst h1{margin-top:36px}
+  .koenig{font-size:84px}
+}
+@media (max-width:960px) and (orientation:landscape) and (max-height:520px){
+  .erst{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh}
+  .bild1{order:0;height:auto}
+  .schild{margin-top:0;border-radius:0;--kb:54px;padding:8px 14px 12px}
+  .schild::after{inset:7px;border-radius:0;border-bottom:1px solid rgba(158,118,30,.35)}
+  .koenig{font-size:54px}.coif{font-size:11px;margin-top:4px}
+  .erst h1{font-size:20px;margin-top:22px}
+  .spruch{font-size:13px;min-height:2.6em;margin-top:6px}.spruch .zitat{font-size:16px}
+  .erst .tat{margin-top:4px}.erst .kn{min-height:40px}
+  .sterne{margin-top:6px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .js .auf{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="kopf" id="kopf"><div class="in">
+  <a class="marke" href="#oben" aria-label="Coiffeur König, zum Anfang"><img src="img/krone_v2.png" alt="" width="590" height="500"><span><small>COIFFEUR</small>König</span></a>
+  <nav aria-label="Seite"><a href="#preise">Preise</a><a href="#brueder">Drei Brüder</a><a href="#stimmen">Stimmen</a><a href="#besuch">Besuch</a></nav>
+  <a class="kn klein" href="tel:+41435418161"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.700 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.300 1.800.6 2.800.700a2 2 0 0 1 1.700 2z"/></svg>Anrufen</a>
+</div></header>
+
+<main id="oben">
+<div class="erst">
+  <div class="schild" id="schild">
+    <div class="nest1" id="nest1" aria-hidden="true"></div>
+    <button class="krone" id="krone" type="button" aria-pressed="false" aria-label="Krone vom Namen auf das Wort Kunde versetzen"><img src="img/krone_v2.png" alt="" width="590" height="500" draggable="false"></button>
+    <p class="coif" aria-hidden="true">COIFFEUR</p>
+    <p class="koenig anton" aria-hidden="true">König</p>
+    <h1 class="anton">Hier ist der <span class="kunde" id="kunde">Kunde</span> König</h1>
+    <div class="spruch" aria-live="polite">
+      <p class="tipp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a1.500 1.500 0 0 1 3 0v5m0-1.500a1.500 1.500 0 0 1 3 0V11m0-.5a1.500 1.500 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.700L4.300 15a1.400 1.400 0 0 1 2.300-1.600L9 15.500"/></svg>Krone ziehen oder antippen</p>
+      <p class="zitat">«Hier ist man als Kunde tatsächlich König :-)»<small>Luka Dunjic, Google-Bewertung</small></p>
+    </div>
+    <div class="tat"><a class="kn" href="tel:+41435418161">043 541 81 61</a><a class="kn hell" href="#preise">Preise ansehen</a></div>
+    <a class="sterne" href="#stimmen"><i aria-hidden="true">★★★★★</i>4,9 von 5 auf Google</a>
+  </div>
+  <div class="bild1"><img src="img/salon_1800.webp" srcset="img/salon_900.webp 900w, img/salon_1800.webp 1800w" sizes="(max-width:860px) 100vw, 57vw" width="1800" height="1350" alt="Im Salon von Coiffeur König: goldgelbe Wand, schwarz gerahmte Spiegel, die Brüder bei einem Kunden" fetchpriority="high"></div>
+</div>
+<div class="streif" aria-hidden="true"></div>
+
+<section class="preise" id="preise"><div class="in">
+  <div class="kopfz auf"><span class="ober">Preise</span><h2>Haar, Bart und ein fairer Preis</h2></div>
+  <div class="spiegel">
+    <article class="sp auf" tabindex="0"><div class="glas"><h3>Haar</h3><p class="preis"><small>CHF</small>30</p><p class="witz">«You are only as good as your haircut»</p></div></article>
+    <article class="sp auf" tabindex="0"><div class="glas"><h3>Bart</h3><p class="preis"><small>CHF</small>20</p><p class="witz">«With great beard comes great responsibility»</p></div></article>
+    <article class="sp auf" tabindex="0"><div class="glas"><h3>Haar, Bart und Waschen</h3><p class="preis"><small>CHF</small>55</p><p class="witz">«Life is too short to have a bad-hair-and-beard-day»</p></div></article>
+    <article class="sp auf" tabindex="0"><div class="glas"><h3>Augenbrauen zupfen</h3><p class="preis"><small>ab CHF</small>10</p><p class="witz">«You are never fully dressed without good brows»</p></div></article>
+  </div>
+  <p class="stand auf">Preise Stand März 2025. Die aktuellen Preise hängen im Salon.</p>
+</div></section>
+
+<section class="brueder" id="brueder"><div class="in">
+  <div class="kopfz auf"><span class="ober">Familienbetrieb seit 2018</span><h2>Drei Brüder, ein Handwerk</h2></div>
+  <div class="paar">
+    <figure class="rahmen auf"><img src="img/brueder_1200.webp" srcset="img/brueder_700.webp 700w, img/brueder_1200.webp 1200w" sizes="(max-width:860px) 100vw, 42vw" width="1200" height="1392" loading="lazy" alt="Die drei Brüder von Coiffeur König in weissen Hemden und schwarzen Westen"></figure>
+    <div class="wort auf">
+      <blockquote>«Ein kleines Familienunternehmen mit viel Liebe zum Detail.»</blockquote>
+      <p>So beschreiben wir uns. Und das leben wir tagtäglich. Wir sind <strong>drei Brüder</strong>, die zusammen Tag für Tag die Wünsche unserer Kunden umsetzen.</p>
+      <p>Ursprünglich sind wir aus Syrien gekommen. Die Grundausbildung zum Coiffeur haben wir in der Schweiz abgeschlossen und danach in verschiedenen Coiffeursalons Erfahrung gesammelt. <strong>2018</strong> haben wir uns den Wunsch vom eigenen Barbershop erfüllt.</p>
+      <p class="schluss">Die Scheren sind geschliffen und die Klingen bereit für einen neuen Schnitt für Bart und Haar.</p>
+    </div>
+  </div>
+  <div class="reihe">
+    <figure class="rahmen auf"><img src="img/arbeit_900.webp" width="900" height="1200" loading="lazy" alt="Haarschnitt am Fenster, der Stuhl trägt das Zeichen von Coiffeur König"></figure>
+    <figure class="rahmen auf"><img src="img/leuchter_768.webp" width="768" height="1024" loading="lazy" alt="Der Salon mit Kronleuchter, drei Plätzen und goldgelber Wand"></figure>
+    <figure class="rahmen auf"><img src="img/fassade_v2_860.webp" width="860" height="1000" loading="lazy" alt="Das Schaufenster mit dem Schriftzug Coiffeur König und der goldenen Krone"></figure>
+  </div>
+</div></section>
+
+<section class="stimmen" id="stimmen"><img class="wz" src="img/krone_v2.png" alt="" width="590" height="500" loading="lazy"><div class="in">
+  <div class="kopfz auf"><span class="ober">Stimmen der Gäste</span><h2>Name isch Programm</h2><p>So fasst es ein Gast auf Google in drei Worten zusammen.</p></div>
+  <div class="zahl auf"><b>250</b><span><i aria-hidden="true">★★★★★</i>von 260 Bewertungen auf Google<br>geben fünf Sterne. Stand 20.12.2026.</span></div>
+  <div class="kar auf">
+    <button class="pf" type="button" id="zur" aria-label="Vorherige Stimme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="bahn" id="bahn" tabindex="0" aria-label="Stimmen der Gäste, seitlich blättern">
+      <figure><blockquote>«seit Jahren Stammkunde und das mit Grund. Die drei Jungs machen das ausnahmslos gut, präzise und stets zu meiner vollsten Zufriedenheit. Hier ist man als Kunde tatsächlich König :-)»</blockquote><figcaption>Luka Dunjic <span>· Google, 5 Sterne</span></figcaption></figure>
+      <figure><blockquote>«Gestern war ich zum 2. Mal dort, um Haare und Bart versorgen zu lassen. Ich kann mir nicht vorstellen, in Zürich wo anders hin zu gehen dafür. Sehr nett und sehr kompetent bei einem fairen Preis. Danke nochmals 😊»</blockquote><figcaption>Marc Ipsen <span>· Google, 5 Sterne</span></figcaption></figure>
+      <figure><blockquote>«Ich bin seit fast 10 Jahren hier. Es ist jedes Mal gut zurückzukommen und ich bin sehr zufrieden mit der Qualität des Haarschnitts.»</blockquote><figcaption>Silvan Helfenstein <span>· Google, 5 Sterne</span></figcaption></figure>
+      <figure><blockquote>«Ich kann den Laden nur empfehlen. Sehr freundliches, kompetentes und humorvolles Personal. Sobald man hereingeht, wird man danach gefragt, ob man etwas trinken will. Die Preise sind angemessen.»</blockquote><figcaption>Malk Ossi <span>· Google, 5 Sterne</span></figcaption></figure>
+      <figure><blockquote>«Hier ist der Kunde König. Die 3 Brüder verstehen ihr Handwerk, sind sehr professionell und freundlich. Neben Haareschneiden und Bartrasur gibt es auch immer interessante Gespräche. Ein Besuch bei Coiffeur König kann ich jedem nur empfehlen!»</blockquote><figcaption>Aleksandar L <span>· Google, 5 Sterne</span></figcaption></figure>
+      <figure><blockquote>«Super professioneller und herzlicher Service! Ich fühle mich immer in besten Händen, nun bereits seit über 4 Jahren! Sehr zu empfehlen!»</blockquote><figcaption>Joel Neufeld <span>· Google, 5 Sterne</span></figcaption></figure>
+      <figure><blockquote>«Sympathische Jungs, gute Beratung und genaue Haarschnitte. Nette und unkomplizierte Atmosphäre im Geschäft, Sogar ein Kaffee oder Tee ist im Preis dabei. Da gibts nur 5 Sterne!»</blockquote><figcaption>Pat <span>· Google, 5 Sterne</span></figcaption></figure>
+      <figure><blockquote>«Top Coiffeur! War bei allen 3 und jedes Mal super zufrieden. Klare Empfehlung!»</blockquote><figcaption>Pablo S <span>· Google, 5 Sterne</span></figcaption></figure>
+    </div>
+    <button class="pf" type="button" id="vor" aria-label="Nächste Stimme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="punkte" id="punkte" aria-hidden="true"></div>
+</div></section>
+
+<section class="besuch" id="besuch"><div class="in">
+  <div class="kopfz auf"><span class="ober">Besuch</span><h2>Die Türen stehen für Sie offen</h2></div>
+  <div class="zwei">
+    <div class="karte zeiten auf">
+      <p class="jetzt" id="jetzt">Öffnungszeiten</p>
+      <ul id="tage">
+        <li data-t="1" class="zu"><span>Montag</span><span>geschlossen</span></li>
+        <li data-t="2"><span>Dienstag</span><span>09:00 bis 19:00</span></li>
+        <li data-t="3"><span>Mittwoch</span><span>09:00 bis 19:00</span></li>
+        <li data-t="4"><span>Donnerstag</span><span>09:00 bis 19:00</span></li>
+        <li data-t="5"><span>Freitag</span><span>09:00 bis 19:00</span></li>
+        <li data-t="6"><span>Samstag</span><span>08:30 bis 18:00</span></li>
+        <li data-t="0" class="zu"><span>Sonntag</span><span>geschlossen</span></li>
+      </ul>
+    </div>
+    <div class="karte ort auf">
+      <div class="foto"><img src="img/schild_760.webp" width="760" height="960" loading="lazy" alt="Das Leuchtschild von Coiffeur König über dem Eingang"></div>
+      <div class="text">
+        <address><b>Coiffeur König</b>Birmensdorferstrasse 53<br>8004 Zürich</address>
+        <div class="tat"><a class="kn" href="tel:+41435418161">043 541 81 61</a><a class="kn hell" href="https://www.google.com/maps/dir/?api=1&destination=Coiffeur+K%C3%B6nig%2C+Birmensdorferstrasse+53%2C+8004+Z%C3%BCrich" target="_blank" rel="noopener">Route</a></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in"><img src="img/logo_weiss.png" alt="Coiffeur König" width="360" height="319" loading="lazy"><span class="von">Website von Julia &amp; Robin Mirku · nur zur Ansicht</span><nav aria-label="Rechtliches"><button type="button" data-auf="imp">Impressum</button><button type="button" data-auf="dat">Datenschutz</button></nav></div></footer>
+<dialog id="imp"><h2>Impressum</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku, info@webstudio-mirku.ch, und nicht die offizielle Website des Betriebs.<br>Gezeigter Betrieb: Coiffeur König GmbH, Birmensdorferstrasse 53, 8004 Zürich. Telefon 043 541 81 61.<br>Fotos, Texte und Preise: bisherige Website und öffentliches Google-Profil des Betriebs. Kundenstimmen: Google-Bewertungen.</p><button class="kn" type="button">Schliessen</button></dialog>
+<dialog id="dat"><h2>Datenschutz</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies und lädt nichts von anderen Servern. Ein Klick auf eine Telefonnummer oder auf die Route öffnet Ihre Telefon-App oder Google Maps.</p><button class="kn" type="button">Schliessen</button></dialog>
+
+<script>
+(function(){
+var d=document,root=d.documentElement;root.classList.add('js');
+var ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Kopf: geht beim Hinunterblättern weg, kommt beim Hinaufblättern wieder */
+var kopf=d.getElementById('kopf'),ly=scrollY;
+addEventListener('scroll',function(){var y=scrollY;if(y>ly+6&&y>140)kopf.classList.add('weg');else if(y<ly-4||y<140)kopf.classList.remove('weg');ly=y},{passive:true});
+
+/* Die Krone */
+var schild=d.getElementById('schild'),krone=d.getElementById('krone'),nest=d.getElementById('nest1'),kunde=d.getElementById('kunde');
+var auf=false,pos={x:0,y:0,s:1},zieh=null;
+function ziel(beiKunde){
+  var S=schild.getBoundingClientRect(),W=krone.offsetWidth,H=krone.offsetHeight,r,s;
+  if(beiKunde){r=kunde.getBoundingClientRect();s=Math.min(.62,Math.max(.34,r.width*1.02/W));return{x:r.left+r.width/2-S.left-W/2,y:r.top-S.top-H+r.height*.13,s:s}}
+  r=nest.getBoundingClientRect();return{x:r.left-S.left,y:r.top-S.top,s:1}
+}
+function setz(p){pos=p;krone.style.transform='translate('+p.x+'px,'+p.y+'px) scale('+p.s+')'}
+function stell(k,sanft){auf=k;krone.classList.toggle('sanft',!!sanft&&!ruhig);setz(ziel(k));schild.classList.toggle('gekroent',k);krone.setAttribute('aria-pressed',k?'true':'false');krone.setAttribute('aria-label',k?'Krone zurück auf den Namen setzen':'Krone vom Namen auf das Wort Kunde versetzen')}
+function neu(){if(!zieh)stell(auf,false)}
+stell(false,false);krone.classList.add('da');
+addEventListener('resize',neu);addEventListener('load',neu);
+if(d.fonts&&d.fonts.ready)d.fonts.ready.then(neu);
+if(window.ResizeObserver)new ResizeObserver(neu).observe(schild);
+if(!ruhig)setTimeout(function(){if(!auf&&!zieh){krone.classList.add('wink');setTimeout(function(){krone.classList.remove('wink')},1700)}},1400);
+krone.addEventListener('pointerdown',function(e){if(e.button)return;zieh={px:e.clientX,py:e.clientY,x:pos.x,y:pos.y,weit:0};krone.classList.remove('sanft','wink');try{krone.setPointerCapture(e.pointerId)}catch(_){ }});
+krone.addEventListener('pointermove',function(e){if(!zieh)return;var dx=e.clientX-zieh.px,dy=e.clientY-zieh.py;zieh.weit=Math.max(zieh.weit,Math.abs(dx)+Math.abs(dy));if(zieh.weit>6)setz({x:zieh.x+dx,y:zieh.y+dy,s:pos.s})});
+function los(e){if(!zieh)return;var z=zieh;zieh=null;
+  if(z.weit<=6){stell(!auf,true);return}
+  var a=ziel(false),b=ziel(true),W=krone.offsetWidth,H=krone.offsetHeight;
+  function ab(p){var x=pos.x-p.x,y=pos.y-p.y;return x*x+y*y}
+  stell(ab(b)<ab(a),true)}
+krone.addEventListener('pointerup',los);krone.addEventListener('pointercancel',function(){if(zieh){zieh=null;stell(auf,true)}});
+krone.addEventListener('click',function(e){if(e.detail===0)stell(!auf,true)});
+kunde.addEventListener('click',function(){if(!auf)stell(true,true)});
+
+/* Spiegel: auf dem Telefon antippen */
+[].forEach.call(d.querySelectorAll('.sp'),function(s){s.addEventListener('click',function(){var an=s.classList.contains('an');[].forEach.call(d.querySelectorAll('.sp.an'),function(x){x.classList.remove('an')});if(!an)s.classList.add('an')})});
+
+/* Stimmen: von Hand, eine nach der anderen */
+var bahn=d.getElementById('bahn'),zur=d.getElementById('zur'),vor=d.getElementById('vor'),punkte=d.getElementById('punkte'),n=bahn.children.length,i;
+for(i=0;i<n;i++)punkte.appendChild(d.createElement('i'));
+function wo(){return Math.round(bahn.scrollLeft/Math.max(1,bahn.clientWidth))}
+function zeig(){var k=wo();zur.disabled=k<=0;vor.disabled=k>=n-1;[].forEach.call(punkte.children,function(p,j){p.classList.toggle('an',j===k)})}
+function geh(r){bahn.scrollTo({left:(wo()+r)*bahn.clientWidth,behavior:ruhig?'auto':'smooth'})}
+zur.addEventListener('click',function(){geh(-1)});vor.addEventListener('click',function(){geh(1)});
+bahn.addEventListener('scroll',function(){requestAnimationFrame(zeig)},{passive:true});
+bahn.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){geh(1);e.preventDefault()}if(e.key==='ArrowLeft'){geh(-1);e.preventDefault()}});
+zeig();
+
+/* Heute: nach Zürcher Zeit */
+try{
+  var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};
+  f.forEach(function(p){o[p.type]=p.value});
+  var t=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+(+o.minute);
+  var Z={2:[540,1140],3:[540,1140],4:[540,1140],5:[540,1140],6:[510,1080]},namen=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  function uhr(x){return('0'+Math.floor(x/60)).slice(-2)+':'+('0'+x%60).slice(-2)}
+  var li=d.querySelector('#tage li[data-t="'+t+'"]');if(li)li.classList.add('heute');
+  var j=d.getElementById('jetzt'),z=Z[t],txt;
+  if(z&&m>=z[0]&&m<z[1]){txt='Heute geöffnet bis '+uhr(z[1]);j.classList.add('offen')}
+  else if(z&&m<z[0])txt='Heute ab '+uhr(z[0])+' geöffnet';
+  else{var k=t,c=0;do{k=(k+1)%7;c++}while(!Z[k]&&c<8);txt='Jetzt geschlossen, wieder am '+namen[k]+' ab '+uhr(Z[k][0])}
+  j.textContent=txt;
+}catch(_){ }
+
+/* sanftes Erscheinen */
+var el=d.querySelectorAll('.auf');
+if('IntersectionObserver' in window&&!ruhig){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('drin');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.08});[].forEach.call(el,function(x){io.observe(x)})}
+else [].forEach.call(el,function(x){x.classList.add('drin')});
+
+/* Impressum, Datenschutz */
+[].forEach.call(d.querySelectorAll('[data-auf]'),function(b){b.addEventListener('click',function(){var g=d.getElementById(b.getAttribute('data-auf'));if(g.showModal)g.showModal();else g.setAttribute('open','')})});
+[].forEach.call(d.querySelectorAll('dialog'),function(g){g.querySelector('.kn').addEventListener('click',function(){g.close()});g.addEventListener('click',function(e){if(e.target===g)g.close()})});
+})();
+</script>
+</body>
+</html>
