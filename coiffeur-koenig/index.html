@@ -85,6 +85,7 @@ button{font:inherit;color:inherit}
 section{padding:clamp(64px,9vw,112px) 0}
 .kopfz{margin-bottom:clamp(28px,4vw,48px)}
 p,blockquote,figcaption,.witz{text-wrap:pretty}
+.feier{margin-top:14px;font-size:14px;color:var(--grau)}
 .kopfz .ober{display:block;font-weight:700;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--goldtief);margin-bottom:12px}
 h2{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,5vw,60px);line-height:1.05;letter-spacing:.012em;text-wrap:balance}
 .kopfz p{margin-top:14px;color:var(--grau);font-size:18px}
@@ -164,9 +165,10 @@ h2{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercas
 .ort .foto img{width:100%;height:100%;object-fit:cover;object-position:62% 38%;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
 .ort:hover .foto img{transform:scale(1.04)}
 .ort .text{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:16px}
-.ort address{font-style:normal;font-size:19px;line-height:1.5}
+.ort address{font-style:normal;font-size:clamp(16px,1.45vw,19px);line-height:1.5;white-space:nowrap}
 .ort address b{display:block;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:4px}
 .ort .tat{display:flex;flex-wrap:wrap;gap:10px}
+@media (min-width:861px) and (max-width:1250px){.ort{grid-template-columns:1fr}.ort .foto{aspect-ratio:16/9;min-height:0}}
 
 /* Fuss */
 footer{background:var(--schwarz);color:#d9d2c2;font-size:14px}
@@ -187,18 +189,19 @@ dialog p{margin-bottom:20px;font-size:16px}
 
 @media (max-width:1080px){
   .spiegel{grid-template-columns:repeat(2,1fr)}
-  .sp h3{min-height:0}
+  .sp h3{min-height:2.7em}
   .kopf nav{display:none}
 }
 @media (max-width:860px){
   body{font-size:16.5px}
   .erst{grid-template-columns:1fr;min-height:0}
-  .bild1{order:-1;height:min(75vw,46svh)}
+  .bild1{order:-1;height:min(75vw,33svh)}
   .schild{--kb:84px;padding:20px 18px 30px;margin-top:-22px;border-radius:14px 14px 0 0;z-index:2}
   .schild::after{inset:9px;border-radius:9px 9px 0 0;border-bottom:0}
   .koenig{font-size:clamp(84px,27vw,112px)}
   .coif{font-size:13px}
-  .erst h1{font-size:clamp(23px,6.9vw,31px);margin-top:44px}
+  .erst h1{font-size:clamp(23px,6.9vw,31px);margin-top:40px}
+  .erst .tat{flex-wrap:nowrap;gap:8px}.erst .tat .kn{padding:0 clamp(6px,3vw,24px);font-size:clamp(13px,4vw,16px);white-space:nowrap;min-width:0}
   .paar,.zwei{grid-template-columns:1fr}
   .paar .rahmen{min-height:0}.paar .rahmen img{position:static;width:100%;height:auto;aspect-ratio:5/6}
   .reihe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*var(--rand));padding:6px var(--rand) 22px;scrollbar-width:none}
@@ -207,10 +210,11 @@ dialog p{margin-bottom:20px;font-size:16px}
   .kar{grid-template-columns:38px minmax(0,1fr) 38px;gap:6px}
   .pf{width:38px;height:38px}
   .kar figure{padding:20px 18px;min-height:300px}
-  .stimmen .wz{width:300px;right:-60px}
+  .stimmen .wz{display:none}
 }
 @media (max-width:560px){
   .spiegel{grid-template-columns:1fr}
+  .sp h3{min-height:0}
   .sp .glas{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:18px 16px}
   .sp .preis{margin:0;font-size:46px}
   .sp .witz{grid-column:1/-1;margin-top:12px;padding-top:12px}
@@ -247,7 +251,7 @@ dialog p{margin-bottom:20px;font-size:16px}
 
 <header class="kopf" id="kopf"><div class="in">
   <a class="marke" href="#oben" aria-label="Coiffeur König, zum Anfang"><img src="img/krone_v2.png" alt="" width="590" height="500"><span><small>COIFFEUR</small>König</span></a>
-  <nav aria-label="Seite"><a href="#preise">Preise</a><a href="#brueder">Drei Brüder</a><a href="#stimmen">Stimmen</a><a href="#besuch">Besuch</a></nav>
+  <nav aria-label="Hauptnavigation"><a href="#preise">Preise</a><a href="#brueder">Drei Brüder</a><a href="#stimmen">Stimmen</a><a href="#besuch">Besuch</a></nav>
   <a class="kn klein" href="tel:+41435418161"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.700 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.300 1.800.6 2.800.700a2 2 0 0 1 1.700 2z"/></svg>Anrufen</a>
 </div></header>
 
@@ -266,7 +270,7 @@ dialog p{margin-bottom:20px;font-size:16px}
     <div class="tat"><a class="kn" href="tel:+41435418161">043 541 81 61</a><a class="kn hell" href="#preise">Preise ansehen</a></div>
     <a class="sterne" href="#stimmen"><i aria-hidden="true">★★★★★</i>4,9 von 5 auf Google</a>
   </div>
-  <div class="bild1"><img src="img/salon_1800.webp" srcset="img/salon_900.webp 900w, img/salon_1800.webp 1800w" sizes="(max-width:860px) 100vw, 57vw" width="1800" height="1350" alt="Im Salon von Coiffeur König: goldgelbe Wand, schwarz gerahmte Spiegel, die Brüder bei einem Kunden" fetchpriority="high"></div>
+  <div class="bild1"><img src="img/salon_1800.webp" srcset="img/salon_900.webp 900w, img/salon_1800.webp 1800w" sizes="(max-width:860px) 100vw, 57vw" width="1800" height="1350" alt="Im Salon von Coiffeur König: goldgelbe Wand, schwarz gerahmte Spiegel, das Team bei einem Kunden" fetchpriority="high"></div>
 </div>
 <div class="streif" aria-hidden="true"></div>
 
@@ -278,24 +282,24 @@ dialog p{margin-bottom:20px;font-size:16px}
     <article class="sp auf" tabindex="0"><div class="glas"><h3>Haar, Bart und Waschen</h3><p class="preis"><small>CHF</small>55</p><p class="witz">«Life is too short to have a bad-hair-and-beard-day»</p></div></article>
     <article class="sp auf" tabindex="0"><div class="glas"><h3>Augenbrauen zupfen</h3><p class="preis"><small>ab CHF</small>10</p><p class="witz">«You are never fully dressed without good brows»</p></div></article>
   </div>
-  <p class="stand auf">Preise Stand März 2025. Die aktuellen Preise hängen im Salon.</p>
+  <p class="stand auf">Preise Stand März 2025, von der bisherigen Website des Salons.</p>
 </div></section>
 
 <section class="brueder" id="brueder"><div class="in">
   <div class="kopfz auf"><span class="ober">Familienbetrieb seit 2018</span><h2>Drei Brüder, ein Handwerk</h2></div>
   <div class="paar">
-    <figure class="rahmen auf"><img src="img/brueder_1200.webp" srcset="img/brueder_700.webp 700w, img/brueder_1200.webp 1200w" sizes="(max-width:860px) 100vw, 42vw" width="1200" height="1392" loading="lazy" alt="Die drei Brüder von Coiffeur König in weissen Hemden und schwarzen Westen"></figure>
+    <figure class="rahmen auf"><img src="img/brueder_1200.webp" srcset="img/brueder_700.webp 700w, img/brueder_1200.webp 1200w" sizes="(max-width:860px) 100vw, 42vw" width="1200" height="1392" loading="lazy" alt="Drei Coiffeure von Coiffeur König in weissen Hemden und schwarzen Westen"></figure>
     <div class="wort auf">
       <blockquote>«Ein kleines Familienunternehmen mit viel Liebe zum Detail.»</blockquote>
       <p>So beschreiben wir uns. Und das leben wir tagtäglich. Wir sind <strong>drei Brüder</strong>, die zusammen Tag für Tag die Wünsche unserer Kunden umsetzen.</p>
-      <p>Ursprünglich sind wir aus Syrien gekommen. Die Grundausbildung zum Coiffeur haben wir in der Schweiz abgeschlossen und danach in verschiedenen Coiffeursalons Erfahrung gesammelt. <strong>2018</strong> haben wir uns den Wunsch vom eigenen Barbershop erfüllt.</p>
+      <p>Die Grundausbildung zum Coiffeur haben wir in der Schweiz abgeschlossen und in verschiedenen Coiffeursalons Erfahrung gesammelt. <strong>2018</strong> haben wir uns den Wunsch nach einem eigenen Barbershop erfüllt.</p>
       <p class="schluss">Die Scheren sind geschliffen und die Klingen bereit für einen neuen Schnitt für Bart und Haar.</p>
     </div>
   </div>
   <div class="reihe">
     <figure class="rahmen auf"><img src="img/arbeit_900.webp" width="900" height="1200" loading="lazy" alt="Haarschnitt am Fenster, der Stuhl trägt das Zeichen von Coiffeur König"></figure>
     <figure class="rahmen auf"><img src="img/leuchter_768.webp" width="768" height="1024" loading="lazy" alt="Der Salon mit Kronleuchter, drei Plätzen und goldgelber Wand"></figure>
-    <figure class="rahmen auf"><img src="img/fassade_v2_860.webp" width="860" height="1000" loading="lazy" alt="Das Schaufenster mit dem Schriftzug Coiffeur König und der goldenen Krone"></figure>
+    <figure class="rahmen auf"><img src="img/team2024_v2_720.webp" width="720" height="960" loading="lazy" alt="Im Salon, Februar 2024: der Stuhl mit dem Zeichen von Coiffeur König"></figure>
   </div>
 </div></section>
 
@@ -307,7 +311,6 @@ dialog p{margin-bottom:20px;font-size:16px}
     <div class="bahn" id="bahn" tabindex="0" aria-label="Stimmen der Gäste, seitlich blättern">
       <figure><blockquote>«seit Jahren Stammkunde und das mit Grund. Die drei Jungs machen das ausnahmslos gut, präzise und stets zu meiner vollsten Zufriedenheit. Hier ist man als Kunde tatsächlich König :-)»</blockquote><figcaption>Luka Dunjic <span>· Google, 5 Sterne</span></figcaption></figure>
       <figure><blockquote>«Gestern war ich zum 2. Mal dort, um Haare und Bart versorgen zu lassen. Ich kann mir nicht vorstellen, in Zürich wo anders hin zu gehen dafür. Sehr nett und sehr kompetent bei einem fairen Preis. Danke nochmals 😊»</blockquote><figcaption>Marc Ipsen <span>· Google, 5 Sterne</span></figcaption></figure>
-      <figure><blockquote>«Ich bin seit fast 10 Jahren hier. Es ist jedes Mal gut zurückzukommen und ich bin sehr zufrieden mit der Qualität des Haarschnitts.»</blockquote><figcaption>Silvan Helfenstein <span>· Google, 5 Sterne</span></figcaption></figure>
       <figure><blockquote>«Ich kann den Laden nur empfehlen. Sehr freundliches, kompetentes und humorvolles Personal. Sobald man hereingeht, wird man danach gefragt, ob man etwas trinken will. Die Preise sind angemessen.»</blockquote><figcaption>Malk Ossi <span>· Google, 5 Sterne</span></figcaption></figure>
       <figure><blockquote>«Hier ist der Kunde König. Die 3 Brüder verstehen ihr Handwerk, sind sehr professionell und freundlich. Neben Haareschneiden und Bartrasur gibt es auch immer interessante Gespräche. Ein Besuch bei Coiffeur König kann ich jedem nur empfehlen!»</blockquote><figcaption>Aleksandar L <span>· Google, 5 Sterne</span></figcaption></figure>
       <figure><blockquote>«Super professioneller und herzlicher Service! Ich fühle mich immer in besten Händen, nun bereits seit über 4 Jahren! Sehr zu empfehlen!»</blockquote><figcaption>Joel Neufeld <span>· Google, 5 Sterne</span></figcaption></figure>
@@ -333,6 +336,7 @@ dialog p{margin-bottom:20px;font-size:16px}
         <li data-t="6"><span>Samstag</span><span>08:30 bis 18:00</span></li>
         <li data-t="0" class="zu"><span>Sonntag</span><span>geschlossen</span></li>
       </ul>
+      <p class="feier">An Feiertagen können die Zeiten abweichen.</p>
     </div>
     <div class="karte ort auf">
       <div class="foto"><img src="img/schild_760.webp" width="760" height="960" loading="lazy" alt="Das Leuchtschild von Coiffeur König über dem Eingang"></div>
@@ -363,7 +367,7 @@ var schild=d.getElementById('schild'),krone=d.getElementById('krone'),nest=d.get
 var auf=false,pos={x:0,y:0,s:1},zieh=null;
 function ziel(beiKunde){
   var S=schild.getBoundingClientRect(),W=krone.offsetWidth,H=krone.offsetHeight,r,s;
-  if(beiKunde){r=kunde.getBoundingClientRect();s=Math.min(.62,Math.max(.34,r.width*1.02/W));return{x:r.left+r.width/2-S.left-W/2,y:r.top-S.top-H+r.height*.13,s:s}}
+  if(beiKunde){r=kunde.getBoundingClientRect();s=Math.min(.62,Math.max(.34,r.width*1.02/W));return{x:r.left+r.width/2-S.left-W/2,y:r.top-S.top-H+r.height*.05,s:s}}
   r=nest.getBoundingClientRect();return{x:r.left-S.left,y:r.top-S.top,s:1}
 }
 function setz(p){pos=p;krone.style.transform='translate('+p.x+'px,'+p.y+'px) scale('+p.s+')'}
