@@ -301,7 +301,7 @@ const waehle=i=>{if(i==akt)return;if(kaputt){akt=i;window.__seite(i);return}if(!
  neuFl=fl.cloneNode(true);neuFl.firstChild.style.background=F[i][4];schn(neuFl,0);fl.after(neuFl);farbe(i);bereit&&hol(i);zug(2100);window.__seite&&window.__seite(i)};window.__waehle=waehle;
 let erst=true;{const g='linear-gradient(115deg,#d3d3d6,#a9a9ae 70%)';fl.firstChild.style.background=g;neuFl=fl.cloneNode(true);neuFl.firstChild.style.background=F[0][4];schn(neuFl,0);fl.after(neuFl);farbe(0)}
 /* Auto: Maske trennt lackierte Flaechen von Glas, Scheinwerfer, Grill und Raedern */
-const cx=cv.getContext('2d',{alpha:false}),lade=s=>new Promise((r,x)=>{const i=new Image;i.onload=()=>r(i);i.onerror=x;i.src=s});
+const cx=cv.getContext('2d',{alpha:false}),lade=s=>new Promise((r,x)=>{let n=0;const f=()=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>n<3?setTimeout(f,[1500,4000,1e4][n++]):x();i.src=n?s+(s.includes('?')?'&':'?')+'r='+n:s};f()});
 const BW=1000,BH=1196,bild=[];let C0=null,M0=null;const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},mx=(a,b,t)=>a+(b-a)*t;
 /* eine Folie als fertiges Bild: nur die Helligkeit des Fotos bleibt, dazu Farbe und Glanz der Folie */
 const foliere=(f,art)=>{const k=document.createElement('canvas');k.width=BW;k.height=BH;const x=k.getContext('2d'),D=x.createImageData(BW,BH),d=D.data;
