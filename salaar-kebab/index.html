@@ -979,7 +979,7 @@ html.neu .chili{display:inline-flex}
       bye:"Bis zum nächsten Mal bei Salaar Kebab.",draft:"Website von Julia & Robin Mirku · nur zur Ansicht",
       days:["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"],daysS:["Mo","Di","Mi","Do","Fr","Sa","So"],
       today:"heute",open:"Offen",closed:"Geschlossen",until:" · bis ",again:" · wieder ab ",tom:" · morgen ab ",opens:" · ab ",
-      openUntil:"Jetzt offen · bis ",closedAgain:"Geschlossen · wieder ab ",closedTom:"Geschlossen · morgen ab ",opensAt:"Öffnet heute um ",
+      openUntil:"Jetzt offen · bis ",closedAgain:"Geschlossen · wieder ab ",closedTom:"Geschlossen · morgen ab ",closedNow:"Geschlossen",festTxt:"Festtage: bitte kurz anrufen",regIs:"Regulär ",festReg:"Reguläre Zeiten",festNote:"Reguläre Zeiten. An Festtagen bitte kurz anrufen.",opensAt:"Öffnet heute um ",
       brk:"Pause",allday:"Durchgehend offen",lang:"Sprache",daysAria:"Wochentage"}
   };
   T.en=T.de;
@@ -993,27 +993,35 @@ html.neu .chili{display:inline-flex}
   function dual(de,en){return '<span class="l" data-l="de" lang="de">'+de+'</span>'}
   function zurichNow(){
     try{
-      var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+      var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
       var o={};p.forEach(function(x){o[x.type]=x.value});
       var d=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(o.weekday);
-      return {d:d<0?0:d,m:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)};
-    }catch(e){var n=new Date();return {d:(n.getDay()+6)%7,m:n.getHours()*60+n.getMinutes()}}
+      return {d:d<0?0:d,m:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10),mo:+o.month,t:+o.day};
+    }catch(e){var n=new Date();return {d:(n.getDay()+6)%7,m:n.getHours()*60+n.getMinutes(),mo:n.getMonth()+1,t:n.getDate()}}
   }
   // Zustand jetzt: offen? und der Zusatz in beiden Sprachen
+  // Festtage 24., 25., 26., 31.12., 1. und 2.1.: Zeiten sind nicht bestätigt, darum kein «offen»
+  function fest(z,plus){var x=new Date(Date.UTC(2001,z.mo-1,z.t+(plus||0))),k=(x.getUTCMonth()+1)*100+x.getUTCDate();return [1224,1225,1226,1231,101,102].indexOf(k)>-1}
   function now(){
     var z=zurichNow(),day=H[z.d];
+    if(fest(z)) return {open:false,k:'fest',k2:'festTxt',t:''};
     for(var i=0;i<day.length;i++){
       if(z.m>=day[i][0]&&z.m<day[i][1]) return {open:true,k:'until',k2:'openUntil',t:fmt(day[i][1])};
       if(z.m<day[i][0]) return {open:false,k:i===0?'opens':'again',k2:i===0?'opensAt':'closedAgain',t:fmt(day[i][0])};
     }
+    if(fest(z,1)) return {open:false,k:'tom',k2:'closedNow',t:''};
     return {open:false,k:'tom',k2:'closedTom',t:fmt(H[(z.d+1)%7][0][0])};
   }
   var sel=zurichNow().d;
+  var heute=sel;
   function setStatus(){
+    var zn=zurichNow();
+    if(zn.d!==heute){ // nach Mitternacht: Reiter und Tafel mitnehmen
+      var war=sel===heute;heute=zn.d;[].forEach.call(document.querySelectorAll('.daybtn'),function(b,i){b.classList.toggle('today',i===heute)});if(war)sel=heute;setPlate(false);}
     var n=now();
     ['heroStatus','pstat'].forEach(function(id){var el=$(id);el.classList.toggle('open',n.open);el.querySelector('.txt').innerHTML=dual(T.de[n.k2]+n.t,T.en[n.k2]+n.t)});
     var hrs=H[zurichNow().d].map(function(r){return fmt(r[0])+'–'+fmt(r[1])}).join(' · ');
-    $('addrToday').innerHTML=dual(T.de.todayIs+hrs,T.en.todayIs+hrs);
+    var ti=fest(zn)?'regIs':'todayIs';$('addrToday').innerHTML=dual(T.de[ti]+hrs,T.en[ti]+hrs);
     var as=$('addrStat');as.classList.toggle('open',n.open);as.innerHTML=dual(T.de[n.k2]+n.t,T.en[n.k2]+n.t);
   }
   function setPlate(anim){
@@ -1021,6 +1029,7 @@ html.neu .chili{display:inline-flex}
     p.querySelector('.pd').innerHTML=dual(T.de.days[d]+(d===z.d?' · '+T.de.today:''),T.en.days[d]+(d===z.d?' · '+T.en.today:''));
     p.querySelector('.ph').textContent=day.map(function(r){return fmt(r[0])+'–'+fmt(r[1])}).join(' · ');
     var nt=day.length>1?[T.de.brk+' '+fmt(day[0][1])+'–'+fmt(day[1][0]),T.en.brk+' '+fmt(day[0][1])+'–'+fmt(day[1][0])]:[T.de.allday,T.en.allday];
+    if(fest(z,(d-z.d+7)%7)) nt=d===z.d?[T.de.festReg,T.en.festReg]:[T.de.festNote,T.en.festNote];
     p.querySelector('.pn').innerHTML=dual(nt[0],nt[1]);
     [].forEach.call(document.querySelectorAll('.daybtn'),function(b,i){b.setAttribute('aria-pressed',i===d?'true':'false')});
     if(anim&&!reduce){ p.classList.remove('swap'); void p.offsetWidth; p.classList.add('swap'); }
@@ -1238,7 +1247,7 @@ html.neu .chili{display:inline-flex}
     // 3 Nacht-Plakette Fr/Sa
     function nacht(){var el=$('nacht');if(!el)return;var z=zurichNow(),day=H[z.d],end=day[day.length-1][1];
       var m=z.m,open=m>=day[0][0]&&m<end,rest=end-m,t='';
-      if(end<1440||!open){el.setAttribute('hidden','');return}el.removeAttribute('hidden');
+      if(end<1440||!open||fest(z)){el.setAttribute('hidden','');return}el.removeAttribute('hidden');
       {var h=Math.floor(rest/60),mi=rest%60;t=h>0?(h+' Std.'+(mi?' '+mi+' Min.':'')):(mi+' Min.');
         el.querySelector('i').innerHTML=dual('Heute bis Mitternacht · noch '+t+' offen','Tonight until midnight · open for '+t.replace('Std.','h').replace('Min.','min')+' more');}}
     nacht(); setInterval(nacht,60000);
