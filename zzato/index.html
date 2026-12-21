@@ -302,7 +302,7 @@ let seite=1,psx=.17,psAn=false;const pistole=(x,y,dir)=>{if(dir)seite=dir;psx=x;
 const linie=(x0,y0,x1,y1)=>{const n=Math.max(1,Math.hypot((x1-x0)*PW,(y1-y0)*PH)/7|0);for(let i=1;i<=n;i++)spritz(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n)};
 let bald=0;const halt=()=>{clearTimeout(bald);bald=0;fahrt=null;psAn=false};let haelt=false,mx=.5,my=.5,vt=0;
 const tick=t=>{const dt=Math.min(.1,(t-vt)/1000||.016);vt=t;let weiter=false;zt+=dt;
- if(fahrt&&fahrt.w){/* erste Lackierung: Zeit je Bild begrenzt, ein langsames Bild haelt an statt zu springen */fahrt.z=Math.min(1,fahrt.z+Math.min(dt,.03)/1.2);wisch(fahrt.w,fahrt.z);if(fahrt.z>=1){fahrt=null;stand();matt()}weiter=true}
+ if(fahrt&&fahrt.w){/* erste Lackierung: Zeit je Bild begrenzt, ein langsames Bild haelt an statt zu springen */fahrt.z=Math.min(1,fahrt.z+Math.min(dt,.03)/1.6);wisch(fahrt.w,fahrt.z);if(fahrt.z>=1){fahrt=null;stand();matt()}weiter=true}
  else if(fahrt){neb[2]=0;let s=fahrt.v*dt;while(s>0&&fahrt){const a=fahrt.p[fahrt.i],b=fahrt.p[fahrt.i+1];if(!b){if(fahrt.alles)rein();fahrt=null;psAn=false;stand();break}const l=Math.hypot(b[0]-a[0],b[1]-a[1]),r=l*(1-fahrt.f),d=Math.min(s,r);const x0=a[0]+(b[0]-a[0])*fahrt.f,y0=a[1]+(b[1]-a[1])*fahrt.f;fahrt.f+=d/l;{const x=a[0]+(b[0]-a[0])*fahrt.f,y=a[1]+(b[1]-a[1])*fahrt.f,nx=b[0]-a[0]||(fahrt.p[fahrt.i+2]?fahrt.p[fahrt.i+2][0]-b[0]:0);bahnstueck(x0,y0,x,y);pistole(x,y,Math.sign(nx))}s-=d;if(fahrt.f>=.999){if(!fahrt.i&&fahrt.ecke)fahrt.ecke();fahrt.i++;fahrt.f=0}}weiter=true}
  else if(haelt){spritz(mx,my,.5);weiter=true}else if(neb[2]>.01){neb[2]*=Math.exp(-dt*5);weiter=true}else neb[2]=0;
  if(Math.abs(glanz-gz)>.004){gz+=(glanz-gz)*Math.min(1,dt*6);weiter=true}else gz=glanz;
@@ -315,7 +315,7 @@ const rein=()=>{p2.save();p2.fillStyle=T[ton][1];p2.fillRect(0,0,PW,PH);p2.resto
 /* weiche Spruehkante der ersten Ansicht */
 const kante=()=>{[.285,.33,.385,.43,.475,.52,.565,.61,.655,.70,.745,.79].forEach(y=>linie(.34,y,.47,y));neb[2]=0};
 /* Die erste Ansicht wird fertig vorbereitet und dann in einem Zug von links nach rechts freigelegt */
-const wisch=(w,z)=>{const e=(1-Math.cos(Math.PI*z))/2,c=(.12+.50*e)*PW;p2.save();p2.clearRect(0,0,PW,PH);p2.drawImage(w,0,0);if(z<1){const v=p2.createLinearGradient(c-.08*PW,0,c,0);v.addColorStop(0,'rgba(0,0,0,1)');v.addColorStop(.5,'rgba(0,0,0,.5)');v.addColorStop(1,'rgba(0,0,0,0)');p2.globalCompositeOperation='destination-in';p2.fillStyle=v;p2.fillRect(0,0,PW,PH)}p2.restore();farbNeu=true};
+const wisch=(w,z)=>{const c=(.17+.43*z)*PW;/* gleichbleibendes Tempo */p2.save();p2.clearRect(0,0,PW,PH);p2.drawImage(w,0,0);if(z<1){const v=p2.createLinearGradient(c-.08*PW,0,c,0);v.addColorStop(0,'rgba(0,0,0,1)');v.addColorStop(.5,'rgba(0,0,0,.5)');v.addColorStop(1,'rgba(0,0,0,0)');p2.globalCompositeOperation='destination-in';p2.fillStyle=v;p2.fillRect(0,0,PW,PH)}p2.restore();farbNeu=true};
 const erste=()=>{if(dran){matt();return}const q=zuege(.17,.40);rest=0;for(let i=0;i<3;i++)bahnstueck(...q[i],...q[i+1]);kante();const w=document.createElement('canvas');w.width=PW;w.height=PH;w.getContext('2d').drawImage(pc,0,0);
  if(ruhig){stand();malen();matt();return}p2.clearRect(0,0,PW,PH);farbNeu=true;
  /* los geht es erst, wenn die Seite ruhig laeuft: vier gleichmaessige Bilder hintereinander, laengstens 1,5 Sekunden */
