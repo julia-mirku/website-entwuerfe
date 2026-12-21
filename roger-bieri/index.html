@@ -511,7 +511,7 @@ section{padding-bottom:28px}
 <section class="erst" id="oben" aria-labelledby="h1">
   <div class="raster">
     <div class="wort fachwand">
-      <p class="auge">Coiffeur in Wil SG · seit 2004</p>
+      <p class="auge">Coiffeur seit 2004</p>
       <h1 id="h1"><span class="z">Ihr Haar,</span><span class="z">mit <span class="rot">Sorgfalt</span></span><span class="z">gemacht</span></h1>
       <p class="unter">Schneiden, Färben, Mèches und Balayage für Damen, Herren und Kinder. Termine vereinbaren wir persönlich am&nbsp;Telefon.</p>
       <div class="knoepfe">
@@ -786,6 +786,10 @@ var vh=$('#vorhang'),gl=$('.glanz',vh);
 vh.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=gl.getBoundingClientRect();gl.style.setProperty('--gx',(e.clientX-r.left)+'px');gl.style.setProperty('--gy',(e.clientY-r.top)+'px');gl.classList.add('an')});
 vh.addEventListener('pointerleave',function(){gl.classList.remove('an')});
 
+/* erste Bilder jedes Farbtons und die Nachbarbilder vorab holen, damit der Wechsel sofort beginnt */
+var geholt={};function hol(n){if(geholt[n])return;var h=geholt[n]=new Image();h.onerror=function(){delete geholt[n]};h.src='img/w'+n+'-880.webp'}
+function nachbarn(){var B=T[ti].b;hol(B[(bi+1)%B.length]);hol(B[(bi+B.length-1)%B.length])}
+if('IntersectionObserver' in window){var vor=new IntersectionObserver(function(e){if(!e.some(function(x){return x.isIntersecting}))return;vor.disconnect();T.forEach(function(t){hol(t.b[0])});nachbarn()},{rootMargin:'500px'});vor.observe($('#farbe'))}
 var toene=$('#toene'),ti=2,bi=0,img=$('#b-img');
 T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='ton';b.style.setProperty('--f','url(img/c_straehne-'+t.k+'.webp)');b.setAttribute('aria-pressed',i===ti);b.innerHTML='<i><s></s></i><span>'+t.n.replace('&','&amp;')+'</span>';b.addEventListener('click',function(){ton(i)});toene.appendChild(b)});
 function zeig(){
@@ -794,7 +798,7 @@ function zeig(){
   var gem=M.ton===t.n;
   $('#b-ok').textContent=gem?'Steht auf Ihrem Merkzettel. Das Foto lässt sich beim Termin zeigen.':'';
   $('#b-merk').textContent=gem?'Gemerkt':'Diesen Farbton merken';
-  wechsel(src,t.n+', Bild '+(bi+1),richt);
+  wechsel(src,t.n+', Bild '+(bi+1),richt);if(geholt[T[0].b[0]])nachbarn();
   var dm=$('#daumen');if(dm.getAttribute('data-k')!==t.k){dm.setAttribute('data-k',t.k);dm.innerHTML='';t.b.forEach(function(id,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',t.n+', Bild '+(j+1));b.innerHTML='<img src="img/w'+id+'-440.webp" width="54" height="68" alt="" loading="lazy">';b.addEventListener('click',function(){bi=j;zeig()});dm.appendChild(b)})}
   $$('button',dm).forEach(function(b,j){b.setAttribute('aria-pressed',j===bi)});
   [bi+1,bi-1].forEach(function(j){var p=new Image();p.src='img/w'+t.b[(j+t.b.length)%t.b.length]+'-880.webp'});
