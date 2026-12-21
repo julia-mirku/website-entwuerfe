@@ -607,7 +607,7 @@ section{padding-bottom:28px}
         <div class="dazu" aria-live="polite">
           <div class="kopfz"><div><h3 id="b-name">Balayage</h3><p class="zahl" id="b-zahl">Bild 1 von 8</p></div>
           <button class="kn" type="button" id="b-merk">Diesen Farbton merken</button></div>
-          <p class="t" id="b-text">Weiche Übergänge vom Ansatz in die Längen.</p>
+          <p class="t" id="b-text">Weiche Übergänge vom Ansatz in die Längen</p>
           <div class="daumen" id="daumen" role="group" aria-label="Bilder dieses Farbtons"></div>
           <p class="ok" id="b-ok"></p>
           <p class="quelle">Alle Bilder: Roger Bieri Hairstyling, Instagram</p>
@@ -816,14 +816,14 @@ addEventListener('scroll',function(){var y=scrollY;if(Date.now()<sprung){alt=y;r
 
 /* Farbtöne */
 var T=[
- {k:'blond',n:'Blond',t:'Von warmem Honigblond bis zu kühlem Platin.',b:['009','015','056','061','083','093']},
- {k:'asch',n:'Asch',t:'Kühle Töne von Aschblond bis Silber.',b:['032','024','027','030','039','003']},
- {k:'balayage',n:'Balayage',t:'Weiche Übergänge vom Ansatz in die Längen.',b:['022','010','011','016','020','044','053','065']},
- {k:'kupfer',n:'Kupfer',t:'Von hellem Kupfer bis zu tiefem Rotbraun.',b:['029','014','059','085','021']},
- {k:'cherry',n:'Cherry',t:'Dunkles Kirschrot mit viel Glanz.',b:['048','008','031','108']},
- {k:'dunkel',n:'Dunkel',t:'Von Dunkelbraun bis Schwarz.',b:['075','064','012','028']},
- {k:'bunt',n:'Blau & Pink',t:'Kräftige Farben auf kurzem Haar.',b:['057','068']},
- {k:'kurz',n:'Kurz & Herren',t:'Bob, Kurzhaarschnitt, Fade und Crop.',b:['045','004','019','055','058','119','038','033','041','062']}
+ {k:'blond',n:'Blond',t:'Von warmem Honigblond bis zu kühlem Platin',b:['009','015','056','061','083','093']},
+ {k:'asch',n:'Asch',t:'Kühle Töne von Aschblond bis Silber',b:['032','024','027','030','039','003']},
+ {k:'balayage',n:'Balayage',t:'Weiche Übergänge vom Ansatz in die Längen',b:['022','010','011','016','020','044','053','065']},
+ {k:'kupfer',n:'Kupfer',t:'Von hellem Kupfer bis zu tiefem Rotbraun',b:['029','014','059','085','021']},
+ {k:'cherry',n:'Cherry',t:'Dunkles Kirschrot mit viel Glanz',b:['048','008','031','108']},
+ {k:'dunkel',n:'Dunkel',t:'Von Dunkelbraun bis Schwarz',b:['075','064','012','028']},
+ {k:'bunt',n:'Blau & Pink',t:'Kräftige Farben auf kurzem Haar',b:['057','068']},
+ {k:'kurz',n:'Kurz & Herren',t:'Bob, Kurzhaarschnitt, Fade und Crop',b:['045','004','019','055','058','119','038','033','041','062']}
 ];
 /* Bildwechsel: das naechste echte Foto kommt mit einer Straehnenkante ueber das alte, auch direkt unter dem Finger */
 var bild=$('#bild'),lupe=$('#lupe'),neu=$('#b-neu'),nimg=$('img',neu),richt=1,lauf=0,ziel=null,ruhe=matchMedia('(prefers-reduced-motion:reduce)').matches;
