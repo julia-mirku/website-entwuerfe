@@ -10,7 +10,7 @@
 :root{--tinte:#1a1326;--grau:#5d5669;--vio:#4a1fc4;--mag:#cf1f8d;--ora:#ff7a1a;--hell:#f5f3f7}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:#fff;color:var(--tinte);font:400 17px/1.5 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--seite,#bdd5e0);color:var(--tinte);font:400 17px/1.5 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}p{text-wrap:pretty}
 :focus:not(:focus-visible){outline:none}:focus-visible{outline:3px solid var(--mag);outline-offset:3px;border-radius:10px}
 h1,h2{font-family:"Smooch Sans",sans-serif;font-weight:700;line-height:1;letter-spacing:-.045em}
@@ -424,7 +424,7 @@ const gr=$('.grund'),wa=$('.walze'),pr=$('.proben'),na=$('.traegt b');let unten=
 const ton=(e,t)=>t[0].forEach((c,i)=>e.style.setProperty('--s'+(i+1),c));
 const setz=i=>{if(i==akt)return;akt=i;const t=T[i];
  [...pr.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));na.textContent=i==4?'Farbwechselfolie':F[i][0];
- t[3].forEach((c,j)=>W.style.setProperty('--r'+(j+1),c));W.style.setProperty('--k',t[1]);
+ t[3].forEach((c,j)=>W.style.setProperty('--r'+(j+1),c));W.style.setProperty('--k',t[1]);W.style.setProperty('--seite',t[0][0]);
  if(lauf)lauf();
  const neu=unten.cloneNode(true);ton(neu,t);unten.after(neu);
  const fertig=()=>{if(!lauf)return;lauf=null;a.cancel();b.cancel();wa.style.display='none';alt.remove()},alt=unten;unten=neu;
