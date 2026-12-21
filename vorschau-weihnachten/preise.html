@@ -6033,5 +6033,7 @@ function start(){run();obs=new MutationObserver(function(ms){if(busy)return;ms.f
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
+<style id="fix-21-12">@media (max-width:767px){#gform .gf-err{scroll-margin-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}</style>
+<script id="fix-21-12-js">(function(){document.addEventListener('submit',function(ev){var g=ev.target;if(!g||g.id!=='gform')return;setTimeout(function(){var er=g.querySelector('.gf-err'),f=g.elements.b;if(!er||er.hidden||!f||!matchMedia('(max-width:767px)').matches)return;var y=scrollY,hd=document.querySelector('header.top'),hh=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,eb=er.getBoundingClientRect().bottom+y,ft=f.getBoundingClientRect().top+y,want=eb+parseFloat(getComputedStyle(er).scrollMarginBottom||0)-innerHeight,top=Math.min(want,ft-hh-12);if(Math.abs(top-y)>2)scrollTo({top:Math.max(0,top),behavior:'smooth'});},60);},true);})();</script>
 </body>
 </html>

@@ -6193,5 +6193,7 @@ function start(){run();obs=new MutationObserver(function(ms){if(busy)return;ms.f
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
+<style id="fix-21-12">/* Holly/Julia 21.12: D1 Fuss nicht unter der Handy-Leiste, D3 Fehlerhinweis ueber der Leiste */
+@media (max-width:767px){html body footer:not(#zz):not(#zy):not(#zx){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}</style>
 </body>
 </html>
