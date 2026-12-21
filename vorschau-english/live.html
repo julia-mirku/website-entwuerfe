@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en-GB" translate="no"><head><base href="https://juliamirkuenglish.com/"><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en-GB" translate="no"><head>
+<base href="https://juliamirkuenglish.com/"><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="One-to-one online English lessons for adults: Business English, Cambridge exams, General English. Workbooks and graded readers.">
 <meta property="og:type" content="website"><meta property="og:title" content="Julia Mirku · English Language Trainer">
 <meta property="og:description" content="One-to-one online English lessons for adults: Business English, Cambridge exams, General English. Workbooks and graded readers.">
@@ -3262,4 +3263,19 @@ const pvPages = (b) => Array.from({length: PREVIEW[b.code][0]}, (_, i) => `previ
 })();
 </script>
 <script src="js/level-word.js"></script>
+<script>/* 21.12: no 1–2-word tails: the last three words always stay on one line */
+(function(){var SEL='main p,main li,main h3,main blockquote,.post-q,.post-box,.how-item span,.lead',RE=/([ \u00a0]+)(\S+)([ \u00a0]+)(\S+\s*)$/;
+function fix(){document.querySelectorAll(SEL).forEach(function(el){
+ if(el.querySelector('p,div,h3,ul,ol,img,button,svg,span span'))return;
+ if(el.textContent.trim().split(/\s+/).length<5)return;
+ var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,last=null;while(n=w.nextNode())if(n.data.trim())last=n;
+ if(!last)return;var d=last.data,m=d.match(RE);if(!m)return;
+ var out=d.slice(0,m.index)+'\u00a0'+m[2]+'\u00a0'+m[4];if(out===d||last.__keep===d)return;
+ var box=[],a=el;for(var i=0;i<4&&a&&a!==document.body;i++,a=a.parentElement)box.push([a,a.getBoundingClientRect().width]);
+ last.data=out;/* never let the joined words push a card wider: then keep the text as it was */
+ if(box.some(function(x){return x[0].getBoundingClientRect().width>x[1]+0.5})){last.data=d;last.__keep=d;}});}
+var t;function later(){clearTimeout(t);t=setTimeout(fix,30)}
+if(document.readyState!=='loading')fix();else document.addEventListener('DOMContentLoaded',fix);
+new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true});})();
+</script>
 </body></html>
