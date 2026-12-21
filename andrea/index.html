@@ -776,6 +776,16 @@ html.anim .steps.rvl.in .step:nth-child(1) .sprig{animation-delay:.55s}html.anim
 </style>
 <style id="jr-bottom-10-12">html body #kontakt.contact{padding-bottom:48px}html body footer{padding-bottom:36px}@media (max-width:700px){html body #kontakt.contact{padding-bottom:60px}html body footer{padding-bottom:42px}}</style>
 <style id="jr-drawer-fix-10-12">html.anim .dbody .reveal,html.anim .dbody .rv,.dbody .reveal,.dbody .rv{pointer-events:auto!important}</style>
+<style id="ueber-mich-ruhig-21-12">
+/* 21.12 Nur Block „Über mich“: Foto mit Rahmen und Text kommen je als Ganzes, immer voll sichtbar, ohne Seitenbewegung, einmalig */
+html.anim .about .a-photo.reveal,html.anim .about .a-text.reveal,html.anim .about .cert.reveal{opacity:1}
+html.anim .about .cert.reveal.in,html.anim .about .a-text.reveal.in .fact,html.anim .about .a-photo.reveal.in .edu li{animation:none}
+@media (prefers-reduced-motion:no-preference){
+ html.anim .about .a-photo.reveal:not(.in),html.anim .about .a-text.reveal:not(.in){transform:translateY(24px)}
+ html.anim .about .a-photo.reveal.in,html.anim .about .a-text.reveal.in{animation:ueberMichRuhig .8s cubic-bezier(.22,.7,.3,1) backwards}
+}
+@keyframes ueberMichRuhig{from{transform:translateY(24px)}to{transform:none}}
+</style>
 <style id="platz-13-12">
 /* 13.12 Computer: Startblock und Kontakt passen je auf einen Bildschirm, Breite besser genutzt */
 @media (min-width:981px){
