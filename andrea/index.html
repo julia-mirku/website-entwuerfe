@@ -576,10 +576,17 @@ dialog.drawer.in::backdrop{opacity:1}
 @media (max-width:1100px){
   .links{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
   .links.end{-webkit-mask-image:none;mask-image:none}
-  header .links{transition:max-height .3s ease,opacity .25s ease,padding .3s ease;max-height:60px;overflow-y:hidden}
-  header.slim .links{max-height:0;opacity:0;padding-top:0;padding-bottom:0}
+  /* 21.12 Kopf wird nur optisch kleiner (Zuschnitt), sein Platz im Dokument bleibt gleich: kein Zittern beim Scrollen */
+  header{clip-path:inset(0);transition:clip-path .3s ease}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);opacity:0;transition:transform .3s ease,opacity .1s linear;pointer-events:none}
+  header .links{transition:opacity .25s ease;max-height:60px;overflow-y:hidden}
+  header .brand,header .hright{transition:translate .3s ease}
+  header.slim{clip-path:inset(0 0 var(--lh,50px) 0)}
+  header.slim::after{opacity:1;transform:translateY(calc(1px - var(--lh,50px)))}
+  header.slim .links{opacity:0}
+  header.slim .brand,header.slim .hright{translate:0 var(--ls,0px)}
 }
-@media (prefers-reduced-motion:reduce){header .links{transition:none}}
+@media (prefers-reduced-motion:reduce){header,header::after,header .links,header .brand,header .hright{transition:none!important}}
 /* Handy: kleines Foto von Andrea auf dem ersten Bildschirm */
 @media (max-width:600px){
   .hero{padding-top:22px}
@@ -1308,11 +1315,19 @@ html.anim.um .about .a-photo .edu.um-in li:nth-child(1) .sprout{animation-delay:
 })();
 (function(){
   var h=document.querySelector('header'),L=h&&h.querySelector('.links'),root=document.documentElement;
-  function hdr(){root.style.setProperty('--hdr',h.offsetHeight+'px')}
+  function mass(){var l=L?L.offsetHeight:0,mehr=Math.max(0,(parseFloat(getComputedStyle(h.querySelector('.nav')).minHeight)||0)-(h.offsetHeight-1-l));h.style.setProperty('--lh',Math.max(0,l-mehr)+'px');h.style.setProperty('--ls',Math.round(mehr/4)+'px')}
+  function hdr(){root.style.setProperty('--hdr',h.offsetHeight+'px');mass()}
+  addEventListener('load',mass);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mass);
   hdr();addEventListener('resize',hdr);
   if(L){L.addEventListener('scroll',function(){L.classList.toggle('end',L.scrollLeft+L.clientWidth>=L.scrollWidth-4)},{passive:true})}
-  var last=scrollY,mq=matchMedia('(max-width:1100px), (max-height:500px)');
-  addEventListener('scroll',function(){var y=scrollY;if(mq.matches){if(y>last+6&&y>140)h.classList.add('slim');else if(y<last-6||y<140)h.classList.remove('slim')}else h.classList.remove('slim');last=y},{passive:true});
+  /* wendet erst nach 24 px in eine Richtung, Ueberschwingen am Seitenende zaehlt nicht */
+  var wende=scrollY,mq=matchMedia('(max-width:1100px)');
+  addEventListener('scroll',function(){
+    var y=Math.max(0,Math.min(scrollY,root.scrollHeight-innerHeight)),z=h.classList.contains('slim');
+    if(!mq.matches||y<110){h.classList.remove('slim');wende=y;return}
+    if(z){if(y>wende)wende=y;else if(y<wende-24){h.classList.remove('slim');wende=y}}
+    else{if(y<wende)wende=y;else if(y>wende+24&&y>140){mass();h.classList.add('slim');wende=y}}
+  },{passive:true});
   /* Linie der vier Schritte endet am Kreis 4 */
   function line(){[].forEach.call(document.querySelectorAll('.steps'),function(st){var l=st.lastElementChild;if(!l)return;st.style.setProperty('--sb',(l.offsetHeight-30)+'px')})}
   line();addEventListener('resize',line);addEventListener('load',line);
