@@ -416,6 +416,80 @@ function kugel(src) {
   if (m && XKUGEL.indexOf(' ' + m[1] + ' ') > -1) return '<img class="xb-b" src="kugeln/' + m[1] + '.webp" width="248" height="312" alt="" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:100%">';
   return '<span class="xb-g" style="background-image:url(\'' + src + '\');' + crop(src) + '"></span><span class="xb-c"></span>';
 }
+/* ---------- Päckchen mit Deckel, Licht und Funken (21.12.2026) ---------- */
+function paket(n) {
+  var f = ['gruen', 'gelb', 'weiss'][n - 1];
+  function im(t, c) { return '<img class="' + c + '" src="baum/' + f + '_' + t + '.webp" width="420" height="420" alt="" decoding="async" draggable="false">'; }
+  return '<span class="xk" aria-hidden="true"><i class="xk-boden"></i>' + im('box', 'xk-b') + '<i class="xk-kante"></i><i class="xk-in"></i><i class="xk-strahl"></i>' + im('deckel', 'xk-d') + '</span>';
+}
+function paketMagie(wrap, bx, boxes) {
+  var cv = bx.querySelector('.xk-fx'), x = cv.getContext('2d'), inp = wrap.querySelector('.xg-name'), stage = wrap.querySelector('.xg-stage');
+  var P = [], raf = 0, last = 0, W = 0, H = 0, oben = 0, sicht = false, dran = 0, zeit = 0, quellen = [], api = { auf: function () {} };
+  if (RM) return api;
+  /* Funken einmal vorzeichnen, danach nur noch kopieren */
+  function funke(kern, rand, stern) {
+    var c = document.createElement('canvas'), k = c.getContext('2d'); c.width = c.height = 48;
+    var g = k.createRadialGradient(24, 24, 0, 24, 24, 22); g.addColorStop(0, rand); g.addColorStop(1, 'rgba(255,190,40,0)');
+    k.globalAlpha = stern ? .5 : .75; k.fillStyle = g; k.fillRect(0, 0, 48, 48); k.globalAlpha = 1; k.fillStyle = kern; k.beginPath();
+    if (stern) for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4, r = i % 2 ? 4 : 21; k[i ? 'lineTo' : 'moveTo'](24 + Math.cos(a) * r, 24 + Math.sin(a) * r); }
+    else k.arc(24, 24, 7, 0, 6.2832);
+    k.fill(); return c;
+  }
+  var S = [funke('#F0A800', 'rgba(255,200,60,.9)', true), funke('#FFC81A', 'rgba(255,190,40,.8)', true), funke('#E89B00', 'rgba(255,200,60,.8)', false), funke('#FFE08A', 'rgba(240,165,0,.9)', false)];
+  function mass() {
+    var r = bx.getBoundingClientRect(), i = inp.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    oben = Math.max(0, Math.round(r.top - i.bottom - 3)); W = Math.round(r.width); H = Math.round(r.height) + oben;
+    cv.style.top = -oben + 'px'; cv.style.height = H + 'px'; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    quellen = [].map.call(boxes, function (b) { var k = b.querySelector('.xk'), q = k.getBoundingClientRect(); b.style.setProperty('--hoch', -Math.round(Math.min(q.height * .5, q.top - i.bottom - 6 + q.height * .02)) + 'px'); var st = (q.top - i.bottom - 3 + q.height * .568) / (q.height * .848); [['--s1', .75], ['--s2', 1], ['--s3', 1.1]].forEach(function (z) { b.style.setProperty(z[0], Math.max(.3, Math.min(z[1], st)).toFixed(3)); }); return { b: b, x: q.left - r.left + q.width / 2, y: q.top - r.top + oben + q.height * .5, w: q.width * .36, h: q.height }; });
+  }
+  function neu(q, stark) {
+    var u = Math.random() * 2 - 1, v = (stark ? 150 + Math.random() * 190 : 34 + Math.random() * 40) * Math.min(1.1, q.h / 125);
+    if (P.length < 150) P.push({ x: q.x + u * q.w, y: q.y - 2, vx: u * (stark ? 120 : 16) + (Math.random() - .5) * 14, vy: -v, t: 0, d: stark ? .8 + Math.random() * .9 : 1.1 + Math.random() * .9, r: (stark ? 5 : 4) + Math.random() * (stark ? 8 : 6), s: S[Math.random() * 4 | 0], w: Math.random() * 6, g: stark ? 210 : 6 });
+  }
+  function bild(n) {
+    raf = 0; if (!sicht) return;
+    var dt = Math.min(.05, (n - last) / 1000 || .016); last = n;
+    quellen.forEach(function (q) { var k = q.b.classList, rate = k.contains('open') ? 0 : k.contains('hot') ? 20 : k.contains('an') ? 7 : 0; if (rate && Math.random() < rate * dt) neu(q, false); });
+    x.clearRect(0, 0, W, H);
+    for (var i = P.length - 1; i >= 0; i--) {
+      var p = P[i]; p.t += dt; if (p.t >= p.d) { P.splice(i, 1); continue; }
+      p.vy += p.g * dt; p.x += (p.vx + Math.sin(p.t * 4 + p.w) * 8) * dt; p.y += p.vy * dt;
+      var a = Math.min(1, p.t * 8) * Math.min(1, (p.d - p.t) * 2.4) * Math.max(0, Math.min(1, p.y / 14)) * (.7 + .3 * Math.sin(p.t * 14 + p.w)), r = p.r;
+      if (a > 0) { x.globalAlpha = a; x.drawImage(p.s, p.x - r, p.y - r, r * 2, r * 2); }
+    }
+    x.globalAlpha = 1;
+    if (P.length || quellen.some(function (q) { return /\b(an|hot)\b/.test(q.b.className); })) los();
+  }
+  function los() { if (!raf && sicht) { raf = requestAnimationFrame(function (n) { if (n - last > 200) last = n - 16; bild(n); }); } }
+  /* Ruhe: ein Päckchen nach dem anderen atmet kurz auf */
+  function runde() {
+    clearTimeout(zeit); if (!sicht || bx.classList.contains('done')) return;
+    var b = boxes[dran % 3]; dran++; b.classList.add('an'); los();
+    zeit = setTimeout(function () { b.classList.remove('an'); zeit = setTimeout(runde, 500); }, 2300);
+  }
+  function stopp() { clearTimeout(zeit); if (raf) cancelAnimationFrame(raf); raf = 0; P.length = 0; x.clearRect(0, 0, W, H); [].forEach.call(boxes, function (b) { b.classList.remove('an'); }); }
+  function stand(an) { an = an && !document.hidden; if (an === sicht) return; sicht = an; wrap.classList.toggle('xk-ruht', !an); if (an) { mass(); runde(); } else stopp(); }
+  var imBild = false; wrap.classList.add('xk-ruht');
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { imBild = e[e.length - 1].isIntersecting; stand(imBild); }, { threshold: .15 }).observe(bx);
+  document.addEventListener('visibilitychange', function () { stand(imBild); });
+  addEventListener('resize', function () { if (sicht) mass(); });
+  [].forEach.call(boxes, function (b) {
+    function an() { if (!b.disabled) { mass(); b.classList.add('hot'); los(); } }
+    function aus() { b.classList.remove('hot'); }
+    b.addEventListener('pointerenter', an); b.addEventListener('pointerdown', an); b.addEventListener('focus', function () { if (b.matches(':focus-visible')) an(); });
+    b.addEventListener('pointerleave', aus); b.addEventListener('pointercancel', aus); b.addEventListener('blur', aus);
+  });
+  api.auf = function (b, pz) {
+    clearTimeout(zeit); mass(); [].forEach.call(boxes, function (o) { o.classList.remove('an', 'hot'); });
+    var q = quellen.filter(function (z) { return z.b === b; })[0], s = stage.getBoundingClientRect(), r = b.getBoundingClientRect();
+    pz.style.setProperty('--ox', Math.round(r.left - s.left + r.width / 2) + 'px'); pz.style.setProperty('--oy', Math.round(r.top - s.top + r.height * .45) + 'px');
+    stage.classList.add('xgo'); setTimeout(function () { stage.classList.remove('xgo'); pz.classList.remove('pop'); }, 1500);
+    if (!q) return;
+    setTimeout(function () { for (var i = 0; i < 46; i++) neu(q, true); los(); }, 170);
+    setTimeout(function () { for (var i = 0; i < 22; i++) neu(q, true); los(); }, 430);
+  };
+  return api;
+}
 function treeAndGifts() {
   var sec = document.getElementById('muster'); if (!sec) return;
   var cards = [].slice.call(sec.querySelectorAll('a.mcard')); if (!cards.length) return;
@@ -433,7 +507,7 @@ function treeAndGifts() {
       '<label class="xg-f"><span data-xt="g_f"></span><input type="text" class="xg-name" maxlength="80" autocomplete="organization" data-xp="g_ph"></label>' +
       '<p class="xg-err" role="alert" hidden data-xt="g_err"></p>' +
       '<div class="xg-stage"><div class="xg-pick">' +
-      '<div class="xboxes">' + [1, 2, 3].map(function (n) { return '<button type="button" class="xbox xbox-' + n + '" data-xl="g_box"><span class="xb-body"></span><span class="xb-lid"><i class="xb-bow"></i></span></button>'; }).join('') + '</div><p class="xg-small"></p></div>' +
+      '<div class="xboxes">' + [1, 2, 3].map(function (n) { return '<button type="button" class="xbox xbox-' + n + '" data-xl="g_box">' + paket(n) + '</button>'; }).join('') + '<canvas class="xk-fx" aria-hidden="true"></canvas></div><p class="xg-small"></p></div>' +
       '<div class="xprize" hidden aria-live="polite"><p class="xp-k"><span class="xp-k1" data-xt="p_k"></span><span class="xp-k2"><i aria-hidden="true">✓</i> <span data-xt="c_ok"></span></span></p><p class="xp-v"></p><p class="xp-d"></p>' +
         '<div class="xp-row"><span class="xp-code"><span data-xt="p_code"></span>: <b></b></span><span class="xp-for"><span data-xt="p_for"></span>: <b></b></span></div>' +
         '<label class="xg-f"><span data-xh="p_ref"></span><input type="text" class="xg-ref" maxlength="80" autocomplete="off"></label>' +
@@ -445,7 +519,7 @@ function treeAndGifts() {
   applyT(wrap);
 
   var inp = wrap.querySelector('.xg-name'), err = wrap.querySelector('.xg-err'), bx = wrap.querySelector('.xboxes'),
-      pz = wrap.querySelector('.xprize'), ref = wrap.querySelector('.xg-ref'), wa = wrap.querySelector('.xp-wa'), ml = wrap.querySelector('.xp-mail'), cur = null;
+      pz = wrap.querySelector('.xprize'), ref = wrap.querySelector('.xg-ref'), wa = wrap.querySelector('.xp-wa'), ml = wrap.querySelector('.xp-mail'), cur = null, boxes = bx.querySelectorAll('.xbox'), magie = paketMagie(wrap, bx, boxes);
   try { var saved = localStorage.getItem('jr-xmas-gift'); if (saved) inp.value = saved; } catch (e) {}
   var claimed = null; try { claimed = JSON.parse(localStorage.getItem('jr-xmas-claim') || 'null'); } catch (e) {}
   /* 21.12 V3: ein Geschenk pro Browser – das erste bleibt */
@@ -470,9 +544,9 @@ function treeAndGifts() {
   }
   function reset() {
     cur = null; pz.hidden = true; pz.classList.remove('claimed'); claimed = null; try { localStorage.removeItem('jr-xmas-claim'); } catch (e) {} bx.classList.remove('done');
-    [].forEach.call(bx.children, function (b) { b.classList.remove('open'); b.disabled = false; });
+    [].forEach.call(boxes, function (b) { b.classList.remove('open'); b.disabled = false; });
   }
-  [].forEach.call(bx.children, function (b) {
+  [].forEach.call(boxes, function (b) {
     b.addEventListener('click', function () {
       if (cur) return;
       var name = inp.value.replace(/\s+/g, ' ').trim(), g = giftFor(name);
@@ -481,13 +555,13 @@ function treeAndGifts() {
       try { localStorage.setItem('jr-xmas-gift', name); localStorage.setItem('jr-xmas-first', JSON.stringify(cur)); } catch (e) {}
       inp.readOnly = true;
       b.classList.add('open'); bx.classList.add('done');
-      [].forEach.call(bx.children, function (o) { o.disabled = true; });
-      show(); pz.hidden = false; pz.classList.remove('pop'); void pz.offsetWidth; pz.classList.add('pop');
+      [].forEach.call(boxes, function (o) { o.disabled = true; });
+      magie.auf(b, pz); show(); pz.hidden = false; pz.classList.remove('pop'); void pz.offsetWidth; pz.classList.add('pop');
       track('xmas-gift-open', { prize: PRIZE_DE[g.prize], betrieb: name.slice(0, 80), code: g.code });
     });
   });
   inp.addEventListener('input', function () { err.hidden = true; inp.classList.remove('bad'); inp.setAttribute('placeholder', t('g_ph')); if (cur && !inp.readOnly && inp.value.replace(/\s+/g, ' ').trim() !== cur.name) reset(); });
-  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); bx.children[0].click(); } });
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); boxes[0].click(); } });
   ref.addEventListener('input', links);
   function claim() {
     pz.classList.add('claimed'); ref.disabled = true;
@@ -508,7 +582,7 @@ function treeAndGifts() {
     var g0 = giftFor(claimed.name);
     if (g0 && g0.code === claimed.code) {
       inp.value = claimed.name; cur = { name: claimed.name, prize: g0.prize, code: g0.code }; ref.value = claimed.ref || '';
-      bx.classList.add('done'); [].forEach.call(bx.children, function (o) { o.disabled = true; }); bx.children[0].classList.add('open');
+      bx.classList.add('done'); [].forEach.call(boxes, function (o) { o.disabled = true; }); boxes[0].classList.add('open');
       show(); pz.hidden = false; pz.classList.add('claimed'); ref.disabled = true; inp.readOnly = true;
     }
   }
@@ -516,7 +590,7 @@ function treeAndGifts() {
     var g1 = giftFor(first.name);
     if (g1 && g1.code === first.code) {
       inp.value = first.name; cur = { name: first.name, prize: g1.prize, code: g1.code }; inp.readOnly = true;
-      bx.classList.add('done'); [].forEach.call(bx.children, function (o) { o.disabled = true; }); bx.children[0].classList.add('open');
+      bx.classList.add('done'); [].forEach.call(boxes, function (o) { o.disabled = true; }); boxes[0].classList.add('open');
       show(); pz.hidden = false;
     }
   }

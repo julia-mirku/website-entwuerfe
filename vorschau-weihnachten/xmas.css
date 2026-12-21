@@ -100,20 +100,7 @@ html.xmas #muster .mbox{display:none}
 .xg-err{margin-top:8px;font-weight:700;color:var(--xg);font-size:15px}
 .xboxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;align-items:end}
 .xbox{position:relative;height:128px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.xbox .xb-body{position:absolute;left:8%;right:8%;bottom:0;height:68%;border:2.5px solid var(--xi);border-radius:8px;background:var(--b1)}
-.xbox .xb-body:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16%;margin-left:-8%;background:var(--b2);border-left:2px solid var(--xi);border-right:2px solid var(--xi)}
-.xbox .xb-lid{position:absolute;left:3%;right:3%;bottom:62%;height:20%;border:2.5px solid var(--xi);border-radius:7px;background:var(--b1);transition:transform .5s cubic-bezier(.3,1.4,.5,1);z-index:1}
-.xbox .xb-lid:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:15%;margin-left:-7.5%;background:var(--b2);border-left:2px solid var(--xi);border-right:2px solid var(--xi)}
-.xbox .xb-bow{position:absolute;left:50%;bottom:100%;width:44px;height:22px;margin-left:-22px}
-.xbox .xb-bow:before,.xbox .xb-bow:after{content:"";position:absolute;bottom:-2px;width:22px;height:18px;border:2.5px solid var(--xi);background:var(--b2);border-radius:60% 40% 20% 60%}
-.xbox .xb-bow:before{left:0;transform:rotate(-14deg)}
-.xbox .xb-bow:after{right:0;transform:rotate(14deg) scaleX(-1)}
-.xbox-1{--b1:var(--xg);--b2:var(--xy)}
-.xbox-2{--b1:var(--xy);--b2:var(--xg)}
-.xbox-3{--b1:#fff;--b2:var(--xg)}
 .xbox-2{height:112px}.xbox-3{height:120px}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.xbox:not(:disabled):hover .xb-lid{transform:translateY(-6px) rotate(-3deg)}}
-.xbox.open .xb-lid{transform:translate(18%,-70%) rotate(24deg)}
 .xboxes.done .xbox:not(.open){opacity:.35}
 .xbox:disabled{cursor:default}
 .xprize{margin-top:18px;background:#fff;border:2px solid var(--xi);border-radius:18px;padding:18px 18px 16px}
@@ -348,3 +335,34 @@ html.xmas .uwhy:hover,html.xmas .uwhy:focus-visible,html.xmas .uwhy:active{backg
 /* 01.01.–14.01.: ohne Adventskalender, nur die Schneekugel */
 html.xny .xadv-g{grid-template-columns:minmax(0,1fr)}
 html.xny .xadv-g>.xglobe-col{margin-top:0;padding-top:0}
+
+/* ---------- Päckchen mit Deckel, Licht und Funken, 21.12.2026 ---------- */
+.xboxes{position:relative}
+.xk{position:absolute;left:50%;bottom:0;height:auto;width:min(105%,143px);aspect-ratio:1;transform:translateX(-50%);display:block}
+.xbox-2 .xk{width:min(97%,127px)}
+.xbox-3 .xk{width:min(101%,135px)}
+.xk img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;display:block;-webkit-user-select:none;user-select:none}
+.xk i{position:absolute;pointer-events:none}
+.xk-boden{left:-4%;right:-4%;bottom:-6%;height:17%;background:radial-gradient(closest-side,rgba(60,42,8,.42),rgba(60,42,8,.16) 60%,rgba(60,42,8,0))}
+.xk-in{inset:0;clip-path:polygon(14.6% 21.8%,86% 21.8%,94.3% 56.8%,5.8% 56.8%);background:radial-gradient(43% 19% at 50% 43%,#FFFFFA,#FFF8D2 42%,rgba(255,226,120,.8) 68%,rgba(255,196,50,0));opacity:0;transition:opacity .7s ease}
+.xk-kante{left:6%;right:6%;top:69.5%;height:8%;background:linear-gradient(rgba(20,14,0,.42),rgba(20,14,0,0));transition:opacity .5s ease}
+.xk-strahl{left:-16%;right:-16%;top:-28%;height:84.8%;background:radial-gradient(50% 100% at 50% 100%,rgba(255,236,160,.25),rgba(255,214,90,.35) 24%,rgba(255,200,50,.72) 44%,rgba(255,210,90,.4) 66%,rgba(255,220,120,0));clip-path:polygon(17% 100%,83% 100%,100% 0,0 0);opacity:0;transform:scaleY(.4);transform-origin:50% 100%;transition:opacity .7s ease,transform .9s ease}
+.xk-d{transition:transform .8s cubic-bezier(.35,.1,.25,1);transform-origin:10% 66%}
+.xk-fx{position:absolute;left:0;width:100%;pointer-events:none;z-index:2}
+.xbox.an .xk-d{transform:translateY(-9%) rotate(-5.5deg)}
+.xbox.an .xk-kante,.xbox.hot .xk-kante,.xbox.open .xk-kante{opacity:0}
+.xbox.an .xk-in{opacity:.95}
+.xbox.an .xk-strahl{opacity:.6;transform:scaleY(var(--s1,.6))}
+.xbox.hot .xk-d{transform:translateY(-15%) rotate(-8deg);transition-duration:.4s}
+.xbox.hot .xk-in{opacity:1;transition-duration:.3s}
+.xbox.hot .xk-strahl{opacity:1;transform:scaleY(var(--s2,.6));transition-duration:.35s}
+.xbox.open .xk-in{opacity:1;transition-duration:.2s}
+.xbox.open .xk-d{transform:translateY(var(--hoch,-40px)) rotate(-16deg);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.3,1),opacity .35s ease .5s}
+.xbox.open .xk-strahl{opacity:1;transform:scaleY(var(--s3,.6));transition-duration:.3s}
+.xg-stage:not(.xgo) .xbox.open .xk-strahl{opacity:0}
+.xg-stage.xgo>.xg-pick{visibility:visible!important}
+@media (prefers-reduced-motion:no-preference){
+  .xg-stage.xgo>.xprize.pop{transform-origin:var(--ox,50%) var(--oy,40%);animation:xk-her .55s cubic-bezier(.2,.9,.3,1) .85s backwards}
+}
+@keyframes xk-her{from{transform:scale(.12);opacity:0;visibility:hidden}30%{opacity:1}to{transform:none;opacity:1;visibility:visible}}
+@media (prefers-reduced-motion:reduce){.xk-fx{display:none}.xbox .xk-d,.xbox .xk-in,.xbox .xk-kante,.xbox .xk-strahl{transition:none!important}}
