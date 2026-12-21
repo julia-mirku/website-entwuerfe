@@ -470,6 +470,8 @@ function treeAndGifts() {
       pz = wrap.querySelector('.xprize'), ref = wrap.querySelector('.xg-ref'), wa = wrap.querySelector('.xp-wa'), ml = wrap.querySelector('.xp-mail'), cur = null;
   try { var saved = localStorage.getItem('jr-xmas-gift'); if (saved) inp.value = saved; } catch (e) {}
   var claimed = null; try { claimed = JSON.parse(localStorage.getItem('jr-xmas-claim') || 'null'); } catch (e) {}
+  /* 21.12 V3: ein Geschenk pro Browser – das erste bleibt */
+  var first = null; try { first = JSON.parse(localStorage.getItem('jr-xmas-first') || 'null'); } catch (e) {}
   function msg() {
     if (!cur) return '';
     var x = [t('m_gift') + ': ' + prizeName(cur.prize), t('m_code') + ': ' + cur.code, t('m_b') + ': ' + cur.name];
@@ -498,14 +500,15 @@ function treeAndGifts() {
       var name = inp.value.replace(/\s+/g, ' ').trim(), g = giftFor(name);
       if (!g) { err.hidden = false; inp.classList.add('bad'); inp.setAttribute('placeholder', t('g_err')); inp.focus(); return; }
       err.hidden = true; cur = { name: name, prize: g.prize, code: g.code };
-      try { localStorage.setItem('jr-xmas-gift', name); } catch (e) {}
+      try { localStorage.setItem('jr-xmas-gift', name); localStorage.setItem('jr-xmas-first', JSON.stringify(cur)); } catch (e) {}
+      inp.readOnly = true;
       b.classList.add('open'); bx.classList.add('done');
       [].forEach.call(bx.children, function (o) { o.disabled = true; });
       show(); pz.hidden = false; pz.classList.remove('pop'); void pz.offsetWidth; pz.classList.add('pop');
       track('xmas-gift-open', { prize: PRIZE_DE[g.prize], betrieb: name.slice(0, 80), code: g.code });
     });
   });
-  inp.addEventListener('input', function () { err.hidden = true; inp.classList.remove('bad'); inp.setAttribute('placeholder', t('g_ph')); if (cur && inp.value.replace(/\s+/g, ' ').trim() !== cur.name) reset(); });
+  inp.addEventListener('input', function () { err.hidden = true; inp.classList.remove('bad'); inp.setAttribute('placeholder', t('g_ph')); if (cur && !inp.readOnly && inp.value.replace(/\s+/g, ' ').trim() !== cur.name) reset(); });
   inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); bx.children[0].click(); } });
   ref.addEventListener('input', links);
   function claim() {
@@ -528,7 +531,15 @@ function treeAndGifts() {
     if (g0 && g0.code === claimed.code) {
       inp.value = claimed.name; cur = { name: claimed.name, prize: g0.prize, code: g0.code }; ref.value = claimed.ref || '';
       bx.classList.add('done'); [].forEach.call(bx.children, function (o) { o.disabled = true; }); bx.children[0].classList.add('open');
-      show(); pz.hidden = false; pz.classList.add('claimed'); ref.disabled = true;
+      show(); pz.hidden = false; pz.classList.add('claimed'); ref.disabled = true; inp.readOnly = true;
+    }
+  }
+  if (!cur && first && first.code && first.name) {
+    var g1 = giftFor(first.name);
+    if (g1 && g1.code === first.code) {
+      inp.value = first.name; cur = { name: first.name, prize: g1.prize, code: g1.code }; inp.readOnly = true;
+      bx.classList.add('done'); [].forEach.call(bx.children, function (o) { o.disabled = true; }); bx.children[0].classList.add('open');
+      show(); pz.hidden = false;
     }
   }
   ml.addEventListener('click', function () { if (cur) track('xmas-gift-send', { via: 'email', prize: PRIZE_DE[cur.prize], betrieb: cur.name.slice(0, 80), code: cur.code }); });

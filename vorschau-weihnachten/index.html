@@ -3826,7 +3826,7 @@ function put(){var l=(H.lang||"de").slice(0,2),x=X[l]||X.de;b.querySelector(".xp
 put();new MutationObserver(put).observe(H,{attributes:true,attributeFilter:["lang"]});})();</script><script id="xmas-load">(function(){var H=document.documentElement;if(!H.classList.contains("xmas"))return;
 var force=false;try{force=new URLSearchParams(location.search).get("xmas")==="1";if(sessionStorage.getItem("jr-xmas-load")&&!force)return;sessionStorage.setItem("jr-xmas-load","1");}catch(e){}
 var l="de";try{var q=new URLSearchParams(location.search).get("lang");l=(q==="en"||q==="fr"||q==="de")?q:(sessionStorage.getItem("mirku-lang")||"de");}catch(e){}
-var X={de:["Weihnachtsdeko wird aufgehängt …","Julia &amp; Robin wünschen Ihnen frohe Weihnachten"],en:["Weihnachtsdeko wird aufgehängt …","Julia &amp; Robin wish you a merry Christmas"],fr:["Weihnachtsdeko wird aufgehängt …","Julia &amp; Robin vous souhaitent un joyeux Noël"]}[l]||0;if(!X)X=["Weihnachtsdeko wird aufgehängt …","Julia &amp; Robin wünschen Ihnen frohe Weihnachten"];
+var X={de:["Weihnachtsdeko wird aufgehängt …","Julia &amp; Robin wünschen Ihnen frohe Weihnachten"],en:["Hanging up the Christmas decorations …","Julia &amp; Robin wish you a merry Christmas"],fr:["On accroche les décorations de Noël …","Julia &amp; Robin vous souhaitent un joyeux Noël"]}[l]||0;if(!X)X=["Weihnachtsdeko wird aufgehängt …","Julia &amp; Robin wünschen Ihnen frohe Weihnachten"];
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,n=14,s="",w="M",i;
 for(i=0;i<=72;i++){var a=i/72*6.2832-1.5708,rr=84+Math.sin(i/72*6.2832*n)*3.5;w+=(i?" L":"")+(100+Math.cos(a)*rr).toFixed(1)+" "+(100+Math.sin(a)*rr).toFixed(1);}
 for(i=0;i<n;i++){var a2=(i+.5)/n*6.2832-1.5708,x=100+Math.cos(a2)*88,y=100+Math.sin(a2)*88,deg=a2*180/Math.PI-90;
@@ -5272,7 +5272,7 @@ document.querySelectorAll('.wcard.__aus').forEach(function(c){var sp=c.querySele
 
 <script>
 (function(){
-  var els=[].slice.call(document.querySelectorAll('.pcard .cnt[data-n]'));
+  return; /* 21.12 V1: Preise sofort fertig, ohne Hochzaehlen */ var els=[].slice.call(document.querySelectorAll('.pcard .cnt[data-n]'));
   if(!els.length) return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'’'); }
@@ -5989,7 +5989,7 @@ if(matchMedia('(hover: none)').matches){document.addEventListener('click',functi
  [].forEach.call(document.querySelectorAll('.j78kp .kpc.on,.pks .pkc.on,#preise .pked.on,#preise ul.pkn li.on'),function(x){if(x!==c)x.classList.remove('on');});
  if(c&&!e.target.closest('a,button'))c.classList.toggle('on');});}
 /* 900 zählt hoch wie in j75 */
-var el=document.querySelector('.j78kp .kpc .cnt[data-n]');if(el&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+var el=null;/* 21.12 V1: 900 sofort fertig */if(el&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
  var c=el.closest('.kpc');if(c.getBoundingClientRect().top>innerHeight){var to=+el.getAttribute('data-n'),fr=Math.round(to*.6),D=1100,go=false;el.style.fontVariantNumeric='tabular-nums';el.textContent=fr;
   function run(){var t0=null;function f(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round((fr+(to-fr)*e)/5)*5;if(k<1)requestAnimationFrame(f);else el.textContent=to;}requestAnimationFrame(f);setTimeout(function(){el.textContent=to;},D+400);}
   function chk(){if(go)return;var r=c.getBoundingClientRect();if(r.top<innerHeight*.8&&r.bottom>0){go=true;run();removeEventListener('scroll',chk);}}
