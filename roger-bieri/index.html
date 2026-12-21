@@ -533,6 +533,20 @@ section{padding-bottom:28px}
 @media (max-width:380px){.farben{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.haar{left:-13%;right:-13%}.zettel{padding-top:34px}.zettel h3{max-width:none}}
 @media (min-width:861px) and (max-width:1240px){.gruppe .chips[data-feld=wer]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Runde 5: Person im Block waehlbar, Anrufknopf ueber die Zettelbreite */
+.zwei .unter{max-width:none;text-wrap:pretty}
+.zettel .ruf{flex:1 1 auto;min-height:58px;font-size:20px;box-shadow:0 10px 16px -10px rgba(142,15,55,.8)}
+.zettel.lang dt{padding-top:7px}
+.zettel.lang dd{padding-bottom:7px;font-size:16px;line-height:1.3}
+@media (min-width:1241px){.gruppe{margin-top:12px}}
+@media (min-width:861px) and (max-width:1240px){.gruppe .chips[data-feld=bei]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){
+  .gruppe .chips[data-feld=bei]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .chips[data-feld=bei] .chip{padding:0 8px;gap:6px}
+  .zettel .ruf{font-size:18px;padding:0 12px}
+}
+@media (max-width:380px){.zettel .ruf{flex-basis:100%}.gruppe .chips[data-feld=bei]{gap:5px}.chips[data-feld=bei] .chip{padding:0 5px;gap:5px;font-size:14.5px;letter-spacing:-.03em}}
+@media (max-width:860px){.gruppe{margin-top:8px}.gruppe h3{margin-bottom:4px}.gruppe .chip{min-height:40px}.farbe{height:45px}}
 </style>
 </head>
 <body>
@@ -613,7 +627,7 @@ section{padding-bottom:28px}
     <div class="fachwand zwei">
       <div class="li">
         <h2 id="h-leist">Was dürfen wir <span class="rot">für Sie</span> tun?</h2>
-        <p class="unter">Was Sie hier antippen, steht auf dem Merkzettel: zum Vorlesen beim Anruf, damit nichts vergessen geht.</p>
+        <p class="unter">Sie wählen Ihre Wünsche, rufen uns an und lesen den&nbsp;Merkzettel&nbsp;vor.</p>
         <div class="gruppe">
           <h3>Für wen</h3>
           <div class="chips" data-feld="wer" data-einzel>
@@ -640,6 +654,14 @@ section{padding-bottom:28px}
           <h3>Farbton</h3>
           <div class="farben" id="farben" role="group" aria-label="Farbton für den Merkzettel"></div>
         </div>
+        <div class="gruppe">
+          <h3>Bei wem</h3>
+          <div class="chips" data-feld="bei" data-einzel>
+            <button class="chip" type="button" aria-pressed="false">Egal, wer</button>
+            <button class="chip" type="button" aria-pressed="false">Roger</button>
+            <button class="chip" type="button" aria-pressed="false">Selina</button>
+          </div>
+        </div>
         <div class="preise"><p class="preis">Die Preise nennen wir Ihnen gern am Telefon.</p>
         <p class="stimme-klein">«Superservice schon seit vielen Jahren! Wir gehen fast mit der ganzen Familie. Die Preise sind absolut in Ordnung.» <b>Andreas Sommer, Google-Rezension</b></p></div>
       </div>
@@ -653,7 +675,7 @@ section{padding-bottom:28px}
           <dt>Bei</dt><dd data-merk="bei" class="leer">noch offen</dd>
         </dl>
         <div class="unten">
-          <a class="kn" href="tel:+41719115566">071 911 55 66 anrufen</a>
+          <a class="kn ruf" href="tel:+41719115566"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>071 911 55 66 anrufen</a>
           <button class="leeren" type="button" data-leeren>Leeren</button>
         </div>
       </aside>
@@ -858,12 +880,14 @@ $$('.fach').forEach(function(a){a.addEventListener('click',function(){var k=a.ge
 var M={wer:'',was:[],ton:'',bei:''};
 try{var g=JSON.parse(localStorage.getItem('rb-merk')||'null');if(g&&typeof g==='object'){M.wer=String(g.wer||'');M.was=Array.isArray(g.was)?g.was.map(String):[];M.ton=String(g.ton||'');M.bei=String(g.bei||'')}}catch(e){}
 T.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='farbe';b.style.setProperty('--f','url(img/c_straehne-'+t.k+'.webp)');b.innerHTML='<i></i>'+t.n.replace('&','&amp;');b.addEventListener('click',function(){M.ton=M.ton===t.n?'':t.n;mal()});$('#farben').appendChild(b)});
+var EGAL='Egal, wer';
 function mal(){
+  if(!M.bei)M.bei=EGAL;var wahl=M.bei!==EGAL;$('.zettel').classList.toggle('lang',M.was.length>3);
   var w={wer:M.wer,was:M.was.join(', '),ton:M.ton,bei:M.bei};
   Object.keys(w).forEach(function(k){$$('[data-merk="'+k+'"]').forEach(function(d){d.textContent=w[k]||'noch offen';d.classList.toggle('leer',!w[k])})});
-  var kurz=[M.wer,M.was.join(', '),M.ton,M.bei?'bei '+M.bei:''].filter(Boolean).join(' · ');
+  var kurz=[M.wer,M.was.join(', '),M.ton,wahl?'bei '+M.bei:''].filter(Boolean).join(' · ');
   $$('[data-merk="kurz"]').forEach(function(d){d.textContent=kurz||'noch leer'});
-  $$('.chips').forEach(function(c){var f=c.getAttribute('data-feld');$$('.chip',c).forEach(function(b){var v=b.textContent;b.setAttribute('aria-pressed',f==='wer'?M.wer===v:M.was.indexOf(v)>-1)})});
+  $$('.chips').forEach(function(c){var f=c.getAttribute('data-feld');$$('.chip',c).forEach(function(b){var v=b.textContent;b.setAttribute('aria-pressed',f==='wer'?M.wer===v:f==='bei'?M.bei===v:M.was.indexOf(v)>-1)})});
   $$('[data-bei]').forEach(function(b){var n=b.getAttribute('data-bei');b.textContent=(M.bei===n?'✓ ':'+ ')+'Termin bei '+n;b.setAttribute('aria-pressed',M.bei===n);b.setAttribute('aria-label',M.bei===n?'Termin bei '+n+' ist vorgemerkt':'Termin bei '+n+' vormerken')});
   try{localStorage.setItem('rb-merk',JSON.stringify(M))}catch(e){}
   $$('.farbe').forEach(function(b,j){b.setAttribute('aria-pressed',T[j].n===M.ton)});$('.zettel').classList.toggle('mit',!!M.ton);if(M.ton)$('#probe b').textContent=M.ton;
@@ -872,7 +896,7 @@ function mal(){
     if(kt&&!erst&&!ruhe&&ps.animate)ps.animate([{transform:'rotate(7deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(2deg)'},{transform:'rotate(0)'}],{duration:1700,easing:'ease-in-out'})}
   zeig();
 }
-$$('.chips').forEach(function(c){var f=c.getAttribute('data-feld');$$('.chip',c).forEach(function(b){b.addEventListener('click',function(){var v=b.textContent;if(f==='wer')M.wer=M.wer===v?'':v;else{var i=M.was.indexOf(v);if(i>-1)M.was.splice(i,1);else M.was.push(v)}mal()})})});
+$$('.chips').forEach(function(c){var f=c.getAttribute('data-feld');$$('.chip',c).forEach(function(b){b.addEventListener('click',function(){var v=b.textContent;if(f==='wer')M.wer=M.wer===v?'':v;else if(f==='bei')M.bei=M.bei===v?'':v;else{var i=M.was.indexOf(v);if(i>-1)M.was.splice(i,1);else M.was.push(v)}mal()})})});
 $('#b-merk').addEventListener('click',function(){var v=T[ti].n;M.ton=M.ton===v?'':v;mal()});
 $$('[data-bei]').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-bei');M.bei=M.bei===n?'':n;mal()})});
 $$('[data-leeren]').forEach(function(b){b.addEventListener('click',function(){M={wer:'',was:[],ton:'',bei:''};mal()})});
