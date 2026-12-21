@@ -2,7 +2,9 @@
 (function () {
 'use strict';
 var H = document.documentElement;
-if (!H.classList.contains('xmas') || window.__jrXmas) return;
+/* html.xgift (07.01.–31.01.2027): nur die Geschenk-Karte, ohne Baum */
+var GIFT = !H.classList.contains('xmas') && H.classList.contains('xgift');
+if (!(H.classList.contains('xmas') || GIFT) || window.__jrXmas) return;
 window.__jrXmas = 1;
 
 var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -456,8 +458,8 @@ function treeAndGifts() {
       balls += '<a class="xball" href="' + it.href + '" target="_blank" rel="noopener" style="left:' + xp.toFixed(1) + '%;top:' + rowsY[r] + '%" aria-label="' + it.name.replace(/"/g, '&quot;') + '"><span class="xb-sw"><i class="xb-s"></i>' + kugel(it.img) + '</span><em class="xb-n">' + it.name + '</em></a>';
     }
   }
-  var wrap = el('<div class="xtg">' +
-    '<div class="xtree-col"><p class="xhint" data-xt="tree_hint"></p><div class="xtree">' + treeSvg() + balls + '</div></div>' +
+  var wrap = el('<div class="xtg' + (GIFT ? ' xtg-solo' : '') + '">' +
+    (GIFT ? '' : '<div class="xtree-col"><p class="xhint" data-xt="tree_hint"></p><div class="xtree">' + treeSvg() + balls + '</div></div>') +
     '<div class="xgifts" id="geschenk"><h3 data-xt="g_h"></h3><p class="xg-l" data-xt="g_l"></p>' +
       '<label class="xg-f"><span data-xt="g_f"></span><input type="text" class="xg-name" maxlength="80" autocomplete="organization" data-xp="g_ph"></label>' +
       '<p class="xg-err" role="alert" hidden data-xt="g_err"></p>' +
@@ -792,7 +794,7 @@ function scrollLights() {
   addEventListener('resize', upd); addEventListener('load', upd); upd();
 }
 
-[headerGarland, starEgg, heroSnow, snowCaps, treeAndGifts, advent, aboutOrnament, wishList, scrollLights].forEach(function (f) {
+(GIFT ? [treeAndGifts] : [headerGarland, starEgg, heroSnow, snowCaps, treeAndGifts, advent, aboutOrnament, wishList, scrollLights]).forEach(function (f) {
   try { f(); } catch (e) { if (window.console) console.warn('xmas', f.name, e); }
 });
 })();

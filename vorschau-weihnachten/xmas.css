@@ -1,5 +1,5 @@
 /* J&R Weihnachten 2026: nur aktiv mit html.xmas (01.12.–06.01. oder ?xmas=1) */
-html.xmas{--xg:#1E5E3F;--xg2:#174B32;--xg3:#2A7A52;--xy:#FFC81A;--xy2:#E9A800;--xc:#FFF6DA;--xi:#1F2328}
+html.xmas,html.xgift{--xg:#1E5E3F;--xg2:#174B32;--xg3:#2A7A52;--xy:#FFC81A;--xy2:#E9A800;--xc:#FFF6DA;--xi:#1F2328}
 
 /* ---------- Ladebildschirm ---------- */
 #xload{position:fixed;inset:0;z-index:1000;background:var(--xg);display:grid;place-items:center;transition:opacity .35s ease,visibility .35s;cursor:pointer}
@@ -317,3 +317,7 @@ html.xmas .uwhy:hover,html.xmas .uwhy:focus-visible,html.xmas .uwhy:active{backg
 .xprize.claimed .xp-code b{font-size:1.12em}
 .xp-wa.copied{background:#1F5C3F!important;color:#fff!important}
 @media (min-width:641px){.xg-stage>.xprize.claimed>.xp-btns{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}}
+/* ---------- 07.01.–31.01.2027: Geschenk-Karte allein, ohne Baum (21.12) ---------- */
+.xtg.xtg-solo{grid-template-columns:minmax(0,1fr);max-width:640px;margin-left:auto;margin-right:auto}
+.xtg-solo>.xgifts{margin-top:0}
+.xtg-solo .xg-stage:has(>.xprize:not([hidden]))>.xg-pick{visibility:hidden}

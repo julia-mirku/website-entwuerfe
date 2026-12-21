@@ -5423,12 +5423,12 @@ document.addEventListener('click',function(e){
       t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); setTimeout(function(){ busy=false; },3000); }); });
 })();</script>
 <script>(function(){
-  var el=document.querySelector('.hz .hz-now'); if(!el) return; var T={"de": ["Jetzt erreichbar", "Wir antworten ab 10 Uhr", "Wir antworten am Montag ab 10 Uhr"], "en": ["Available now", "We reply from 10 am", "We reply on Monday from 10 am"], "fr": ["Disponibles maintenant", "Nous répondons dès 10 h", "Nous répondons lundi dès 10 h"]};
+  var el=document.querySelector('.hz .hz-now'); if(!el) return; var T={"de": ["Jetzt erreichbar", "Wir antworten ab 10 Uhr", "Wir antworten am Montag ab 10 Uhr", "Wir antworten am Montag, 4.\u00a0Januar, ab 10\u00a0Uhr"], "en": ["Available now", "We reply from 10 am", "We reply on Monday from 10 am", "We reply on Monday, 4\u00a0January, from 10\u00a0am"], "fr": ["Disponibles maintenant", "Nous répondons dès 10 h", "Nous répondons lundi dès 10 h", "Nous répondons lundi 4\u00a0janvier dès 10\u00a0h"]};
   function upd(){ var l=(document.documentElement.lang||'de').slice(0,2); if(!T[l]) l='de';
-    var p={}; try{ new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;}); }catch(e){ var d=new Date(); p.weekday=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]; p.hour=d.getHours(); }
-    var wd=p.weekday, h=parseInt(p.hour,10)%24, work=['Mon','Tue','Wed','Thu','Fri'].indexOf(wd)>=0, open=work&&h>=10&&h<20;
-    var t= open?T[l][0] : ((wd==='Fri'&&h>=20)||wd==='Sat'||wd==='Sun' ? T[l][2] : T[l][1]);
-    el.classList.toggle('off',!open); el.querySelector('span').textContent=t; }
+    var p={}; try{ new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'numeric',hour12:false,day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;}); }catch(e){ var d=new Date(); p.weekday=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]; p.hour=d.getHours(); p.year=d.getFullYear(); p.month=d.getMonth()+1; p.day=d.getDate(); }
+    var wd=p.weekday, h=parseInt(p.hour,10)%24, work=['Mon','Tue','Wed','Thu','Fri'].indexOf(wd)>=0, dk=(+p.year)*1e6+(+p.month)*1e4+(+p.day)*100+h, ft=dk>=2026122420&&dk<2027010410, open=!ft&&work&&h>=10&&h<20;
+    var t= open?T[l][0] : ft ? T[l][3] : ((wd==='Fri'&&h>=20)||wd==='Sat'||wd==='Sun' ? T[l][2] : T[l][1]);
+    el.classList.toggle('off',!open); el.classList.toggle('ft',ft); el.querySelector('span').textContent=t; }
   upd(); setInterval(upd,60000); new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();</script>
 <script id="paket2a-js">(function(){var w=document.querySelector('.usimg .usw');if(!w)return;var s=w.querySelector('.usart'),t=null;
@@ -6035,5 +6035,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <style id="fix-21-12">@media (max-width:767px){#gform .gf-err{scroll-margin-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}</style>
 <script id="fix-21-12-js">(function(){document.addEventListener('submit',function(ev){var g=ev.target;if(!g||g.id!=='gform')return;setTimeout(function(){var er=g.querySelector('.gf-err'),f=g.elements.b;if(!er||er.hidden||!f||!matchMedia('(max-width:767px)').matches)return;var y=scrollY,hd=document.querySelector('header.top'),hh=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,eb=er.getBoundingClientRect().bottom+y,ft=f.getBoundingClientRect().top+y,want=eb+parseFloat(getComputedStyle(er).scrollMarginBottom||0)-innerHeight,top=Math.min(want,ft-hh-12);if(Math.abs(top-y)>2)scrollTo({top:Math.max(0,top),behavior:'smooth'});},60);},true);})();</script>
+<style id="fix-21-12-ft">/* Feiertage: der lange Satz bricht auf dem Handy in zwei Zeilen um, statt aus der Karte zu laufen */
+@media (max-width:767px){html body .cinfo .hz .hz-now.ft:not(#zz):not(#zy):not(#zx){max-width:100%!important;height:auto!important;border-radius:16px!important}html body .cinfo .hz .hz-now.ft:not(#zz):not(#zy):not(#zx) span{white-space:normal!important;text-wrap:balance;min-width:0}html body .cinfo .hz .hz-now.ft:not(#zz):not(#zy):not(#zx) i{flex:none}html body .cinfo .hz:not(#zz):not(#zy):not(#zx) .hz-x{min-width:0;max-width:100%}}</style>
 </body>
 </html>
