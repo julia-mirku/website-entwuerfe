@@ -366,6 +366,86 @@ main{position:relative}
 }
 
 </style>
+<style id="schalter-css">
+.v12{position:fixed;left:12px;bottom:12px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--tief);box-shadow:0 0 0 1px rgba(234,224,213,.45),0 6px 16px rgba(0,0,0,.4)}
+.v12 button{all:unset;box-sizing:border-box;position:relative;width:40px;height:38px;border-radius:9px;display:grid;place-items:center;font-weight:600;font-size:16px;line-height:1;color:#f7f2ed;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v12 button::after{content:"";position:absolute;inset:-4px 0}
+.v12 button[aria-pressed=true]{background:#eae0d5;color:#241a16}
+.v12 button:focus-visible{outline:2px solid #f2e8dd;outline-offset:3px}
+@media(hover:hover){.v12 button:not([aria-pressed=true]):hover{background:rgba(234,224,213,.2)}}
+@media(max-width:1300px){.v12{left:0;right:0;bottom:0;border-radius:0;justify-content:center;gap:10px;padding:3px 0 calc(3px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 rgba(234,224,213,.4);transition:transform .2s,visibility .2s}
+.v12 button{width:84px;height:36px}.v12 button::after{inset:-3px 0}.v12.weg{transform:translateY(100%);visibility:hidden}html body .fuss{padding-bottom:58px}}
+@media print{.v12{display:none}}
+</style>
+<style id="variante-2">
+/* 22.12.2026 Variante 2: ganze Seite auf warmem, fast weissem Leder; Gruen in Naht, Titeln, Knoepfen, Karten und Kopf. Letzter Block gruen mit hellen Karten */
+html[data-v="2"]{--hl:#ece5db}
+html[data-v="2"] body{background:var(--hl) url(img/leder_hell.webp) 50% 0/400px}
+html[data-v="2"] :is(.hero,#termin,.brett){background:var(--hl) url(img/leder_hell.webp) 50% 0/400px;color:var(--text)}
+html[data-v="2"] #kontakt{background:var(--blau) url(img/leder_gruen.webp) 50% 0/400px;color:var(--hell)}
+html[data-v="2"].leder-an :is(.hero,#termin,.brett,#kontakt){background:none}
+html[data-v="2"] .leder .l-wange{background:rgba(104,84,70,.075)}
+html[data-v="2"] .leder .l-loch{background:radial-gradient(circle at 50% 50%,rgba(96,82,66,.42) 1.3px,rgba(96,82,66,0) 1.9px) 0 0/14px 14px,radial-gradient(circle at 50% 50%,rgba(96,82,66,.42) 1.3px,rgba(96,82,66,0) 1.9px) 7px 7px/14px 14px,radial-gradient(circle at 50% 60%,rgba(255,255,255,.6) 1.9px,rgba(255,255,255,0) 2.6px) 0 0/14px 14px,radial-gradient(circle at 50% 60%,rgba(255,255,255,.6) 1.9px,rgba(255,255,255,0) 2.6px) 7px 7px/14px 14px}
+/* Titel und Text auf hellem Leder */
+html[data-v="2"] :is(#leistungen,#ablauf,#termin,#werkstatt,#bewertungen) h2{color:#1d3322}
+html[data-v="2"] .hero h1{color:#1d3322}
+html[data-v="2"] .hero h1 span+span{color:#3f6a48}
+html[data-v="2"] :is(.h-text>p,.ein-t>p,.zeile p){color:#3a4a3d}
+html[data-v="2"] .hero .fakten a{color:#1b201b}
+html[data-v="2"] .hero .st{color:var(--blau)}
+html[data-v="2"] .hero .punktl{background:#8d7d6d}
+html[data-v="2"] .hero .offen .punktl{background:#2f8a55}
+html[data-v="2"] .hero .k1{background:var(--blau);color:#fff}
+html[data-v="2"] .hero .k2{color:var(--blau);box-shadow:inset 0 0 0 1.5px rgba(41,71,48,.6)}
+html[data-v="2"] .hero .h-text :focus-visible,html[data-v="2"] .brett :focus-visible{outline-color:var(--blau)}
+html[data-v="2"] .brett .marke{color:#3f6a48}
+/* Logo der Firma: weisse Karte mit Rand und Schatten, damit sie auf Hell steht */
+html[data-v="2"] .schildl{box-shadow:0 0 0 1px rgba(104,84,70,.16),0 14px 26px -10px rgba(61,50,39,.5)}
+html[data-v="2"] #ablauf .stu>div.an{background:#fbf9f6}
+html[data-v="2"] :is(.ein-b,.rechner){box-shadow:0 16px 28px -10px rgba(50,42,32,.55)}
+html[data-v="2"] .note{box-shadow:0 10px 22px -10px rgba(61,50,39,.45)}
+html[data-v="2"] .schild{box-shadow:0 0 0 1px rgba(104,84,70,.08),0 14px 22px -8px rgba(61,50,39,.5),0 3px 6px rgba(61,50,39,.16)}
+html[data-v="2"] .s1{background:#fff}
+html[data-v="2"] .s3{background:var(--blau);box-shadow:0 14px 22px -8px rgba(50,42,32,.6),0 3px 6px rgba(61,50,39,.2)}
+/* Letzter Block */
+html[data-v="2"] #kontakt h2{color:#fff}
+html[data-v="2"] #kontakt .kk{box-shadow:0 16px 28px -10px rgba(3,11,4,.65)}
+html[data-v="2"] #kontakt .kk:nth-child(2){background:#f0e8dd;color:#1b201b}
+html[data-v="2"] #kontakt .kk:nth-child(2) .punktl{background:#8d7d6d}
+html[data-v="2"] #kontakt .kk:nth-child(2) .offen .punktl{background:#2f8a55}
+html[data-v="2"] #kontakt .zeit b{color:#1d3322}
+html[data-v="2"] #kontakt .tage button:not([aria-selected=true]){background:#ddd0c0;color:#1b201b}
+html[data-v="2"] #kontakt .tage button:not([aria-selected=true]).heute::after{background:var(--blau)}
+html[data-v="2"] #kontakt .tage [aria-selected=true]{background:var(--blau);color:#fff}
+html[data-v="2"] #kontakt .tage [aria-selected=true].heute::after{background:#fff}
+html[data-v="2"] #kontakt .kk:nth-child(2) .k2{color:var(--blau);box-shadow:inset 0 0 0 1.5px rgba(41,71,48,.6)}
+html[data-v="2"] #kontakt .kk :focus-visible{outline-color:var(--blau)}
+html[data-v="2"] #kontakt .navi{background:#e0d4c6}
+html[data-v="2"] #kontakt .navi .weg{stroke:#9b8b7a}
+html[data-v="2"] #kontakt .navi .akt{stroke:var(--blau)}
+html[data-v="2"] #kontakt .navi text{fill:#1b201b;stroke:#e0d4c6}
+html[data-v="2"] #kontakt .navi g[role=button] circle.o{stroke:#56493c}
+html[data-v="2"] #kontakt .navi g[role=button]:not(.an) circle.o{fill:#e0d4c6}
+html[data-v="2"] #kontakt .navi g.an circle.o{fill:var(--blau);stroke:var(--blau)}
+html[data-v="2"] #kontakt .navi g[role=button]:focus-visible circle.o{stroke:var(--blau)}
+html[data-v="2"] #kontakt .navi .n-i{background:#d3c5b4}
+html[data-v="2"] #kontakt .n-i b{color:#1d3322}
+html[data-v="2"] #kontakt .n-i small{color:#3f3a32}
+html[data-v="2"] #kontakt .n-i .k1{background:var(--blau);color:#fff}
+@media(hover:hover){
+html[data-v="2"] .hero .fakten a:hover{color:#3f6a48}
+html[data-v="2"] .hero .k1:hover,html[data-v="2"] #kontakt .n-i .k1:hover{background:#3d5c43;color:#fff}
+html[data-v="2"] .hero .k2:hover,html[data-v="2"] #kontakt .kk:nth-child(2) .k2:hover{background:var(--blau);color:#fff;box-shadow:none}
+html[data-v="2"] #kontakt .tage button:not([aria-selected=true]):hover{background:#cfbfac}
+html[data-v="2"] #kontakt .navi g[role=button]:hover circle.o{stroke:var(--blau)}
+html[data-v="2"] .anh:hover .schild{box-shadow:0 0 0 3px rgba(41,71,48,.28),0 18px 28px -8px rgba(61,50,39,.6)}
+}
+html[data-v="2"] .rechner{color:var(--hell)}
+html[data-v="2"] .rechner :focus-visible{outline-color:var(--creme2)}
+html[data-v="2"] .anh::after{border-color:#8f9a91}
+html[data-v="2"] .ring-v{border-color:#a9b4ab}
+</style>
+<script>if(/[?&]v=2(?:&|$)/.test(location.search))document.documentElement.setAttribute("data-v","2")</script>
 </head>
 <body>
 <script>document.documentElement.classList.add("js")</script>
@@ -601,9 +681,9 @@ function naht(p,a,b,br,hk){/* a,b: Faden hell auf der einen und der anderen Seit
  return polster(p,dk?"#030a04":"#463829",dk?hk?.05:.085:.036,br)+'<g transform="translate(0 2.200)">'+st(1.6,dk&&!hk?"#52815a":"#f7f2ee",dk&&!hk?.45:.75,x)+'</g>'+st(3.6,dk?"#020803":"#3d3023",.38,x)+st(1.5,"#15110d",.6,x)+faden(par(p,-7),a)+faden(par(p,7),b)}
 function kopfnaht(m){var k=document.querySelector(".kopf");if(k)k.style.setProperty("--nahtx",(m+main.getBoundingClientRect().left-k.getBoundingClientRect().left)+"px")}
 function bau(){
- var W=main.clientWidth,F=fu.getBoundingClientRect().bottom-main.getBoundingClientRect().bottom,H=main.offsetHeight+F,o=main.getBoundingClientRect().top,q=function(s){var e=main.querySelector(s),b=e.getBoundingClientRect();return{t:b.top-o,b:b.bottom-o}};
+ var V=document.documentElement.getAttribute("data-v")==="2",W=main.clientWidth,F=fu.getBoundingClientRect().bottom-main.getBoundingClientRect().bottom,H=main.offsetHeight+F,o=main.getBoundingClientRect().top,q=function(s){var e=main.querySelector(s),b=e.getBoundingClientRect();return{t:b.top-o,b:b.bottom-o}};
  var he=q(".hero"),oc=q("#leistungen"),ab=q("#ablauf"),ei=q("#termin"),pl=q("#werkstatt"),br=q("#bewertungen"),ko=q("#kontakt"),inn=main.querySelector("#leistungen .w").getBoundingClientRect().left;
- var key=[W,H,oc.t,ab.t,ei.t,pl.t,br.t,ko.t,ko.b].map(Math.round).join();if(key===alt)return;alt=key;L.style.bottom=-F+"px";
+ var key=[V?1:0,W,H,oc.t,ab.t,ei.t,pl.t,br.t,ko.t,ko.b].map(Math.round).join();if(key===alt)return;alt=key;L.style.bottom=-F+"px";
  var breit=W>1023,b=breit?Math.min(40,W*.026):15,m=breit?Math.max(17,inn*.3):0,pb=breit?170:80,h="";
  function quer(y,k,x0,x1){x0=x0||0;x1=x1==null?W:x1;var w=x1-x0;return bez([x0,y-k],[x0+w*.28,y+k*.75],[x0+w*.72,y+k*.75],[x1,y-k])}
  /* Sitzfläche und Lehne: Quernaht zwischen Leistungen und Ablauf */
@@ -619,26 +699,35 @@ function bau(){
  h+=cl("lcH",[[0,he.t-2],[W,he.t-2]],h0)+cl("lcA",h0,e1)+cl("lcB",e2,k1)+cl("lcC",k1,t2);
  N.forEach(function(p,i){h+='<g clip-path="url(#'+(i<4?"lcA":"lcB")+')">'+naht(p,0,0,90)+"</g>"});h+=naht(q1,0,0,pb);
  /* Blaue Teile */
- blau.style.clipPath='path("'+d([[0,-2],[W,-2]].concat(h0.slice().reverse()))+'Z'+d(e1.concat(e2.slice().reverse()))+"Z"+d(k1.concat(t2.slice().reverse()))+'Z'+d(u2.concat([[W,H+4],[0,H+4]]))+'Z")';
+ blau.style.clipPath=V?'path("'+d(t2.concat([[W,H+4],[0,H+4]]))+'Z")':'path("'+d([[0,-2],[W,-2]].concat(h0.slice().reverse()))+'Z'+d(e1.concat(e2.slice().reverse()))+"Z"+d(k1.concat(t2.slice().reverse()))+'Z'+d(u2.concat([[W,H+4],[0,H+4]]))+'Z")';
  /* Pfeifen im Sitzteil */
  function pfeifen(e1,e2,creme){var n=breit?12:5,i,x,g="";for(i=1;i<n;i++){x=W*i/n;var bg=(i/n-.5)*(breit?46:16),y0=e1[Math.round((e1.length-1)*i/n)][1],y1=e2[Math.round((e2.length-1)*i/n)][1],p=bez([x,y0],[x+bg,y0+(y1-y0)*.33],[x+bg,y1-(y1-y0)*.33],[x,y1]);
   if(creme)g+=[.05,.13,.24,.37,.52,.7,1].map(function(k){return st(r(k*(breit?64:44)),"#4f3a30",.034,d(p))}).join("")+'<g transform="translate(3 0)">'+st(1.6,"#f7f2ee",.55,d(p))+'</g>'+st(1.8,"#3d3023",.34,d(p));else g+=polster(p,"#030a04",.05,breit?64:44)+'<g transform="translate(3 0)">'+st(1.6,"#609569",.15,d(p))+'</g>'+st(2.2,"#020803",.36,d(p))}return g}
- h+=pfeifen(e1,e2)+pfeifen(t2,u2,1);
+ h+=pfeifen(e1,e2,V)+pfeifen(t2,u2,!V);
  fuss.style.clipPath='path("'+d(u2.concat([[W,H+4],[0,H+4]]))+'Z")';
  /* Gelochter Einsatz hinter dem Schlüsselbrett, die Wangen laufen weiter */
  var innen=function(p){return p[0]>=m&&p[0]<=W-m},in2=t2.filter(innen),in1=k1.filter(innen),yl=in1[0][1];
  loch.style.clipPath='path("'+d([[m,yl]].concat(in1,[[W-m,yl],[W-m,in2[0][1]]],in2.slice().reverse(),[[m,in2[0][1]]]))+'Z")';
- if(breit)[m,W-m].forEach(function(x){h+='<g clip-path="url(#lcC)">'+naht(bez([x,yl-20],[x,yl+200],[x,lb-160],[x,lb+60]),1,1,90)+"</g>"});
- h+=naht(t2,1,0,pb)+naht(u2,0,1,pb);
+ if(breit)[m,W-m].forEach(function(x){h+='<g clip-path="url(#lcC)">'+naht(bez([x,yl-20],[x,yl+200],[x,lb-160],[x,lb+60]),!V,!V,90)+"</g>"});
+ h+=V?naht(t2,0,1,pb)+naht(u2,1,1,pb,1):naht(t2,1,0,pb)+naht(u2,0,1,pb);
  /* Wo Creme und Blau aufeinandertreffen */
- h+=breit?'<g clip-path="url(#lcH)">'+naht(bez([m,he.t-22.8],[m,he.t+(hk-he.t)*.33],[m,hk-(hk-he.t)*.33],[m,hk+20]),1,1,90)+"</g>":"";kopfnaht(m);
- h+=naht(h0,1,0,breit?70:50);
- h+=naht(e1,0,1,pb)+naht(e2,1,0,pb)+naht(k1,0,1,pb);
+ h+=breit?'<g clip-path="url(#lcH)">'+naht(bez([m,he.t-22.8],[m,he.t+(hk-he.t)*.33],[m,hk-(hk-he.t)*.33],[m,hk+20]),!V,!V,90)+"</g>":"";kopfnaht(m);
+ h+=naht(h0,!V,0,breit?70:50);
+ h+=naht(e1,0,!V,pb)+naht(e2,!V,0,pb)+naht(k1,0,!V,pb);
  svg.setAttribute("viewBox","0 -1 "+W+" "+H);svg.innerHTML='<g fill="none" stroke-linejoin="round">'+h+"</g>";
  document.documentElement.classList.add("leder-an")}
-bau();var ro=new ResizeObserver(bau);ro.observe(main);ro.observe(fu);addEventListener("load",bau);if(document.fonts)document.fonts.ready.then(bau);
+bau();var ro=new ResizeObserver(bau);ro.observe(main);ro.observe(fu);addEventListener("load",bau);addEventListener("mt-variante",bau);if(document.fonts)document.fonts.ready.then(bau);
 })();
 </script>
+<div class="v12" role="group" aria-label="Leder der Seite"><button type="button" data-v="1" aria-pressed="true" aria-label="Variante 1">1</button><button type="button" data-v="2" aria-pressed="false" aria-label="Variante 2">2</button></div>
+<script id="schalter-js">(function(){var d=document.documentElement,w=document.querySelector(".v12"),b=w.querySelectorAll("button"),rq=0;
+function zeig(v){d.setAttribute("data-v",v);for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",b[i].dataset.v===v?"true":"false");dispatchEvent(new Event("mt-variante"))}
+if(d.getAttribute("data-v")==="2")zeig("2");
+w.addEventListener("click",function(e){var k=e.target.closest("button");if(!k||k.getAttribute("aria-pressed")==="true")return;zeig(k.dataset.v);try{var u=new URL(location.href);u.searchParams.set("v",k.dataset.v);history.replaceState(null,"",u)}catch(x){}});
+/* schmale Leiste macht Platz, solange sie ueber den Knoepfen des ersten Blocks laege */
+var kn=[].slice.call(document.querySelectorAll(".hero .reihe .k")),mq=matchMedia("(max-width:1300px)");
+function platz(){rq=0;var o=innerHeight-w.offsetHeight;w.classList.toggle("weg",mq.matches&&kn.some(function(e){var r=e.getBoundingClientRect();return r.height&&r.top<innerHeight&&r.bottom>o}))}
+function an(){if(!rq)rq=requestAnimationFrame(platz)}addEventListener("scroll",an,{passive:true});addEventListener("resize",an);addEventListener("load",an);platz()})();</script>
 <script id="bild-nachladen-js">
 /* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
    wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
