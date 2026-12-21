@@ -174,12 +174,35 @@ html.xmas .usart .heart{display:none}
 .xorn-c{transition:fill .35s ease}
 .xorn-b.pop{animation:xpop .6s cubic-bezier(.2,1.6,.4,1)}
 @keyframes xpop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
-.xt-l{animation:xtw 2.4s ease-in-out infinite}
-@keyframes xtw{0%,100%{opacity:1}50%{opacity:.3}}
-.xt-glow{transform-box:fill-box;transform-origin:50% 50%;animation:xgl 3s ease-in-out infinite}
-@keyframes xgl{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.15);opacity:1}}
-.xt-rays{transform-box:view-box;transform-origin:200px 33px;animation:xry 3s ease-in-out infinite}
-@keyframes xry{0%,100%{opacity:.35}50%{opacity:1}}
+/* ---------- Echte Tanne in Schichten, 21.12.2026 ---------- */
+.xt-w{position:absolute;inset:0;pointer-events:none}
+.xt-w img{position:absolute;display:block;max-width:none;-webkit-user-select:none;user-select:none}
+.xt-w .xt-i{left:0;top:0;width:100%;height:100%}
+.xhint{position:relative;z-index:2}
+.xt-boden{position:absolute;left:12%;right:12%;top:87.6%;height:12.4%;background:radial-gradient(6.5% 7% at 50% 36.5%,rgba(8,22,15,.95) 40%,rgba(8,22,15,0)),radial-gradient(15% 18% at 50% 40%,rgba(12,34,24,.6),rgba(12,34,24,0)),radial-gradient(13% 12% at 29% 90%,rgba(12,34,24,.55),rgba(12,34,24,0)),radial-gradient(13% 12% at 71% 90%,rgba(12,34,24,.55),rgba(12,34,24,0)),radial-gradient(50% 42% at 50% 56%,rgba(18,48,34,.30),rgba(18,48,34,.11) 55%,rgba(18,48,34,0))}
+.xt-w .xt-p{width:15%;height:auto;bottom:1.2%}
+.xt-w .xt-p1{left:26.5%}
+.xt-w .xt-p2{left:58.5%}
+.xt-w .xt-star{width:18.5%;height:auto;left:40.75%;top:1.4%}
+.xt-glow{position:absolute;left:33%;top:-4.4%;width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,60,.62),rgba(255,214,110,.26) 48%,rgba(255,226,140,0));animation:xgl 5s ease-in-out infinite}
+@keyframes xgl{0%,100%{transform:scale(.88);opacity:.6}50%{transform:scale(1.08);opacity:1}}
+.xt-glint{position:absolute;left:45.4%;top:1.8%;width:9%;aspect-ratio:1;background:radial-gradient(closest-side,#fff,rgba(255,246,214,.55) 14%,rgba(255,246,214,0) 40%),radial-gradient(50% 3.5% at 50% 50%,#fff,rgba(255,255,255,0)),radial-gradient(3.5% 50% at 50% 50%,#fff,rgba(255,255,255,0));opacity:0;animation:xgt 5s ease-in-out infinite}
+@keyframes xgt{0%,34%,66%,100%{opacity:0;transform:scale(.5) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(20deg)}}
+.xt-l{animation:xtw 3.1s ease-in-out infinite}
+.xt-l2{animation-duration:4.3s;animation-delay:-1.4s}
+.xt-l3{animation-duration:3.7s;animation-delay:-2.6s}
+.xt-l4{animation-duration:5.1s;animation-delay:-.8s}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.22}}
+/* Kugeln: Öse, Schatten auf den Nadeln, sanftes Schwingen */
+.xtree .xb-sw{transform-origin:50% -11px}
+.xtree .xb-s{top:-11px;width:7px;height:16px;margin-left:-3.5px;background:none;border:1.5px solid #B98A2E;border-radius:50% 50% 46% 46%;box-shadow:0 1px 1px rgba(8,26,17,.5)}
+.xtree .xball:before{content:"";pointer-events:none;position:absolute;left:-9%;width:124%;height:calc(var(--bs) * 1.24);bottom:calc(var(--bs) * -.2);border-radius:50%;background:radial-gradient(closest-side,rgba(5,22,14,.62) 62%,rgba(5,22,14,.3) 80%,rgba(5,22,14,0))}
+.xtree .xball:nth-last-child(-n+5):before{width:112%;left:-5%;height:calc(var(--bs) * 1.1);bottom:calc(var(--bs) * -.06);opacity:.6}
+.xtree .xball:has(.xb-b) .xb-sw:before{display:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .xtree .xball:hover .xb-sw,.xtree .xball:focus-visible .xb-sw{animation:xswb 2.2s ease-in-out infinite}
+}
+@keyframes xswb{0%,100%{transform:rotate(0)}25%{transform:rotate(4deg)}75%{transform:rotate(-4deg)}}
 
 /* ---------- Wunschzettel ---------- */
 html.xmas form.gform.xwish>h3{display:none}
@@ -234,7 +257,7 @@ html.xmas .j122kpg .kpc,html.xmas .pcard,html.xmas .pkc{box-shadow:inset 0 7px 0
 
 /* ---------- Ohne Bewegung ---------- */
 @media (prefers-reduced-motion:reduce){
-  #xload,#xload *,.xg *,.xstar,.xshoot,.xtoast,.xball *,.xbox *,.xt-l,.xt-glow,.xt-rays,.xorn-b.pop,.xprize,.xdoor,.xdoor *,.xsl *,.xsl i:after,.xorn-b,
+  #xload,#xload *,.xg *,.xstar,.xshoot,.xtoast,.xball *,.xbox *,.xt-l,.xt-glow,.xt-glint,.xorn-b.pop,.xprize,.xdoor,.xdoor *,.xsl *,.xsl i:after,.xorn-b,
   html.xmas .j122kpg .kpc>b,html.xmas .pcard .pv,html.xmas .pkc:not(.pk0) .pkp{animation:none!important;transition:none!important}
 }
 

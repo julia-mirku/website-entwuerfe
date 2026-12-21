@@ -392,45 +392,12 @@ function snowCaps() {
 
 /* ---------- 5. Muster als Weihnachtsbaum + Geschenke ---------- */
 function treeSvg() {
-  var tiers = [[200, 44, 150, 72], [200, 98, 246, 116], [200, 170, 340, 160], [200, 248, 424, 198]], ink = '#1F2328';
-  var s = '<svg viewBox="0 0 400 500" aria-hidden="true">';
-  s += '<defs><radialGradient id="xtglow"><stop offset="0" stop-color="#FFE27A" stop-opacity=".9"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs>';
-  /* Schnee am Boden */
-  s += '<ellipse cx="200" cy="482" rx="170" ry="16" fill="#E6EFE9"/>';
-  s += '<rect x="181" y="418" width="38" height="52" rx="4" fill="#7A5634" stroke="' + ink + '" stroke-width="3"/>';
-  s += '<path d="M190 430v32M206 426v38" stroke="#5E4127" stroke-width="2.5" stroke-linecap="round"/>';
-  /* kleine Päckchen unter dem Baum */
-  s += '<g stroke="' + ink + '" stroke-width="3" stroke-linejoin="round"><rect x="118" y="446" width="44" height="34" rx="4" fill="#FFC81A"/><path d="M140 446v34" stroke="#1E5E3F" stroke-width="7"/><path d="M140 446c-10-12-22-8-16-1c3 3 10 2 16 1c6 1 13 2 16-1c6-7-6-11-16 1z" fill="#1E5E3F"/>' +
-       '<rect x="236" y="452" width="50" height="28" rx="4" fill="#1E5E3F"/><path d="M261 452v28" stroke="#FFC81A" stroke-width="7"/><path d="M261 452c-10-12-22-8-16-1c3 3 10 2 16 1c6 1 13 2 16-1c6-7-6-11-16 1z" fill="#FFC81A"/></g>';
-  var garl = '', snow = '', lights = '', li = 0;
-  tiers.forEach(function (tr, i) {
-    var cx = tr[0], ay = tr[1], by = tr[2], hw = tr[3], n = 4 + i * 2, step = hw * 2 / n, d = 'M' + cx + ' ' + ay + ' L' + (cx + hw) + ' ' + by;
-    for (var k = n - 1; k >= 0; k--) { var x1 = cx - hw + k * step; d += ' Q' + (x1 + step / 2) + ' ' + (by + 13) + ' ' + x1 + ' ' + by; }
-    d += ' Z';
-    s += '<path d="' + d + '" fill="' + (i % 2 ? '#22694A' : '#1E5E3F') + '" stroke="' + ink + '" stroke-width="3" stroke-linejoin="round"/>';
-    /* Schatten rechts, Licht links */
-    s += '<path d="M' + cx + ' ' + (ay + 6) + ' L' + (cx + hw - 8) + ' ' + (by - 2) + ' L' + (cx + hw * .35) + ' ' + (by + 4) + ' Z" fill="#0F3523" opacity=".22"/>';
-    s += '<path d="M' + (cx - 4) + ' ' + (ay + 14) + ' L' + (cx - hw * .62) + ' ' + (by - 10) + '" stroke="#3E8F68" stroke-width="5" stroke-linecap="round" opacity=".55"/>';
-    /* Schnee auf den Zweigspitzen */
-    for (var k2 = 0; k2 < 7 + i * 3; k2++) { var fy = ay + 18 + ((k2 * 53 + i * 17) % 100) / 100 * (by - ay - 26), fw = hw * (fy - ay) / (by - ay) - 10, fx = cx - fw + ((k2 * 37 + i * 29) % 100) / 100 * fw * 2; snow += '<circle cx="' + fx.toFixed(1) + '" cy="' + fy.toFixed(1) + '" r="' + (1.6 + (k2 % 3) * .6).toFixed(1) + '" fill="#fff" opacity=".8"/>'; }
-    /* Lichterkette als Girlande */
-    var y1 = ay + (by - ay) * .5, y2 = ay + (by - ay) * .82, xl = cx - hw * (y1 - ay) / (by - ay) + 6, xr = cx + hw * (y2 - ay) / (by - ay) - 6;
-    if (i % 2) { var tx = xl; xl = 2 * cx - xr; xr = 2 * cx - tx; var ty = y1; y1 = y2; y2 = ty; }
-    var mx = (xl + xr) / 2, my = (y1 + y2) / 2 + 22;
-    garl += '<path d="M' + xl.toFixed(1) + ' ' + y1.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + xr.toFixed(1) + ' ' + y2.toFixed(1) + '" fill="none" stroke="#0F3523" stroke-width="2.4"/>';
-    var nb = 4 + i * 2;
-    for (var b = 1; b < nb; b++) {
-      var t = b / nb, u = 1 - t, px = u * u * xl + 2 * u * t * mx + t * t * xr, py = u * u * y1 + 2 * u * t * my + t * t * y2;
-      lights += '<g class="xt-l" style="animation-delay:' + ((li * 0.37) % 2.4).toFixed(2) + 's"><circle cx="' + px.toFixed(1) + '" cy="' + (py + 6).toFixed(1) + '" r="9" fill="url(#xtglow)"/><ellipse cx="' + px.toFixed(1) + '" cy="' + (py + 6).toFixed(1) + '" rx="3.6" ry="5" fill="' + (li % 3 === 1 ? '#FFF6DA' : '#FFC81A') + '" stroke="' + ink + '" stroke-width="1.4"/></g>';
-      li++;
-    }
-  });
-  s += snow + garl + lights;
-  /* Stern mit Schein */
-  s += '<circle class="xt-glow" cx="200" cy="33" r="40" fill="url(#xtglow)"/>';
-  s += '<g class="xt-rays" stroke="#FFC81A" stroke-width="3" stroke-linecap="round"><path d="M200 -2v8M164 33h8M228 33h8M175 8l5 5M225 8l-5 5M175 58l5-5M225 58l-5-5"/></g>';
-  s += '<path d="M200 10l7.6 16.4 17.9 2-13.4 12 3.8 17.6L200 49l-15.9 9 3.8-17.6-13.4-12 17.9-2z" fill="#FFC81A" stroke="' + ink + '" stroke-width="3" stroke-linejoin="round"/>';
-  return s + '</svg>';
+  /* 21.12.2026: echte Tanne in Schichten (baum/). Alte gezeichnete Tanne: xmas_alte_elka.js */
+  function im(n, w, h, c) { return '<img class="' + c + '" src="baum/' + n + '.webp" width="' + w + '" height="' + h + '" alt="" decoding="async" draggable="false">'; }
+  return '<div class="xt-w" aria-hidden="true"><i class="xt-boden"></i>' + im('tanne', 960, 1200, 'xt-i') +
+    [1, 2, 3, 4].map(function (n) { return im('licht' + n, 960, 1200, 'xt-i xt-l xt-l' + n); }).join('') +
+    im('geschenk_gelb', 200, 187, 'xt-p xt-p1') + im('geschenk_gruen', 200, 187, 'xt-p xt-p2') +
+    '<i class="xt-glow"></i>' + im('stern', 240, 230, 'xt-star') + '<i class="xt-glint"></i></div>';
 }
 /* schöner runder Ausschnitt pro Muster: [Mitte x, Mitte y, Kantenlänge in Bildhöhe] (Юля 11.12) */
 var XCROP = {'kiku':[0.34,0.64,0.58],'lindengarten':[0.7497,0.4567,0.47],'linea9':[0.31,0.5,1],'vernis':[0.31,0.5,1],'chaesi_karte':[0.31,0.5,1],'aurin':[0.66,0.46,0.95],'velin':[0.725,0.55,0.85],'bunstube':[0.36,0.5,1],'bubblecut':[0.31,0.5,1],'kardelen':[0.4,0.5,1],'narhof':[0.4,0.5,1],'sonnenberg':[0.31,0.5,1],'kumo':[0.633,0.51,0.58]};
