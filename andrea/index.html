@@ -1276,7 +1276,10 @@ html.anim .steps.rvl.in .step:nth-child(1) .sprig{animation-delay:.55s}html.anim
 (function(){
   var d=document.getElementById('drawer');if(!d||!d.showModal)return;
   var body=d.querySelector('.dbody');
+  var zu=0,auf=0;
+  function fertig(){clearTimeout(zu);zu=0;if(d.open)d.close();body.scrollTop=0;body.innerHTML=''}
   function open(id){
+    clearTimeout(zu);zu=0;auf=Date.now();
     var src=document.getElementById(id);if(!src)return;
     var c=src.cloneNode(true);c.removeAttribute('id');c.removeAttribute('hidden');c.classList.remove('drawer-src');
     [].forEach.call(c.querySelectorAll('[id]'),function(x){x.removeAttribute('id')});
@@ -1286,16 +1289,17 @@ html.anim .steps.rvl.in .step:nth-child(1) .sprig{animation-delay:.55s}html.anim
     var det=c.querySelector('details.more'),mb=c.querySelector('.more-body');
     function chk(){if(!det||!mb)return;c.classList.toggle('second',det.open&&mb.getBoundingClientRect().top<innerHeight*.55)}
     body.onscroll=chk;if(det)det.addEventListener('toggle',chk);chk();
-    d.showModal();body.scrollTop=0;d.scrollTop=0;
+    if(!d.open)d.showModal();body.scrollTop=0;d.scrollTop=0;
     var bk=d.querySelector('.dback');if(bk)bk.focus({preventScroll:true});
     requestAnimationFrame(function(){body.scrollTop=0;requestAnimationFrame(function(){body.scrollTop=0;d.classList.add('in')})});
   }
-  function close(){d.classList.remove('in');setTimeout(function(){if(d.open)d.close();body.scrollTop=0;body.innerHTML=''},520)}
+  function close(){d.classList.remove('in');clearTimeout(zu);zu=setTimeout(fertig,520)}
   [].forEach.call(document.querySelectorAll('[data-drawer]'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a.dataset.drawer)})});
   d.querySelector('.dback').addEventListener('click',close);
   d.querySelector('.dclose').addEventListener('click',close);
   d.addEventListener('cancel',function(e){e.preventDefault();close()});
-  d.addEventListener('click',function(e){if(e.target===d)close()});
+  /* zweiter Klick eines Doppelklicks schliesst nicht; Klick waehrend des Schliessens geht an die Seite darunter */
+  d.addEventListener('click',function(e){if(e.target!==d)return;if(zu){fertig();var u=document.elementFromPoint(e.clientX,e.clientY);u=u&&u.closest('a,button');if(u)u.click();return}if(Date.now()-auf<500)return;close()});
 })();
 (function(){
   var h=document.querySelector('header'),L=h&&h.querySelector('.links'),root=document.documentElement;
