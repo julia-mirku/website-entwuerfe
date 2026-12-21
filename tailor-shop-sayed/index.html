@@ -242,8 +242,8 @@ footer .von{margin-right:0;flex-basis:100%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media (max-width:699px){.zwei dl{columns:1}}
 @media (min-width:700px) and (max-width:899px){.w{flex-basis:50%}.arb{grid-template-columns:220px minmax(0,1fr)}.kno{grid-template-columns:repeat(7,1fr)}.bahn.muster{grid-auto-columns:50%}.kon{grid-template-columns:auto 1fr}}
-.tasche{display:block;width:100%;position:relative;margin-top:18px;height:176px;border-radius:7px 7px 38px 38px/7px 7px 30px 30px;background:linear-gradient(200deg,rgba(255,255,255,.20),transparent 46%,rgba(0,0,0,.26)),url(neu/wolle.webp) 0 0/230px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 1.5px 2px 0 rgba(255,255,255,.26),inset -2px -5px 10px rgba(0,0,0,.28),0 2px 3px rgba(60,42,14,.35),0 14px 20px -8px rgba(60,42,14,.55);transition:transform .25s}
-.tasche::before{content:"";position:absolute;inset:7px;border:2px dashed #e2d3a6;border-radius:4px 4px 32px 32px/4px 4px 25px 25px;filter:drop-shadow(.5px 1px 0 rgba(0,0,0,.55))}
+.tasche{display:block;width:100%;position:relative;margin-top:12px;height:114px;border-radius:5px 5px 26px 26px/5px 5px 21px 21px;background:linear-gradient(200deg,rgba(255,255,255,.20),transparent 46%,rgba(0,0,0,.26)),url(neu/wolle.webp) 0 0/230px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 1.5px 2px 0 rgba(255,255,255,.26),inset -2px -5px 10px rgba(0,0,0,.28),0 2px 3px rgba(60,42,14,.35),0 14px 20px -8px rgba(60,42,14,.55);transition:transform .25s}
+.tasche::before{content:"";position:absolute;inset:5px;border:1.5px dashed #e2d3a6;border-radius:3px 3px 22px 22px/3px 3px 17px 17px;filter:drop-shadow(.5px 1px 0 rgba(0,0,0,.55))}
 .teil .tasche svg{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:visible}
 @media (hover:hover){.tasche:hover{transform:translateY(-2px)}}
 .kont{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,4vw,60px);align-items:end}
@@ -258,7 +258,7 @@ footer .fk nav a:hover{border-color:var(--tinte)}
 footer .tel{color:var(--tinte)}
 footer .fr{display:flex;gap:4px 22px;min-height:40px}
 @media (max-width:1100px){.kont{gap:26px}.fenster img{height:380px}footer .fk nav{gap:18px}.kont .knopf{width:72px;height:72px}}
-@media (max-width:899px){.kont{grid-template-columns:minmax(0,1fr);gap:24px}.fenster img{width:100%;height:auto}.tasche{height:150px}footer .fk{flex-wrap:wrap;gap:6px 18px;padding-top:16px}footer .fk nav{order:3;flex:0 0 100%;flex-wrap:wrap;gap:0 20px}footer .fk nav a{padding:10px 0;min-height:44px}footer .fr{margin-top:6px;flex-wrap:wrap}footer .von{flex:0 0 100%}}
+@media (max-width:899px){.kont{grid-template-columns:minmax(0,1fr);gap:24px}.fenster img{width:100%;height:auto}.tasche{height:98px}footer .fk{flex-wrap:wrap;gap:6px 18px;padding-top:16px}footer .fk nav{order:3;flex:0 0 100%;flex-wrap:wrap;gap:0 20px}footer .fk nav a{padding:10px 0;min-height:44px}footer .fr{margin-top:6px;flex-wrap:wrap}footer .von{flex:0 0 100%}}
 .kno span{white-space:nowrap}.kno span i{display:block}
 @media (min-width:700px) and (max-width:899px){.kont{grid-template-columns:minmax(0,1fr) 250px;align-items:end}.kont .kon{grid-template-columns:auto 1fr;gap:18px}.kont .kno{gap:6px}.kont .knopf{width:54px;height:54px}.kno span{font-size:14px}}
 </style>
@@ -308,7 +308,7 @@ footer .fr{display:flex;gap:4px 22px;min-height:40px}
 <button type="button" class="auf" id="auf"><span id="aufT">Öffnen</span><svg viewBox="0 0 12 18" aria-hidden="true"><path d="M6 1v15M1 11l5 5 5-5"/></svg></button>
 <button type="button" data-stoff="wolle" aria-pressed="true"><i style="background-image:url(neu/wolle.webp)"></i>Wolle</button>
 <button type="button" data-stoff="jeans" aria-pressed="false"><i style="background-image:url(neu/jeans.webp)"></i>Jeans</button>
-<button type="button" data-stoff="leder" aria-pressed="false"><i style="background-image:url(neu/leder.webp)"></i>Leder</button>
+<button type="button" data-stoff="leder" aria-pressed="false"><i style="background-image:url(neu/leder_v2.webp)"></i>Leder</button>
 </div>
 <p class="vh" aria-live="polite" id="sag"></p>
 </section>
@@ -320,13 +320,28 @@ footer .fr{display:flex;gap:4px 22px;min-height:40px}
 <div class="schn">
 <div class="teil" data-teil>
 <h3>Hosen</h3>
-<svg viewBox="0 0 200 244" role="img" aria-label="Zeichnung einer Hose">
+<div class="zs"><svg viewBox="0 0 200 244" role="img" aria-label="Zeichnung einer Hose">
 <g class="zg"><path d="M50 18H150V32H50Z"/><path d="M50 32 38 226 88 229 100 84 112 229 162 226 150 32"/><path class="fein" d="M100 32V70M108 32V58Q108 72 100 74M58 32Q60 54 49 60M142 32Q140 54 151 60M70 18v14M130 18v14"/></g>
 <path class="hl" data-k="kurz" pathLength="1" d="M38 226 88 229M112 229 162 226"/>
 <path class="hl" data-k="bund" pathLength="1" d="M50 18H150V32H50Z"/>
 <path class="hl" data-k="rv" pathLength="1" d="M100 32V74"/>
 <path class="hl" data-k="seit" pathLength="1" d="M50 32 38 226M150 32 162 226"/>
 </svg>
+<button type="button" class="tasche" id="tasche" aria-expanded="false" aria-label="Tasche öffnen"><svg id="tz" aria-hidden="true"><defs>
+<linearGradient id="tg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f8ebbe"/><stop offset=".42" stop-color="#d6b166"/><stop offset="1" stop-color="#94712f"/></linearGradient>
+<linearGradient id="tk" gradientUnits="userSpaceOnUse" x1="0" y1="-28" x2="0" y2="28"><stop offset="0" stop-color="#fbf0c8"/><stop offset=".3" stop-color="#dcb96e"/><stop offset=".62" stop-color="#b08a40"/><stop offset=".86" stop-color="#8a6a2c"/><stop offset="1" stop-color="#c4a058"/></linearGradient>
+<linearGradient id="tq" gradientUnits="userSpaceOnUse" x1="-12" y1="0" x2="12" y2="0"><stop offset="0" stop-color="#a07c36"/><stop offset=".3" stop-color="#f6e6b4"/><stop offset=".6" stop-color="#d0aa5e"/><stop offset="1" stop-color="#84652a"/></linearGradient>
+<linearGradient id="tfu" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#8f2417"/><stop offset=".22" stop-color="#c8402b"/><stop offset=".36" stop-color="#e8705a"/><stop offset=".48" stop-color="#c23b27"/><stop offset=".66" stop-color="#a42d1c"/><stop offset=".80" stop-color="#dc5c45"/><stop offset="1" stop-color="#8f2417"/></linearGradient>
+<clipPath id="tc"><path id="tcp"/></clipPath>
+<g id="tzo"><rect x="-1.4" y="-3.8" width="3.6" height="7" rx="1.2" fill="#000" opacity=".35"/><rect x="-1.9" y="-4.6" width="3.6" height="7" rx="1.2" fill="url(#tg)" stroke="#6d5220" stroke-width=".3"/></g>
+<g id="tzu"><rect x="-1.4" y="-1.8" width="3.6" height="7" rx="1.2" fill="#000" opacity=".35"/><rect x="-1.9" y="-2.6" width="3.6" height="7" rx="1.2" fill="url(#tg)" stroke="#6d5220" stroke-width=".3"/></g></defs>
+<path id="tf" fill="url(#tfu)"/><g clip-path="url(#tc)"><path id="tis" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="26"/><g id="tet"><rect x="-49.5" y="-16" width="101" height="35" fill="#000" opacity=".22"/><rect x="-51" y="-17.5" width="102" height="35" rx="1" fill="#FBF8F2"/><path d="M-46-13v26M46-13v26" stroke="#2C6652" stroke-width="1.3" stroke-dasharray="3 2.4" fill="none"/><text text-anchor="middle" y="-5.4" style="font:600 7.4px var(--sans);letter-spacing:.13em">TAILOR SHOP</text><text text-anchor="middle" y="11.6" style="font:italic 600 19px var(--serif)">Sayed</text></g></g>
+<path id="tbs" fill="none" stroke="#000" stroke-opacity=".32" stroke-width="13" stroke-linejoin="round"/><path id="tb" fill="none" stroke="#17392f" stroke-width="11" stroke-linejoin="round"/>
+<g id="tzz"></g>
+<g id="ts"><g opacity=".4" transform="translate(3,5)"><path d="M-30-11C-35-11-35 11-30 11L4 11C14 11 22 26 34 27L48 18 30 0 48-18 34-27C22-26 14-11 4-11Z"/><rect x="-5" y="-9" width="24" height="98" rx="11"/></g>
+<path d="M-30-11C-35-11-35 11-30 11L4 11C14 11 22 26 34 27L42 27C47 27 48 22 48 18L48 8 30 0 48-8 48-18C48-22 47-27 42-27L34-27C22-26 14-11 4-11Z" fill="url(#tk)" stroke="#6a4f1d" stroke-width=".8"/><path d="M-27-7.5C-30-7.5-30 7.5-27 7.5L5 7.5C15 8 23 22 34 23L41 23C43.5 23 44 20 44 18L44 10.5 24 0 44-10.5 44-18C44-20 43.5-23 41-23L34-23C23-22 15-8 5-7.5Z" fill="none" stroke="#fff" stroke-opacity=".5"/>
+<g id="tzug" transform="translate(7,0)"><path fill-rule="evenodd" d="M-11 0C-11-8-6-11 0-11S11-8 11 0L12.5 80C12.5 90 7 94 0 94S-12.5 90-12.5 80ZM-5.5 1C-5.5 6-3 8 0 8S5.5 6 5.5 1 3-5 0-5-5.5-3.5-5.5 1Z" fill="url(#tq)" stroke="#6a4f1d" stroke-width=".8"/><rect x="-5.5" y="36" width="11" height="44" rx="5.5" fill="none" stroke="#6a4f1d" stroke-opacity=".6"/></g></g>
+</svg></button></div>
 <ul>
 <li><button type="button" data-k="kurz" aria-pressed="true">Kürzen</button></li>
 <li><button type="button" data-k="bund" aria-pressed="false">Bund enger</button></li>
@@ -356,24 +371,9 @@ footer .fr{display:flex;gap:4px 22px;min-height:40px}
 <g class="zg"><path d="M62 30H138V43H62Z"/><path d="M62 43 30 206Q100 224 170 206L138 43"/><path class="fein" d="M100 43V70M86 43 78 212M114 43 122 212"/></g>
 <path class="hl" data-k="kurz" pathLength="1" d="M30 206Q100 224 170 206"/>
 </svg>
-<div><ul>
+<ul>
 <li><button type="button" data-k="kurz" aria-pressed="true">Kürzen</button></li>
 </ul>
-<button type="button" class="tasche" id="tasche" aria-expanded="false" aria-label="Tasche öffnen"><svg id="tz" aria-hidden="true"><defs>
-<linearGradient id="tg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f8ebbe"/><stop offset=".42" stop-color="#d6b166"/><stop offset="1" stop-color="#94712f"/></linearGradient>
-<linearGradient id="tk" gradientUnits="userSpaceOnUse" x1="0" y1="-28" x2="0" y2="28"><stop offset="0" stop-color="#fbf0c8"/><stop offset=".3" stop-color="#dcb96e"/><stop offset=".62" stop-color="#b08a40"/><stop offset=".86" stop-color="#8a6a2c"/><stop offset="1" stop-color="#c4a058"/></linearGradient>
-<linearGradient id="tq" gradientUnits="userSpaceOnUse" x1="-12" y1="0" x2="12" y2="0"><stop offset="0" stop-color="#a07c36"/><stop offset=".3" stop-color="#f6e6b4"/><stop offset=".6" stop-color="#d0aa5e"/><stop offset="1" stop-color="#84652a"/></linearGradient>
-<linearGradient id="tfu" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#8f2417"/><stop offset=".22" stop-color="#c8402b"/><stop offset=".36" stop-color="#e8705a"/><stop offset=".48" stop-color="#c23b27"/><stop offset=".66" stop-color="#a42d1c"/><stop offset=".80" stop-color="#dc5c45"/><stop offset="1" stop-color="#8f2417"/></linearGradient>
-<clipPath id="tc"><path id="tcp"/></clipPath>
-<g id="tzo"><rect x="-1.4" y="-3.8" width="3.6" height="7" rx="1.2" fill="#000" opacity=".35"/><rect x="-1.9" y="-4.6" width="3.6" height="7" rx="1.2" fill="url(#tg)" stroke="#6d5220" stroke-width=".3"/></g>
-<g id="tzu"><rect x="-1.4" y="-1.8" width="3.6" height="7" rx="1.2" fill="#000" opacity=".35"/><rect x="-1.9" y="-2.6" width="3.6" height="7" rx="1.2" fill="url(#tg)" stroke="#6d5220" stroke-width=".3"/></g></defs>
-<path id="tf" fill="url(#tfu)"/><g clip-path="url(#tc)"><path id="tis" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="26"/><g id="tet"><rect x="-49.5" y="-16" width="101" height="35" fill="#000" opacity=".22"/><rect x="-51" y="-17.5" width="102" height="35" rx="1" fill="#FBF8F2"/><path d="M-46-13v26M46-13v26" stroke="#2C6652" stroke-width="1.3" stroke-dasharray="3 2.4" fill="none"/><text text-anchor="middle" y="-5.4" style="font:600 7.4px var(--sans);letter-spacing:.13em">TAILOR SHOP</text><text text-anchor="middle" y="11.6" style="font:italic 600 19px var(--serif)">Sayed</text></g></g>
-<path id="tbs" fill="none" stroke="#000" stroke-opacity=".32" stroke-width="13" stroke-linejoin="round"/><path id="tb" fill="none" stroke="#17392f" stroke-width="11" stroke-linejoin="round"/>
-<g id="tzz"></g>
-<g id="ts"><g opacity=".4" transform="translate(3,5)"><path d="M-30-11C-35-11-35 11-30 11L4 11C14 11 22 26 34 27L48 18 30 0 48-18 34-27C22-26 14-11 4-11Z"/><rect x="-5" y="-9" width="24" height="98" rx="11"/></g>
-<path d="M-30-11C-35-11-35 11-30 11L4 11C14 11 22 26 34 27L42 27C47 27 48 22 48 18L48 8 30 0 48-8 48-18C48-22 47-27 42-27L34-27C22-26 14-11 4-11Z" fill="url(#tk)" stroke="#6a4f1d" stroke-width=".8"/><path d="M-27-7.5C-30-7.5-30 7.5-27 7.5L5 7.5C15 8 23 22 34 23L41 23C43.5 23 44 20 44 18L44 10.5 24 0 44-10.5 44-18C44-20 43.5-23 41-23L34-23C23-22 15-8 5-7.5Z" fill="none" stroke="#fff" stroke-opacity=".5"/>
-<g id="tzug" transform="translate(7,0)"><path fill-rule="evenodd" d="M-11 0C-11-8-6-11 0-11S11-8 11 0L12.5 80C12.5 90 7 94 0 94S-12.5 90-12.5 80ZM-5.5 1C-5.5 6-3 8 0 8S5.5 6 5.5 1 3-5 0-5-5.5-3.5-5.5 1Z" fill="url(#tq)" stroke="#6a4f1d" stroke-width=".8"/><rect x="-5.5" y="36" width="11" height="44" rx="5.5" fill="none" stroke="#6a4f1d" stroke-opacity=".6"/></g></g>
-</svg></button></div>
 </div>
 </div>
 <p class="anfr">Preise auf Anfrage. <a href="tel:+41765318510">076 531 85 10</a></p>
@@ -505,8 +505,8 @@ $$('#kno li').forEach(function(li){var d=li.dataset.d,h=d===tag,a='<div class="k
    Stoff in WebGL (ohne WebGL einfache Fassung), Zähne auf Canvas, Schieber als SVG. */
 (function(){
 var BW=600,BH=560,C=300,erst=$('#erst'),we=$('#weste'),ci=$('#cInnen'),cs=$('#cStoff'),cz=$('#cZahn'),auf=$('#auf'),aufT=$('#aufT');
-var ST={wolle:{naht:'#e2d3a6',band:'#17392f',futter:'#ab3323',rand:'#17392f',glanz:.045,korn:.0},
- jeans:{naht:'#e8a552',band:'#1d2c4a',futter:'#ab3323',rand:'#1d2c4a',glanz:.04,korn:.0},
+var ST={wolle:{naht:'#e2d3a6',band:'#17392f',futter:'#9b2b1e',rand:'#17392f',glanz:.045,korn:.0},
+ jeans:{naht:'#e8a552',band:'#1d2c4a',futter:'#9b2b1e',rand:'#1d2c4a',glanz:.04,korn:.0},
  leder:{naht:'#f2e3c4',band:'#472413',futter:'#1f5444',rand:'#5a3018',glanz:.20,korn:1.}};
 var stoff='wolle',T=.46,Q=1,k=1,gl=null,U={},tx={};
 /* Umriss, rechte Hälfte, links gespiegelt */
@@ -581,7 +581,7 @@ float hoehe(float d,float y,float si,float f){float q=d*.046+si*.7+.35*sin(y*.00
 float ax=d-6.,ay=y-S-26.;float na=exp(-(ax*ax*.00042+ay*ay*.00030));h+=(1.3+3.2*V)*na*sin(ax*.115-ay*.085)*smoothstep(8.,40.,d);\
 h+=smoothstep(0.,14.,f)*5.*exp(-(d-f)*(d-f)/900.);return h;}\
 vec3 seide(vec2 q,vec3 N,float dun){vec3 li=licht();float df=max(dot(N,li),0.);vec3 H=normalize(li+vec3(0.,0.,1.));float s1=pow(max(dot(N,H),0.),9.),s2=pow(max(dot(N,H),0.),46.);\
-vec2 r=vec2(q.x+q.y,q.x-q.y)*.2618;float mu=smoothstep(.62,.98,cos(r.x)*cos(r.y));vec3 c=G*(.34+.72*df);c+=(G*.55+vec3(.16,.10,.08))*(s1*.42+s2*.38);c*=1.+(mu-.12)*.13*(.4+s1);return c*dun;}\
+vec2 r=vec2(q.x+q.y,q.x-q.y)*.2618;float mu=smoothstep(.62,.98,cos(r.x)*cos(r.y));vec3 c=G*(.34+.72*df);c+=(G*.50+vec3(.07,.045,.04))*(s1*.36+s2*.34);c*=1.+(mu-.12)*.018;return c*dun;}\
 vec3 falten(vec2 q,float st){float a=q.x*.060+1.1*sin(q.y*.0065+q.x*.010)+.6,b=q.x*.021-q.y*.011;float hx=cos(a)*.060*3.1+cos(b)*.021*7.,hy=cos(a)*1.1*.0065*3.1*cos(q.y*.0065)-cos(b)*.011*7.;return normalize(vec3(-hx*st*3.,-hy*st*3.,1.));}\
 void main(){float d=abs(p.x-300.),si=p.x<300.?-1.:1.,f=falz(p.y),r=min(11.,f*.28),E=2.*f-3.14159*r,xi=f-r;\
 float mP=texture2D(m,p/Z).a,offen=smoothstep(.2,3.,f);\
@@ -612,7 +612,7 @@ var flach=null,ruck=null,mk=null,bilder={};
 function rgb(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)/255})}
 function stoffbau(){var im=bilder[stoff],s=ST[stoff];if(!im)return;flach=bahn(im);ruck=besatz(im);mk=maske();if(gl){lade(0,flach);lade(1,ruck);lade(2,mk);gl.uniform3fv(U.B,rgb(s.band));gl.uniform3fv(U.F,rgb(s.naht));gl.uniform3fv(U.G,rgb(s.futter));gl.uniform1f(U.L,s.glanz);gl.uniform1f(U.K,s.korn)}innen();male()}
 /* Stoffbild holen, bei Aussetzer bis zu drei Mal neu */
-function hol(n,fertig){if(bilder[n])return fertig&&fertig();var v=0;(function los(){var i=new Image();i.onload=function(){bilder[n]=i;if(fertig)fertig()};i.onerror=function(){if(++v<4)setTimeout(los,[1500,4000,10000][v-1])};i.src='neu/'+n+'.webp'+(v?'?r='+v:'')})()}
+function hol(n,fertig){if(bilder[n])return fertig&&fertig();var v=0;(function los(){var i=new Image();i.onload=function(){bilder[n]=i;if(fertig)fertig()};i.onerror=function(){if(++v<4)setTimeout(los,[1500,4000,10000][v-1])};i.src='neu/'+(n==='leder'?'leder_v2':n)+'.webp'+(v?'?r='+v:'')})()}
 function waehle(n){stoff=n;hol(n,function(){if(stoff===n)stoffbau()})}
 var zahnbild=null;
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
@@ -673,7 +673,7 @@ $$('[data-stoff]').forEach(function(b){b.addEventListener('click',function(){$$(
 var ta=$('#tasche'),sv=$('#tz'),zg=$('#tzz'),W=0,H=0,K=.72,yc=0,x0=0,G=0,Ln=0,smin=0,smax=0,t=.80,nr=0,off=false,Z=[];
 function sp(x,s){return x<=s?0:G*(1-Math.exp(-(x-s)/Ln))*(1-.92*gl(W-46,W-13,x))}
 function gl(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
-function mass(){var w=ta.clientWidth,h=ta.clientHeight;if(!w||(w===W&&h===H))return;W=w;H=h;yc=Math.round(H*.40);x0=15;G=Math.min(33,H*.19);Ln=W*.20;smin=x0+26;smax=W-58;sv.setAttribute('viewBox','0 0 '+W+' '+H);
+function mass(){var w=ta.clientWidth,h=ta.clientHeight,v=w&&w<200?200/w:1;w=Math.round(w*v);h=Math.round(h*v);if(!w||(w===W&&h===H))return;W=w;H=h;yc=Math.round(H*.40);x0=15;G=Math.min(33,H*.19);Ln=W*.20;smin=x0+26;smax=W-58;sv.setAttribute('viewBox','0 0 '+W+' '+H);
  zg.textContent='';Z=[];for(var i=0,x=x0+5;x<W-13;x+=5.2,i++){var u=document.createElementNS(NS,'use');u.setAttribute('href',i%2?'#tzu':'#tzo');zg.appendChild(u);Z.push([x,u,i%2?1:-1])}
  $('#tet').setAttribute('transform','translate('+(W*.60)+','+(yc+1)+') rotate(-2) scale('+Math.min(1,W/215)+')');mal()}
 function mal(){var s=smin+t*(smax-smin),o='',u=[],x,g;for(x=x0-3;x<=W-12;x+=3){g=sp(x,s);o+=(o?'L':'M')+x+','+(yc-g).toFixed(1);u.push(x+','+(yc+g).toFixed(1))}
