@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dan's LAB Specialty Coffee, Basel</title>
+<meta name="description" content="Specialty Coffee, Süsses und heisse Sandwiches bei Dan in Basel. Karte, Öffnungszeiten und Kontakt.">
+<meta name="theme-color" content="#EBCDD8">
+<meta property="og:title" content="Dan's LAB Specialty Coffee">
+<meta property="og:description" content="Specialty Coffee, Süsses und heisse Sandwiches bei Dan in Basel.">
+<meta property="og:image" content="https://julia-mirku.github.io/website-entwuerfe/dans-lab/img/og.jpg">
+<meta property="og:url" content="https://julia-mirku.github.io/website-entwuerfe/dans-lab/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23232C6B'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23C98436'/%3E%3Cpath d='M16 22c-7-5-6-9-3-9 2 0 3 2 3 2s1-2 3-2c3 0 4 4-3 9z' fill='%23FBF1E4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/titel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/schwan-leer.webp" as="image">
+<style>
+@font-face{font-family:Titel;src:url(fonts/titel.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Lauf;src:url(fonts/text.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--rosa:#EBCDD8;--kobalt:#232C6B;--gelb:#F2B90F;--rand:max(24px,calc((100vw - 1240px)/2));--kopf:64px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--rosa);color:var(--kobalt);font:400 18px/1.5 Lauf,system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+h1,h2,.gross{font-family:Titel,"Arial Narrow",sans-serif;font-weight:800;line-height:.92;letter-spacing:-.005em}
+h2{font-size:clamp(46px,5vw,72px)}
+:focus-visible{outline:3px solid var(--kobalt);outline-offset:3px}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:20;height:var(--kopf);background:var(--rosa);display:flex;align-items:center;gap:30px;padding:0 var(--rand);transition:transform .38s cubic-bezier(.3,.7,.2,1)}
+.kopf.weg{transform:translateY(-101%)}
+.marke{font-family:Titel,sans-serif;font-weight:800;font-size:33px;line-height:1;text-decoration:none;margin-right:auto;white-space:nowrap}
+.kopf nav{display:flex;gap:26px}
+.kopf a:not(.marke){text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .28s;padding:5px 0}
+.kopf a:not(.marke):hover{background-size:100% 2px}
+.insta{display:inline-flex;align-items:center;gap:7px}
+.insta svg{width:20px;height:20px;flex:none}
+
+/* Guss */
+.guss{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,50.5vw);height:calc(100svh - var(--kopf));min-height:500px;max-height:1160px}
+.links{padding:0 36px 0 var(--rand);display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2.9vh,26px)}
+h1{font-size:min(calc((49.5vw - var(--rand) - 34px)/5.95),16.5vh)}
+h1 span{display:block;white-space:nowrap}
+h1 .tier{transition:opacity .22s,transform .3s}
+h1.um .tier{opacity:0;transform:translateY(.12em)}
+.unter{font-size:20px;line-height:1.42;max-width:23em}
+.motive{display:flex;flex-wrap:wrap;gap:4px 24px}
+.motive button{all:unset;cursor:pointer;font-family:Titel,sans-serif;font-weight:800;font-size:29px;line-height:1;padding:8px 0 7px;border-bottom:5px solid transparent;transition:border-color .25s,transform .25s}
+.motive button:hover{border-color:#232C6B55;transform:translateY(-2px)}
+.motive button[aria-pressed=true]{border-color:var(--gelb)}
+.motive button:focus-visible{outline:3px solid var(--kobalt);outline-offset:3px}
+.tun{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.knopf{font:600 18px/1 Lauf,sans-serif;color:var(--kobalt);background:var(--gelb);border:0;text-decoration:none;padding:17px 24px;cursor:pointer;transition:background .2s,color .2s}
+.knopf:hover{background:var(--kobalt);color:#fff}
+.heute{font-weight:600}
+.tasse{position:relative;overflow:hidden;background:#4b4742;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tasse img,.tasse canvas{position:absolute;inset:0;width:100%;height:100%;object-position:50% 46%;pointer-events:none}
+.tasse canvas{opacity:0}
+.nochmal{position:absolute;right:20px;bottom:20px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s,background .2s,color .2s}
+.nochmal.da{opacity:1;visibility:visible}
+
+main>section:not(.guss){padding:clamp(56px,6.4vw,92px) var(--rand) 0}
+
+/* Karte */
+.karte{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:clamp(30px,4.6vw,68px);align-items:stretch}
+.paar{display:grid;grid-template-columns:1fr 1fr;min-height:440px}
+.bild{overflow:hidden;position:relative}
+.bild img{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.bild:hover img{transform:scale(1.045)}
+.brote{list-style:none;padding:0;margin:20px 0 28px}
+.brote li{display:grid;grid-template-columns:1fr auto;gap:0 24px;padding:9px 0;transition:transform .28s}
+.brote li:hover{transform:translateX(8px)}
+.brote b{font-weight:700;font-size:20px}
+.brote .preis{font-family:Titel,sans-serif;font-weight:800;font-size:31px;line-height:1;grid-row:span 2;align-self:center}
+.brote small{font-size:17px;line-height:1.38}
+.trinken{font-size:clamp(25px,2.15vw,31px);line-height:1.12;display:flex;flex-wrap:wrap;gap:5px 20px;padding:0;list-style:none}
+.trinken li{white-space:nowrap}
+
+/* Suesses */
+.kopfzeile{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 48px;margin-bottom:24px}
+.kopfzeile p{max-width:36em}
+.wand{display:flex;height:clamp(300px,27vw,390px);margin:0 calc(var(--rand)*-1)}
+.wand .bild{flex:1 1 0;min-width:0;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1)}
+.wand .bild:first-child{flex-grow:1.7}
+@media(hover:hover){.wand:hover .bild{flex-grow:.9}.wand .bild:hover{flex-grow:1.8}.wand .bild:hover img{transform:none}}
+
+/* Raum */
+.raum{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:0 clamp(30px,4.6vw,68px)}
+.raum .gr{min-height:540px}
+.raum .re{display:flex;flex-direction:column;gap:22px}
+.raum .re p{max-width:33em}
+.raum .zwei{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:290px}
+
+/* Stimmen */
+.stimmen{display:grid;grid-template-columns:1.25fr 1fr 1.25fr;gap:20px clamp(28px,4vw,60px);align-items:start}
+.stimmen .kopfzeile{grid-column:1/-1;margin:0 0 6px}
+.stimmen blockquote{display:flex;flex-direction:column;gap:12px;font-size:19px;line-height:1.45}
+.stimmen .gross{font-size:33px;line-height:1.02}
+.stimmen cite{font-style:normal;font-weight:700;font-size:17px}
+.note{font-weight:600}
+
+/* Besuch */
+.besuch{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4.6vw,68px);align-items:stretch;padding-bottom:clamp(48px,5vw,72px)!important}
+.besuch .bild{min-height:360px}
+.zeiten{list-style:none;padding:0;margin:12px 0 -5px}
+.zeiten li{display:flex;justify-content:space-between;gap:12px;padding:5px 10px;margin:0 -10px}
+.zeiten li.jetzt{background:var(--gelb);font-weight:700}
+.zeiten li.jetzt span:last-child{text-align:right}
+.status{font-weight:700;font-size:20px}
+.kontakt{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:16px}
+.offen{display:flex;flex-direction:column;justify-content:flex-end}
+.kontakt .gross{font-size:43px;text-decoration:none;white-space:nowrap}
+.kontakt a.gross:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.kontakt address{font-style:normal;font-size:20px;line-height:1.4}
+footer{padding:18px var(--rand) 24px;font-size:16px;display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+
+@media(max-width:1100px){
+ .kopf{gap:20px}.kopf nav{gap:18px}.insta span{display:none}
+ .guss{grid-template-columns:minmax(0,1fr) minmax(0,50vw)}.links{padding-right:24px}.motive{gap:4px 16px}.motive button{font-size:27px}
+ .karte{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+ .besuch .bild img{object-position:50% 10%!important}
+ .besuch{grid-template-columns:1fr 1fr}.besuch .bild{grid-column:1/-1;grid-row:2;min-height:0;height:330px}
+}
+@media(max-width:1000px){.guss{max-height:600px}}
+@media(max-width:760px){
+ :root{--rand:20px;--kopf:58px}
+ body{font-size:18px}
+ .kopf nav a:not(.insta){display:none}.kopf nav{gap:0}.insta span{display:inline}
+ .marke{font-size:30px}
+ .guss{display:flex;flex-direction:column;height:auto;min-height:calc(100svh - var(--kopf));max-height:none;padding-bottom:18px}
+ .links{display:contents}
+ .links>*{margin-left:20px;margin-right:20px}
+ h1{order:0;font-size:min(15.3vw,92px);margin-top:8px}
+ .unter{order:1;margin-top:12px;font-size:18px}
+ .tasse{order:2;flex:1 0 auto;min-height:290px;max-height:470px;margin-top:16px}
+ .motive{order:3;margin-top:8px;justify-content:space-between;gap:4px 10px}
+ .motive button{font-size:27px;padding:10px 0 8px}
+ .tun{order:4;margin-top:14px}
+ .nochmal{right:12px;bottom:12px;padding:14px 17px;font-size:17px}
+ h2{font-size:52px}
+ .karte,.raum,.stimmen,.besuch{grid-template-columns:minmax(0,1fr);gap:26px}
+ .karte .paar{order:2;min-height:0;height:62vw}
+ .trinken{font-size:28px}
+ .wand{flex-wrap:wrap;height:auto}
+ .wand .bild{flex:0 0 50%!important;height:50vw}.wand .bild:first-child{flex-basis:100%!important;height:72vw}
+ .raum .gr{min-height:0;height:96vw}.raum .zwei{min-height:0;flex:none;height:62vw}
+ .besuch .bild{grid-row:auto;height:78vw}
+ .kontakt .gross{font-size:42px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="kopf" id="kopf">
+  <a class="marke" href="#oben">Dan’s LAB</a>
+  <nav aria-label="Seite">
+    <a href="#karte">Karte</a><a href="#suesses">Süsses</a><a href="#raum">Raum</a><a href="#besuch">Besuch</a>
+    <a class="insta" href="https://www.instagram.com/dans.lab.coffee/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg><span>Instagram</span></a>
+  </nav>
+</header>
+<main id="oben">
+<section class="guss" aria-label="Latte Art giessen">
+  <div class="links">
+    <h1 id="titel" aria-live="polite"><span id="t1">Erst der Espresso.</span><span class="tier" id="t2">Dann der Schwan.</span></h1>
+    <p class="unter">Specialty Coffee bei Dan in Basel. Giessen&nbsp;Sie die Milch in die&nbsp;Tasse.</p>
+    <div class="motive" id="motive" role="group" aria-label="Motiv wählen">
+      <button type="button" data-m="schwan" aria-pressed="true">Schwan</button><button type="button" data-m="drache" aria-pressed="false">Drache</button><button type="button" data-m="seepferd" aria-pressed="false">Seepferd</button><button type="button" data-m="einhorn" aria-pressed="false">Einhorn</button>
+    </div>
+    <div class="tun"><a class="knopf" href="#karte">Zur Karte</a><span class="heute" id="heute"></span></div>
+  </div>
+  <div class="tasse" id="tasse">
+    <img id="grund" src="img/schwan-leer.webp" alt="Kaffeetasse bei Dan’s LAB, von oben gesehen" fetchpriority="high" draggable="false">
+    <canvas id="milch" aria-hidden="true"></canvas>
+    <button class="knopf nochmal" id="nochmal" type="button">Noch einmal giessen</button>
+  </div>
+</section>
+
+<section class="karte" id="karte">
+  <div class="paar"><div class="bild"><img src="img/sandwich-1.webp" alt="Heisses Sandwich auf einem Holzbrett vor der bemalten Wand" loading="lazy"></div><div class="bild"><img src="img/sandwich-2.webp" alt="Belegte Focaccia mit Kresse vor der rosa Wand" loading="lazy"></div></div>
+  <div>
+    <h2>Heiss serviert</h2>
+    <ul class="brote">
+      <li><b>Demeter Dinkel Baguette</b><span class="preis">8.50</span><small>Brie mit hausgemachtem Mandelpesto und Honig</small></li>
+      <li><b>Demeter Focaccia</b><span class="preis">9.50</span><small>Burrata, Tomaten, Mandelpesto, Zucchini, Zitronenöl</small></li>
+      <li><b>Bio Dinkel Fougasse, vegetarisch</b><span class="preis">9.50</span><small>Aubergine, Zucchini, Süsskartoffel, Hummus, Mandelpesto, Salat</small></li>
+      <li><b>Bio Dinkel Fougasse mit Fleisch</b><span class="preis">10.50</span><small>Wie vegetarisch, dazu Rohschinken oder Mortadella</small></li>
+    </ul>
+    <ul class="gross trinken" aria-label="Getränke"><li>Espresso</li><li>Flat White</li><li>Cappuccino</li><li>Café au Lait</li><li>Latte Macchiato</li><li>Filterkaffee</li><li>Cold Drip</li><li>Matcha Latte</li><li>Kurkuma Latte</li><li>Chai Latte</li><li>Heisse Schokolade</li><li>Tee</li></ul>
+  </div>
+</section>
+
+<section id="suesses">
+  <div class="kopfzeile"><h2>Süsses zum Kaffee</h2><p>Basque Cheesecake, Brownie und Cookies. Dazu Tartes wie Citron, Caramelia, Passion Coco, Brombeere, Myrtille oder Tarte&nbsp;Tatin.</p></div>
+  <div class="wand">
+    <div class="bild"><img src="img/cheesecake.webp" alt="Basque Cheesecake mit Beeren vor der rosa Wand" loading="lazy" style="object-position:50% 78%"></div>
+    <div class="bild"><img src="img/cookie-1.webp" alt="Cookies mit flüssiger Schokolade, gestapelt" loading="lazy" style="object-position:50% 70%"></div>
+    <div class="bild"><img src="img/cookie-2.webp" alt="Helle Cookies mit weichem Kern, gestapelt" loading="lazy" style="object-position:50% 72%"></div>
+    <div class="bild"><img src="img/cookie-3.webp" alt="Dunkle Schokoladencookies, gestapelt" loading="lazy"></div>
+    <div class="bild"><img src="img/cookie-4.webp" alt="Grüne Cookies vor der rosa Wand" loading="lazy" style="object-position:50% 74%"></div>
+  </div>
+</section>
+
+<section class="raum" id="raum">
+  <div class="bild gr"><img src="img/dan.webp" alt="Dan giesst Latte Art an der Espressomaschine" loading="lazy" style="object-position:46% 30%"></div>
+  <div class="re">
+    <h2>Dan und sein Raum</h2>
+    <p>Berliner, seit 2021 mit eigenem Café. Drinnen liegen viele Magazine zum Blättern, an den Wänden hängt bunte Kunst. Lampen, Bilder und andere Stücke sind&nbsp;verkäuflich.</p>
+    <div class="zwei"><div class="bild"><img src="img/raum-1.webp" alt="Gelber Tisch, bunte Bilder und eine blaue Lampe im Café" loading="lazy" style="object-position:50% 62%"></div><div class="bild"><img src="img/raum-2.webp" alt="Tulpen, helle Tische und gemalte Bilder im Café" loading="lazy" style="object-position:50% 40%"></div></div>
+  </div>
+</section>
+
+<section class="stimmen" id="stimmen">
+  <div class="kopfzeile"><h2>Was Gäste sagen</h2><p class="note">Google 4,9 bei 295 Bewertungen</p></div>
+  <blockquote><p class="gross">«Man kommt für den Kaffee und bleibt wegen allem anderen.»</p><cite>Chris Mang</cite></blockquote>
+  <blockquote><p>«Super nette Bedienung, präziser und leidenschaftlicher Umgang mit&nbsp;Kaffee.»</p><cite>Yunus</cite></blockquote>
+  <blockquote lang="en"><p>«The most friendly service I’ve had in Basel. Amazing latte with oat milk, I had a beautiful swan 🦢 design on mine!!»</p><cite>Kyra Sorce</cite></blockquote>
+</section>
+
+<section class="besuch" id="besuch">
+  <div class="kontakt">
+    <h2>Besuch</h2>
+    <address>Totentanz 10<br>4051 Basel</address>
+    <a class="gross" href="tel:+41768228223">076 822 82 23</a>
+    <a class="knopf" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dan%27s+LAB+Specialty+Coffee%2C+Totentanz+10%2C+4051+Basel" target="_blank" rel="noopener">Route öffnen</a>
+  </div>
+  <div class="offen"><p class="status" id="status"></p><ul class="zeiten" id="zeiten"></ul></div>
+  <div class="bild"><img src="img/fenster.webp" alt="Fenster mit Leuchtschrift Coffee und Blumen" loading="lazy" style="object-position:50% 14%"></div>
+</section>
+</main>
+<footer><span>Dan’s LAB GmbH</span><span>Website von Julia &amp; Robin Mirku · nur zur Ansicht</span></footer>
+
+<script>
+/* Oeffnungszeiten, immer Schweizer Zeit */
+(function(){
+  var T=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],Z=[null,null,[540,1080],[540,1080],[540,1080],[540,1080],[600,1020]];
+  var FEST={'12-24':1,'12-25':1,'12-26':1,'12-31':1,'01-01':1,'01-02':1};
+  var f=function(m){return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+  function lauf(){
+    var q=new Date(),t=/[?&]zeit=([\dT:-]+)/.exec(location.search);
+    var n=t?new Date(t[1]):new Date(q.toLocaleString('en-US',{timeZone:'Europe/Zurich'}));
+    var key=function(d){return String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+    var w=n.getDay(),m=n.getHours()*60+n.getMinutes(),z=Z[w],fest=FEST[key(n)]&&z,s,k;
+    if(fest){s=k='Heute Zeiten auf Anfrage'}
+    else if(z&&m>=z[0]&&m<z[1]) s=k='Heute offen bis '+f(z[1]);
+    else if(z&&m<z[0]) s=k='Heute ab '+f(z[0])+' offen';
+    else{var d=new Date(n),i=0;do{d.setDate(d.getDate()+1);i++}while(!Z[d.getDay()]&&i<8);
+      var wann=i===1?'Morgen':T[d.getDay()];
+      s=k=FEST[key(d)]?'Jetzt geschlossen, '+(i===1?'morgen':T[d.getDay()])+' auf Anfrage':wann+' ab '+f(Z[d.getDay()][0])+' offen'}
+    document.getElementById('heute').textContent=k;document.getElementById('status').textContent=s;
+    document.getElementById('zeiten').innerHTML=[1,2,3,4,5,6,0].map(function(i){
+      var d=new Date(n);d.setDate(d.getDate()+((i-w+7)%7));var a=Z[i]&&FEST[key(d)];
+      return '<li'+(i===w?' class="jetzt"':'')+'><span>'+T[i]+'</span><span>'+(a?'Zeiten auf Anfrage':Z[i]?f(Z[i][0])+' bis '+f(Z[i][1]):'geschlossen')+'</span></li>'}).join('');
+  }
+  lauf();setInterval(lauf,60000);
+})();
+
+/* Kopf: runter weg, hoch wieder da */
+(function(){var k=document.getElementById('kopf'),y0=scrollY,a=0;
+  addEventListener('scroll',function(){if(a)return;a=1;requestAnimationFrame(function(){a=0;var y=scrollY;if(Math.abs(y-y0)<5)return;k.classList.toggle('weg',y>y0&&y>120);y0=y})},{passive:true});
+  k.addEventListener('focusin',function(){k.classList.remove('weg')});
+})();
+
+/* Der Guss */
+(function(){
+  var M={
+   schwan:{t:['Erst der Espresso.','Dann der Schwan.'],e:[.5022,.5078,.388,.2978],milch:[.875,.85,.80],p:[[.21,.60,0],[.40,.67,.12],[.62,.66,.25],[.71,.56,.36],[.63,.42,.52],[.49,.46,.66],[.46,.35,.8],[.36,.30,1]],w:'Schwan aus Milchschaum im Kaffee'},
+   drache:{t:['Erst der Espresso.','Dann der Drache.'],e:[.5139,.5219,.3946,.3108],milch:[.885,.85,.79],p:[[.23,.58,0],[.38,.62,.14],[.43,.48,.28],[.56,.38,.42],[.73,.35,.62],[.27,.45,.76],[.56,.65,.88],[.78,.53,1]],w:'Drache aus Milchschaum im Kaffee'},
+   seepferd:{t:['Erst die Tasse.','Dann das Seepferd.'],e:[.5067,.5218,.3946,.3051],milch:[.82,.825,.81],p:[[.68,.63,0],[.80,.52,.16],[.64,.47,.3],[.42,.52,.44],[.22,.50,.6],[.35,.72,.78],[.58,.76,.86],[.60,.33,1]],w:'Seepferd aus Milchschaum in der Tasse'},
+   einhorn:{t:['Erst der Matcha.','Dann das Einhorn.'],e:[.5112,.5083,.4017,.3277],milch:[.79,.80,.78],p:[[.27,.70,0],[.47,.80,.12],[.66,.68,.28],[.47,.57,.42],[.69,.42,.58],[.48,.42,.74],[.47,.27,.9],[.57,.22,1]],w:'Einhorn aus Milchschaum im Matcha'}
+  };
+  var box=document.getElementById('tasse'),cv=document.getElementById('milch'),grund=document.getElementById('grund'),noch=document.getElementById('nochmal'),h1=document.getElementById('titel'),t1=document.getElementById('t1'),t2=document.getElementById('t2'),kn=[].slice.call(document.querySelectorAll('#motive button'));
+  var ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,gl=null,name='schwan',lager={},wahl=0;
+  function bild(src){ /* mit Wiederholung bei Netzfehler */
+    if(lager[src])return lager[src];
+    return lager[src]=new Promise(function(ok,nein){var n=0,pause=[1500,4000,10000];(function los(){var i=new Image();i.decoding='async';
+      i.onload=function(){(i.decode?i.decode():Promise.resolve()).then(function(){ok(i)},function(){ok(i)})};
+      i.onerror=function(){if(n<3)setTimeout(los,pause[n++]);else{delete lager[src];nein(src)}};i.src='img/'+src+(n?'?r='+n:'')})()});
+  }
+  function text(m){if(t2.textContent===m.t[1])return;h1.classList.add('um');setTimeout(function(){t1.textContent=m.t[0];t2.textContent=m.t[1];h1.classList.remove('um')},ruhig?0:220)}
+  function knoepfe(n){kn.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===n)})}
+
+  if(!ruhig)try{gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'})}catch(e){}
+  function schlicht(){ /* ohne WebGL oder ruhige Bewegung: fertiges Foto */
+    var los=function(n){name=n;knoepfe(n);text(M[n]);bild(n+'.webp').then(function(i){if(name===n){grund.src=i.src;grund.alt=M[n].w}},function(){})};
+    kn.forEach(function(b){b.onclick=function(){los(b.dataset.m)}});los(name);cv.style.display='none';
+  }
+  if(!gl){schlicht();return}
+
+  var VS='attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
+  var FS=['#ifdef GL_FRAGMENT_PRECISION_HIGH','precision highp float;','#else','precision mediump float;','#endif',
+  'varying vec2 v;uniform sampler2D foto,leer,karte,feld;uniform vec4 schnitt,ell;uniform vec3 milch;uniform vec2 zeiger;uniform vec4 strahl;uniform float zeit,wellen,neige;',
+  'float hash(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}',
+  'float rausch(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}',
+  'void main(){',
+  ' vec2 uv=v*schnitt.xy+schnitt.zw;',
+  ' vec2 q=(uv-ell.xy)/ell.zw;float innen=1.-smoothstep(.86,1.02,length(q));',
+  ' vec4 f=texture2D(feld,uv);float r=f.r,see=f.g;',
+  /* Wellenringe vom Auftreffpunkt, perspektivisch gestaucht */
+  ' vec2 dz=(uv-zeiger)*vec2(1.,1.28);float d=length(dz)+1e-4;',
+  ' float ring=sin(d*120.-zeit*13.)*exp(-d*11.)*wellen;vec2 weg=dz/d*ring*.0055;',
+  /* Milch schwimmt in ihre Form */
+  ' vec2 st=vec2(rausch(uv*7.+vec2(zeit*.16,0.))-.5,rausch(uv*7.+vec2(5.2,-zeit*.13))-.5);',
+  ' vec2 zug=st*.042*(1.-r)*(1.-r)+(zeiger-uv)*.10*(1.-r)*exp(-d*7.)*wellen;',
+  ' vec2 ua=uv+weg*innen,ub=uv+(weg+zug)*innen;',
+  ' vec3 K=texture2D(karte,ub).rgb;float bereich=texture2D(karte,ua).b;',
+  ' vec3 cl=texture2D(leer,ua).rgb,cf=texture2D(foto,ub).rgb;',
+  ' float th=1.-r;float a=smoothstep(th*1.12-.10,th*1.12+.06,K.r+.02);a=mix(a,1.,smoothstep(.88,1.,r));a*=smoothstep(.0,.05,r);',
+  ' vec3 rand=mix(cl*.93,cl,smoothstep(0.,.6,abs(a-.35)*2.));',
+  ' vec3 cp=texture2D(foto,ua).rgb;vec3 c=mix(mix(cp,rand,smoothstep(0.,.9,bereich)),cf,a*smoothstep(0.,.5,max(bereich,r*r)));',
+  /* frischer Milchsee am Auftreffpunkt */
+  ' float wab=see+(rausch(uv*16.+zeit*.5)-.5)*.16*smoothstep(.05,.4,see);',
+  ' float s=smoothstep(.34,.52,wab);float saum=smoothstep(.16,.36,wab)*(1.-s);',
+  ' c=mix(c,mix(c,milch,.42),saum*innen);',
+  ' c=mix(c,milch*(.955+.045*smoothstep(.5,1.,wab))*(1.+ring*.025),s*innen);',
+  ' c*=1.+ring*.07*innen*(1.-s*.7);',
+  /* Strahl */
+  ' float y0=strahl.x,y1=strahl.y;float h=clamp(uv.y/max(zeiger.y,.01),0.,1.);',
+  ' float mx=zeiger.x+neige*pow(1.-h,1.7)+sin(uv.y*34.-zeit*21.)*.0009;',
+  ' float br=mix(.0150,.0088,pow(h,.6))+.006*smoothstep(.965,1.,h);float x=(uv.x-mx)/br;',
+  ' float im=(1.-smoothstep(.72,1.08,abs(x)))*step(uv.y,zeiger.y+.002)*smoothstep(y0-.02,y0+.02,uv.y)*(1.-smoothstep(y1-.02,y1+.02,uv.y))*strahl.z;',
+  ' vec3 sf=milch*(1.02-.27*pow(abs(x+.22),2.2));sf*=mix(.90,1.,h);',
+  ' float sch=exp(-pow((uv.x-zeiger.x-.006)/.022,2.)-pow((uv.y-zeiger.y-.004)/.012,2.))*strahl.z*step(zeiger.y-.02,y1);',
+  ' c*=1.-.13*sch*(1.-im);c=mix(c,sf,im);',
+  ' gl_FragColor=vec4(c,1.);}'].join('\n');
+  var U={},NX=112,NY=103,N=NX*NY,R=new Float32Array(N),S=new Float32Array(N),S2=new Float32Array(N),bytes=new Uint8Array(N*4),Z=null,tex={},prog;
+  function auf(){
+    function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
+    prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
+    var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var l=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+    ['foto','leer','karte','feld','schnitt','ell','milch','zeiger','strahl','zeit','wellen','neige'].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)});
+    ['foto','leer','karte','feld'].forEach(function(n,i){tex[n]=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[n]);
+      [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(p){gl.texParameteri(gl.TEXTURE_2D,p[0],p[1])});gl.uniform1i(U[n],i)});
+  }
+  try{auf()}catch(e){gl=null;schlicht();return}
+  function lade(n,i){gl.activeTexture(gl.TEXTURE0+['foto','leer','karte'].indexOf(n));gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i)}
+
+  var m=M.schwan,bereit=false,g=0,giesst=false,fertig=false,selbst=false,maus=false,px=.5,py=.5,zx=.5,zy=.5,kopfY=0,fussY=0,welle=0,anim=0,letzt=0,uhr=0,sicht=true,warte=0,finger=null,schnitt=[1,1,0,0],DAUER=3.7;
+  function mass(){var w=box.clientWidth,h=box.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w||!h)return;cv.width=Math.round(w*d);cv.height=Math.round(h*d);gl.viewport(0,0,cv.width,cv.height);
+    var fa=w/h,ta=1500/1380;if(fa>ta){var v=ta/fa;schnitt=[1,v,0,(1-v)*.46]}else{var q=fa/ta;schnitt=[q,1,(1-q)*.5,0]}weiter()}
+  function leeren(){R.fill(0);S.fill(0);g=0;fertig=false;giesst=false;selbst=false;kopfY=fussY=0;noch.classList.remove('da');grund.alt='Kaffeetasse bei Dan’s LAB, von oben gesehen'}
+  function pfad(t){var p=m.p,i=0;while(i<p.length-2&&t>p[i+1][2])i++;var a=p[i],b=p[i+1],k=Math.max(0,Math.min(1,(t-a[2])/(b[2]-a[2])));k=k*k*(3-2*k);return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
+  function klemm(x,y,r){var e=m.e,a=(x-e[0])/e[2],b=(y-e[1])/e[3],l=Math.hypot(a,b);return l>r?[e[0]+a/l*r*e[2],e[1]+b/l*r*e[3]]:[x,y]}
+  function zu(ev){var r=box.getBoundingClientRect();return[(ev.clientX-r.left)/r.width*schnitt[0]+schnitt[2],(ev.clientY-r.top)/r.height*schnitt[1]+schnitt[3]]}
+  function drin(p){var e=m.e;return Math.hypot((p[0]-e[0])/e[2],(p[1]-e[1])/e[3])<1.04}
+  function start(auto){if(!bereit||fertig)return;clearTimeout(warte);selbst=!!auto;if(!giesst){giesst=true;kopfY=0;fussY=0;if(auto){var p=pfad(g);zx=px=p[0];zy=py=p[1]}}weiter()}
+  function stop(){if(!giesst)return;giesst=false;clearTimeout(warte);if(!fertig)warte=setTimeout(function(){if(sicht)start(true)},1200);weiter()}
+  function schritt(dt){
+    if(giesst){
+      if(selbst){var p=pfad(g);zx=p[0]+Math.sin(uhr*5)*.012;zy=p[1]}
+      var k=1-Math.exp(-dt*(selbst?7:16));px+=(zx-px)*k;py+=(zy-py)*k;
+      kopfY=Math.min(1.2,kopfY+dt*4.6);
+    }else if(kopfY>0){fussY+=dt*4.6;if(fussY>py+.05){kopfY=0;fussY=0}}
+    var da=giesst&&kopfY>=py;welle+=((da?1:0)-welle)*(1-Math.exp(-dt*(da?6:2.1)));
+    if(da)g+=dt/DAUER;
+    if(g>=1&&giesst){fertig=true;giesst=false}
+    var aus=Math.exp(-dt*(fertig?2.6:1.55)),i=0,x,y,dx,dy,q,zi;
+    for(y=0;y<NY;y++)for(x=0;x<NX;x++,i++){
+      dx=(x+.5)/NX-px;dy=((y+.5)/NY-py)*1.28;q=dx*dx+dy*dy;
+      zi=Z[i];var ziel=(g*1.46-zi)/.44;ziel=ziel<0?0:ziel>1?1:ziel;if(fertig)ziel=1;
+      var r=R[i];if(da&&q<.05)r+=dt*1.25*Math.exp(-q/.0085);if(ziel>r)r+=(ziel-r)*Math.min(1,dt*(fertig?3.4:4.2));if(fertig)r+=dt*.22;R[i]=r>1?1:r;
+      S[i]*=aus;if(da&&q<.03)S[i]=Math.min(1,S[i]+dt*5.2*Math.exp(-q/.0021));
+    }
+    for(i=NX+1;i<N-NX-1;i++)S2[i]=S[i]*.6+(S[i-1]+S[i+1]+S[i-NX]+S[i+NX])*.1;var h=S;S=S2;S2=h;
+    for(i=0;i<N;i++){var j=i*4;bytes[j]=R[i]*255+.5|0;bytes[j+1]=S[i]*255|0;bytes[j+3]=255}
+  }
+  function male(){
+    gl.activeTexture(gl.TEXTURE3);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,NX,NY,0,gl.RGBA,gl.UNSIGNED_BYTE,bytes);
+    gl.uniform4fv(U.schnitt,schnitt);gl.uniform4fv(U.ell,m.e);gl.uniform3fv(U.milch,m.milch);gl.uniform2f(U.zeiger,px,py);gl.uniform4f(U.strahl,fussY,kopfY,kopfY>0?1:0,0);gl.uniform1f(U.zeit,uhr%200);gl.uniform1f(U.wellen,welle);gl.uniform1f(U.neige,.05);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  function ruht(){return !giesst&&kopfY===0&&welle<.01&&(!fertig||R[0]>=1)}
+  function bildlauf(t){anim=0;if(!bereit||!sicht)return;var dt=Math.min(.04,(t-letzt)/1000||.016);letzt=t;uhr+=dt;
+    schritt(dt);
+    if(fertig){var min=1;for(var i=0;i<N;i+=37)if(R[i]<min)min=R[i];if(min>.97&&!noch.classList.contains('da')){noch.classList.add('da');grund.alt=m.w}}
+    var ende=ruht();if(ende&&fertig){for(i=0;i<N;i++){bytes[i*4]=255;bytes[i*4+1]=0}welle=0}
+    male();if(!ende)anim=requestAnimationFrame(bildlauf)}
+  function weiter(){if(!anim&&bereit&&sicht){letzt=performance.now();anim=requestAnimationFrame(bildlauf)}}
+
+  function zeitkarte(i){var c=document.createElement('canvas');c.width=NX;c.height=NY;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,NX,NY);var d=x.getImageData(0,0,NX,NY).data,o=new Float32Array(N);for(var k=0;k<N;k++)o[k]=d[k*4+1]/255;return o}
+  function waehle(n,erst){
+    var w=++wahl;clearTimeout(warte);name=n;knoepfe(n);text(M[n]);
+    Promise.all([bild(n+'-leer.webp'),bild(n+'.webp'),bild(n+'-karte.png')]).then(function(b){
+      if(w!==wahl)return;
+      grund.src=b[0].src;
+      var tausch=function(){if(w!==wahl)return;m=M[n];leeren();lade('leer',b[0]);lade('foto',b[1]);lade('karte',b[2]);Z=zeitkarte(b[2]);bereit=true;welle=0;schritt(0);male();cv.style.transition='none';cv.style.opacity=1;warte=setTimeout(function(){if(sicht&&!giesst)start(true);else if(!sicht)warte=-1},erst?1000:650)};
+      if(erst)tausch();else{cv.style.transition='opacity .28s';cv.style.opacity=0;setTimeout(tausch,300)}
+    },function(){if(w===wahl&&!bereit)schlicht()});
+  }
+  kn.forEach(function(b){b.addEventListener('click',function(){waehle(b.dataset.m,false)});b.addEventListener('pointerenter',function(){['-leer.webp','.webp','-karte.png'].forEach(function(e){bild(b.dataset.m+e).catch(function(){})})})});
+  function neu(){leeren();schritt(0);start(true)}
+  noch.addEventListener('click',function(e){e.stopPropagation();cv.style.transition='opacity .25s';cv.style.opacity=0;setTimeout(function(){leeren();schritt(0);male();cv.style.transition='none';cv.style.opacity=1;warte=setTimeout(function(){start(true)},500)},260)});
+
+  /* Maus: ueber der Tasse fliesst die Milch zum Zeiger */
+  box.addEventListener('pointermove',function(e){
+    if(e.target===noch)return;var p=zu(e),d=drin(p);
+    if(e.pointerType==='mouse'){box.style.cursor=d&&!fertig?'crosshair':'';if(!d){if(maus){maus=false;stop()}return}
+      var k=klemm(p[0],p[1],.8);zx=k[0];zy=k[1];
+      if(fertig){if(bereit){px=zx;py=zy;welle=Math.min(.55,welle+.05);weiter()}return}
+      if(!giesst||selbst){if(!giesst){px=zx;py=zy}start(false)}maus=true}
+    else if(finger===e.pointerId){var f=klemm(p[0],p[1],.8);zx=f[0];zy=f[1]}
+  });
+  box.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&maus){maus=false;stop()}});
+  box.addEventListener('pointerdown',function(e){if(e.target===noch||e.pointerType==='mouse'||fertig)return;var p=zu(e);if(!drin(p))return;finger=e.pointerId;var f=klemm(p[0],p[1],.8);zx=f[0];zy=f[1];if(!giesst){px=zx;py=zy}start(false)});
+  function los(e){if(finger!==e.pointerId)return;finger=null;if(giesst&&!fertig)selbst=true}
+  box.addEventListener('pointerup',los);box.addEventListener('pointercancel',los);
+  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();bereit=false;cancelAnimationFrame(anim);anim=0;cv.style.opacity=0;bild(name+'.webp').then(function(i){grund.src=i.src})});
+  cv.addEventListener('webglcontextrestored',function(){auf();mass();waehle(name,true)});
+  new ResizeObserver(mass).observe(box);
+  new IntersectionObserver(function(e){sicht=e[e.length-1].isIntersecting;if(sicht){weiter();if(bereit&&!fertig&&!giesst){clearTimeout(warte);warte=setTimeout(function(){start(true)},700)}}},{threshold:.05}).observe(box);
+  mass();waehle('schwan',true);
+  addEventListener('load',function(){setTimeout(function(){['drache','seepferd','einhorn'].forEach(function(n){['-leer.webp','.webp','-karte.png'].forEach(function(x){bild(n+x).catch(function(){})})})},2500)});
+  window.__guss={stand:function(){return{g:g,fertig:fertig,giesst:giesst,selbst:selbst,name:name,laeuft:!!anim}}};
+})();
+</script>
+<script id="bild-nachladen-js">/* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
+   wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
+   Sucht alles selbst: alle <img> (auch lazy und spaeter eingefuegte) und alle url(...) in den Stilen der Seite.
+   Aendert nichts am Aussehen. Fasst keine data:-Bilder, keine #-Verweise und keine <img> ohne src an. */
+(function(){
+"use strict";
+if(window.__bildNachladen)return;window.__bildNachladen=1;
+var WARTE=[1500,4000,10000],MAX=WARTE.length,doc=document;
+
+function mitR(u,n){/* ?r=N setzen, vorhandene Parameter und #Anker bleiben */
+  try{var x=new URL(u,doc.baseURI);if(x.protocol!=="http:"&&x.protocol!=="https:")return u;x.searchParams.set("r",n);return x.href}catch(e){return u}}
+function ohneR(u){try{var x=new URL(u,doc.baseURI);x.searchParams.delete("r");return x.href}catch(e){return u}}
+function brauchbar(u){return !!u&&!/^\s*(data:|blob:|#|about:)/i.test(u)}
+function wennOnline(f){if(navigator.onLine!==false)return f();addEventListener("online",function g(){removeEventListener("online",g);f()})}
+function srcsetMitR(s,n){return s.split(",").map(function(t){t=t.trim();var i=t.search(/\s/),u=i<0?t:t.slice(0,i),r=i<0?"":t.slice(i);return brauchbar(u)?mitR(u,n)+r:t}).join(", ")}
+
+/* ---------- Fotos <img> ---------- */
+var kaputtImg=[];
+function imgNeu(img,n){
+  var p=img.parentNode;
+  if(p&&p.tagName==="PICTURE")[].forEach.call(p.querySelectorAll("source[srcset]"),function(s){s.srcset=srcsetMitR(s.getAttribute("srcset"),n)});
+  if(img.getAttribute("srcset"))img.srcset=srcsetMitR(img.getAttribute("srcset"),n);
+  img.src=mitR(img.getAttribute("src"),n)}
+function imgFehler(img){
+  var s=img.getAttribute("src");if(!brauchbar(s))return;
+  /* v3: nur ein echter, abgeschlossener Fehler zaehlt. Ein Versuch wartet schon: nichts tun.
+     Laedt das Bild gerade neu (z. B. abgebrochener Abruf nach srcset+src): nicht fertig, nichts tun. */
+  if(img.__nlWartet||!img.complete||img.naturalWidth>0)return;
+  var n=+(img.getAttribute("data-nachladen")||0);
+  if(kaputtImg.indexOf(img)<0)kaputtImg.push(img);
+  if(n>=MAX)return;/* aufgeben, nur "online" versucht es noch einmal */
+  img.setAttribute("data-nachladen",n+1);img.__nlWartet=1;
+  setTimeout(function(){wennOnline(function(){img.__nlWartet=0;imgNeu(img,n+1)})},WARTE[n])}
+function imgOk(img){var i=kaputtImg.indexOf(img);if(i>=0)kaputtImg.splice(i,1)}
+doc.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgFehler(t)},true);
+doc.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgOk(t)},true);
+function imgPruefen(){[].forEach.call(doc.images,function(img){
+  /* schon vor diesem Skript kaputt: fertig, aber ohne Breite (SVG ohne Groesse auslassen) */
+  if(img.complete&&img.naturalWidth===0&&brauchbar(img.getAttribute("src"))&&!/\.svg(\?|#|$)/i.test(img.getAttribute("src"))&&!img.hasAttribute("data-nachladen"))imgFehler(img)})}
+
+/* ---------- Hintergruende aus CSS ---------- */
+var URLRE=/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,karte={},stand={},fremd={},maske={},bild={};/* karte: absolute Adresse -> [[Stil, Basisadresse]] */
+/* v3: Kurzschreibweisen mit var() zerlegt der Browser nicht, die Einzelwerte sind dann leer: diese auch lesen */
+var KURZ=["background","background-image","mask","-webkit-mask","mask-image","-webkit-mask-image","border-image","list-style","content","cursor"];
+function namen(st){var n=[].slice.call(st);KURZ.forEach(function(k){if(n.indexOf(k)<0&&st.getPropertyValue(k))n.push(k)});return n}
+function sammle(st,basis){if(!st)return;var N=namen(st);for(var i=0;i<N.length;i++){var v=st.getPropertyValue(N[i]);if(v.indexOf("url(")<0)continue;
+  v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;var a;try{a=ohneR(new URL(u,basis).href)}catch(e){return m}
+    var l=karte[a]=karte[a]||[];if(!l.some(function(x){return x[0]===st}))l.push([st,basis]);if(/mask/i.test(N[i]))maske[a]=1;else bild[a]=1;return m})}}
+function regeln(rs,basis){if(!rs)return;for(var i=0;i<rs.length;i++){var r=rs[i];
+  if(r.type===5)continue;/* @font-face: Schriften nicht */
+  if(r.style)sammle(r.style,basis);
+  if(r.cssRules)regeln(r.cssRules,basis)}}
+function scanne(){karte={};
+  [].forEach.call(doc.styleSheets,function(sh){var rs;try{rs=sh.cssRules}catch(e){return}regeln(rs,sh.href||doc.baseURI)});
+  [].forEach.call(doc.querySelectorAll("[style*='url(']"),function(el){sammle(el.style,doc.baseURI)})}
+function ersetze(a,n){var neu=mitR(a,n);(karte[a]||[]).forEach(function(x){var st=x[0],basis=x[1],N=namen(st);
+  /* erst die Einzelwerte; was danach noch die alte Adresse hat (Kurzschreibweise mit var()), dort ersetzen */
+  for(var i=0;i<N.length;i++){var p=N[i],v=st.getPropertyValue(p);if(v.indexOf("url(")<0)continue;
+    var w=v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;try{return ohneR(new URL(u,basis).href)===a?'url("'+neu+'")':m}catch(e){return m}});
+    if(w!==v)st.setProperty(p,w,st.getPropertyPriority(p))}})}
+function bgVersuch(a){var s=stand[a];if(s.ok||s.n>=MAX)return;var n=++s.n;
+  setTimeout(function(){wennOnline(function(){var im=new Image();if(maske[a]&&!bild[a])im.crossOrigin="anonymous";
+    im.onload=function(){s.ok=1;ersetze(a,n)};
+    im.onerror=function(){bgVersuch(a)};
+    im.src=mitR(a,n)})},WARTE[n-1])}
+function bgFehler(a){if(!karte[a])return;var s=stand[a]=stand[a]||{n:0,ok:0};if(s.ok||s.lauf)return;s.lauf=1;bgVersuch(a)}
+function bgPruefen(a,status){
+  if(!karte[a]&&!fremd[a]){scanne();if(!karte[a])fremd[a]=1}if(!karte[a]||stand[a])return;
+  if(status>=400){bgFehler(a);return}
+  if(status>=200)return;/* Browser meldet Erfolg */
+  /* Kein Status (Safari, Netzfehler): mit einem Probebild im Speicher nachsehen.
+     v2: Masken laedt der Browser im CORS-Modus, deshalb das Probebild fuer Masken auch so (crossOrigin),
+     sonst findet Safari sie nicht im Speicher und holt sie neu (Fehler v1: Logo doppelt, Eleganz).
+     Nicht sofort im Speicher: nie sofort als kaputt werten. Kaputt nur, wenn das Probebild nicht laedt,
+     oder wenn es laedt, aber dafuer neu aus dem Netz geholt wurde (der erste Abruf kam also nicht an). */
+  var im=new Image(),vor=abrufe(a);if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.src=a;if(im.complete&&im.naturalWidth>0)return;
+  im.onerror=function(){bgFehler(a)};
+  im.onload=function(){setTimeout(function(){if(abrufe(a)>vor)bgFehler(a)},60)}}
+function abrufe(a){try{return performance.getEntriesByName(a).length}catch(e){return 0}}
+function eintrag(e){if(/^(img|image)$/.test(e.initiatorType))return;/* <img> laeuft ueber error */
+  var a=ohneR(e.name);if(!/^https?:/.test(a))return;
+  if(!karte[a]&&!/\.(webp|png|jpe?g|gif|avif|svg)(\?|#|$)/i.test(a))return;
+  bgPruefen(a,typeof e.responseStatus==="number"?e.responseStatus:0)}
+
+function start(){scanne();imgPruefen();
+  if(window.PerformanceObserver){try{new PerformanceObserver(function(l){l.getEntries().forEach(eintrag)}).observe({type:"resource",buffered:true})}catch(e){performance.getEntriesByType("resource").forEach(eintrag)}}}
+addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einmal */
+  kaputtImg.slice().forEach(function(img){imgNeu(img,"o"+Date.now()%1e4)});
+  Object.keys(stand).forEach(function(a){var s=stand[a];if(s.ok)return;var im=new Image(),k="o"+Date.now()%1e4;if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.onload=function(){s.ok=1;ersetze(a,k)};im.src=mitR(a,k)})});
+if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
+</body>
+</html>
