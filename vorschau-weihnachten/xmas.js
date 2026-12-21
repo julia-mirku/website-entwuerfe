@@ -431,12 +431,19 @@ function treeSvg() {
   return s + '</svg>';
 }
 /* schöner runder Ausschnitt pro Muster: [Mitte x, Mitte y, Kantenlänge in Bildhöhe] (Юля 11.12) */
-var XCROP = {'kiku':[0.34,0.64,0.58],'lindengarten':[0.7497,0.4567,0.47],'linea9':[0.31,0.5,1],'vernis':[0.31,0.5,1],'chaesi_karte':[0.31,0.5,1],'lirelle':[0.31,0.5,1],'talon':[0.31,0.5,1],'bunstube':[0.36,0.5,1],'bubblecut':[0.31,0.5,1],'kardelen':[0.4,0.5,1],'narhof':[0.4,0.5,1],'sonnenberg':[0.31,0.5,1],'kumo':[0.633,0.51,0.58]};
+var XCROP = {'kiku':[0.34,0.64,0.58],'lindengarten':[0.7497,0.4567,0.47],'linea9':[0.31,0.5,1],'vernis':[0.31,0.5,1],'chaesi_karte':[0.31,0.5,1],'aurin':[0.66,0.46,0.95],'velin':[0.725,0.55,0.85],'bunstube':[0.36,0.5,1],'bubblecut':[0.31,0.5,1],'kardelen':[0.4,0.5,1],'narhof':[0.4,0.5,1],'sonnenberg':[0.31,0.5,1],'kumo':[0.633,0.51,0.58]};
 function crop(src) {
   var m = /([\w-]+)\.jpg/.exec(src || ''), c = m && XCROP[m[1]]; if (!c) return '';
   var a = 1.6, s = c[2], W = a / s, H = 1 / s;
   var px = W > 1 ? Math.max(0, Math.min(1, (c[0] * W - 0.5) / (W - 1))) : 0.5, py = H > 1 ? Math.max(0, Math.min(1, (c[1] * H - 0.5) / (H - 1))) : 0.5;
   return 'background-size:' + (W * 100).toFixed(1) + '% ' + (H * 100).toFixed(1) + '%;background-position:' + (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%';
+}
+/* 21.12: gemalte Kugeln, eine pro Muster; ohne eigene Kugel bleibt der runde Ausschnitt */
+var XKUGEL = ' kalvaro uferlicht kiku lindengarten linea9 vernis chaesi_karte aurin velin bunstube bubblecut kardelen narhof sonnenberg kumo ';
+function kugel(src) {
+  var m = /([\w-]+)\.jpg/.exec(src || '');
+  if (m && XKUGEL.indexOf(' ' + m[1] + ' ') > -1) return '<img class="xb-b" src="kugeln/' + m[1] + '.webp" width="248" height="312" alt="" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:100%">';
+  return '<span class="xb-g" style="background-image:url(\'' + src + '\');' + crop(src) + '"></span><span class="xb-c"></span>';
 }
 function treeAndGifts() {
   var sec = document.getElementById('muster'); if (!sec) return;
@@ -446,7 +453,7 @@ function treeAndGifts() {
   for (var r = 0; r < rowsY.length && k < items.length; r++) {
     for (var j = 0; j < perRow[r] && k < items.length; j++, k++) {
       var it = items[k], xp = 50 + (j - (perRow[r] - 1) / 2) * 17;
-      balls += '<a class="xball" href="' + it.href + '" target="_blank" rel="noopener" style="left:' + xp.toFixed(1) + '%;top:' + rowsY[r] + '%" aria-label="' + it.name.replace(/"/g, '&quot;') + '"><span class="xb-sw"><i class="xb-s"></i><span class="xb-g" style="background-image:url(\'' + it.img + '\');' + crop(it.img) + '"></span><span class="xb-c"></span></span><em class="xb-n">' + it.name + '</em></a>';
+      balls += '<a class="xball" href="' + it.href + '" target="_blank" rel="noopener" style="left:' + xp.toFixed(1) + '%;top:' + rowsY[r] + '%" aria-label="' + it.name.replace(/"/g, '&quot;') + '"><span class="xb-sw"><i class="xb-s"></i>' + kugel(it.img) + '</span><em class="xb-n">' + it.name + '</em></a>';
     }
   }
   var wrap = el('<div class="xtg">' +

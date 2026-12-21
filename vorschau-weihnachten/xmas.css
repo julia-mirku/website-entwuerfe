@@ -81,6 +81,8 @@ html.xmas #muster .mbox{display:none}
 .xb-g{position:absolute;left:0;bottom:0;width:var(--bs);height:var(--bs);border-radius:50%;border:3px solid var(--xi);background-color:var(--xc);background-size:cover;background-position:50% 0;box-shadow:0 3px 0 rgba(31,35,40,.35)}
 .xb-g:after{content:"";position:absolute;left:16%;top:12%;width:30%;height:22%;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-28deg)}
 .xball:nth-child(3n) .xb-g{border-color:var(--xy2)}
+.xb-b{display:block;max-width:none;-webkit-user-select:none;user-select:none}
+.xball:has(.xb-b) .xb-sw:before{content:"";position:absolute;left:1px;right:1px;bottom:1px;height:calc(var(--bs) - 2px);border-radius:50%;box-shadow:0 2px 3px rgba(31,35,40,.45)}
 .xb-n{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:var(--xi);color:#fff;font:700 14px/1 'Albert Sans',system-ui,sans-serif;font-style:normal;padding:7px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .15s}
 .xball:hover .xb-n,.xball:focus-visible .xb-n{opacity:1}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
