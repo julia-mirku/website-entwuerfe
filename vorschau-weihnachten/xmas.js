@@ -9,13 +9,15 @@ window.__jrXmas = 1;
 
 var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 var WA = '41774705928', MAIL = 'info@webstudio-mirku.ch';
+/* 01.01.–14.01.: Neujahrsgruss, ohne Adventskalender. html.xny setzt das Skript xmas-load (Zürcher Datum) */
+var NY = document.documentElement.classList.contains('xny');
 var SALT = 'jr-weihnachten-2026|q7Lm2x', SALT_C = 'jr-code-2026|Vt9pK4';
 var NB = ' ';
 
 /* ---------- Texte ---------- */
 var T = {
 de: {
-  star_l: 'Kleine Überraschung', star_h: 'Eine Sternschnuppe für Sie', star_p: 'Frohe Weihnachten und alles Gute im neuen Jahr.<br>Julia & Robin',
+  star_l: 'Kleine Überraschung', star_h: 'Eine Sternschnuppe für Sie', star_p: NY ? 'Alles Gute im neuen Jahr.<br>Julia & Robin' : 'Frohe Weihnachten und alles Gute im neuen Jahr.<br>Julia & Robin',
   tree_hint: 'Klicken Sie auf eine Kugel',
   g_h: 'Ein Geschenk für Ihren Betrieb', g_l: 'Namen eintragen und ein Päckchen öffnen.',
   g_f: 'Für welchen Betrieb?', g_ph: 'Name des Betriebs', g_err: 'Bitte zuerst den Namen Ihres Betriebs eintragen.', g_box: 'Päckchen öffnen',
@@ -63,7 +65,7 @@ de: {
   ]
 },
 en: {
-  star_l: 'A little surprise', star_h: 'A shooting star, just for you', star_p: 'Merry Christmas and all the best for the new year.<br>Julia & Robin',
+  star_l: 'A little surprise', star_h: 'A shooting star, just for you', star_p: NY ? 'All the best for the new year.<br>Julia & Robin' : 'Merry Christmas and all the best for the new year.<br>Julia & Robin',
   tree_hint: 'Click on a bauble',
   g_h: 'A gift for your business', g_l: 'Enter your business name and open a present.',
   g_f: 'Which business is it for?', g_ph: 'Name of your business', g_err: 'Please enter the name of your business first.', g_box: 'Open the present',
@@ -111,7 +113,7 @@ en: {
   ]
 },
 fr: {
-  star_l: 'Petite surprise', star_h: 'Une étoile filante pour vous', star_p: 'Joyeux Noël et tous nos vœux pour la nouvelle année.<br>Julia & Robin',
+  star_l: 'Petite surprise', star_h: 'Une étoile filante pour vous', star_p: NY ? 'Tous nos vœux pour la nouvelle année.<br>Julia & Robin' : 'Joyeux Noël et tous nos vœux pour la nouvelle année.<br>Julia & Robin',
   tree_hint: 'Cliquez sur une boule',
   g_h: 'Un cadeau pour votre entreprise', g_l: 'Indiquez le nom et ouvrez un paquet.',
   g_f: 'Pour quelle entreprise ?', g_ph: 'Nom de l’entreprise', g_err: 'Veuillez d’abord indiquer le nom de votre entreprise.', g_box: 'Ouvrir le paquet',
@@ -554,9 +556,9 @@ function advent() {
     var st = n === today ? 'today' : n < today ? 'past' : 'future';
     return '<button type="button" class="xdoor ' + st + '" data-d="' + n + '"><span class="xd-in">' + star + '</span><span class="xd-f">' + n + (st === 'today' ? '<small data-xt="a_today"></small>' : '') + '</span></button>';
   }).join('');
-  var s = el('<section class="xadv" id="advent" aria-labelledby="xadv-h"><div class="wrap"><div class="xadv-g">' +
-    '<div class="xadv-cal"><div class="eyebrow-line"></div><h2 id="xadv-h" data-xt="a_h"></h2><p class="lead" data-xh="a_l"></p><div class="xdoors">' + doors + '</div></div>' +
-    '<div class="xglobe-col"><h3 data-xt="sg_h"></h3><div class="xglobe-wrap"><div class="xglobe" role="button" tabindex="0" data-xl="sg_l"><div class="xgl-mk">J<i>&amp;</i>R</div><canvas></canvas><div class="xgl-gl"></div></div><div class="xglobe-base">Webstudio Mirku</div></div>' + (RM ? '' : '<p class="xg-hint" data-xt="sg_hint"></p>') + '</div>' +
+  var s = el('<section class="xadv" id="advent" aria-labelledby="' + (NY ? 'xsg-h' : 'xadv-h') + '"><div class="wrap"><div class="xadv-g">' +
+    (NY ? '' : '<div class="xadv-cal"><div class="eyebrow-line"></div><h2 id="xadv-h" data-xt="a_h"></h2><p class="lead" data-xh="a_l"></p><div class="xdoors">' + doors + '</div></div>') +
+    '<div class="xglobe-col"><h3 id="xsg-h" data-xt="sg_h"></h3><div class="xglobe-wrap"><div class="xglobe" role="button" tabindex="0" data-xl="sg_l"><div class="xgl-mk">J<i>&amp;</i>R</div><canvas></canvas><div class="xgl-gl"></div></div><div class="xglobe-base">Webstudio Mirku</div></div>' + (RM ? '' : '<p class="xg-hint" data-xt="sg_hint"></p>') + '</div>' +
     '<div class="xdoor-out" hidden aria-live="polite"></div>' +
     '</div></div></section>');
   before.parentNode.insertBefore(s, before);
