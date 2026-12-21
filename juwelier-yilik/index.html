@@ -281,7 +281,7 @@ new IntersectionObserver((a,o)=>{if(a[0].isIntersecting){o.disconnect();leg()}},
 })();
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const cv=$('#c'),gl=cv.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true});
+const cv=$('#c'),gl=cv.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:true});
 cv.addEventListener('webglcontextlost',()=>{const n=cv.cloneNode();n.style.background='url(ringe_start.webp) 62% 50%/cover';cv.replaceWith(n)});
 if(!gl){cv.style.background='url(ringe_start.webp) 62% 50%/cover';$('#wa').href='https://wa.me/4915204755555';return}
 const M=[[1.0,.70,.29],[.90,.89,.885],[1.0,.655,.50]],MN=['Gelbgold','Weißgold','Roségold'],ON=['poliert','matt','gehämmert'];
