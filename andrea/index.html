@@ -428,6 +428,7 @@ html{overflow-x:clip}
 html.anim .reveal.in:not(.shown){animation:rvUp .6s cubic-bezier(.16,.84,.3,1) backwards;animation-delay:calc(var(--i,0) * 60ms)}
 html.anim .leafframe.reveal.in,html.anim .rooms.reveal.in{animation-name:rvPic;animation-duration:.8s}
 html.anim .a-photo.reveal.in{animation-name:rvL;animation-duration:.7s}
+html.anim .a-photo.reveal:not(.in),html.anim .a-text.reveal:not(.in){opacity:0}
 html.anim .a-text.reveal.in{animation-name:rvR;animation-duration:.7s;animation-delay:0s}
 /* erster Bildschirm beim Laden */
 html.anim .hero .wrap>div:first-child>*{animation:rvUp .9s cubic-bezier(.16,.84,.3,1) backwards}
@@ -783,26 +784,6 @@ html.anim .steps.rvl.in .step:nth-child(1) .sprig{animation-delay:.55s}html.anim
 </style>
 <style id="jr-bottom-10-12">html body #kontakt.contact{padding-bottom:48px}html body footer{padding-bottom:36px}@media (max-width:700px){html body #kontakt.contact{padding-bottom:60px}html body footer{padding-bottom:42px}}</style>
 <style id="jr-drawer-fix-10-12">html.anim .dbody .reveal,html.anim .dbody .rv,.dbody .reveal,.dbody .rv{pointer-events:auto!important}</style>
-<style id="ueber-mich-21-12">
-/* 21.12 Nur Block „Über mich“: Foto mit Rahmen waechst als Ganzes herein (immer voll sichtbar), Name schreibt sich, Karten, Zeilen und Urkunde nacheinander. Einmalig, Start erst wenn gut im Bild */
-html.anim .about .a-photo.reveal,html.anim .about .a-text.reveal,html.anim .about .cert.reveal{opacity:1;animation:none}
-html.anim .about .a-text.reveal.in .fact,html.anim .about .a-photo.reveal.in .edu li,html.anim .about .a-photo.reveal.in .edu .sprout{animation:none}
-html.anim.um .about .a-photo{transform-origin:50% 45%}
-html.anim.um .about .a-photo:not(.um-in){transform:translateY(80px) scale(.86)}
-html.anim.um .about .a-photo.um-in{animation:umFoto 1.15s cubic-bezier(.3,1.25,.45,1) backwards}
-html.anim.um .about .name:not(.um-in) em{clip-path:inset(-25% 100% -15% -6%)}
-html.anim.um .about .name.um-in em{animation:umName 1.15s cubic-bezier(.45,.1,.35,1) backwards}
-html.anim.um .about .facts:not(.um-in) .fact,html.anim.um .about .a-photo .edu:not(.um-in) li,html.anim.um .about .cert:not(.um-in){opacity:0}
-html.anim.um .about .facts.um-in .fact{animation:rvUp .55s cubic-bezier(.16,.84,.3,1) backwards}
-html.anim.um .about .a-photo .edu.um-in li{animation:rvL .5s cubic-bezier(.16,.84,.3,1) backwards}
-html.anim.um .about .a-photo .edu.um-in .sprout{transform-origin:50% 100%;animation:grow .5s cubic-bezier(.3,1.5,.5,1) backwards}
-html.anim.um .about .cert.um-in{animation:rvUp .6s cubic-bezier(.16,.84,.3,1) backwards}
-html.anim.um .about .facts.um-in .fact:nth-child(1){animation-delay:0.00s}html.anim.um .about .facts.um-in .fact:nth-child(2){animation-delay:0.12s}html.anim.um .about .facts.um-in .fact:nth-child(3){animation-delay:0.24s}
-html.anim.um .about .a-photo .edu.um-in li:nth-child(1){animation-delay:0.00s}html.anim.um .about .a-photo .edu.um-in li:nth-child(2){animation-delay:0.09s}html.anim.um .about .a-photo .edu.um-in li:nth-child(3){animation-delay:0.18s}html.anim.um .about .a-photo .edu.um-in li:nth-child(4){animation-delay:0.27s}html.anim.um .about .a-photo .edu.um-in li:nth-child(5){animation-delay:0.36s}
-html.anim.um .about .a-photo .edu.um-in li:nth-child(1) .sprout{animation-delay:0.00s}html.anim.um .about .a-photo .edu.um-in li:nth-child(2) .sprout{animation-delay:0.09s}html.anim.um .about .a-photo .edu.um-in li:nth-child(3) .sprout{animation-delay:0.18s}html.anim.um .about .a-photo .edu.um-in li:nth-child(4) .sprout{animation-delay:0.27s}html.anim.um .about .a-photo .edu.um-in li:nth-child(5) .sprout{animation-delay:0.36s}
-@keyframes umFoto{from{transform:translateY(80px) scale(.86)}to{transform:translateY(0) scale(1)}}
-@keyframes umName{from{clip-path:inset(-25% 100% -15% -6%)}to{clip-path:inset(-25% -6% -15% -6%)}}
-</style>
 <style id="platz-13-12">
 /* 13.12 Computer: Startblock und Kontakt passen je auf einen Bildschirm, Breite besser genutzt */
 @media (min-width:981px){
@@ -1222,7 +1203,10 @@ html.anim.um .about .a-photo .edu.um-in li:nth-child(1) .sprout{animation-delay:
   function arm(el){if(still){el.classList.add('shown');return}var t;function done(){clearTimeout(t);t=setTimeout(function(){el.classList.add('shown')},120)}el.addEventListener('animationend',done);setTimeout(function(){el.classList.add('shown')},1800);done()}
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');e.classList.add('shown')});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);arm(e.target)}})},{rootMargin:'0px 0px 10% 0px'});
-  els.forEach(function(e){io.observe(e)});
+  /* 21.12 Über mich: gleiche Bewegung wie bisher, Start aber erst, wenn der Block im Bild ist; nebeneinander starten beide Haelften zusammen */
+  var ap=document.querySelector('.about .a-photo'),at=document.querySelector('.about .a-text'),breit=innerWidth>900;
+  var iu=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;(breit?[ap,at]:[e.target]).forEach(function(x){if(x.classList.contains('in'))return;x.classList.add('in');iu.unobserve(x);arm(x)})})},{rootMargin:'99999px 0px '+(breit?'-25%':'-12%')+' 0px'});
+  els.forEach(function(e){(e===ap||e===at?iu:io).observe(e)});
 })();
 (function(){var fs=[].slice.call(document.querySelectorAll('.about .fact'));fs.forEach(function(f){f.addEventListener('touchstart',function(){fs.forEach(function(x){x.classList.toggle('on',x===f)})},{passive:true})})})();
 (function(){
@@ -1387,18 +1371,6 @@ window.amSeed=function(btn){if(matchMedia('(prefers-reduced-motion: reduce)').ma
 (function(){var v=document.querySelector('.vbox video');if(!v)return;var done=false;
  function go(){if(done)return;done=true;if(v.currentTime<1)try{v.currentTime=1}catch(e){}}
  v.addEventListener('loadedmetadata',go);v.addEventListener('play',go);})();
-</script>
-<script id="ueber-mich-21-12-js">
-(function(){var h=document.documentElement,a=document.querySelector('.about');
-if(!a||!h.classList.contains('anim')||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-h.classList.add('um');
-function los(e){e.classList.add('um-in')}
-/* sichtbar = Anteil des Elements ueber der Unterkante; was schon darueber liegt, zaehlt mit */
-function an(mess,ziel,teil){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&x.intersectionRatio>=teil-.01){los(ziel);io.disconnect()}})},{rootMargin:'99999px 0px 0px 0px',threshold:teil});io.observe(mess)}
-var p=a.querySelector('.a-photo');
-an(p.querySelector('.leafframe'),p,.25);
-[['.name',.6],['.facts',.35],['.edu',.25],['.cert',.3]].forEach(function(q){var e=a.querySelector(q[0]);an(e,e,q[1])});
-})();
 </script>
 </body>
 </html>
