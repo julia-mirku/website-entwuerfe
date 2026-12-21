@@ -121,7 +121,7 @@ fr: {
   pr_g: 'Profil Google offert', pr_gd: 'Nous configurons votre profil Google gratuitement.',
   pr_s: 'Bloc spécial offert', pr_sd: 'Une animation, un calculateur ou un configurateur pour votre site.',
   small1: 'Valable si vous nous envoyez le code d’ici au 31.01.2027. Un cadeau par entreprise. Le code n’est valable que pour l’entreprise indiquée.',
-  small2: 'Avec une recommandation, 5' + NB + '% de plus, au maximum 15' + NB + '% au total.',
+  small2: 'Avec une recommandation, 5' + NB + '% de plus, au maximum 15' + NB + '%' + NB + 'au' + NB + 'total.',
   m_gift: 'Mon cadeau', m_code: 'Code', m_b: 'Entreprise', m_ref: 'Recommandé par', m_subj: 'Mon cadeau de Noël',
   a_h: 'Calendrier de l’Avent', a_l: 'Chaque jour une petite fenêtre avec un conseil pour votre entreprise.<br>Vous pouvez relire les fenêtres des jours passés.',
   a_today: 'Aujourd’hui', a_door: 'Fenêtre', a_fut: 'Cette fenêtre s’ouvre le {d}.', a_past: 'Cette fenêtre était celle du {d}.',
