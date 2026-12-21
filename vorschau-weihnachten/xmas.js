@@ -454,7 +454,7 @@ function paketMagie(wrap, bx, boxes) {
     for (var i = P.length - 1; i >= 0; i--) {
       var p = P[i]; p.t += dt; if (p.t >= p.d) { P.splice(i, 1); continue; }
       p.vy += p.g * dt; p.x += (p.vx + Math.sin(p.t * 4 + p.w) * 8) * dt; p.y += p.vy * dt;
-      var a = Math.min(1, p.t * 8) * Math.min(1, (p.d - p.t) * 2.4) * Math.max(0, Math.min(1, p.y / 14)) * (.7 + .3 * Math.sin(p.t * 14 + p.w)), r = p.r;
+      var a = Math.min(1, p.t * 8) * Math.min(1, (p.d - p.t) * 2.4) * Math.max(0, Math.min(1, (p.y - p.r) / 8, (p.x - p.r) / 8, (W - p.x - p.r) / 8)) * (.7 + .3 * Math.sin(p.t * 14 + p.w)), r = p.r;
       if (a > 0) { x.globalAlpha = a; x.drawImage(p.s, p.x - r, p.y - r, r * 2, r * 2); }
     }
     x.globalAlpha = 1;
