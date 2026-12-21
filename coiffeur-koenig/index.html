@@ -41,11 +41,15 @@ h1,h2{font:400 62px/1.02 Rozha,serif;letter-spacing:-.012em;text-wrap:balance}
 .preise{display:grid;grid-template-columns:720px 1fr;gap:52px;align-items:center;margin-top:78px;scroll-margin-top:26px}
 .spiegel{position:relative;background:var(--papier);padding:10px;box-shadow:0 2px 2px #0f1a4a30,0 16px 24px -8px #0f1a4a4d}
 #spiegel{position:relative;aspect-ratio:700/500;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-#spiegel img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#szene{position:absolute;top:0;left:50%;height:100%;aspect-ratio:7/5;transform:translateX(-50%)}
+#spiegel img{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 #spiegel img:not([data-b=vorher]){visibility:hidden}
-#kamm{position:absolute;top:0;bottom:0;width:34px;margin-left:-17px;z-index:3;opacity:0;transition:opacity .25s;pointer-events:none;filter:drop-shadow(0 3px 5px #0006)}
-#kamm svg{width:100%;height:100%;display:block}.faehrt #kamm{opacity:1}
+#glas{position:absolute;left:22.1%;width:48.7%;top:0;height:71.2%;overflow:hidden;z-index:3;pointer-events:none}
+#kamm{position:absolute;top:3%;bottom:3%;width:22px;margin-left:-6px;opacity:0;transition:opacity .25s;filter:drop-shadow(0 2px 4px #0007)}.faehrt #kamm{opacity:1}
+#kamm::before{content:"";position:absolute;left:5px;right:0;top:9px;bottom:9px;border-radius:0 6px 6px 0;background:repeating-linear-gradient(#efc27a 0 2px,transparent 2px 6px)}
+#kamm::after{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:8px;background:linear-gradient(90deg,#f7d79b,#d9973f)}
 h2{font-size:50px;text-wrap:balance}.re>p{text-wrap:balance;margin-top:14px;font-size:18px}
+.satz{display:block;text-wrap:balance}
 .liste{margin-top:22px;border-top:1.5px solid var(--ink)}
 .zeile{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;border:0;border-bottom:1.5px solid #131c5c4d;background:linear-gradient(#f8c64b,#f8c64b) 0 0/0 100% no-repeat;padding:11px 14px 12px;cursor:pointer;text-align:left;color:inherit;font:650 19px/1.25 Hanken,sans-serif;transition:background-size .45s cubic-bezier(.2,.8,.3,1),padding .3s}
 .zeile b{font:400 32px/1 Rozha,serif;white-space:nowrap}.zeile b small{font:700 15px SofiaC,sans-serif;letter-spacing:.05em;margin-right:7px}
@@ -95,7 +99,7 @@ dialog{margin:auto;border:0;padding:30px 34px;width:min(560px,calc(100% - 36px))
  .re{display:contents}h2,.wort h2{font-size:38px}.re>p{font-size:17px}.vier{gap:10px}.familie,.stimmen,.besuch{margin-top:72px}footer{margin-top:56px}
 }
 @media(max-width:640px){
- .spiegel{padding:7px}#spiegel{aspect-ratio:1/1}#kamm{width:28px;margin-left:-14px}.zeile{font-size:18px;padding:12px 10px 13px}.zeile b{font-size:29px}
+ .spiegel{padding:7px}#spiegel{aspect-ratio:1/1}.zeile{font-size:18px;padding:12px 10px 13px}.zeile b{font-size:29px}
  .familie{display:block}.familie .hochf{height:auto;margin:20px 0 14px}.familie .hochf img{height:auto}.familie{display:flex;flex-direction:column;gap:0}.wort{display:contents}.wort h2{order:-2;margin:0}.familie .hochf{order:-1}.wort p{margin-top:12px}.paar{grid-template:auto/1fr 1fr;gap:10px;margin-top:22px}.paar .abzug{height:150px;padding:6px}
  .kar{margin:0}.pk{flex-basis:100%;padding:24px 22px 18px}.bahn{gap:16px;margin:0 -8px;padding:6px 8px 26px;scroll-padding-left:8px}.pf{top:auto;bottom:-32px}#zur{left:calc(50% - 56px)}#vor{right:calc(50% - 56px)}.kar{padding-bottom:22px}
  .stimmen h2,.besuch h2{margin-bottom:18px}.besuch{margin-top:92px}
@@ -133,8 +137,8 @@ dialog{margin:auto;border:0;padding:30px 34px;width:min(560px,calc(100% - 36px))
  <text id="st1" x="112" y="60" style="font-size:18px;font-weight:800">OFFEN</text><text id="st2" x="112" y="80" style="font-size:17px;font-weight:700">DI 09:00</text></svg></div></div>
 </section>
 <section class="w preise" id="preise">
- <div class="spiegel"><div id="spiegel"><img data-b="vorher" src="img/spiegel_vorher_1400.webp" width="1400" height="1000" loading="lazy" alt="Gezeichneter König im Coiffeurstuhl mit langem Haar und wildem Bart, seine Krone liegt auf der Ablage"><img data-b="haar" src="img/spiegel_haar_1400.webp" width="1400" height="1000" loading="lazy" alt=""><img data-b="bart" src="img/spiegel_bart_1400.webp" width="1400" height="1000" loading="lazy" alt=""><img data-b="alles" src="img/spiegel_alles_1400.webp" width="1400" height="1000" loading="lazy" alt=""><img data-b="brauen" src="img/spiegel_brauen_1400.webp" width="1400" height="1000" loading="lazy" alt=""><div id="kamm" aria-hidden="true"><svg viewBox="0 0 34 500" preserveAspectRatio="none"><g fill="#11131c"><path d="M15 12h17v3H15z"/><path d="M15 20h17v3H15z"/><path d="M15 28h17v3H15z"/><path d="M15 36h17v3H15z"/><path d="M15 44h17v3H15z"/><path d="M15 52h17v3H15z"/><path d="M15 60h17v3H15z"/><path d="M15 68h17v3H15z"/><path d="M15 76h17v3H15z"/><path d="M15 84h17v3H15z"/><path d="M15 92h17v3H15z"/><path d="M15 100h17v3H15z"/><path d="M15 108h17v3H15z"/><path d="M15 116h17v3H15z"/><path d="M15 124h17v3H15z"/><path d="M15 132h17v3H15z"/><path d="M15 140h17v3H15z"/><path d="M15 148h17v3H15z"/><path d="M15 156h17v3H15z"/><path d="M15 164h17v3H15z"/><path d="M15 172h17v3H15z"/><path d="M15 180h17v3H15z"/><path d="M15 188h17v3H15z"/><path d="M15 196h17v3H15z"/><path d="M15 204h17v3H15z"/><path d="M15 212h17v3H15z"/><path d="M15 220h17v3H15z"/><path d="M15 228h17v3H15z"/><path d="M15 236h17v3H15z"/><path d="M15 244h17v3H15z"/><path d="M15 252h17v3H15z"/><path d="M15 260h17v3H15z"/><path d="M15 268h17v3H15z"/><path d="M15 276h17v3H15z"/><path d="M15 284h17v3H15z"/><path d="M15 292h17v3H15z"/><path d="M15 300h17v3H15z"/><path d="M15 308h17v3H15z"/><path d="M15 316h17v3H15z"/><path d="M15 324h17v3H15z"/><path d="M15 332h17v3H15z"/><path d="M15 340h17v3H15z"/><path d="M15 348h17v3H15z"/><path d="M15 356h17v3H15z"/><path d="M15 364h17v3H15z"/><path d="M15 372h17v3H15z"/><path d="M15 380h17v3H15z"/><path d="M15 388h17v3H15z"/><path d="M15 396h17v3H15z"/><path d="M15 404h17v3H15z"/><path d="M15 412h17v3H15z"/><path d="M15 420h17v3H15z"/><path d="M15 428h17v3H15z"/><path d="M15 436h17v3H15z"/><path d="M15 444h17v3H15z"/><path d="M15 452h17v3H15z"/><path d="M15 460h17v3H15z"/><path d="M15 468h17v3H15z"/><path d="M15 476h17v3H15z"/><path d="M15 484h17v3H15z"/><rect x="2" y="4" width="14" height="492" rx="5"/></g><rect x="5" y="10" width="2.5" height="480" rx="1" fill="#f3bd3a"/></svg></div></div></div>
- <div class="re"><h2>Auch ein König muss zum Coiffeur</h2><p>Was darf es für ihn sein?<br>Im Spiegel sehen Sie gleich, was sich ändert.</p>
+ <div class="spiegel"><div id="spiegel"><div id="szene"><img data-b="vorher" src="img/spiegel_vorher_1400.webp" width="1400" height="1000" loading="lazy" alt="Gezeichneter König im Coiffeurstuhl mit langem Haar und wildem Bart, seine Krone liegt auf der Ablage"><img data-b="haar" src="img/spiegel_haar_1400.webp" width="1400" height="1000" loading="lazy" alt=""><img data-b="bart" src="img/spiegel_bart_1400.webp" width="1400" height="1000" loading="lazy" alt=""><img data-b="alles" src="img/spiegel_alles_1400.webp" width="1400" height="1000" loading="lazy" alt=""><img data-b="brauen" src="img/spiegel_brauen_1400.webp" width="1400" height="1000" loading="lazy" alt=""><div id="glas" aria-hidden="true"><div id="kamm"></div></div></div></div></div>
+ <div class="re"><h2>Auch ein König muss zum Coiffeur</h2><p>Was darf es für ihn sein?<span class="satz">Im Spiegel sehen Sie gleich, was sich ändert.</span></p>
  <div class="liste"><button class="zeile" type="button" data-k="haar" aria-pressed="false"><span>Haar</span><b><small>CHF</small>30</b></button><button class="zeile" type="button" data-k="bart" aria-pressed="false"><span>Bart</span><b><small>CHF</small>20</b></button><button class="zeile" type="button" data-k="alles" aria-pressed="false"><span>Haar, Bart und Waschen</span><b><small>CHF</small>55</b></button><button class="zeile" type="button" data-k="brauen" aria-pressed="false"><span>Augenbrauen zupfen</span><b><small>ab CHF</small>10</b></button></div>
  <div class="unten"><small>Preise Stand März 2025</small><a class="btn rot" href="tel:+41435418161">Anrufen</a></div></div>
 </section>
@@ -172,42 +176,53 @@ if(p&&jetzt>=p[0]&&jetzt<p[1]){$('#st1').textContent='OFFEN BIS';$('#st2').textC
 else{const h=p&&jetzt<p[0];if(!h)do d=(d+1)%7;while(!plan[d]);$('#st1').textContent='OFFEN AB';$('#st2').textContent=(h?'':tag[d]+' ')+uhr(plan[d][0]);$('#st3').textContent=h?'Heute offen ab '+uhr(plan[d][0]):'Wieder offen ab '+TAG[d]+' '+uhr(plan[d][0])}
 const li=$('#tage [data-t="'+heute+'"]');li.classList.add('heute');li.setAttribute('aria-current','date');
 // Der König im Spiegel: Leistung in der Liste wählen oder ihn direkt antippen (Haar, Bart, Augenbrauen).
-// Der Kamm fährt einmal darüber und zeigt das Ergebnis, danach folgt er der Maus oder dem Finger: links nachher, rechts vorher.
-const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,sp=$('#spiegel'),kamm=$('#kamm'),bild={};
+// Der Kamm fährt einmal durch das Spiegelglas und zeigt das Ergebnis, danach folgt er der Maus oder dem Finger: links nachher, rechts vorher.
+// Alle Lagen in Prozent der Zeichnung (7:5), auch wenn das Telefon die Ränder abschneidet. Das Glas reicht von GL bis GR und bis GU.
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,sp=$('#spiegel'),kamm=$('#kamm'),bild={},GL=22.1,GR=70.8,GU=.712;
 $$('#spiegel img').forEach(i=>bild[i.dataset.b]=i);
-let gew='',vorige='vorher',x=100,rf=0,lauf=false;
+let gew='',vorige='vorher',x=GR,rf=0,lauf=false,heim=false,gang=0,gezeigt=false;
 const zeig=()=>{
  for(const k in bild){const i=bild[k],oben=k==gew,unten=!oben&&k==vorige;
   i.style.zIndex=oben?2:unten?1:0;i.style.visibility=oben||unten?'visible':'hidden';
-  i.style.clipPath=oben&&x<100?'inset(0 '+(100-x)+'% 0 0)':'none'}
- kamm.style.left=x+'%';sp.classList.toggle('faehrt',!!gew&&x>0&&x<100)};
+  i.style.clipPath=oben&&x<GR?'inset(0 '+(100-x)+'% 0 0)':'none'}
+ kamm.style.left=(x-GL)/(GR-GL)*100+'%';sp.classList.toggle('faehrt',!!gew&&x>GL&&x<GR)};
 const fahr=(ziel,ms,ende)=>{cancelAnimationFrame(rf);
  if(ruhig){x=ziel;zeig();if(ende)ende();return}
  const von=x,t0=performance.now(),z=t=>{const q=Math.min(1,Math.max(0,(t-t0)/ms)),e=q<.5?2*q*q:1-(2-2*q)**2/2;
   x=von+(ziel-von)*e;zeig();if(q<1)rf=requestAnimationFrame(z);else if(ende)ende()};
  rf=requestAnimationFrame(z)};
-const knoepfe=()=>$$('.zeile').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==gew));
-const waehl=k=>{lauf=true;
- if(k==gew){ // noch einmal gedrückt: zurück zum Anfang
-  vorige='vorher';$$('.zeile').forEach(b=>b.setAttribute('aria-pressed',false));
-  fahr(0,700,()=>{gew='';x=100;lauf=false;zeig()});return}
- vorige=gew||'vorher';gew=k;x=0;knoepfe();
- fahr(100,1100,()=>{vorige='vorher';lauf=false;zeig()})};
+// erst losfahren, wenn das Bild fertig ist: kein Flackern
+const bereit=k=>Promise.race([bild[k].decode().catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
+const druck=k=>$$('.zeile').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+const leer=()=>{gew='';vorige='vorher';x=GR;lauf=false;zeig()};
+const waehl=async k=>{const g=++gang,vorfuehrung=gezeigt=='jetzt';gezeigt=true;
+ if(k==gew&&!vorfuehrung){lauf=true;druck('');vorige='vorher';fahr(GL,700,leer);return} // noch einmal gedrückt: zurück zum Anfang
+ druck(k);await bereit(k);if(g!=gang)return;
+ cancelAnimationFrame(rf);lauf=true;heim=false;
+ if(gew&&x>(GL+GR)/2)vorige=gew; // mitten in der Fahrt bleibt stehen, was gerade überwiegt
+ if(vorige==k)vorige='vorher';
+ gew=k;x=GL;fahr(GR,1100,()=>{vorige='vorher';lauf=false;zeig()})};
 $$('.zeile').forEach(b=>b.addEventListener('click',()=>waehl(b.dataset.k)));
-// Stelle im Bild (Anteile der Zeichnung 7:5, auch wenn das Telefon die Ränder abschneidet)
-const zone=e=>{const r=sp.getBoundingClientRect(),b=Math.max(r.width,r.height*1.4),h=b/1.4,
-  u=(e.clientX-r.left+(b-r.width)/2)/b,v=(e.clientY-r.top+(h-r.height)/2)/h;
+const ort=e=>{const r=sp.getBoundingClientRect(),b=Math.max(r.width,r.height*1.4),h=b/1.4;
+ return[(e.clientX-r.left+(b-r.width)/2)/b,(e.clientY-r.top+(h-r.height)/2)/h]};
+const zone=e=>{const[u,v]=ort(e);
  if(u>.43&&u<.575&&v>.295&&v<.365)return'brauen';
  if(u>.4&&u<.625&&v>.415&&v<.71)return'bart';
  if(u>.29&&u<.59&&v>.14&&v<.56)return'haar';return''};
-sp.addEventListener('click',e=>{const k=zone(e);if(k&&k!=gew&&!lauf)waehl(k)});
+sp.addEventListener('click',e=>{const k=zone(e);if(k&&(k!=gew||gezeigt=='jetzt'))waehl(k)});
+const los=()=>{if(gew&&!lauf&&!heim&&x<GR){heim=true;fahr(GR,600,()=>{heim=false})}};
 const folg=e=>{if(e.pointerType=='mouse')sp.style.cursor=zone(e)?'pointer':'';
- if(!gew||lauf)return;cancelAnimationFrame(rf);vorige='vorher';
- const r=sp.getBoundingClientRect(),z=Math.max(1,Math.min(99,(e.clientX-r.left)/r.width*100));
+ if(!gew||lauf)return;const[u,v]=ort(e),z=u*100;
+ if(z<GL||z>GR||e.pointerType=='mouse'&&v>GU){los();return}
+ heim=false;cancelAnimationFrame(rf);vorige='vorher';
  if(ruhig){x=z;zeig();return}
- const s=()=>{x+=(z-x)*.3;zeig();if(Math.abs(z-x)>.2)rf=requestAnimationFrame(s)};rf=requestAnimationFrame(s)};
-const los=()=>{if(gew&&!lauf&&x<100)fahr(100,600)};
+ const s=()=>{x+=(z-x)*.3;zeig();if(Math.abs(z-x)>.1)rf=requestAnimationFrame(s)};rf=requestAnimationFrame(s)};
 sp.addEventListener('pointermove',folg);sp.addEventListener('pointerleave',los);sp.addEventListener('pointercancel',los);
+// Ein einziges Mal, sobald der Spiegel gut sichtbar ist: Kamm hin und zurück, dann ist er wieder zottelig
+if(!ruhig){const io=new IntersectionObserver(async s=>{if(!s.some(e=>e.isIntersecting))return;io.disconnect();
+  await bereit('alles');await new Promise(r=>setTimeout(r,350));if(gezeigt)return;
+  const g=++gang;gezeigt='jetzt';lauf=true;gew='alles';vorige='vorher';x=GL;
+  fahr(GR,1300,()=>setTimeout(()=>{if(g==gang)fahr(GL,1300,()=>{gezeigt=true;leer()})},550))},{threshold:.7});io.observe(sp)}
 zeig();
 
 // Stimmen: nur der Gast blättert
