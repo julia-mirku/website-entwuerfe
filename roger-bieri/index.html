@@ -88,9 +88,6 @@ section{padding:0 0 46px;position:relative;scroll-margin-top:14px}
 .fach:hover .haar::before,.fach:focus-visible .haar::before{transform:none}
 .fach:hover span{color:var(--rot)}
 .fach:hover span i{transform:translateX(4px)}
-.glanz{position:absolute;z-index:1;left:18px;right:0;top:59px;bottom:15%;overflow:hidden;pointer-events:none;mix-blend-mode:soft-light;opacity:0;transition:opacity .6s}
-.glanz.an{opacity:1}
-.glanz::before{content:"";position:absolute;left:-260px;top:-260px;width:520px;height:520px;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0));transform:translate3d(var(--gx,0),var(--gy,0),0)}
 .wink{padding:7px 22px 12px;font-size:15.5px;color:var(--tinte2)}
 
 /* Farbton: die Hauptsache der Seite */
@@ -261,7 +258,6 @@ section{padding-bottom:28px}
 .fach:nth-child(even) .haar{z-index:1}
 .fach:hover .haar img,.fach:focus-visible .haar img{transform:translateY(13px) rotate(-.5deg)}
 .schiene{z-index:4;border-radius:5px;left:8px;right:8px}
-.glanz{z-index:2;left:16px;right:16px}
 .wink{padding-top:4px}
 
 .toene{height:262px}
@@ -360,7 +356,6 @@ section{padding-bottom:28px}
   .fach span{height:36px;font-size:14px;letter-spacing:-.01em}
   .fach span i{display:none}
   .haar{top:40px}
-  .glanz{display:none}
   .wink{padding:4px 14px 10px;font-size:15px;text-align:center}
   .erst .wort{padding:26px 18px 20px}
   .erst h1{font-size:clamp(24px,7.4vw,34px)}
@@ -486,6 +481,56 @@ section{padding-bottom:28px}
 @media (max-width:860px){.ton[aria-pressed=true] i s::before{height:9px}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.lupe.an{transform:none}}
+/* Runde 3 (Julia, 21.12.): kein Lichtfeld ueber dem Vorhang; Merkzettel mit Klammer in der Mitte, Farbton im Block waehlbar */
+.fach{-webkit-tap-highlight-color:transparent}
+.gruppe{display:grid;grid-template-columns:78px minmax(0,1fr);gap:0 10px;align-items:start;margin-top:14px}
+.gruppe .chips,.farben{margin-top:0}
+.gruppe h3{line-height:46px}
+.chip{min-height:46px}
+.gruppe .chips{gap:8px}
+.farben{display:flex;gap:6px}
+.farbe{position:relative;flex:1 1 auto;min-width:0;height:70px;padding:44px 5px 0;border-radius:4px;border:1px solid var(--linie);background:#fff;font-size:14.5px;font-weight:600;line-height:1.1;letter-spacing:-.015em;white-space:nowrap;transition:border-color .25s,color .25s,box-shadow .25s}
+.farbe::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:3px 3px 0 0;background:var(--stahl)}
+.farbe i{position:absolute;left:50%;top:4px;width:22px;height:40px;margin-left:-11px;background:var(--f) 50% 0/100% 100% no-repeat;transform-origin:50% 0;transition:transform .5s var(--ruhig)}
+.farbe:hover{border-color:var(--rot);color:var(--rot)}.farbe:hover i{transform:rotate(-4deg)}
+.farbe[aria-pressed=true]{border-color:var(--rot);box-shadow:inset 0 0 0 1px var(--rot);color:var(--rot)}
+.farbe[aria-pressed=true] i{transform:translateY(1px) scale(1.12,1.03)}
+.preise{padding-top:12px}
+.zettel{min-height:460px}
+.zettel h3{padding-right:0;transition:padding .75s var(--ruhig)}
+.zettel dl{margin-right:0;transition:margin .75s var(--ruhig)}
+.zettel.mit dl{margin-right:124px}
+.probe{right:auto;left:calc(50% - 48px);transition:left .75s var(--ruhig)}
+.zettel.mit .probe{left:calc(100% - 122px)}
+.probe i:not(.voll)::before{content:none}
+.probe i,.probe i.voll{height:300px;opacity:0;transition:opacity .5s .25s}
+.probe i.voll{opacity:1}
+.probe b{position:absolute;left:-12px;right:-12px;top:318px;text-align:center;font-size:15px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .5s .35s}
+.zettel.mit .probe b{opacity:1}
+.haar{left:-13%;right:-13%}
+.zettel{padding-top:36px}
+.zettel h3{max-width:230px}
+.saalbox,.mensch{background-repeat:no-repeat,repeat-x,no-repeat}
+@media (max-width:1240px){
+  .gruppe{grid-template-columns:minmax(0,1fr);margin-top:12px}.gruppe h3{line-height:1.5;margin-bottom:6px}
+  .farben{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .zwei>.li{display:contents}
+  .zwei>.li>*{order:1}.zwei .zettel{order:2}.zwei>.li>.preise{order:3;padding-top:0}
+  .zwei{gap:0}.zwei .zettel{margin-top:26px;margin-bottom:22px}
+  .chip{min-height:42px}.gruppe .chips{gap:6px}
+  .farbe{height:46px;padding:0 3px 0 25px;font-size:14px;letter-spacing:-.03em;text-align:left;white-space:normal}
+  .farbe::before{right:auto;left:4px;width:18px;border-radius:2px;top:3px}
+  .farbe i{left:4px;top:7px;width:18px;height:36px;margin:0}
+  .zettel h3,.zettel dl{margin-right:0;padding-right:0}
+  .zettel.mit h3{padding-right:98px}.zettel.mit dl{margin-right:98px}
+  .probe{left:calc(50% - 42px)}.zettel.mit .probe{left:calc(100% - 96px)}
+  .probe i,.probe i.voll{height:262px}.probe b{top:280px;font-size:14.5px}
+}
+@media (max-width:380px){.farben{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.haar{left:-13%;right:-13%}.zettel{padding-top:34px}.zettel h3{max-width:none}}
+@media (min-width:861px) and (max-width:1240px){.gruppe .chips[data-feld=wer]{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -522,12 +567,11 @@ section{padding-bottom:28px}
     </div>
     <div class="wandteil fachwand">
       <div class="reihe" id="vorhang">
-        <a class="fach" href="#farbe" data-ton="asch" style="--n:0" aria-label="Asch: langes Haar in Silberblond, weitere Arbeiten ansehen"><span>Asch <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/c_vorhang-asch-m.webp"><img src="img/c_vorhang-asch.webp" width="400" height="960" alt=""></picture></div></a>
-        <a class="fach" href="#farbe" data-ton="balayage" style="--n:1" aria-label="Balayage: kühles Braun mit hellen Wellen, weitere Arbeiten ansehen"><span>Balayage <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/c_vorhang-balayage-m.webp"><img src="img/c_vorhang-balayage.webp" width="400" height="960" alt=""></picture></div></a>
-        <a class="fach" href="#farbe" data-ton="kupfer" style="--n:2" aria-label="Kupfer: glattes, langes Haar, weitere Arbeiten ansehen"><span>Kupfer <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/c_vorhang-kupfer-m.webp"><img src="img/c_vorhang-kupfer.webp" width="400" height="960" alt=""></picture></div></a>
-        <a class="fach" href="#farbe" data-ton="cherry" style="--n:3" aria-label="Cherry: gewelltes Haar in Kirschrot, weitere Arbeiten ansehen"><span>Cherry <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/c_vorhang-cherry-m.webp"><img src="img/c_vorhang-cherry.webp" width="400" height="960" alt=""></picture></div></a>
-        <a class="fach" href="#farbe" data-ton="dunkel" style="--n:4" aria-label="Dunkel: gewelltes Haar in Schwarz, weitere Arbeiten ansehen"><span>Dunkel <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/c_vorhang-dunkel-m.webp"><img src="img/c_vorhang-dunkel.webp" width="400" height="960" alt=""></picture></div></a>
-        <div class="glanz" aria-hidden="true"></div>
+        <a class="fach" href="#farbe" data-ton="asch" style="--n:0" aria-label="Asch: langes Haar in Silberblond, weitere Arbeiten ansehen"><span>Asch <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/d_vorhang-asch-m.webp"><img src="img/d_vorhang-asch.webp" width="400" height="960" alt=""></picture></div></a>
+        <a class="fach" href="#farbe" data-ton="balayage" style="--n:1" aria-label="Balayage: kühles Braun mit hellen Wellen, weitere Arbeiten ansehen"><span>Balayage <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/d_vorhang-balayage-m.webp"><img src="img/d_vorhang-balayage.webp" width="400" height="960" alt=""></picture></div></a>
+        <a class="fach" href="#farbe" data-ton="kupfer" style="--n:2" aria-label="Kupfer: glattes, langes Haar, weitere Arbeiten ansehen"><span>Kupfer <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/d_vorhang-kupfer-m.webp"><img src="img/d_vorhang-kupfer.webp" width="400" height="960" alt=""></picture></div></a>
+        <a class="fach" href="#farbe" data-ton="cherry" style="--n:3" aria-label="Cherry: gewelltes Haar in Kirschrot, weitere Arbeiten ansehen"><span>Cherry <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/d_vorhang-cherry-m.webp"><img src="img/d_vorhang-cherry.webp" width="400" height="960" alt=""></picture></div></a>
+        <a class="fach" href="#farbe" data-ton="dunkel" style="--n:4" aria-label="Dunkel: gewelltes Haar in Schwarz, weitere Arbeiten ansehen"><span>Dunkel <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/d_vorhang-dunkel-m.webp"><img src="img/d_vorhang-dunkel.webp" width="400" height="960" alt=""></picture></div></a>
         <div class="schiene" aria-hidden="true"></div>
       </div>
       <p class="wink">Antippen zeigt weitere Arbeiten dieser&nbsp;Farbe</p>
@@ -590,11 +634,15 @@ section{padding-bottom:28px}
             <button class="chip" type="button" aria-pressed="false">Hochzeitsfrisur</button>
           </div>
         </div>
+        <div class="gruppe">
+          <h3>Farbton</h3>
+          <div class="farben" id="farben" role="group" aria-label="Farbton für den Merkzettel"></div>
+        </div>
         <div class="preise"><p class="preis">Die Preise nennen wir Ihnen gern am Telefon.</p>
         <p class="stimme-klein">«Superservice schon seit vielen Jahren! Wir gehen fast mit der ganzen Familie. Die Preise sind absolut in Ordnung.» <b>Andreas Sommer, Google-Rezension</b></p></div>
       </div>
       <aside class="zettel" aria-labelledby="h-zettel">
-        <div class="probe" id="probe" aria-hidden="true"><i></i></div>
+        <div class="probe" id="probe" aria-hidden="true"><i></i><b></b></div>
         <h3 id="h-zettel">Ihr Merkzettel zum Vorlesen</h3>
         <dl>
           <dt>Für</dt><dd data-merk="wer" class="leer">noch offen</dd>
@@ -781,10 +829,6 @@ addEventListener('pointerup',function(){los(0)});addEventListener('pointercancel
 /* Lupe fuer die Maus: naeher an die Straehnen */
 bild.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||zug)return;var r=bild.getBoundingClientRect();lupe.style.setProperty('--lx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');lupe.style.setProperty('--ly',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');lupe.classList.add('an')});
 bild.addEventListener('pointerleave',function(){lupe.classList.remove('an')});
-/* Licht auf dem Vorhang folgt der Maus */
-var vh=$('#vorhang'),gl=$('.glanz',vh);
-vh.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=gl.getBoundingClientRect();gl.style.setProperty('--gx',(e.clientX-r.left)+'px');gl.style.setProperty('--gy',(e.clientY-r.top)+'px');gl.classList.add('an')});
-vh.addEventListener('pointerleave',function(){gl.classList.remove('an')});
 
 /* erste Bilder jedes Farbtons und die Nachbarbilder vorab holen, damit der Wechsel sofort beginnt */
 var geholt={};function hol(n){if(geholt[n])return;var h=geholt[n]=new Image();h.onerror=function(){delete geholt[n]};h.src='img/w'+n+'-880.webp'}
@@ -811,6 +855,7 @@ $$('.fach').forEach(function(a){a.addEventListener('click',function(){var k=a.ge
 /* Merkzettel: bleibt nur im Browser */
 var M={wer:'',was:[],ton:'',bei:''};
 try{var g=JSON.parse(localStorage.getItem('rb-merk')||'null');if(g&&typeof g==='object'){M.wer=String(g.wer||'');M.was=Array.isArray(g.was)?g.was.map(String):[];M.ton=String(g.ton||'');M.bei=String(g.bei||'')}}catch(e){}
+T.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='farbe';b.style.setProperty('--f','url(img/c_straehne-'+t.k+'.webp)');b.innerHTML='<i></i>'+t.n.replace('&','&amp;');b.addEventListener('click',function(){M.ton=M.ton===t.n?'':t.n;mal()});$('#farben').appendChild(b)});
 function mal(){
   var w={wer:M.wer,was:M.was.join(', '),ton:M.ton,bei:M.bei};
   Object.keys(w).forEach(function(k){$$('[data-merk="'+k+'"]').forEach(function(d){d.textContent=w[k]||'noch offen';d.classList.toggle('leer',!w[k])})});
@@ -819,6 +864,7 @@ function mal(){
   $$('.chips').forEach(function(c){var f=c.getAttribute('data-feld');$$('.chip',c).forEach(function(b){var v=b.textContent;b.setAttribute('aria-pressed',f==='wer'?M.wer===v:M.was.indexOf(v)>-1)})});
   $$('[data-bei]').forEach(function(b){var n=b.getAttribute('data-bei');b.textContent=(M.bei===n?'✓ ':'+ ')+'Termin bei '+n;b.setAttribute('aria-pressed',M.bei===n);b.setAttribute('aria-label',M.bei===n?'Termin bei '+n+' ist vorgemerkt':'Termin bei '+n+' vormerken')});
   try{localStorage.setItem('rb-merk',JSON.stringify(M))}catch(e){}
+  $$('.farbe').forEach(function(b,j){b.setAttribute('aria-pressed',T[j].n===M.ton)});$('.zettel').classList.toggle('mit',!!M.ton);if(M.ton)$('#probe b').textContent=M.ton;
   var ps=$('#probe i'),kt='';T.forEach(function(t){if(t.n===M.ton)kt=t.k});
   if(ps.getAttribute('data-k')!==kt){var erst=!ps.hasAttribute('data-k');ps.setAttribute('data-k',kt);ps.classList.toggle('voll',!!kt);if(kt)ps.style.setProperty('--f','url(img/c_straehne-'+kt+'.webp)');
     if(kt&&!erst&&!ruhe&&ps.animate)ps.animate([{transform:'rotate(7deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(2deg)'},{transform:'rotate(0)'}],{duration:1700,easing:'ease-in-out'})}
