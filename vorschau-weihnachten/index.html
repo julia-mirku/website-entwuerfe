@@ -4737,7 +4737,7 @@ var DE={}, root=document.documentElement;
     var ph=tw.querySelector('.tphone'), scr=tw.querySelector('.scr'), dot=tw.querySelector('.touch'), dots=[].slice.call(tw.querySelectorAll('.tdots i'));
     var now=0, want=0, busy=false, hoverI=-1, vis=false, demoT=null, gen=0, onPhone=false, E='cubic-bezier(.5,0,.2,1)';
     function W(){return scr.clientWidth} function H(){return scr.clientHeight}
-    var touched=false; tw.classList.add('tneutral'); setTimeout(function(){ try{ if(touched) return; var r=Math.floor(Math.random()*SITESL[LNG()].length); if(!r) return; /* Julia 04.12: «Первые были барберы. Сделайте, как было.» */ var st=scr.querySelector('.tsite'); if(!st) return; st.innerHTML=SITESL[LNG()][r]; now=want=r; }catch(_){} },0); function setT(){ if(touched) return; touched=true; window.__trT=true; tw.classList.remove('tneutral'); }
+    var touched=false; tw.classList.add('tneutral'); setTimeout(function(){ try{ if(touched) return; if(innerWidth>900) return; var r=Math.floor(Math.random()*SITESL[LNG()].length); if(!r) return; /* Julia 04.12: «Первые были барберы. Сделайте, как было.» */ var st=scr.querySelector('.tsite'); if(!st) return; st.innerHTML=SITESL[LNG()][r]; now=want=r; }catch(_){} },0); function setT(){ if(touched) return; touched=true; window.__trT=true; tw.classList.remove('tneutral'); }
     cards.forEach(function(c){ c.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') setT(); },true); c.addEventListener('click',function(e){ if(e.isTrusted) setT(); },true); c.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ') setT(); },true); });
     tw.addEventListener('click',function(e){ if(e.isTrusted) setT(); },true);
     function mark(i){cards.forEach(function(c,k){c.classList.toggle('live',touched&&k===i);}); dots.forEach(function(d,k){d.classList.toggle('on',touched&&k===i);});}
@@ -4808,7 +4808,7 @@ var DE={}, root=document.documentElement;
       tin.getAnimations().forEach(function(a){a.cancel();});
       busy=false;
       if(want!==now) return swipe(want);
-      if(vis) demoT=setTimeout(function(){ if(want===now&&hoverI<0&&vis&&Date.now()-manualT>9000){ want=(now+1)%SITES.length; swipe(want);} },1200);
+      if(vis) demoT=setTimeout(function(){ if(want===now&&hoverI<0&&vis&&Date.now()-manualT>9000&&innerWidth<=900){ want=(now+1)%SITES.length; swipe(want);} },1200);
     }
     function go(i,force){
       if(onPhone&&!force) return;
@@ -5588,7 +5588,7 @@ document.addEventListener('click',function(e){
   function ord(){ it.forEach(function(el,i){ el.style.order=String((i-pos+N)%N); }); }
   function step(){ var a=it[pos].getBoundingClientRect(), b=it[(pos+1)%N].getBoundingClientRect(); return (b.left-a.left)||a.width; }
   function vis(){ return Math.max(1,Math.round((vp.clientWidth-8)/step())); }
-  function sel(){ var c=it[pos]; if(!window.__trT) return; try{ c.dispatchEvent(new MouseEvent('mouseenter')); c.dispatchEvent(new MouseEvent('mouseleave')); if(innerWidth<=900) c.click(); }catch(_){} }
+  function sel(){ var c=it[pos]; if(!window.__trT&&innerWidth<=900) return; try{ if(innerWidth>900&&window.PointerEvent) c.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'})); c.dispatchEvent(new MouseEvent('mouseenter')); c.dispatchEvent(new MouseEvent('mouseleave')); if(innerWidth<=900) c.click(); }catch(_){} }
   function fin(){ tr.style.transition='none'; tr.style.transform='none'; busy=false; if(q){ var d=q>0?1:-1; q-=d; mv(d,true); } else if(window.__fol){ window.__fol=false; } else sel(); }
   function mv(d,chain){ if(busy){ q=Math.max(-2,Math.min(2,q+d)); return; } busy=true; var s=step(), D=chain?420:560, E='transform '+D+'ms cubic-bezier(.3,.8,.25,1)';
     if(d>0){ tr.style.transition=E; tr.style.transform='translate3d('+(-s)+'px,0,0)'; setTimeout(function(){ pos=(pos+1)%N; ord(); fin(); },D+20); }
@@ -5834,7 +5834,7 @@ var a=it[0].getBoundingClientRect(),b=it[1]?it[1].getBoundingClientRect():a,st=(
   var car=document.querySelector('#branchen .tcar'); if(!car) return; var cards=[].slice.call(document.querySelectorAll('.trades .card'));
   var px=-1, py=-1, ts=[];
   document.addEventListener('pointermove',function(e){ if(e.pointerType==='mouse'){ px=e.clientX; py=e.clientY; } },{passive:true});
-  function sync(){ if(px<0) return; var vr=car.getBoundingClientRect(); if(px<vr.left||px>vr.right||py<vr.top||py>vr.bottom) return;
+  function sync(){ if(px<0) return; var vr=(innerWidth>900&&car.querySelector('.tcv')||car).getBoundingClientRect(); if(px<vr.left||px>vr.right||py<vr.top||py>vr.bottom) return;
     var hit=null; cards.forEach(function(c){ var r=c.getBoundingClientRect(); if(px>=r.left&&px<=r.right&&py>=r.top&&py<=r.bottom) hit=c; });
     if(hit&&!hit.classList.contains('live')&&document.querySelector('.trades .card.live')) hit.dispatchEvent(new MouseEvent('mouseenter')); }
   function soon(){ ts.forEach(clearTimeout); ts=[80,350,700,1100].map(function(ms){ return setTimeout(sync,ms); }); }
@@ -6720,5 +6720,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <style id="fix-21-12">/* Holly/Julia 21.12: D1 Fuss nicht unter der Handy-Leiste, D3 Fehlerhinweis ueber der Leiste */
 @media (max-width:767px){html body footer:not(#zz):not(#zy):not(#zx){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}#gform .gf-err{scroll-margin-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}</style>
 <script id="fix-21-12-js">(function(){document.addEventListener('submit',function(ev){var g=ev.target;if(!g||g.id!=='gform')return;requestAnimationFrame(function(){var er=g.querySelector('.gf-err'),f=g.elements.b;if(!er||er.hidden||!f||!matchMedia('(max-width:767px)').matches)return;var y=scrollY,hd=document.querySelector('header.top'),hh=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,eb=er.getBoundingClientRect().bottom+y,ft=f.getBoundingClientRect().top+y,want=eb+parseFloat(getComputedStyle(er).scrollMarginBottom||0)-innerHeight,top=Math.min(want,ft-hh-12);if(Math.abs(top-y)>2)scrollTo({top:Math.max(0,top),behavior:'smooth'});});},true);})();</script>
+<style id="v2-21-12">/* 21.12 V2: Branchen am Computer – ein Blaettern (Pfeile der Karten), Handy folgt der gewaehlten Karte */@media (min-width:901px){html body #branchen .tphone-wrap .tnav{display:none!important}}</style>
 </body>
 </html>
