@@ -426,9 +426,12 @@ html{overflow-x:clip}
 @keyframes barIn{from{clip-path:inset(0 100% 0 0 round 999px)}to{clip-path:inset(0 0 0 0 round 999px)}}
 html.anim .reveal.in:not(.shown){animation:rvUp .6s cubic-bezier(.16,.84,.3,1) backwards;animation-delay:calc(var(--i,0) * 60ms)}
 html.anim .leafframe.reveal.in,html.anim .rooms.reveal.in{animation-name:rvPic;animation-duration:.8s}
-html.anim .a-photo.reveal.in{animation-name:rvL;animation-duration:.7s}
+/* 21.12 vollstaendige Angabe: frueher ging die Bewegungskurve verloren, sobald nach 120 ms die Klasse shown kam; das Foto sprang zurueck und fuhr ein zweites Mal */
+html.anim .a-photo.reveal.in{animation:rvL .7s cubic-bezier(.16,.84,.3,1) backwards}
+html.anim .about .cert.reveal.in{animation:rvUp .6s cubic-bezier(.16,.84,.3,1) backwards}
 html.anim .a-photo.reveal:not(.in),html.anim .a-text.reveal:not(.in){opacity:0}
-html.anim .a-text.reveal.in{animation-name:rvR;animation-duration:.7s;animation-delay:0s}
+@media (prefers-reduced-motion:reduce){html.anim .about .reveal{opacity:1!important}html.anim .about .reveal,html.anim .about .reveal *{animation:none!important}}
+html.anim .a-text.reveal.in{animation:rvR .7s cubic-bezier(.16,.84,.3,1) backwards}
 /* erster Bildschirm beim Laden */
 html.anim .hero .wrap>div:first-child>*{animation:rvUp .9s cubic-bezier(.16,.84,.3,1) backwards}
 html.anim .hero .wrap>div:first-child>:nth-child(1){animation-delay:.05s}
@@ -1214,7 +1217,7 @@ main p,main li,.foot p{text-wrap:pretty}
   /* 21.12 Über mich: gleiche Bewegung wie bisher, Start aber erst, wenn der Block im Bild ist; nebeneinander starten beide Haelften zusammen */
   var ap=document.querySelector('.about .a-photo'),at=document.querySelector('.about .a-text'),breit=innerWidth>900;
   var iu=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;(breit?[ap,at]:[e.target]).forEach(function(x){if(x.classList.contains('in'))return;x.classList.add('in');iu.unobserve(x);arm(x)})})},{rootMargin:'99999px 0px '+(breit?'-25%':'-12%')+' 0px'});
-  els.forEach(function(e){(e===ap||e===at?iu:io).observe(e)});
+  els.forEach(function(e){(e===ap||e===at?iu:io).observe(e)});window.umOk=1;
 })();
 (function(){var fs=[].slice.call(document.querySelectorAll('.about .fact'));fs.forEach(function(f){f.addEventListener('touchstart',function(){fs.forEach(function(x){x.classList.toggle('on',x===f)})},{passive:true})})})();
 (function(){
@@ -1391,5 +1394,7 @@ window.amSeed=function(btn){if(matchMedia('(prefers-reduced-motion: reduce)').ma
 /* alte Adressen /impressum und /datenschutz: 404.html leitet auf #impressum / #datenschutz */
 (function(){var m=/^#(impressum|datenschutz|revitalisierung|produkte)$/.exec(location.hash);if(!m)return;var a=document.querySelector('[data-dlg="dlg-'+m[1]+'"],a[data-drawer][href="#'+m[1]+'"]');if(a)addEventListener('load',function(){a.click()})})();
 </script>
+<script>/* Sicherung: laeuft das Skript oben nicht, ist „Über mich“ trotzdem ganz sichtbar */
+if(!window.umOk)[].forEach.call(document.querySelectorAll('.about .reveal'),function(e){e.classList.add('in','shown')});</script>
 </body>
 </html>
