@@ -9,289 +9,483 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23fff'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='%23B01646'%3ERB%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/woff2" href="fonts/michroma-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/figtree.woff2" crossorigin>
+<link rel="preload" as="image" href="img/c_wand.webp" media="(min-width:861px)">
 <style>
 @font-face{font-family:"Michroma";src:url(fonts/michroma-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{
-  --wand:#F6F4EF;--wand2:#EFECE4;--licht:#FFF9EC;--holz:#C49B63;--holz-d:#8A6238;--ast:#6B4A2A;
-  --boden:#4B433D;--tinte:#1C1B1A;--tinte2:#56504A;--rot:#B01646;--rot-d:#8E0F37;--linie:#DDD6C9;
+  --licht:#FFFDF8;--licht2:#F8F3E8;--tinte:#1C1B1A;--tinte2:#56504A;--rot:#B01646;--rot-d:#8E0F37;--linie:#E0D6C4;--stahl:linear-gradient(180deg,#8d8a86 0,#f4f2ef 28%,#c3bfba 52%,#77736e 100%);
   --kopf:"Michroma","Arial Black",Arial,sans-serif;--text:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --breit:1180px;--rand:clamp(20px,5vw,40px);
-  --putz:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
-  --maser:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='372'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0035 .3' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .17 0 0 0 0 .06 0 0 0 -3.6 2.05'/%3E%3C/filter%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .6' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .74 0 0 0 -2.6 1.25'/%3E%3C/filter%3E%3Cfilter id='w'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='.55'/%3E%3Cg fill='%232e1a07' opacity='.55'%3E%3Crect x='212' y='1' width='1.6' height='61'/%3E%3Crect x='640' y='63' width='1.6' height='61'/%3E%3Crect x='95' y='125' width='1.6' height='61'/%3E%3Crect x='505' y='187' width='1.6' height='61'/%3E%3Crect x='780' y='249' width='1.6' height='61'/%3E%3Crect x='330' y='311' width='1.6' height='61'/%3E%3C/g%3E%3Cg fill='%233b2209' filter='url(%23w)' opacity='.6'%3E%3Cellipse cx='420' cy='32' rx='9' ry='4'/%3E%3Cellipse cx='720' cy='160' rx='7' ry='3.5'/%3E%3Cellipse cx='150' cy='280' rx='10' ry='4.5'/%3E%3Cellipse cx='600' cy='345' rx='6' ry='3'/%3E%3C/g%3E%3C/svg%3E");
+  --breit:1340px;--rand:clamp(20px,5vw,30px);--innen:clamp(18px,2.4vw,32px);
+  --ruhig:cubic-bezier(.3,.05,.2,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--text);font-size:17px;line-height:1.55;color:var(--tinte);background:var(--wand) var(--putz)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:#957353}
+/* Die ganze Seite ist eine Altholzwand, die Inhalte liegen in beleuchteten Nischen */
+body{margin:0;font-family:var(--text);font-size:17px;line-height:1.5;color:var(--tinte);background:#957353 url(img/c_wand.webp) 50% 0/1720px 1320px}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-h1,h2,h3{font-family:var(--kopf);font-weight:400;letter-spacing:-.01em;line-height:1.25;margin:0}
-h2{font-size:clamp(21px,2.5vw,31px)}
+h1,h2,h3{font-family:var(--kopf);font-weight:400;letter-spacing:-.015em;line-height:1.25;margin:0}
+h2{font-size:clamp(22px,2.25vw,32px);text-wrap:balance}
 br.m{display:none}
 h3{font-size:16px}
 p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 .sr{position:absolute;left:-9999px}
-.sr:focus{left:12px;top:12px;z-index:99;background:#fff;padding:10px 14px;border-radius:8px}
+.sr:focus{left:12px;top:12px;z-index:99;background:#fff;padding:10px 14px;border-radius:4px}
 .wrap{max-width:var(--breit);margin:0 auto;padding:0 var(--rand)}
-section{padding:clamp(56px,7vw,96px) 0;position:relative}
+section{padding:0 0 46px;position:relative;scroll-margin-top:14px}
 .rot{color:var(--rot)}
-.unter{color:var(--tinte2);max-width:62ch;margin-top:14px}
+.unter{color:var(--tinte2);max-width:62ch;margin-top:10px;text-wrap:pretty}
 :focus-visible{outline:3px solid var(--rot);outline-offset:3px}
 
-/* Holzwand und Lichtnische: wie die Altholzwand im Salon */
-.holz{background-color:#BF9560;background-image:repeating-linear-gradient(180deg,rgba(46,26,7,.62) 0 1.5px,rgba(255,240,205,.2) 1.5px 3px,transparent 3px 62px),repeating-linear-gradient(180deg,rgba(70,40,12,.17) 0 62px,transparent 62px 124px,rgba(255,236,196,.15) 124px 186px,transparent 186px 248px,rgba(90,52,16,.1) 248px 310px,transparent 310px 372px),var(--maser);background-size:auto,auto,900px 372px}
-.nische{background:linear-gradient(180deg,#fff 0,var(--licht) 16%,#FBF7EE 100%);box-shadow:inset 0 16px 26px -14px rgba(255,214,140,.95),inset 0 0 0 1px rgba(107,74,42,.28),0 10px 22px -12px rgba(40,22,6,.55);border-radius:3px}
-.led{height:3px;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 14px 3px rgba(255,244,214,.95),0 10px 40px 6px rgba(255,236,190,.5)}
+/* Nische: oben LED-Leiste, Licht fällt nach unten, Kanten im Schatten, unten das Brett */
+.fachwand{position:relative;padding:var(--innen);background:linear-gradient(180deg,#fff 0,var(--licht) 90px,var(--licht2) 100%);
+  box-shadow:inset 0 0 0 1px rgba(74,44,14,.5),inset 16px 0 20px -18px rgba(92,56,18,.6),inset -16px 0 20px -18px rgba(92,56,18,.6),inset 0 -14px 18px -16px rgba(92,56,18,.5),0 0 54px 4px rgba(255,231,182,.42)}
+.fachwand::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;pointer-events:none;background:linear-gradient(180deg,#5a3a1b 0,#8a5f33 4px,#fff 4px,#fff 7px,rgba(255,236,190,.95) 7px,rgba(255,240,205,0) 16px)}
+.fachwand::after{content:"";position:absolute;left:-7px;right:-7px;top:100%;height:15px;pointer-events:none;background:linear-gradient(180deg,rgba(255,238,204,.72) 0,rgba(255,226,176,.3) 3px,rgba(90,54,18,.05) 9px,rgba(50,26,6,.5) 100%),url(img/c_wand.webp) 30% 22%/1720px 1320px;box-shadow:0 16px 20px -8px rgba(38,20,4,.62)}
 
 /* Kopfzeile */
-.kopf{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);border-bottom:1px solid var(--linie);transition:transform .35s ease}
-.kopf.weg{transform:translateY(-100%)}
+.kopf{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 rgba(74,44,14,.35),0 10px 22px -12px rgba(38,20,4,.55);transition:transform .35s ease}
+.kopf.weg{transform:translateY(-110%)}
 .kopf .wrap{display:flex;align-items:center;gap:24px;height:72px}
 .logo{display:block;flex:none}
 .logo img{width:176px;height:auto}
-.nav{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:600}
-.nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
-.nav a:hover{border-color:var(--rot);color:var(--rot)}
-.insta{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--linie);transition:background .2s,color .2s,border-color .2s}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:16px;font-weight:600}
+.nav a{text-decoration:none;padding:8px 0;background:linear-gradient(var(--rot),var(--rot)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--ruhig),color .2s}
+.nav a:hover{background-size:100% 2px;color:var(--rot)}
+.insta{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:4px;border:1px solid var(--linie);transition:background .2s,color .2s,border-color .2s}
 .insta:hover{background:var(--rot);color:#fff;border-color:var(--rot)}
-.kn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--rot);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s,box-shadow .2s}
-.kn:hover{background:var(--rot-d);transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(142,15,55,.8)}
+.kn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:4px;border:0;background:var(--rot);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s}
+.kn:hover{background:var(--rot-d);box-shadow:0 8px 16px -8px rgba(142,15,55,.7)}
 .kn.hell{background:#fff;color:var(--tinte);box-shadow:inset 0 0 0 1.5px var(--tinte)}
 .kn.hell:hover{background:var(--rot);color:#fff;box-shadow:inset 0 0 0 1.5px var(--rot)}
 .kn svg{flex:none}
 
 /* Erster Bildschirm */
-.erst{padding:0}
-.erst .raster{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:min(587px,calc(100vh - 72px))}
-.erst .wort{padding:clamp(28px,4vw,56px) clamp(24px,3.4vw,52px) clamp(28px,4vw,56px) max(var(--rand),calc((100vw - var(--breit))/2 + var(--rand)));display:flex;flex-direction:column;justify-content:center}
-.auge{font-size:14px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--rot)}
-.erst h1{font-size:clamp(24px,2.2vw,40px);margin-top:14px}
+.erst{padding:0;overflow-x:clip}
+.erst .raster{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:30px;min-height:calc(100vh - 72px);min-height:min(900px,calc(100svh - 72px));padding:24px 0 42px max(var(--rand),calc((100vw - var(--breit))/2 + var(--rand)))}
+.erst .wort{display:flex;flex-direction:column;justify-content:center;padding:24px 32px}
+.auge{font-size:15px;font-weight:700;color:var(--rot)}
+.erst h1{font-size:clamp(28px,3vw,44px);line-height:1.16;letter-spacing:-.03em;margin-top:12px}
 .erst h1 span.z{display:block}
-.erst .unter{font-size:18px}
-.erst .knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.note{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:15px;color:var(--tinte2);text-decoration:none}
+.erst .unter{font-size:17.5px;margin-top:16px}
+.erst .knoepfe{display:flex;gap:10px;margin-top:24px}
+.erst .knoepfe .kn{flex:1 1 auto;padding:0 14px}
+.note{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:16px;color:var(--tinte2);text-decoration:none}
 .note b{color:var(--tinte);font-size:17px}
 .note:hover span{text-decoration:underline}
-.sterne{display:inline-block;width:88px;height:16px;background:linear-gradient(90deg,#E2A400 92%,#D9D2C2 92%);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17.6' height='16' viewBox='0 0 22 20'%3E%3Cpath d='M11 0l3.2 6.9 7.3.8-5.5 5 1.6 7.3L11 16.2 4.4 20 6 12.7.5 7.7l7.3-.8z'/%3E%3C/svg%3E") 0 0/17.6px 16px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17.6' height='16' viewBox='0 0 22 20'%3E%3Cpath d='M11 0l3.2 6.9 7.3.8-5.5 5 1.6 7.3L11 16.2 4.4 20 6 12.7.5 7.7l7.3-.8z'/%3E%3C/svg%3E") 0 0/17.6px 16px repeat-x}
-.erst .wandteil{position:relative;display:flex;flex-direction:column;justify-content:center;padding:44px clamp(18px,2.6vw,40px) 26px}
-.erst .led{position:absolute;left:clamp(18px,2.6vw,40px);right:clamp(18px,2.6vw,40px);top:16px}
-.reihe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.1vw,16px)}
-.fach{position:relative;display:block;padding:7px 7px 0;border:0;text-align:left;text-decoration:none;transition:transform .3s ease,box-shadow .3s ease}
-.fach img{width:100%;aspect-ratio:1/2.6;object-fit:cover;border-radius:2px}
-.fach span{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 3px 10px;font-weight:700;font-size:15px}
+.sterne{display:inline-block;flex:none;width:88px;height:16px;background:linear-gradient(90deg,#E2A400 92%,#D9D2C2 92%);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17.6' height='16' viewBox='0 0 22 20'%3E%3Cpath d='M11 0l3.2 6.9 7.3.8-5.5 5 1.6 7.3L11 16.2 4.4 20 6 12.7.5 7.7l7.3-.8z'/%3E%3C/svg%3E") 0 0/17.6px 16px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17.6' height='16' viewBox='0 0 22 20'%3E%3Cpath d='M11 0l3.2 6.9 7.3.8-5.5 5 1.6 7.3L11 16.2 4.4 20 6 12.7.5 7.7l7.3-.8z'/%3E%3C/svg%3E") 0 0/17.6px 16px repeat-x}
+/* Vorhang: echtes Haar aus fünf Arbeiten des Salons */
+.erst .wandteil{display:flex;flex-direction:column;padding:16px 0 0 0;overflow:visible}
+@media (min-width:861px){.erst .wandteil::after{right:0}}
+.reihe{position:relative;flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-height:360px;padding:0 0 0 18px}
+.schiene{position:absolute;z-index:2;left:0;right:0;top:50px;height:9px;background:var(--stahl);box-shadow:0 3px 5px rgba(38,20,4,.45);pointer-events:none}
+.fach{position:relative;display:block;text-decoration:none}
+.fach span{display:flex;align-items:center;justify-content:center;gap:7px;height:50px;font-weight:700;font-size:16px;transition:color .25s}
 .fach span i{font-style:normal;color:var(--rot);transition:transform .3s}
-.fach:hover,.fach:focus-visible{transform:translateY(-8px);box-shadow:inset 0 16px 26px -14px rgba(255,214,140,.95),inset 0 0 0 1px rgba(107,74,42,.28),0 0 34px 6px rgba(255,236,190,.75),0 18px 26px -14px rgba(40,22,6,.6)}
+.haar{position:absolute;left:0;right:0;top:54px;bottom:6px;overflow:hidden}
+.fach:hover .haar::before,.fach:focus-visible .haar::before{transform:none}
+.fach:hover span{color:var(--rot)}
 .fach:hover span i{transform:translateX(4px)}
-.wink{margin-top:14px;font-size:15px;font-weight:600;color:#2B1B0A;background:rgba(255,249,236,.86);border-radius:999px;padding:6px 16px;align-self:flex-start}
+.glanz{position:absolute;z-index:1;left:18px;right:0;top:59px;bottom:15%;overflow:hidden;pointer-events:none;mix-blend-mode:soft-light;opacity:0;transition:opacity .6s}
+.glanz.an{opacity:1}
+.glanz::before{content:"";position:absolute;left:-260px;top:-260px;width:520px;height:520px;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0));transform:translate3d(var(--gx,0),var(--gy,0),0)}
+.wink{padding:7px 22px 12px;font-size:15.5px;color:var(--tinte2)}
 
-/* Farbnische */
-#farbe{padding-top:clamp(48px,6vw,80px)}
-#farbe .tafel{margin-top:30px;padding:clamp(14px,2.2vw,28px);border-radius:6px;box-shadow:0 24px 50px -30px rgba(40,22,6,.7)}
-.toene{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;padding:6px 4px 14px}
-.ton{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 4px 9px;border:0;font-size:14px;font-weight:700;line-height:1.2;text-align:center;transition:transform .25s,box-shadow .25s}
-.ton i{display:block;width:58px;height:58px;border-radius:50%;background:var(--f) 50% 42%/210% auto no-repeat;box-shadow:inset 0 0 0 2px #fff,0 3px 8px -3px rgba(40,22,6,.6)}
-.ton:hover{transform:translateY(-4px)}
-.ton[aria-pressed=true]{box-shadow:inset 0 16px 26px -14px rgba(255,214,140,.95),inset 0 0 0 2.5px var(--rot),0 0 30px 6px rgba(255,236,190,.8);color:var(--rot)}
-.schau{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);margin-top:10px;padding:clamp(14px,2.4vw,30px);align-items:center}
-.buehne{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:center;max-width:520px;width:100%;margin:0 auto}
-.pfeil{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--tinte);background:#fff;display:grid;place-items:center;transition:background .2s,color .2s,transform .2s}
-.pfeil:hover{background:var(--rot);border-color:var(--rot);color:#fff;transform:scale(1.08)}
-.bild{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#E9E3D6;touch-action:pan-y;cursor:grab}
-.bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease;-webkit-user-drag:none;user-select:none}
-.bild img.neu{opacity:0}
-.dazu h3{font-size:clamp(19px,2vw,25px)}
-.dazu .zahl{margin-top:8px;font-weight:700;color:var(--rot)}
-.dazu p.t{margin-top:12px;color:var(--tinte2);max-width:38ch}
-.dazu .kn{margin-top:22px}
-.dazu .ok{margin-top:14px;font-weight:600;min-height:1.6em}
-.daumen{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.daumen button{width:54px;height:68px;padding:0;border:0;border-radius:3px;overflow:hidden;background:none;opacity:.72;transition:opacity .2s,transform .2s,box-shadow .2s}
-.daumen button img{width:100%;height:100%;object-fit:cover}
-.daumen button:hover{opacity:1;transform:translateY(-3px)}
-.daumen button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2.5px var(--rot)}
-.dazu .quelle{margin-top:14px;font-size:14px;color:var(--tinte2)}
+/* Farbton: die Hauptsache der Seite */
+.wahl{padding-top:26px;padding-bottom:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,2.6vw,38px);align-items:stretch}
+.wahl .links{display:flex;flex-direction:column;min-width:0}
+.toene{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:12px;height:252px;flex:none}
+.toene::before{content:"";position:absolute;z-index:1;left:-6px;right:-6px;top:40px;height:8px;background:var(--stahl);box-shadow:0 3px 5px rgba(38,20,4,.4);pointer-events:none}
+.ton{position:relative;display:flex;align-items:flex-end;justify-content:center;height:40px;padding:0 1px 6px;border:0;background:none;font-size:15px;font-weight:600;line-height:1.1;text-align:center;letter-spacing:-.01em;transition:color .25s}
+.ton::after{content:"";position:absolute;left:0;right:0;top:40px;height:212px}
+.ton i{position:absolute;left:50%;top:42px;width:60px;height:188px;margin-left:-30px;background:var(--f) 50% 0/100% 100% no-repeat;transform-origin:50% 0;filter:drop-shadow(5px 7px 5px rgba(60,36,12,.36));transition:transform .7s var(--ruhig)}
+.ton:hover i{transform:rotate(-1.8deg) scaleY(1.03)}
+.ton:hover{color:var(--rot)}
+.ton[aria-pressed=true]{color:var(--rot);font-weight:700}
+.ton[aria-pressed=true] i{transform:scale(1.2,1.11)}
+.dazu{margin-top:auto;padding-top:12px}
+.dazu .kopfz{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.dazu h3{font-size:22px}
+.dazu .kopfz>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
+.dazu .zahl{font-weight:600;color:var(--tinte2)}
+.dazu p.t{margin-top:8px;color:var(--tinte2)}
+.daumen{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin-top:10px}
+.daumen button{position:relative;aspect-ratio:4/5;padding:0;border:0;overflow:hidden;background:none;transition:box-shadow .25s}
+.daumen button img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ruhig)}
+.daumen button:hover img{transform:scale(1.1)}
+.daumen button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--rot)}
+.dazu .ok{margin-top:9px;font-size:15px;font-weight:600;color:var(--rot)}
+.dazu .ok:empty{display:none}
+.dazu .ok:not(:empty)+.quelle{display:none}
+.dazu .quelle{margin-top:9px;font-size:15px;color:var(--tinte2)}
+.buehne{display:grid;grid-template-columns:48px 452px 48px;gap:12px;align-items:center}
+.pfeil{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--tinte);background:#fff;display:grid;place-items:center;padding:0;transition:background .25s,color .25s,border-color .25s}
+.pfeil:hover{background:var(--rot);border-color:var(--rot);color:#fff}
+.bild{position:relative;aspect-ratio:4/5;overflow:hidden;background:#E9E3D6;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 1px rgba(74,44,14,.35),0 16px 22px -14px rgba(60,36,12,.6)}
+.bild:active{cursor:grabbing}
+.lupe,.neu{position:absolute;inset:0}
+.lupe{transition:transform .6s var(--ruhig);transform-origin:var(--lx,50%) var(--ly,50%)}
+.lupe.an{transform:scale(1.55)}
+.bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--s,1));transform-origin:46% 100%;-webkit-user-drag:none;pointer-events:none}
+.neu{visibility:hidden;-webkit-mask:url(img/c_kante.webp) var(--o,-200%) 0/300% 100% no-repeat;mask:url(img/c_kante.webp) var(--o,-200%) 0/300% 100% no-repeat}
+.neu.an{visibility:visible}
+.neu.re{transform:scaleX(-1)}
+.neu.re img{transform:scaleX(-1) scale(var(--s,1));transform-origin:50% 100%}
 
 /* Leistungen und Merkzettel */
-.zwei{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:32px}
-.gruppe+.gruppe{margin-top:26px}
-.gruppe h3{font-family:var(--text);font-weight:700;font-size:14px;letter-spacing:.09em;text-transform:uppercase;color:var(--tinte2)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.chip{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--linie);background:#fff;font-weight:600;transition:border-color .2s,background .2s,color .2s,transform .2s}
-.chip:hover{border-color:var(--rot);transform:translateY(-2px)}
-.chip[aria-pressed=true]{background:var(--rot);border-color:var(--rot);color:#fff}
-.preis{margin-top:28px;font-weight:700}
-.stimme-klein{margin-top:12px;padding-left:16px;border-left:3px solid var(--rot);color:var(--tinte2);max-width:46ch}
-.stimme-klein b{display:block;color:var(--tinte);font-weight:600}
-.zettel{background:#fff;border-radius:4px;padding:24px 24px 22px;box-shadow:0 1px 0 var(--linie),0 22px 40px -26px rgba(40,22,6,.55);transform:rotate(-.6deg);transition:transform .3s,box-shadow .3s;position:relative}
-.zettel:hover{transform:rotate(0) translateY(-3px);box-shadow:0 1px 0 var(--linie),0 28px 44px -24px rgba(40,22,6,.6)}
-.zettel::before{content:"";position:absolute;left:24px;right:24px;top:0;height:4px;background:var(--rot)}
-.zettel h3{font-size:15px;margin-top:6px}
-.zettel dl{margin:16px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px}
-.zettel dt,.zettel dd{margin:0;padding:9px 0;border-bottom:1px dashed var(--linie)}
-.zettel dt{font-size:14px;font-weight:700;color:var(--tinte2);text-transform:uppercase;letter-spacing:.06em;padding-top:11px}
-.zettel dd{font-weight:600}
-.zettel dd.leer{font-weight:400;color:#8B847B}
-.zettel .unten{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
-.leeren{background:none;border:0;padding:10px 6px;font-weight:600;color:var(--tinte2);text-decoration:underline;text-underline-offset:3px}
+.zwei{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:clamp(24px,4vw,60px);align-items:stretch}
+.zwei>.li{display:flex;flex-direction:column}
+.gruppe{margin-top:20px}
+.gruppe h3{font-family:var(--text);font-weight:700;font-size:17px;letter-spacing:0}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:9px}
+.chip{display:flex;align-items:center;gap:11px;min-height:50px;padding:0 14px;border-radius:4px;border:1px solid var(--linie);background:#fff;font-weight:600;text-align:left;line-height:1.2;transition:border-color .25s,color .25s,box-shadow .25s}
+.chip::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #A79A86;background:50%/12px no-repeat;transition:background-color .25s,border-color .25s}
+.chip:hover{border-color:var(--rot);color:var(--rot)}
+.chip[aria-pressed=true]{border-color:var(--rot);box-shadow:inset 0 0 0 1px var(--rot);color:var(--rot)}
+.chip[aria-pressed=true]::before{background-color:var(--rot);border-color:var(--rot);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6.4l2.7 2.7L10 3.4'/%3E%3C/svg%3E")}
+.preise{margin-top:auto;padding-top:18px}
+.preis{font-weight:700}
+.stimme-klein{margin-top:6px;color:var(--tinte2)}
+.stimme-klein b{color:var(--tinte);font-weight:600;white-space:nowrap}
+.zettel{position:relative;display:flex;flex-direction:column;margin:6px 8px 8px 0;padding:26px 26px 22px;min-height:470px;background:linear-gradient(180deg,rgba(120,90,50,.10),rgba(120,90,50,0) 40px),#fff;box-shadow:0 0 0 1px rgba(120,90,50,.16),0 20px 26px -16px rgba(60,36,12,.6)}
+.zettel::before,.zettel::after{content:"";position:absolute;inset:0;z-index:-1;background:#fff;box-shadow:0 0 0 1px rgba(120,90,50,.2),0 10px 18px -10px rgba(60,36,12,.45)}
+.zettel::before{transform:rotate(1.3deg)}.zettel::after{transform:rotate(-.9deg);background:#FBF6EC}
+#leistungen .fachwand{isolation:isolate}
+.zettel h3{text-wrap:balance;font-size:19px;line-height:1.3;padding-right:124px}
+.zettel dl{margin:12px 124px 0 0;flex:1}
+.zettel dt{margin:0;padding-top:13px;font-size:15px;color:var(--tinte2)}
+.zettel dd{margin:0;padding:0 0 11px;border-bottom:1px solid var(--linie);font-weight:600;line-height:1.35}
+.zettel dd.leer{font-weight:400;color:#7A7268}
+.probe{position:absolute;right:26px;top:0;width:96px;height:372px;pointer-events:none}
+.probe::before{content:"";position:absolute;z-index:1;left:14px;right:14px;top:-9px;height:34px;border-radius:3px;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 22%,rgba(255,255,255,.5) 40%,transparent 62%,rgba(0,0,0,.3)),var(--stahl);box-shadow:0 5px 7px -2px rgba(38,20,4,.5)}
+.probe i{position:absolute;left:0;right:0;top:14px;height:346px;transform-origin:50% 0;background:#F1EADC;-webkit-mask:url(img/c_straehne-asch.webp) 50% 0/100% 100% no-repeat;mask:url(img/c_straehne-asch.webp) 50% 0/100% 100% no-repeat}
+.probe i.voll{background:var(--f) 50% 0/100% 100% no-repeat;-webkit-mask:none;mask:none;filter:drop-shadow(6px 9px 6px rgba(60,36,12,.34))}
+.zettel .unten{display:flex;gap:14px;align-items:center;margin-top:16px}
+.leeren{background:none;border:0;padding:10px 4px;font-weight:600;color:var(--tinte2);text-decoration:underline;text-underline-offset:3px}
 .leeren:hover{color:var(--rot)}
 
-/* Öffnungszeiten als Lichtleisten */
-#zeiten .tafel{margin-top:30px;padding:clamp(18px,2.6vw,34px) clamp(16px,2.6vw,36px);border-radius:6px;color:#22160A;box-shadow:0 24px 50px -30px rgba(40,22,6,.7)}
-.heute{font-size:clamp(19px,2vw,24px);font-weight:700}
-.heute{display:inline-block;padding:12px 20px}
-.heute small{display:block;font-size:15px;font-weight:400;color:var(--tinte2);margin-top:2px}
-.rahmen{margin-top:18px;padding:12px clamp(8px,1.6vw,20px) 14px}
-.tage{margin:0;padding:0;list-style:none}
-.tag{display:grid;grid-template-columns:104px minmax(0,1fr) 122px;gap:14px;align-items:center;min-height:46px;padding:0 10px;border-radius:8px;transition:background .2s}
-.tag:hover,.tag.ist{background:rgba(196,155,99,.22)}
-.tag.ist b::after{content:"heute";margin-left:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rot)}
-.tag b{font-weight:700}
+/* Öffnungszeiten: Lichtleisten, ins Holz gefräst */
+.uhrwerk{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(22px,3.4vw,48px);align-items:stretch}
+.stand{display:flex;flex-direction:column}
+.heute{margin-top:22px;padding-top:16px;border-top:2px solid var(--rot);font-size:22px;font-weight:700;line-height:1.3;text-wrap:balance}
+.heute small{display:block;margin-top:8px;font-size:17px;font-weight:400;color:var(--tinte2)}
+.tage{position:relative;margin:0;padding:0;list-style:none;cursor:crosshair;touch-action:pan-y}
+.tag{display:grid;grid-template-columns:142px minmax(0,1fr) 122px;align-items:center;height:47px}
+.tag b{font-weight:600}
+.tag.ist b,.tag.ist .zeit{font-weight:700;color:var(--rot)}
+.tag.ist b::after{content:" heute";font-weight:600}
 .tag .zeit{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-.spur{position:relative;height:16px;border-radius:8px;background:#6B4A2A;box-shadow:inset 0 2px 4px rgba(20,10,0,.55)}
-.zu .spur{background:rgba(107,74,42,.3);box-shadow:none}
-.spur i{position:absolute;top:6px;height:4px;border-radius:4px;background:#fff;box-shadow:0 0 10px 3px rgba(255,244,214,.9);transition:box-shadow .3s,height .3s,top .3s}
-.tag:hover .spur i,.tag.ist .spur i{top:4px;height:8px;box-shadow:0 0 16px 5px rgba(255,232,180,.95)}
-.spur u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--rot);box-shadow:0 0 0 2px rgba(176,22,70,.35)}
-.skala{display:grid;grid-template-columns:104px minmax(0,1fr) 122px;gap:14px;padding:6px 10px 0;font-size:13px;font-weight:600;color:#3A2610}
-.skala div{display:flex;justify-content:space-between}
-.zu .zeit{color:#4A341A}
-.dinge{display:grid;gap:8px;margin:20px 0 0;padding:0;list-style:none;font-weight:600}
-.dinge li{display:flex;align-items:baseline;gap:10px}
-.dinge li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--rot)}
+.spur{position:relative;height:47px;border:solid transparent;border-width:0 20px;background:linear-gradient(rgba(46,24,4,.5),rgba(46,24,4,.5)) border-box,url(img/c_wand.webp) 0 calc(var(--r,0)*-47px - 104px)/1720px 1320px border-box}
+.tag:nth-child(2){--r:1}.tag:nth-child(3){--r:2}.tag:nth-child(4){--r:3}.tag:nth-child(5){--r:4}.tag:nth-child(6){--r:5}.tag:nth-child(7){--r:6}
+.tag:first-child .spur{box-shadow:inset 0 9px 10px -8px rgba(30,14,2,.6)}
+.spur::before{content:"";position:absolute;left:-7px;right:-7px;top:17px;height:13px;border-radius:7px;background:#1E1106;box-shadow:inset 0 3px 4px rgba(12,6,0,.8),0 1px 0 rgba(255,226,176,.4)}
+.spur i{position:absolute;top:20px;height:7px;border-radius:4px;background:#fff;box-shadow:0 0 5px 1px #FFF6DC,0 0 24px 9px rgba(255,218,150,.6);transition:box-shadow .4s}
+.tag:hover .spur i,.tag.ist .spur i{box-shadow:0 0 6px 2px #FFF6DC,0 0 30px 12px rgba(255,226,166,.85)}
+.zu .zeit,.zu b{color:var(--tinte2)}
+.spur u{position:absolute;top:11px;height:25px;width:3px;margin-left:-1px;background:var(--rot);box-shadow:0 0 0 1.5px #fff}
+.skala{display:grid;grid-template-columns:142px minmax(0,1fr) 122px;padding-top:7px;font-size:15px;color:var(--tinte2)}
+.skala div{display:flex;justify-content:space-between;padding:0 20px}
+.skala div span{width:0;display:flex;justify-content:center;white-space:nowrap}
 
 /* Stimmen */
-.stimmen{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:clamp(10px,2vw,26px);align-items:center;margin-top:30px}
-.karten{min-height:230px;display:grid}
-.karte{grid-area:1/1;margin:0;background:#fff;border-radius:6px;padding:clamp(22px,3vw,38px);box-shadow:0 1px 0 var(--linie),0 22px 40px -28px rgba(40,22,6,.5);display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s}
+.sagt{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:clamp(22px,3.4vw,48px);align-items:center}
+.stimmen{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:16px;align-items:center}
+.karten{display:grid}
+.karte{grid-area:1/1;margin:0;background:#fff;padding:20px 26px;box-shadow:0 0 0 1px rgba(120,90,50,.18),0 14px 20px -16px rgba(60,36,12,.6);display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 .karte.an{opacity:1;visibility:visible}
-.karte blockquote{margin:14px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.5}
-.karte footer{margin-top:16px;font-weight:700}
+.karte blockquote{margin:10px 0 0;font-size:17.5px;line-height:1.45;text-wrap:pretty}
+.karte footer{margin-top:10px;font-weight:700}
 .karte footer span{font-weight:400;color:var(--tinte2)}
 .karte footer span::before{content:"· "}
-.zaehler{text-align:center;margin-top:14px;color:var(--tinte2);font-weight:600}
+.zaehler{margin-top:12px;color:var(--tinte2);font-weight:600}
+.unter a:hover{color:var(--rot)}
 
 /* Salon und Team */
-#salon{padding-bottom:clamp(56px,7vw,96px)}
-#salon .oben{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:stretch}
-.saalbox{position:relative;min-height:270px}
-.saal{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;border-radius:4px}
-#salon .oben p+p{margin-top:12px}
-.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;transition:transform .35s}
-.fotos img:hover{transform:scale(1.03)}
-.team{margin-top:clamp(32px,4vw,52px);padding:clamp(18px,3vw,40px);border-radius:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
-.mensch{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:clamp(14px,2vw,26px);align-items:center;padding:12px;transition:transform .3s,box-shadow .3s}
-.mensch:hover{transform:translateY(-5px);box-shadow:inset 0 16px 26px -14px rgba(255,214,140,.95),inset 0 0 0 1px rgba(107,74,42,.28),0 0 30px 6px rgba(255,236,190,.7),0 18px 26px -14px rgba(40,22,6,.6)}
-.mensch img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
-.mensch h3{font-size:17px}
-.mensch .rolle{margin-top:6px;color:var(--rot);font-weight:700}
+#salon .oben{display:grid;grid-template-columns:minmax(0,1fr) 262px 426px;gap:28px;align-items:stretch}
+#salon .txt{display:flex;flex-direction:column}
+.dinge{display:grid;gap:7px;margin:auto 0 0;padding:12px 0 0;list-style:none;font-weight:600;line-height:1.35}
+.dinge li{text-wrap:balance;padding-left:16px;border-left:3px solid var(--rot)}
+.saalbox{position:relative;min-height:340px}
+.saal{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.team{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.mensch{display:grid;grid-template-columns:134px minmax(0,1fr);gap:18px;align-items:center;background:#fff;box-shadow:0 0 0 1px rgba(120,90,50,.18);transition:box-shadow .3s}
+.mensch:hover,.kachel:hover,.weg:hover,.ort:hover{box-shadow:0 0 0 1px var(--rot),0 14px 20px -14px rgba(60,36,12,.6)}
+.mensch img{width:134px;aspect-ratio:4/5;object-fit:cover}
+.mensch h3{font-size:16px}
+.mensch .rolle{margin-top:3px;color:var(--tinte2)}
 .kn.hell[aria-pressed=true]{background:var(--rot);color:#fff;box-shadow:inset 0 0 0 1.5px var(--rot)}
-.mensch .kn{margin-top:16px;min-height:44px;padding:8px 18px;font-size:15px;white-space:normal;text-align:center;line-height:1.25}
-
-/* Gutschein und Stelle */
-.paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:clamp(32px,4vw,52px)}
-.kachel{background:#fff;border-radius:6px;overflow:hidden;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);box-shadow:0 1px 0 var(--linie),0 22px 40px -28px rgba(40,22,6,.5);transition:transform .3s,box-shadow .3s}
-.kachel:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--linie),0 28px 44px -24px rgba(40,22,6,.6)}
-.kachel>img,.kachel>.platz{width:100%;height:100%;min-height:210px;object-fit:cover}
-.kachel .platz{display:grid;place-items:center;padding:18px}
-.kachel .innen{padding:24px;display:flex;flex-direction:column;justify-content:center}
-.kachel p{margin-top:10px;color:var(--tinte2)}
-.kachel a.tel{margin-top:14px;font-weight:700;color:var(--rot);text-decoration:none;font-size:18px}
+.mensch .kn{margin-top:12px;min-height:44px;padding:0 16px;font-size:16px}
+.paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
+.kachel{background:#fff;display:grid;grid-template-columns:200px minmax(0,1fr);height:188px;box-shadow:0 0 0 1px rgba(120,90,50,.18);transition:box-shadow .3s}
+.kachel>img{width:100%;height:188px;object-fit:cover}
+.kachel .innen{padding:12px 22px;display:flex;flex-direction:column;justify-content:center}
+.kachel p{margin-top:6px;color:var(--tinte2);line-height:1.42;text-wrap:pretty}
+.kachel a.tel{margin-top:8px;align-self:flex-start;font-weight:700;color:var(--rot);text-decoration:none;font-size:18px}
 .kachel a.tel:hover{text-decoration:underline}
-.stuhl{width:100%;max-width:176px;height:auto}
 
-/* Kontakt */
-#kontakt .zwei{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.wege{display:grid;gap:12px}
-.weg{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:6px;padding:14px 18px;text-decoration:none;box-shadow:0 1px 0 var(--linie);transition:transform .25s,box-shadow .25s}
-.weg:hover{transform:translateX(6px);box-shadow:0 1px 0 var(--linie),0 14px 26px -18px rgba(40,22,6,.6)}
-.weg .rund{width:48px;height:48px;border-radius:50%;background:var(--wand2);display:grid;place-items:center;color:var(--rot);transition:background .25s,color .25s}
-.weg:hover .rund{background:var(--rot);color:#fff}
-.weg small{display:block;font-size:14px;color:var(--tinte2)}
-.weg b{font-size:18px}
-.ort{border-radius:6px;min-height:100%;display:grid;place-items:center;padding:28px;text-decoration:none;box-shadow:0 24px 50px -30px rgba(40,22,6,.7)}
-.ort .schild{display:flex;flex-direction:column;gap:2px;padding:26px 34px;text-align:center;transition:transform .3s,box-shadow .3s}
-.ort:hover .schild{transform:translateY(-5px);box-shadow:inset 0 16px 26px -14px rgba(255,214,140,.95),inset 0 0 0 1px rgba(107,74,42,.28),0 0 30px 6px rgba(255,236,190,.7),0 18px 26px -14px rgba(40,22,6,.6)}
-.ort .schild small{font-size:14px;color:var(--tinte2)}
-.ort .schild b{font-size:20px}
-.ort .schild em{margin-top:12px;font-style:normal;font-weight:700;color:var(--rot)}
-
-/* Fuss */
-.fuss{background:var(--boden);color:#EDE7DD;padding:22px 0 20px;font-size:15px}
-.fuss .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:space-between}
-.fuss a,.fuss button{color:#fff;background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
-.fuss a:hover,.fuss button:hover{color:#FFD9A0}
+/* Kontakt und Fuss */
+.wege{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.weg,.ort{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-content:center;background:#fff;padding:16px 14px;text-decoration:none;box-shadow:0 0 0 1px rgba(120,90,50,.18);transition:box-shadow .3s}
+.rund{color:var(--rot);height:26px}
+.weg small,.ort small{display:block;font-size:15px;color:var(--tinte2)}
+.weg b,.ort b{display:block;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.ort em{font-style:normal;font-weight:700;color:var(--rot)}
+.weg:hover b{color:var(--rot)}
+.fuss{padding:0 0 38px;font-size:15px}
+.fuss .fachwand{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;justify-content:space-between;padding:18px var(--innen) 14px}
+.fuss a,.fuss button{background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.fuss a:hover,.fuss button:hover{color:var(--rot)}
 .fuss .links{display:flex;flex-wrap:wrap;gap:4px 20px}
-.fuss .hinweis{flex-basis:100%;color:#C9C1B5;font-size:14px}
-dialog{border:0;border-radius:8px;padding:28px;max-width:min(560px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.45)}
-dialog::backdrop{background:rgba(28,27,26,.55)}
+.fuss .hinweis{flex-basis:100%;color:var(--tinte2);font-size:14px}
+dialog{border:0;border-radius:4px;padding:28px;max-width:min(560px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(48,28,8,.6)}
 dialog h2{font-size:20px}
-dialog h3{font-family:var(--text);font-weight:700;margin-top:16px}
 dialog p{margin-top:6px}
 dialog .kn{margin-top:22px}
 .leiste{display:none}
 
-@media (max-width:1020px){
-  .nav{display:none}
-  .kopf .wrap{gap:12px}
-  .insta{margin-left:auto}
+/* ---- Endfassung: ruhigeres Holz, Halter, Ablagen, eine Linie ---- */
+section{padding-bottom:28px}
+.kopf{background:linear-gradient(180deg,#fff,var(--licht2));box-shadow:0 1px 0 rgba(74,44,14,.18),0 12px 26px -10px rgba(38,20,4,.42)}
+.fachwand{box-shadow:inset 0 0 0 1px rgba(74,44,14,.42),inset 16px 0 20px -18px rgba(92,56,18,.5),inset -16px 0 20px -18px rgba(92,56,18,.5),inset 0 -14px 18px -16px rgba(92,56,18,.4),0 0 46px 2px rgba(255,238,205,.34)}
+.fachwand::after{left:-6px;right:-6px;height:13px;border-radius:0 0 2px 2px;background:linear-gradient(180deg,rgba(255,243,218,.7) 0,rgba(255,232,190,.22) 3px,rgba(70,40,12,0) 8px,rgba(40,20,4,.5) 100%),url(img/c_brett.webp) 0 50%/940px 40px}
+.erst .raster{padding:22px max(var(--rand),calc((100vw - var(--breit))/2 + var(--rand))) 28px;gap:26px}
+.erst .wandteil{padding-top:14px}
+.reihe{padding:0 16px}
+.fach span{position:relative;z-index:3}
+.haar{left:-5.500%;right:-5.500%;top:54px;bottom:0;overflow:visible;clip-path:inset(0 -40px -30px -40px)}
+.haar::before{content:none}
+.haar img{position:absolute;left:0;top:-14px;width:100%;height:calc(100% + 6px);max-width:none;object-fit:fill;transition:transform 1s var(--ruhig);transform-origin:50% 0}
+.fach:nth-child(even) .haar{z-index:1}
+.fach:hover .haar img,.fach:focus-visible .haar img{transform:translateY(13px) rotate(-.5deg)}
+.schiene{z-index:4;border-radius:5px;left:8px;right:8px}
+.glanz{z-index:2;left:16px;right:16px}
+.wink{padding-top:4px}
+
+.toene{height:262px}
+.toene::before{border-radius:4px;z-index:3}
+.ton::after{height:222px}
+.ton span{position:relative;z-index:4}
+.ton i{top:58px;width:66px;height:200px;margin-left:-33px;filter:none;transition:transform .65s var(--ruhig)}
+.ton i s{position:absolute;z-index:2;left:50%;top:-9px;width:34px;height:19px;margin-left:-17px;border-radius:3px;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 24%,rgba(255,255,255,.55) 42%,transparent 64%,rgba(0,0,0,.28)),var(--stahl);box-shadow:0 3px 4px -1px rgba(38,20,4,.5)}
+.ton i s::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:34px;margin-left:-1px;background:linear-gradient(90deg,#6f6b66,#d8d4cf)}
+.ton:hover i{transform:translateY(5px) rotate(-1.4deg)}
+.ton[aria-pressed=true] i{transform:translateY(16px) scale(1.09)}
+.ton[aria-pressed=true] i s{box-shadow:0 0 0 2px var(--rot),0 4px 6px -1px rgba(38,20,4,.5)}
+.wahl{padding-top:22px;padding-bottom:18px}
+.lupe.an{transform:scale(1.22)}
+.dazu .kopfz>div{flex-direction:column;gap:0}
+
+.probe i,.probe i.voll{top:12px;height:326px;filter:none}
+.probe i{background:none;-webkit-mask:none;mask:none}
+.probe i:not(.voll)::before{content:"";position:absolute;inset:14px 24px 40px;border:1.5px dashed #C9BBA2;border-top:0;border-radius:0 0 26px 26px}
+
+.stand{justify-content:center}
+.spur{background:linear-gradient(rgba(40,24,8,.52),rgba(40,24,8,.52)) border-box,url(img/c_wand.webp) 0 calc(var(--r,0)*-47px - 208px)/1720px 1320px border-box}
+
+.karte{justify-content:flex-start;padding:24px 28px}
+.sagt{padding-top:28px;padding-bottom:28px}
+
+/* Fotos stehen auf einem Brett unter dem Licht */
+.saalbox,.mensch{border-bottom:9px solid;border-image:linear-gradient(180deg,#C9A47A,#8A6240 45%,#5A3B21) 1;box-shadow:0 12px 14px -9px rgba(50,28,8,.55)}
+.mensch{background:linear-gradient(180deg,#fff,#FFF6E2);grid-template-columns:140px minmax(0,1fr);align-items:end;padding-right:12px}
+.mensch img{width:140px;height:100%;min-height:172px;aspect-ratio:auto;align-self:stretch}
+.mensch>div{align-self:center}
+.mensch:hover{box-shadow:0 0 0 1px var(--rot),0 14px 16px -9px rgba(50,28,8,.55)}
+.mensch h3,.kachel h3{text-wrap:balance}
+.paar{margin-top:18px}
+
+/* Kontakt: eine Zeile, feine Trennlinien, alles auf einer Hoehe */
+.wege{gap:0;margin-top:18px;border-top:1px solid var(--linie);padding-top:18px;grid-template-columns:1fr 1.050fr 1.150fr 1.250fr}
+.weg,.ort{background:none;box-shadow:none;align-content:start;padding:4px 18px 6px;border-left:1px solid var(--linie)}
+.weg:first-child{border-left:0;padding-left:0}
+.weg:hover,.ort:hover{box-shadow:none}
+.weg b,.ort b{transition:color .2s}.ort:hover b{color:var(--rot)}
+.ort>span:last-child>span{margin-right:12px}
+.ort br{display:none}
+/* Runde 2 */
+.logo img{mix-blend-mode:multiply}
+.haar{left:-9%;right:-9%}
+.wahl .unter,.zwei .unter{text-wrap:balance}
+.ton i s::before{height:4px;transition:height .65s var(--ruhig)}
+.ton:hover i s::before{height:9px}
+.ton[aria-pressed=true] i s::before{height:18px}
+.saalbox,.mensch{border:0;border-image:none;padding-bottom:12px;background:linear-gradient(180deg,rgba(255,240,212,.6) 0,rgba(255,240,212,0) 4px,rgba(40,20,4,0) 7px,rgba(40,20,4,.42) 100%) 0 100%/100% 12px no-repeat,url(img/c_brett.webp) 0 100%/940px 12px no-repeat,linear-gradient(180deg,#fff,#FFFAEF);box-shadow:0 14px 14px -10px rgba(50,28,8,.5)}
+.mensch{padding-bottom:12px}
+.mensch img{min-height:168px}
+.saal{height:calc(100% - 12px)}
+.karte{justify-content:center}
+.karte.kurz blockquote{font-size:25px;line-height:1.36;text-wrap:balance}
+.karte.mittel blockquote{font-size:21px;line-height:1.42;text-wrap:pretty}
+.kachel{box-shadow:0 0 0 1px rgba(120,90,50,.18),0 14px 14px -10px rgba(50,28,8,.4)}
+.fuss .hinweis{text-wrap:pretty}
+@media (min-width:861px){.erst .wandteil::after{right:-6px}}
+@media (min-width:1721px){body{background-size:100vw auto}}
+
+@media (min-width:861px) and (max-height:640px){
+  .erst .raster{padding-top:20px;padding-bottom:38px}
 }
+@media (max-width:1240px){
+  .buehne{grid-template-columns:48px minmax(0,32vw) 48px;gap:8px}
+  .ton{font-size:14px;letter-spacing:-.03em}.ton i{width:52px;margin-left:-26px}
+  .wahl .links{justify-content:space-between}
+  .dazu{margin-top:10px}
+  #salon .oben{grid-template-columns:minmax(0,1fr) 400px}
+  .saalbox{display:block;grid-column:1/-1;order:3;min-height:300px}
+  .saal{object-position:50% 70%}
+  .kachel{grid-template-columns:140px minmax(0,1fr);height:auto}
+  .kachel>img{height:100%}
+  .wege{grid-template-columns:1fr 1fr}
+  .zwei{grid-template-columns:minmax(0,1fr) 400px;gap:28px}
+  .chips{grid-template-columns:1fr 1fr}
+  .nav{gap:16px;font-size:15px}
+  .erst .knoepfe{flex-direction:column}
+}
+@media (max-width:1080px){.nav{display:none}.kopf .wrap{gap:12px}.insta{margin-left:auto}}
 @media (max-width:860px){
-  body{font-size:16.5px;padding-bottom:72px}
+  :root{--rand:12px;--innen:18px}
+  body{padding-bottom:72px;background-size:860px 880px}
+  .fachwand::after{background-size:auto,860px 880px}
   br.m{display:inline}
+  section{padding-bottom:36px}
   .kopf .wrap{height:62px}
   .logo img{width:146px}
   .kopf .kn{display:none}
-  .erst .raster{grid-template-columns:1fr;min-height:0}
-  .erst .wandteil{order:-1;padding:26px var(--rand) 16px}
-  .erst .led{left:var(--rand);right:var(--rand);top:12px}
-  .reihe{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-  .fach{padding:4px 4px 0}
-  .fach img{aspect-ratio:1/2}
-  .fach span{font-size:11.5px;padding:6px 0 7px;justify-content:center}
+  .erst .raster{grid-template-columns:minmax(0,1fr);gap:34px;min-height:0;padding:14px var(--rand) 36px}
+  .erst .wandteil{order:-1;padding-top:12px}
+  .reihe{min-height:0;height:308px;flex:none;padding:0 6px}
+  .schiene{top:36px;height:8px}
+  .fach span{height:36px;font-size:14px;letter-spacing:-.01em}
   .fach span i{display:none}
-  .wink{font-size:13.5px;margin-top:10px;padding:5px 12px}
-  .erst .wort{padding:22px var(--rand) 34px}
-  .erst .unter{font-size:16.5px}
-  .erst .knoepfe{margin-top:18px}
-  .erst .knoepfe .kn{flex:1 1 100%}
-  .schau,.zwei,#kontakt .zwei,#salon .oben,.team,.paar{grid-template-columns:1fr}
-  .buehne{grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}
+  .haar{top:40px}
+  .glanz{display:none}
+  .wink{padding:4px 14px 10px;font-size:15px;text-align:center}
+  .erst .wort{padding:26px 18px 20px}
+  .erst h1{font-size:clamp(24px,7.4vw,34px)}
+  .erst .unter{font-size:17px}
+  .wahl,.zwei,.uhrwerk,.sagt,#salon .oben,.paar{grid-template-columns:minmax(0,1fr)}
+  .wahl{gap:16px}
+  .wahl .links{display:contents}
+  .wahl .kopft{order:0}.toene{order:1}.buehne{order:2}.dazu{order:3}
+  .toene{height:auto;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0;row-gap:4px;margin-bottom:-14px}
+  .toene::before{top:40px}
+  .toene::after{content:"";position:absolute;z-index:1;left:-6px;right:-6px;top:208px;height:8px;background:var(--stahl);box-shadow:0 3px 5px rgba(38,20,4,.4);pointer-events:none}
+  .ton{height:40px;margin-bottom:124px}
+  .ton::after{height:124px}
+  .ton i{width:54px;height:112px;margin-left:-27px}
+  .buehne{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;margin:0 -13px}
   .pfeil{width:44px;height:44px}
-  .dazu{text-align:center}
-  .dazu p.t{margin-left:auto;margin-right:auto}
-  .daumen{justify-content:center}
-  .toene{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:4px 0 12px}
-  .ton{font-size:12.5px;padding:8px 2px}
-  .ton i{width:50px;height:50px}
-  .tag{grid-template-columns:1fr auto;gap:4px 8px;padding:8px 6px 10px}
-  .tag .spur{grid-column:1/-1;grid-row:2}
-  .skala{grid-template-columns:0 minmax(0,1fr) 0;gap:0;padding:4px 6px 0}
-  .stimmen{grid-template-columns:36px minmax(0,1fr) 36px;gap:5px}
-  .stimmen .pfeil{width:36px;height:36px}
-  .karte{padding:18px 14px}
+  .dazu{margin:0;padding:0}
+  .dazu .kopfz{flex-wrap:wrap;gap:10px}
+  .dazu .kn{flex:1 1 100%}
+  .daumen{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .chips[data-feld=wer]{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .chips[data-feld=wer] .chip{padding:0 9px;gap:7px}
+  .chip{padding:0 8px;gap:7px;font-size:16px;letter-spacing:-.01em}
+  .chip::before{width:18px;height:18px}
+  .chips[data-feld=was] .chip:last-child{grid-column:1/-1}
+  .zettel{margin:4px 2px 6px;padding:24px 16px 18px;min-height:440px}
+  .zettel h3,.zettel dl{padding-right:0;margin-right:98px}
+  .probe{right:12px;width:84px;height:340px}
+  .probe i{height:312px}
+  .heute{margin-top:16px;font-size:20px}
+  .ablese{padding-top:10px;min-height:58px}
+  .tag{grid-template-columns:1fr auto;height:auto;padding-top:9px}
+  .tag .spur{grid-column:1/-1;grid-row:2;height:40px;margin-top:4px;background-position:0 0,0 calc(var(--r,0)*-52px - 104px);background-size:auto,860px 880px}
+  .spur::before{top:13px}.spur i{top:16px}.spur u{top:8px}
+  .skala{grid-template-columns:0 minmax(0,1fr) 0}
+  .stimmen{grid-template-columns:44px minmax(0,1fr) 44px;gap:3px;margin:0 -14px}
+  .karte{padding:16px 13px}
+  .karte blockquote{font-size:16px}
   .karte footer span{display:block}
   .karte footer span::before{content:none}
-  .karte blockquote{font-size:16px}
-  .karten{min-height:250px}
-  .ort{min-height:210px}
-  .leiste{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--linie)}
-  .leiste .kn{min-height:48px;padding:0 10px}
+  .saalbox{min-height:0;aspect-ratio:4/3;order:0}
+  .dinge{margin-top:4px}
+  #salon .oben{gap:18px}
+  .mensch{grid-template-columns:120px minmax(0,1fr);gap:14px}
+  .mensch img{width:120px}
+  .mensch .kn{padding:0 12px}
+  .paar{gap:16px;margin-top:18px}
+  .kachel{grid-template-columns:118px minmax(0,1fr)}
+  .kachel .innen{padding:14px}
+  .wege{grid-template-columns:minmax(0,1fr);gap:10px}
+  .weg,.ort{grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto;align-items:center;padding:12px 14px}
+  .weg small,.ort small{margin-top:0}
+  .leiste{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -8px 20px -10px rgba(38,20,4,.5)}
+  .leiste .kn{padding:0 10px}
 }
-@media (max-width:520px){
-  .mensch{grid-template-columns:minmax(0,120px) minmax(0,1fr)}
-  .kachel{grid-template-columns:1fr}
-  .kachel>img,.kachel>.platz{min-height:0;height:190px}
-  .zettel{padding:20px 18px}
+@media (min-width:561px) and (max-width:860px){
+  .buehne{width:460px;margin:0 auto}
+  .daumen{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .erst .knoepfe .kn,.dazu .kn{flex:0 0 auto}
+  .team{grid-template:auto/1fr 1fr}
+  .saalbox{aspect-ratio:16/9}
 }
-@media (max-height:500px) and (orientation:landscape){
-  .leiste{display:none}
-  body{padding-bottom:0}
-  .erst .raster{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .erst .wandteil{order:0}
+@media (max-width:380px){
+  .chips[data-feld=wer]{grid-template-columns:1fr}
+  .stimme-klein b{white-space:normal}
+  .zettel h3{font-size:16px}
+  .chips[data-feld=was]{grid-template-columns:1fr}
+  .fach span{font-size:14px;letter-spacing:-.04em}
+  .zettel .unten{flex-wrap:wrap}
+  .mensch{grid-template-columns:100px minmax(0,1fr);gap:10px}.mensch img{width:100px}.mensch h3{font-size:14px}.mensch .kn{font-size:15px;padding:0 8px}
+  .kachel{grid-template-columns:90px minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:1240px){
+  .wege{grid-template-columns:1fr 1fr;row-gap:16px}
+  .weg:nth-child(3){border-left:0;padding-left:0}
+  .ton i{width:56px;margin-left:-28px}
+}
+@media (max-width:860px){
+  body{background-image:url(img/c_wand-m.webp)}
+  section{padding-bottom:26px}
+  .erst .raster{padding:14px var(--rand) 26px;gap:26px}
+  .reihe{padding:0 10px;height:300px}
+  .haar{top:40px;left:-6%;right:-6%}
+  .haar img{top:-10px}
+  .wahl{gap:14px;padding-top:22px}
+  .wahl .kopft{order:0}.buehne{order:1}.toene{order:2}.dazu{order:3}
+  .toene{height:142px;margin:0;grid-template-columns:repeat(8,minmax(0,1fr))}
+  .toene::before{top:2px;height:7px}.toene::after{content:none}
+  .ton{height:142px;margin:0;padding:0}
+  .ton::after{content:none}
+  .ton span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ton i{top:18px;width:46px;height:112px;margin-left:-23px}
+  .ton i s{width:24px;height:14px;top:-7px;margin-left:-12px}
+  .ton[aria-pressed=true] i{transform:translateY(10px) scale(1.1)}
+  .dazu .kopfz>div{flex-direction:row;align-items:baseline;flex-wrap:nowrap;justify-content:space-between;width:100%}
+  .dazu .zahl{white-space:nowrap}
+  .chip{min-height:46px}
+  .chips[data-feld=was] .chip:last-child{grid-column:auto}
+  .gruppe{margin-top:16px}
+  .zettel{min-height:410px}
+  .probe{height:320px}.probe i,.probe i.voll{height:290px}
+  .tag .spur{background-image:linear-gradient(rgba(40,24,8,.52),rgba(40,24,8,.52)),url(img/c_wand-m.webp)}
+  .karte{padding:18px 14px}
+  .mensch{grid-template-columns:118px minmax(0,1fr);padding-right:10px}
+  .mensch img{width:118px;min-height:150px}
+  .wege{grid-template-columns:minmax(0,1fr);gap:0;padding-top:4px}
+  .weg,.ort,.weg:first-child{border-left:0;border-bottom:1px solid var(--linie);padding:13px 0}
+  .ort{border-bottom:0}
+}
+@media (max-width:380px){
+  .chips[data-feld=was]{grid-template-columns:1fr 1fr}
+  .chip{font-size:15px;padding:0 6px;gap:6px}
+  .mensch{grid-template-columns:100px minmax(0,1fr)}.mensch img{width:100px}
+}
+@media (max-width:860px){
+  .haar{left:-9%;right:-9%}
+  .note{gap:8px}.note span{font-size:15px;white-space:nowrap}
+  .karte.kurz blockquote{font-size:22px}.karte.mittel blockquote{font-size:18.5px}
+  .mensch img{min-height:150px}
+}
+@media (max-width:380px){.note{flex-wrap:wrap}.note span{font-size:14.5px}}
+@media (max-width:860px){.ton[aria-pressed=true] i s::before{height:9px}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.lupe.an{transform:none}}
 </style>
 </head>
 <body>
@@ -316,62 +510,64 @@ dialog .kn{margin-top:22px}
 <main id="inhalt">
 <section class="erst" id="oben" aria-labelledby="h1">
   <div class="raster">
-    <div class="wort">
+    <div class="wort fachwand">
       <p class="auge">Coiffeur in Wil SG · seit 2004</p>
-      <h1 id="h1"><span class="z">Ihr Haar,</span><span class="z">mit <span class="rot">Sorgfalt</span> gemacht</span></h1>
-      <p class="unter">Schneiden, Färben, Mèches und Balayage für Damen, Herren und Kinder. Termine vereinbaren wir persönlich am Telefon.</p>
+      <h1 id="h1"><span class="z">Ihr Haar,</span><span class="z">mit <span class="rot">Sorgfalt</span></span><span class="z">gemacht</span></h1>
+      <p class="unter">Schneiden, Färben, Mèches und Balayage für Damen, Herren und Kinder. Termine vereinbaren wir persönlich am&nbsp;Telefon.</p>
       <div class="knoepfe">
         <a class="kn" href="tel:+41719115566"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>Termin: 071 911 55 66</a>
         <a class="kn hell" href="#farbe">Farbton aussuchen</a>
       </div>
       <a class="note" href="https://www.google.com/maps/search/?api=1&amp;query=Roger+Bieri+Hairstyling+Obere+Bahnhofstrasse+11+9500+Wil" target="_blank" rel="noopener"><i class="sterne" aria-hidden="true"></i><b>4,6</b><span>von 5 · 49 Google-Rezensionen</span></a>
     </div>
-    <div class="wandteil holz">
-      <div class="led" aria-hidden="true"></div>
-      <div class="reihe">
-        <a class="fach nische" href="#farbe" data-ton="asch"><img src="img/h032-300.webp" srcset="img/h032-300.webp 300w, img/h032-520.webp 520w" sizes="(max-width:860px) 19vw, 9vw" width="300" height="780" alt="Langes Haar in Silberblond mit Locken in den Spitzen"><span>Asch <i aria-hidden="true">→</i></span></a>
-        <a class="fach nische" href="#farbe" data-ton="balayage"><img src="img/h022-300.webp" srcset="img/h022-300.webp 300w, img/h022-520.webp 520w" sizes="(max-width:860px) 19vw, 9vw" width="300" height="780" alt="Balayage in kühlem Braun mit hellen Wellen"><span>Balayage <i aria-hidden="true">→</i></span></a>
-        <a class="fach nische" href="#farbe" data-ton="kupfer"><img src="img/h029-300.webp" srcset="img/h029-300.webp 300w, img/h029-520.webp 520w" sizes="(max-width:860px) 19vw, 9vw" width="300" height="780" alt="Glattes, langes Haar in Kupfer"><span>Kupfer <i aria-hidden="true">→</i></span></a>
-        <a class="fach nische" href="#farbe" data-ton="cherry"><img src="img/h048-300.webp" srcset="img/h048-300.webp 300w, img/h048-520.webp 520w" sizes="(max-width:860px) 19vw, 9vw" width="300" height="780" alt="Schulterlanges, gewelltes Haar in Kirschrot"><span>Cherry <i aria-hidden="true">→</i></span></a>
-        <a class="fach nische" href="#farbe" data-ton="dunkel"><img src="img/h075-300.webp" srcset="img/h075-300.webp 300w, img/h075-520.webp 520w" sizes="(max-width:860px) 19vw, 9vw" width="300" height="780" alt="Langes, gewelltes Haar in Schwarz"><span>Dunkel <i aria-hidden="true">→</i></span></a>
+    <div class="wandteil fachwand">
+      <div class="reihe" id="vorhang">
+        <a class="fach" href="#farbe" data-ton="asch" style="--n:0" aria-label="Asch: langes Haar in Silberblond, weitere Arbeiten ansehen"><span>Asch <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/c_vorhang-asch-m.webp"><img src="img/c_vorhang-asch.webp" width="400" height="960" alt=""></picture></div></a>
+        <a class="fach" href="#farbe" data-ton="balayage" style="--n:1" aria-label="Balayage: kühles Braun mit hellen Wellen, weitere Arbeiten ansehen"><span>Balayage <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/c_vorhang-balayage-m.webp"><img src="img/c_vorhang-balayage.webp" width="400" height="960" alt=""></picture></div></a>
+        <a class="fach" href="#farbe" data-ton="kupfer" style="--n:2" aria-label="Kupfer: glattes, langes Haar, weitere Arbeiten ansehen"><span>Kupfer <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/c_vorhang-kupfer-m.webp"><img src="img/c_vorhang-kupfer.webp" width="400" height="960" alt=""></picture></div></a>
+        <a class="fach" href="#farbe" data-ton="cherry" style="--n:3" aria-label="Cherry: gewelltes Haar in Kirschrot, weitere Arbeiten ansehen"><span>Cherry <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/c_vorhang-cherry-m.webp"><img src="img/c_vorhang-cherry.webp" width="400" height="960" alt=""></picture></div></a>
+        <a class="fach" href="#farbe" data-ton="dunkel" style="--n:4" aria-label="Dunkel: gewelltes Haar in Schwarz, weitere Arbeiten ansehen"><span>Dunkel <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/c_vorhang-dunkel-m.webp"><img src="img/c_vorhang-dunkel.webp" width="400" height="960" alt=""></picture></div></a>
+        <div class="glanz" aria-hidden="true"></div>
+        <div class="schiene" aria-hidden="true"></div>
       </div>
-      <p class="wink">Antippen zeigt weitere Arbeiten dieser Farbe</p>
+      <p class="wink">Antippen zeigt weitere Arbeiten dieser&nbsp;Farbe</p>
     </div>
   </div>
 </section>
 
 <section id="farbe" aria-labelledby="h-farbe">
   <div class="wrap">
-    <h2 id="h-farbe">Welcher <span class="rot">Farbton</span><br class="m"> darf es sein?</h2>
-    <p class="unter">Acht Farbrichtungen. Der gewählte Farbton erscheint auf Ihrem Merkzettel für den Anruf.</p>
-    <div class="tafel holz">
-      <div class="toene" role="group" aria-label="Farbton wählen" id="toene"></div>
-      <div class="schau nische">
-        <div class="buehne">
-          <button class="pfeil" type="button" id="b-zur" aria-label="Vorheriges Bild"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <div class="bild" id="bild"><img id="b-img" src="img/w022-880.webp" width="880" height="1100" alt="Balayage, Bild 1" draggable="false"></div>
-          <button class="pfeil" type="button" id="b-vor" aria-label="Nächstes Bild"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="fachwand wahl">
+      <div class="links">
+        <div class="kopft">
+          <h2 id="h-farbe">Welcher <span class="rot">Farbton</span><br> darf es sein?</h2>
+          <p class="unter">Acht Farbrichtungen. Der gewählte Farbton erscheint auf Ihrem Merkzettel für den Anruf.</p>
         </div>
+        <div class="toene" role="group" aria-label="Farbton wählen" id="toene"></div>
         <div class="dazu" aria-live="polite">
-          <h3 id="b-name">Balayage</h3>
-          <p class="zahl" id="b-zahl">Bild 1 von 8</p>
+          <div class="kopfz"><div><h3 id="b-name">Balayage</h3><p class="zahl" id="b-zahl">Bild 1 von 8</p></div>
+          <button class="kn" type="button" id="b-merk">Diesen Farbton merken</button></div>
           <p class="t" id="b-text">Weiche Übergänge vom Ansatz in die Längen.</p>
-          <button class="kn" type="button" id="b-merk">Diesen Farbton merken</button>
-          <p class="ok" id="b-ok"></p>
           <div class="daumen" id="daumen" role="group" aria-label="Bilder dieses Farbtons"></div>
+          <p class="ok" id="b-ok"></p>
           <p class="quelle">Alle Bilder: Roger Bieri Hairstyling, Instagram</p>
         </div>
       </div>
+      <div class="buehne">
+          <button class="pfeil" type="button" id="b-zur" aria-label="Vorheriges Bild"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="bild" id="bild"><div class="lupe" id="lupe"><img id="b-img" src="img/w022-880.webp" width="880" height="1100" alt="Balayage, Bild 1" draggable="false"><div class="neu" id="b-neu" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" draggable="false"></div></div></div>
+          <button class="pfeil" type="button" id="b-vor" aria-label="Nächstes Bild"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
     </div>
   </div>
 </section>
 
-<section id="leistungen" aria-labelledby="h-leist" style="padding-top:0">
+<section id="leistungen" aria-labelledby="h-leist">
   <div class="wrap">
-    <h2 id="h-leist">Was dürfen wir <span class="rot">für Sie</span> tun?</h2>
-    <p class="unter">Was Sie hier antippen, steht auf dem Merkzettel: zum Vorlesen beim Anruf, damit nichts vergessen geht.</p>
-    <div class="zwei">
-      <div>
+    <div class="fachwand zwei">
+      <div class="li">
+        <h2 id="h-leist">Was dürfen wir <span class="rot">für Sie</span> tun?</h2>
+        <p class="unter">Was Sie hier antippen, steht auf dem Merkzettel: zum Vorlesen beim Anruf, damit nichts vergessen geht.</p>
         <div class="gruppe">
           <h3>Für wen</h3>
           <div class="chips" data-feld="wer" data-einzel>
@@ -394,10 +590,11 @@ dialog .kn{margin-top:22px}
             <button class="chip" type="button" aria-pressed="false">Hochzeitsfrisur</button>
           </div>
         </div>
-        <p class="preis">Die Preise nennen wir Ihnen gern am Telefon.</p>
-        <p class="stimme-klein">«Superservice schon seit vielen Jahren! Wir gehen fast mit der ganzen Familie. Die Preise sind absolut in Ordnung.» <b>Andreas Sommer, Google-Rezension</b></p>
+        <div class="preise"><p class="preis">Die Preise nennen wir Ihnen gern am Telefon.</p>
+        <p class="stimme-klein">«Superservice schon seit vielen Jahren! Wir gehen fast mit der ganzen Familie. Die Preise sind absolut in Ordnung.» <b>Andreas Sommer, Google-Rezension</b></p></div>
       </div>
       <aside class="zettel" aria-labelledby="h-zettel">
+        <div class="probe" id="probe" aria-hidden="true"><i></i></div>
         <h3 id="h-zettel">Ihr Merkzettel zum Vorlesen</h3>
         <dl>
           <dt>Für</dt><dd data-merk="wer" class="leer">noch offen</dd>
@@ -414,13 +611,15 @@ dialog .kn{margin-top:22px}
   </div>
 </section>
 
-<section id="zeiten" aria-labelledby="h-zeit" style="padding-top:0">
+<section id="zeiten" aria-labelledby="h-zeit">
   <div class="wrap">
-    <h2 id="h-zeit">Wann wir <span class="rot">für Sie</span> da sind</h2>
-    <p class="unter">Am Dienstag bis 20 Uhr. An Feiertagen können die Zeiten abweichen.</p>
-    <div class="tafel holz">
-      <p class="heute nische" id="heute">Dienstag bis Samstag geöffnet<small>Termine am Telefon: 071 911 55 66</small></p>
-      <div class="rahmen nische"><ul class="tage" id="tage">
+    <div class="fachwand uhrwerk">
+      <div class="stand">
+      <h2 id="h-zeit">Wann wir<br> <span class="rot">für Sie</span> da sind</h2>
+      <p class="unter">Am Dienstag bis 20 Uhr. An Feiertagen können die Zeiten abweichen.</p>
+      <p class="heute" id="heute">Dienstag bis Samstag geöffnet<small>Termine am Telefon: 071 911 55 66</small></p>
+      </div>
+      <div class="rahmen"><ul class="tage" id="tage">
         <li class="tag zu" data-t="1"><b>Montag</b><div class="spur"></div><span class="zeit">geschlossen</span></li>
         <li class="tag" data-t="2" data-von="9" data-bis="20"><b>Dienstag</b><div class="spur"><i></i></div><span class="zeit">09.00–20.00</span></li>
         <li class="tag" data-t="3" data-von="8.5" data-bis="18.5"><b>Mittwoch</b><div class="spur"><i></i></div><span class="zeit">08.30–18.30</span></li>
@@ -434,33 +633,37 @@ dialog .kn{margin-top:22px}
       </div>
 </section>
 
-<section id="stimmen" aria-labelledby="h-stimmen" style="padding-top:0">
+<section id="stimmen" aria-labelledby="h-stimmen">
   <div class="wrap">
-    <h2 id="h-stimmen">Was unsere<br class="m"> <span class="rot">Kundschaft</span> sagt</h2>
+    <div class="fachwand sagt"><div>
+    <h2 id="h-stimmen">Was unsere<br> <span class="rot">Kundschaft</span> sagt</h2>
     <p class="unter"><a href="https://www.google.com/maps/search/?api=1&amp;query=Roger+Bieri+Hairstyling+Obere+Bahnhofstrasse+11+9500+Wil" target="_blank" rel="noopener">Alle Rezensionen auf Google ansehen</a></p>
+    <p class="zaehler" id="s-zahl" aria-live="polite">1 von 6</p>
+    </div>
     <div class="stimmen">
       <button class="pfeil" type="button" id="s-zur" aria-label="Vorherige Rezension"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="karten" id="karten">
-        <figure class="karte an"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«In meinen Augen der beste Coiffeur in Wil SG. Jedes Mal ein Erlebnis &amp; ein toller Haarschnitt! Besonders der Geschäftsführer Roger: Er ist ein feiner Kerl.»</blockquote><footer>Eric Kaufmann <span>Google-Rezension</span></footer></figure>
+        <figure class="karte mittel an"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«In meinen Augen der beste Coiffeur in Wil SG. Jedes Mal ein Erlebnis &amp; ein toller Haarschnitt! Besonders der Geschäftsführer Roger: Er&nbsp;ist ein&nbsp;feiner&nbsp;Kerl.»</blockquote><footer>Eric Kaufmann <span>Google-Rezension</span></footer></figure>
         <figure class="karte"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«Ich bin mega zufrieden mit dem Ergebnis! 🤩 Selina hat meine Haare wunderschön geschnitten und blondiert. Ich habe mich während des ganzen Termins sehr wohl und bestens beraten gefühlt. Danke, Selina, für die tolle Arbeit und die liebevolle Betreuung! 🤍 Ich komme sehr gerne wieder und kann sie von Herzen weiterempfehlen!»</blockquote><footer>Eliane Morscher <span>Google-Rezension</span></footer></figure>
-        <figure class="karte"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«Vielen lieben Dank an Selina für deine tolle Arbeit. Der Service ist Top! Ich kann Selina nur bestens weiter empfehlen :)»</blockquote><footer>Vanessa Maier <span>Google-Rezension</span></footer></figure>
-        <figure class="karte"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«Super zufrieden! Wirklich freundliche Bedienung. Konnte spontan vorbei kommen und sehr schnell einen Termin kriegen. Vielen Dank! Gruss Philip»</blockquote><footer>Jane <span>Google-Rezension</span></footer></figure>
-        <figure class="karte"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«Excellenter Coiffeur, top Haarschnitt. Freundliche und tolle Mitarbeiter.»</blockquote><footer>Martin Zwinggi <span>Google-Rezension</span></footer></figure>
-        <figure class="karte"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«freundliches, aufgestelltes Personal und sehr gut geschnitten»</blockquote><footer>Mel Sch <span>Google-Rezension</span></footer></figure>
+        <figure class="karte mittel"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«Vielen lieben Dank an Selina für deine tolle Arbeit. Der Service ist Top! Ich kann Selina nur bestens weiter empfehlen :)»</blockquote><footer>Vanessa Maier <span>Google-Rezension</span></footer></figure>
+        <figure class="karte mittel"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«Super zufrieden! Wirklich freundliche Bedienung. Konnte spontan vorbei kommen und sehr schnell einen Termin kriegen. Vielen Dank! Gruss Philip»</blockquote><footer>Jane <span>Google-Rezension</span></footer></figure>
+        <figure class="karte kurz"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«Excellenter Coiffeur, top Haarschnitt. Freundliche und tolle Mitarbeiter.»</blockquote><footer>Martin Zwinggi <span>Google-Rezension</span></footer></figure>
+        <figure class="karte kurz"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«freundliches, aufgestelltes Personal und sehr gut geschnitten»</blockquote><footer>Mel Sch <span>Google-Rezension</span></footer></figure>
       </div>
       <button class="pfeil" type="button" id="s-vor" aria-label="Nächste Rezension"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <p class="zaehler" id="s-zahl" aria-live="polite">1 von 6</p>
+    </div>
   </div>
 </section>
 
-<section id="salon" aria-labelledby="h-salon" style="padding-top:0">
+<section id="salon" aria-labelledby="h-salon">
   <div class="wrap">
+    <div class="fachwand">
     <div class="oben">
-      <div>
-        <h2 id="h-salon">Im Fokus <span class="rot">stehen Sie</span></h2>
+      <div class="txt">
+        <h2 id="h-salon">Im Fokus<br> <span class="rot">stehen Sie</span></h2>
         <p class="unter">In unserem Salon kümmern wir uns mit Hingabe um Ihr Haar. Wir setzen alles daran, Ihre Wünsche zu verstehen und sie mit Sorgfalt umzusetzen.</p>
-        <p class="unter">Bei uns steht nicht nur das Haar im Fokus, sondern vor allem Sie.</p>
+        <p class="unter">Bei uns steht nicht nur das Haar im Fokus, sondern vor&nbsp;allem&nbsp;Sie.</p>
         <ul class="dinge">
           <li>Produkte von Wella, Schwarzkopf und Sebastian Professional</li>
           <li>Rollstuhlgerechter Eingang, kinderfreundlich</li>
@@ -468,20 +671,20 @@ dialog .kn{margin-top:22px}
         </ul>
       </div>
       <div class="saalbox"><img class="saal" src="img/salon2.webp" width="525" height="700" loading="lazy" alt="Altholzwand mit beleuchteten Regalnischen und Pflegeprodukten im Salon"></div>
-    </div>
-    <div class="team holz">
-      <article class="mensch nische">
+    <div class="team">
+      <article class="mensch">
         <img src="img/roger.webp" width="640" height="800" loading="lazy" alt="Roger Bieri">
         <div><h3>Roger Bieri</h3><p class="rolle">Geschäftsinhaber</p><button class="kn hell" type="button" data-bei="Roger">+ Termin bei Roger</button></div>
       </article>
-      <article class="mensch nische">
+      <article class="mensch">
         <img src="img/selina.webp" width="640" height="800" loading="lazy" alt="Selina Braunwalder">
         <div><h3>Selina Braunwalder</h3><p class="rolle">Coiffeuse</p><button class="kn hell" type="button" data-bei="Selina">+ Termin bei Selina</button></div>
       </article>
     </div>
+    </div>
     <div class="paar">
       <article class="kachel">
-        <img src="img/gutschein-440.webp" srcset="img/gutschein-440.webp 440w, img/gutschein-880.webp 880w" sizes="(max-width:520px) 90vw, 220px" width="440" height="550" loading="lazy" alt="Geschenkgutschein von Roger Bieri Hairstyling auf einem Tischchen im Salon" style="object-position:50% 88%">
+        <img src="img/gutschein-440.webp" srcset="img/gutschein-440.webp 440w, img/gutschein-880.webp 880w" sizes="(max-width:520px) 90vw, 220px" width="440" height="550" loading="lazy" alt="Geschenkgutschein von Roger Bieri Hairstyling auf einem Tischchen im Salon" style="object-position:50% 92%">
         <div class="innen"><h3>Geschenkgutschein</h3><p>Gutscheine von Roger Bieri Hairstyling gibt es bei uns im Salon.</p><a class="tel" href="tel:+41719115566">071 911 55 66</a></div>
       </article>
       <article class="kachel">
@@ -489,29 +692,28 @@ dialog .kn{margin-top:22px}
         <div class="innen"><h3>Ihr neuer Arbeitsplatz</h3><p>Wir suchen eine selbstständige Coiffeuse. Sie sind bereit, wir sind es! Für ein Erstgespräch:</p><a class="tel" href="tel:+41719115566">071 911 55 66</a></div>
       </article>
     </div>
+    </div>
   </div>
 </section>
 
-<section id="kontakt" aria-labelledby="h-kon" style="padding-top:0">
+<section id="kontakt" aria-labelledby="h-kon">
   <div class="wrap">
+    <div class="fachwand">
     <h2 id="h-kon">Wir freuen uns <span class="rot">auf Sie</span></h2>
     <p class="unter" id="k-status">Am Telefon erreichen Sie uns von Dienstag bis Samstag.</p>
-    <div class="zwei">
-      <div class="wege">
+    <div class="wege">
         <a class="weg" href="tel:+41719115566"><span class="rund"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg></span><span><small>Telefon und Termine</small><b>071 911 55 66</b></span></a>
         <a class="weg" href="mailto:info@rogerbieri.ch"><span class="rund"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><span><small>E-Mail</small><b>info@rogerbieri.ch</b></span></a>
         <a class="weg" href="#leistungen" id="k-zettel"><span class="rund"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span><small>Ihr Merkzettel für den Anruf</small><b data-merk="kurz">noch leer</b></span></a>
-      </div>
-      <a class="ort holz" href="https://www.google.com/maps/dir/?api=1&amp;destination=Roger+Bieri+Hairstyling+Obere+Bahnhofstrasse+11+9500+Wil" target="_blank" rel="noopener">
-        <span class="schild nische"><small>Adresse</small><b>Obere Bahnhofstrasse 11</b><span>9500 Wil SG</span><em>Route planen →</em></span>
-      </a>
+        <a class="ort" href="https://www.google.com/maps/dir/?api=1&amp;destination=Roger+Bieri+Hairstyling+Obere+Bahnhofstrasse+11+9500+Wil" target="_blank" rel="noopener">
+        <span class="rund"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.5s7-6.4 7-12a7 7 0 10-14 0c0 5.600 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.400"/></svg></span><span><small>Adresse</small><b>Obere Bahnhofstrasse 11</b><span>9500 Wil SG</span><br><em>Route planen →</em></span></a>
     </div>
   </div>
 </section>
 </main>
 
 <footer class="fuss">
-  <div class="wrap">
+  <div class="wrap"><div class="fachwand">
     <span>Roger Bieri Hairstyling · Obere Bahnhofstrasse 11 · 9500 Wil SG</span>
     <span class="links">
       <a href="https://www.instagram.com/rogerbierihairstyling/" target="_blank" rel="noopener">Instagram</a>
@@ -519,8 +721,8 @@ dialog .kn{margin-top:22px}
       <button type="button" data-auf="imp">Impressum</button>
       <button type="button" data-auf="dat">Datenschutz</button>
     </span>
-    <p class="hinweis">Entwurf von Webstudio Mirku für Roger Bieri Hairstyling, noch nicht mit dem Salon abgestimmt. Fotos: Roger Bieri Hairstyling (Website und Instagram). Angaben aus öffentlichen Quellen, Stand Dezember 2026.</p>
-  </div>
+    <p class="hinweis">Entwurf von Webstudio Mirku für Roger Bieri Hairstyling, noch nicht mit dem Salon abgestimmt. Fotos: Roger Bieri Hairstyling (Website und Instagram). Angaben aus öffentlichen Quellen, Stand&nbsp;Dezember&nbsp;2026.</p>
+  </div></div>
 </footer>
 
 <div class="leiste">
@@ -537,7 +739,8 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 
 /* Kopfzeile: fährt beim Runterscrollen weg, beim Hochscrollen zurück */
 var kopf=$('#kopf'),alt=0;
-addEventListener('scroll',function(){var y=scrollY;if(y>alt+6&&y>160)kopf.classList.add('weg');else if(y<alt-6||y<160)kopf.classList.remove('weg');alt=y},{passive:true});
+var sprung=0;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')!=='#oben'){sprung=Date.now()+1400;kopf.classList.add('weg')}});
+addEventListener('scroll',function(){var y=scrollY;if(Date.now()<sprung){alt=y;return}if(y>alt+6&&y>160)kopf.classList.add('weg');else if(y<alt-6||y<160)kopf.classList.remove('weg');alt=y},{passive:true});
 
 /* Farbtöne */
 var T=[
@@ -550,26 +753,55 @@ var T=[
  {k:'bunt',n:'Blau & Pink',t:'Kräftige Farben auf kurzem Haar.',b:['057','068']},
  {k:'kurz',n:'Kurz & Herren',t:'Bob, Kurzhaarschnitt, Fade und Crop.',b:['045','004','019','055','058','119','038','033','041','062']}
 ];
+/* Bildwechsel: das naechste echte Foto kommt mit einer Straehnenkante ueber das alte, auch direkt unter dem Finger */
+var bild=$('#bild'),lupe=$('#lupe'),neu=$('#b-neu'),nimg=$('img',neu),richt=1,lauf=0,ziel=null,ruhe=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var MASS={'022':1.06,'048':1.09};/* Kopfhoehe der ersten Bilder angleichen, damit der Wechsel ruhig wirkt */
+function mass(src){var m=/w(\d+)-/.exec(src);return m&&MASS[m[1]]||1}
+function kante(p){neu.style.setProperty('--o',(-1.82+1.64*p)*bild.clientWidth+'px')}
+function legAuf(src,d){nimg.src=src;nimg.style.setProperty('--s',mass(src));neu.classList.toggle('re',d>0);kante(0);neu.classList.add('an')}
+function fertig(){if(!ziel)return;cancelAnimationFrame(lauf);var z=ziel;ziel=null;img.src=z.src;img.alt=z.alt;img.style.setProperty('--s',mass(z.src));
+  var weg=function(){if(!ziel&&!zug)neu.classList.remove('an')};if(img.decode)img.decode().then(weg,weg);else weg()}
+function fahre(von,bis,ms,ende){cancelAnimationFrame(lauf);if(ruhe){kante(bis);return ende()}var t0=null;
+  (function bildlauf(t){if(t0===null&&t)t0=t;var q=t?Math.min(1,(t-t0)/ms):0,e=1-Math.pow(1-q,2.6);kante(von+(bis-von)*e);if(q<1)lauf=requestAnimationFrame(bildlauf);else ende()})()}
+function wechsel(src,alt,d){
+  if(ziel){if(ziel.src===src)return;fertig()}
+  if(img.getAttribute('src')===src){img.alt=alt;return}
+  var z=ziel={src:src,alt:alt},n=new Image();
+  n.onload=function(){if(ziel!==z)return;legAuf(src,d);var los=function(){if(ziel===z)fahre(.1,1,900,fertig)};if(nimg.decode)nimg.decode().then(los,los);else los()};
+  n.onerror=function(){if(ziel===z)fertig()};n.src=src}
+var zug=null;
+bild.addEventListener('pointerdown',function(e){if(e.button)return;lupe.classList.remove('an');fertig();zug={x:e.clientX,d:0,p:0}});
+addEventListener('pointermove',function(e){if(!zug)return;var dx=e.clientX-zug.x,d=dx<0?1:-1,B=T[ti].b;if(!zug.d&&Math.abs(dx)<8)return;
+  if(zug.d!==d){zug.d=d;legAuf('img/w'+B[(bi+d+B.length)%B.length]+'-880.webp',d);try{bild.setPointerCapture(e.pointerId)}catch(x){}}
+  zug.p=Math.min(1,Math.abs(dx)/bild.clientWidth*1.15);kante(zug.p)},{passive:true});
+function los(ab){if(!zug)return;var z=zug;zug=null;if(!z.d)return;var B=T[ti].b,j=(bi+z.d+B.length)%B.length;
+  if(!ab&&z.p*bild.clientWidth/1.15>40){richt=z.d;bi=j;ziel={src:'img/w'+B[j]+'-880.webp',alt:T[ti].n+', Bild '+(j+1)};fahre(z.p,1,260+600*(1-z.p),fertig);zeig()}
+  else fahre(z.p,0,320,function(){if(!ziel&&!zug)neu.classList.remove('an')})}
+addEventListener('pointerup',function(){los(0)});addEventListener('pointercancel',function(){los(1)});
+/* Lupe fuer die Maus: naeher an die Straehnen */
+bild.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||zug)return;var r=bild.getBoundingClientRect();lupe.style.setProperty('--lx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');lupe.style.setProperty('--ly',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');lupe.classList.add('an')});
+bild.addEventListener('pointerleave',function(){lupe.classList.remove('an')});
+/* Licht auf dem Vorhang folgt der Maus */
+var vh=$('#vorhang'),gl=$('.glanz',vh);
+vh.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=gl.getBoundingClientRect();gl.style.setProperty('--gx',(e.clientX-r.left)+'px');gl.style.setProperty('--gy',(e.clientY-r.top)+'px');gl.classList.add('an')});
+vh.addEventListener('pointerleave',function(){gl.classList.remove('an')});
+
 var toene=$('#toene'),ti=2,bi=0,img=$('#b-img');
-T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='ton nische';b.style.setProperty('--f','url(img/w'+t.b[0]+'-440.webp)');b.setAttribute('aria-pressed',i===ti);b.innerHTML='<i></i>'+t.n.replace('&','&amp;');b.addEventListener('click',function(){ton(i)});toene.appendChild(b)});
+T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='ton';b.style.setProperty('--f','url(img/c_straehne-'+t.k+'.webp)');b.setAttribute('aria-pressed',i===ti);b.innerHTML='<i><s></s></i><span>'+t.n.replace('&','&amp;')+'</span>';b.addEventListener('click',function(){ton(i)});toene.appendChild(b)});
 function zeig(){
   var t=T[ti],src='img/w'+t.b[bi]+'-880.webp';
   $('#b-name').textContent=t.n;$('#b-text').textContent=t.t;$('#b-zahl').textContent='Bild '+(bi+1)+' von '+t.b.length;
   var gem=M.ton===t.n;
   $('#b-ok').textContent=gem?'Steht auf Ihrem Merkzettel. Das Foto lässt sich beim Termin zeigen.':'';
   $('#b-merk').textContent=gem?'Gemerkt':'Diesen Farbton merken';
-  if(img.getAttribute('src')!==src){var n=new Image();n.onload=function(){img.classList.add('neu');setTimeout(function(){img.src=src;img.alt=t.n+', Bild '+(bi+1);img.classList.remove('neu')},160)};n.src=src}
+  wechsel(src,t.n+', Bild '+(bi+1),richt);
   var dm=$('#daumen');if(dm.getAttribute('data-k')!==t.k){dm.setAttribute('data-k',t.k);dm.innerHTML='';t.b.forEach(function(id,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',t.n+', Bild '+(j+1));b.innerHTML='<img src="img/w'+id+'-440.webp" width="54" height="68" alt="" loading="lazy">';b.addEventListener('click',function(){bi=j;zeig()});dm.appendChild(b)})}
   $$('button',dm).forEach(function(b,j){b.setAttribute('aria-pressed',j===bi)});
   [bi+1,bi-1].forEach(function(j){var p=new Image();p.src='img/w'+t.b[(j+t.b.length)%t.b.length]+'-880.webp'});
 }
-function ton(i,still){ti=i;bi=0;$$('.ton').forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});zeig();if(!still){var b=$$('.ton')[i],p=toene;p.scrollTo({left:b.offsetLeft-p.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}}
-function schritt(d){var n=T[ti].b.length;bi=(bi+d+n)%n;zeig()}
+function ton(i,still){if(i!==ti)richt=i>ti?1:-1;ti=i;bi=0;$$('.ton').forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});zeig();if(!still){var b=$$('.ton')[i],p=toene;p.scrollTo({left:b.offsetLeft-p.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}}
+function schritt(d){richt=d;var n=T[ti].b.length;bi=(bi+d+n)%n;zeig()}
 $('#b-zur').addEventListener('click',function(){schritt(-1)});$('#b-vor').addEventListener('click',function(){schritt(1)});
-var bild=$('#bild'),x0=null;
-bild.addEventListener('pointerdown',function(e){x0=e.clientX});
-addEventListener('pointerup',function(e){if(x0===null)return;var d=e.clientX-x0;x0=null;if(Math.abs(d)>40)schritt(d<0?1:-1)});
-addEventListener('pointercancel',function(){x0=null});
 $$('.fach').forEach(function(a){a.addEventListener('click',function(){var k=a.getAttribute('data-ton');T.forEach(function(t,i){if(t.k===k)ton(i)})})});
 
 /* Merkzettel: bleibt nur im Browser */
@@ -583,6 +815,9 @@ function mal(){
   $$('.chips').forEach(function(c){var f=c.getAttribute('data-feld');$$('.chip',c).forEach(function(b){var v=b.textContent;b.setAttribute('aria-pressed',f==='wer'?M.wer===v:M.was.indexOf(v)>-1)})});
   $$('[data-bei]').forEach(function(b){var n=b.getAttribute('data-bei');b.textContent=(M.bei===n?'✓ ':'+ ')+'Termin bei '+n;b.setAttribute('aria-pressed',M.bei===n);b.setAttribute('aria-label',M.bei===n?'Termin bei '+n+' ist vorgemerkt':'Termin bei '+n+' vormerken')});
   try{localStorage.setItem('rb-merk',JSON.stringify(M))}catch(e){}
+  var ps=$('#probe i'),kt='';T.forEach(function(t){if(t.n===M.ton)kt=t.k});
+  if(ps.getAttribute('data-k')!==kt){var erst=!ps.hasAttribute('data-k');ps.setAttribute('data-k',kt);ps.classList.toggle('voll',!!kt);if(kt)ps.style.setProperty('--f','url(img/c_straehne-'+kt+'.webp)');
+    if(kt&&!erst&&!ruhe&&ps.animate)ps.animate([{transform:'rotate(7deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(2deg)'},{transform:'rotate(0)'}],{duration:1700,easing:'ease-in-out'})}
   zeig();
 }
 $$('.chips').forEach(function(c){var f=c.getAttribute('data-feld');$$('.chip',c).forEach(function(b){b.addEventListener('click',function(){var v=b.textContent;if(f==='wer')M.wer=M.wer===v?'':v;else{var i=M.was.indexOf(v);if(i>-1)M.was.splice(i,1);else M.was.push(v)}mal()})})});
