@@ -195,8 +195,8 @@ br.gr{display:none}
    <p>Eine Keramikversiegelung legt sich schützend auf&nbsp;den&nbsp;Lack.<br>Wasser zieht sich zu Perlen zusammen und nimmt den Schmutz&nbsp;gleich&nbsp;mit.</p>
    <div class="reihe"><a class="kn" href="tel:+4971112151233">Versiegelung anfragen</a><div class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei<br>192 Google-Bewertungen</div></div></div>
   <figure class="schnitt" aria-label="Ein Tropfen im Schnitt"><svg viewBox="0 0 520 104" preserveAspectRatio="xMinYMax meet"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ef"/><stop offset="1" stop-color="#4f9dbb"/></linearGradient></defs>
-   <g class="tr"><path d="M6 92C22 70 66 66 102 66s82 4 98 26z" fill="url(#tg)"/><path d="M36 79c20-7 44-8 62-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
-   <g class="tr"><path d="M291 92a42 42 0 1 1 46 0z" fill="url(#tg)"/><path d="M286 48a30 30 0 0 1 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+   <g class="trz"><path d="M6 92C22 70 66 66 102 66s82 4 98 26z" fill="none" pointer-events="all"/><g class="tr"><path d="M6 92C22 70 66 66 102 66s82 4 98 26z" fill="url(#tg)"/><path d="M36 79c20-7 44-8 62-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g>
+   <g class="trz"><path d="M291 92a42 42 0 1 1 46 0z" fill="none" pointer-events="all"/><g class="tr"><path d="M291 92a42 42 0 1 1 46 0z" fill="url(#tg)"/><path d="M286 48a30 30 0 0 1 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></g>
    <path d="M0 92h232" stroke="#15181b" stroke-width="4"/><path d="M262 92h258" stroke="#15181b" stroke-width="4"/><path d="M262 98h258" stroke="#b81f1a" stroke-width="4"/></svg><div><p>Ohne Schutz<span>Wasser läuft breit aus</span></p><p>Mit Keramik<span>Wasser bleibt rund</span></p></div></figure>
  </div>
  <div class="lack" id="lack"><canvas id="w" role="img" aria-label="Blaue Motorhaube mit Wasser, in der sich der Schriftzug BlueDiamond spiegelt. Links ohne Schutz bleibt es flach liegen, rechts mit Keramik perlt es ab."></canvas><i class="tuch" id="tuch"></i>
@@ -589,4 +589,10 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
+@media(hover:hover){
+.schnitt .trz:hover .tr{transform:scale(1.04,.92)}
+}
+</style>
 </body></html>
