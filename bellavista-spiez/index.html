@@ -203,6 +203,10 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
 @media (min-width:640px) and (max-width:900px){.bild{height:340px}.tafel.an{columns:2}.tisch{--d:420px;width:100%}.portrait{width:430px;height:481px}.paar div{height:260px}.gaeste .raum{height:380px}}
 @media (min-width:901px) and (max-height:480px){.hinw{left:0;top:-54px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+.v12{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;gap:2px;padding:3px;border-radius:99px;background:#FBF6EC;box-shadow:0 4px 16px rgba(20,12,50,.4)}
+.v12 a{display:grid;place-items:center;width:42px;height:38px;border-radius:99px;font:600 16px/1 "Instrument Sans",sans-serif;color:#2B2350;text-decoration:none}.v12 a[aria-current]{background:#2B2350;color:#FBF6EC}
+@media print{.v12{display:none}}
+.fuss{padding-bottom:70px}
 </style>
 </head>
 <body>
@@ -278,6 +282,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
 <footer class="fuss"><div class="w"><span>Bellavista Spiez GmbH</span><span><button type="button" data-d="impressum">Impressum</button><button type="button" data-d="datenschutz">Datenschutz</button></span><span>Website von Julia &amp; Robin Mirku · nur zur Ansicht</span></div></footer>
 <dialog id="impressum"><h2>Impressum</h2><p>Bellavista Spiez GmbH<br>Oberlandstrasse 37, 3700 Spiez<br>UID CHE-413.377.338</p><p>031 991 99 99<br>bellavistaspiez@gmail.com</p><button class="knopf" type="button">Schliessen</button></dialog>
 <dialog id="datenschutz"><h2>Datenschutz</h2><p>Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies. Ihre Angaben zur Reservation bleiben in Ihrem Browser, bis Sie die E-Mail selbst senden.</p><button class="knopf" type="button">Schliessen</button></dialog>
+<div class="v12" role="group" aria-label="Ansicht wählen"><a href="index.html" aria-label="Variante 1" aria-current="page">1</a><a href="2.html" aria-label="Variante 2">2</a></div>
 <script>
 (function(){"use strict";
 var $=function(i){return document.getElementById(i)},ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
