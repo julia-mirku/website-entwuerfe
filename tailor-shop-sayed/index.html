@@ -12,8 +12,14 @@
 @font-face{font-family:Cormorant;src:url(fonts/cormorant.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
 @font-face{font-family:Cormorant;src:url(fonts/cormorant-i.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* Ersatzschriften in den Massen der echten, damit beim Laden nichts springt (22.12.2026) */
+@font-face{font-family:"Cormorant Ersatz";src:local("Georgia"),local("Noto Serif");font-weight:300 700;size-adjust:88.9%;ascent-override:103.94%;descent-override:32.28%;line-gap-override:0%}
+@font-face{font-family:"Cormorant Ersatz";src:local("Georgia Italic"),local("Georgia-Italic"),local("Noto Serif Italic");font-weight:300 700;font-style:italic;size-adjust:79.12%;ascent-override:116.78%;descent-override:36.27%;line-gap-override:0%}
+@font-face{font-family:"Instrument Ersatz";src:local("Arial"),local("Roboto");font-weight:400 500;size-adjust:102.36%;ascent-override:94.76%;descent-override:24.42%;line-gap-override:0%}
+@font-face{font-family:"Instrument Kopf";src:local("Arial"),local("Roboto");size-adjust:107.5%;ascent-override:90.23%;descent-override:23.26%;line-gap-override:0%}
+@font-face{font-family:"Instrument Ersatz";src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold");font-weight:600 700;size-adjust:98.4%;ascent-override:98.58%;descent-override:25.41%;line-gap-override:0%}
 :root{--creme:#F3EDE2;--papier:#FBF8F2;--tinte:#1B1F1C;--leise:#50554d;--gruen:#2C6652;--gruen2:#1F4A3D;--messing:#7d5f26;--linie:#d8cdb9;--zinnober:#D2492F;
---serif:Cormorant,"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+--serif:Cormorant,"Cormorant Ersatz","Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Instrument Sans","Instrument Ersatz",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:17px/1.6 var(--sans);color:var(--tinte);background:#F6EFE3 url(neu/leinen.png) 0 0/180px 180px;overflow-x:hidden}
@@ -28,7 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .kopf .in{display:flex;align-items:center;gap:28px;height:84px}
 .marke{font:500 27px/1 var(--serif);letter-spacing:.01em;text-decoration:none;margin-right:auto;white-space:nowrap}
 .kopf nav{display:flex;gap:26px}
-.kopf nav a{text-decoration:none;font-size:15.5px;font-weight:500;padding:8px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.kopf nav a{text-decoration:none;font-family:"Instrument Sans","Instrument Kopf",sans-serif;font-size:15.5px;font-weight:500;padding:8px 0;border-bottom:1px solid transparent;transition:border-color .2s}
 .kopf nav a:hover{border-color:var(--tinte)}
 .tel{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:999px;background:var(--papier);border:1px solid var(--linie);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s}
 .tel:hover{background:#fff;border-color:var(--gruen)}
