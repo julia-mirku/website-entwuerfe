@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Baden Hairlounge · Barber in Baden</title><meta name="description" content="Haarschnitt, Bart und Augenbrauen in der Baden Hairlounge: Preise, Team, Öffnungszeiten und Termin."><meta name="theme-color" content="#12383b"><link rel="icon" href="logo.webp"><link rel="preload" as="font" type="font/woff2" href="AnticDidone.woff2" crossorigin>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Baden Hairlounge · Barber in Baden</title><meta name="description" content="Haarschnitt, Bart und Augenbrauen in der Baden Hairlounge: Preise, Team, Öffnungszeiten und Termin."><meta name="theme-color" content="#12383b"><link rel="icon" href="logo.webp"><link rel="preload" as="font" type="font/woff2" href="AnticDidone.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="HankenGrotesk.woff2" crossorigin>
 <style>
-@font-face{font-family:"Antic Didone";src:url(AnticDidone.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Hanken Grotesk";src:url(HankenGrotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Antic Didone";src:url(AnticDidone.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Hanken Grotesk";src:url(HankenGrotesk.woff2) format("woff2");font-weight:400 700;font-display:block}
+@font-face{font-family:"HG Ersatz";src:local("Arial"),local("Roboto");font-weight:400;size-adjust:99.75%;ascent-override:100.25%;descent-override:30.38%;line-gap-override:0%}
+@font-face{font-family:"HG Ersatz";src:local("Arial Bold"),local("Roboto Bold");font-weight:550 700;size-adjust:94.4%;ascent-override:105.93%;descent-override:32.1%;line-gap-override:0%}
+@font-face{font-family:"AD Ersatz";src:local("Times New Roman"),local("Noto Serif");size-adjust:114.8%;ascent-override:81.88%;descent-override:21.78%;line-gap-override:0%}
 :root{--wand:#12383b;--tief:#0b2527;--licht:#ffe0ac;--messing:#d3a45d;--tuerkis:#39bcc6;--text:#f6efe2;--leise:#b9cac6;--rand:clamp(20px,5.2vw,84px);--c:26px}
 *{box-sizing:border-box;margin:0}
 html{background:var(--wand);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 17px/1.5 "Hanken Grotesk",system-ui,sans-serif;color:var(--text);overflow-x:clip}
+body{font:400 17px/1.5 "Hanken Grotesk","HG Ersatz",system-ui,sans-serif;color:var(--text);overflow-x:clip}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,rgba(4,20,22,.21) 0 2px,rgba(4,20,22,.07) 2px 7px,rgba(120,190,190,.03) 14px 17px,rgba(4,20,22,0) 22px 26px,rgba(4,20,22,.21) 28px)}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-h1,h2{font-family:"Antic Didone",serif;font-weight:400;line-height:1.05;letter-spacing:-.005em;text-wrap:balance}
+h1,h2{font-family:"Antic Didone","AD Ersatz",serif;font-weight:400;line-height:1.05;letter-spacing:-.005em;text-wrap:balance}
 h1{font-size:clamp(46px,5.7vw,92px)}h2{font-size:clamp(34px,3.3vw,50px)}
 :focus-visible{outline:2px solid var(--licht);outline-offset:3px}
 section{padding:clamp(40px,4vw,60px) var(--rand);scroll-margin-top:12px}
@@ -52,7 +55,7 @@ header .k{min-height:42px;padding:0 18px}
 .auf .sl{width:92px;align-self:stretch}
 .auf .wl{position:absolute;left:50%;top:0;width:640px;height:760px;margin:-380px 0 0 -320px;pointer-events:none;background:radial-gradient(46% 26% at 50% 28%,rgba(255,212,142,.55),rgba(255,205,130,.16) 55%,transparent),radial-gradient(46% 26% at 50% 72%,rgba(255,212,142,.50),rgba(255,205,130,.14) 55%,transparent)}
 .auf p{color:var(--leise);font-size:19px;max-width:25em;margin:18px 0 26px}
-.nm{font:400 clamp(24px,2.1vw,32px)/1.15 "Antic Didone",serif;color:var(--licht);margin-bottom:10px}
+.nm{font:400 clamp(24px,2.1vw,32px)/1.15 "Antic Didone","AD Ersatz",serif;color:var(--licht);margin-bottom:10px}
 .auf .t{position:relative;z-index:1}.auf .sp{position:relative;z-index:1;--c:42px}
 .auf .sp>span{aspect-ratio:16/9;position:relative}.auf .sp>span::after{content:"";position:absolute;inset:3px;pointer-events:none;background:linear-gradient(90deg,rgba(255,208,136,.34),rgba(255,208,136,0) 24%);clip-path:polygon(var(--c) 0,100% 0,100% 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
 .kn{display:flex;flex-wrap:wrap;gap:12px}
@@ -64,7 +67,7 @@ header .k{min-height:42px;padding:0 18px}
 .pg{display:grid;grid-template-columns:1.02fr 1fr 1fr;grid-template-rows:auto auto;gap:0 40px;margin-top:22px}
 .gr{display:grid;grid-template-columns:64px 1fr;grid-template-rows:30px 1fr;gap:0 20px;border:0;padding:0;min-width:0}
 .gr.h{grid-row:1/3}
-.gr h3{grid-column:2;font:600 15px/30px "Hanken Grotesk",sans-serif;color:var(--licht);padding-left:14px}
+.gr h3{grid-column:2;font:600 15px/30px "Hanken Grotesk","HG Ersatz",sans-serif;color:var(--licht);padding-left:14px}
 .gr .sl{grid-column:1;grid-row:1/3}
 .li{grid-column:2;display:grid;grid-auto-rows:1fr}
 .li label{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 12px 0 14px;cursor:pointer;color:#dfe6df;transition:color .25s;isolation:isolate}
@@ -83,7 +86,7 @@ header .k{min-height:42px;padding:0 18px}
 .su{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0}
 .su .n{font-weight:600;line-height:1.25;min-height:2.5em}
 .su .z{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.su .z b{font:400 40px/1 "Antic Didone",serif;color:var(--licht);white-space:nowrap}
+.su .z b{font:400 40px/1 "Antic Didone","AD Ersatz",serif;color:var(--licht);white-space:nowrap}
 .su small{font-size:15px;color:var(--leise);line-height:1.3}
 .reiter{display:none}
 /* Team */
@@ -92,19 +95,19 @@ header .k{min-height:42px;padding:0 18px}
 .tr figure{display:flex;flex-direction:column}
 .tr .sp{--c:22px}.tr .sp{flex:1}.tr .sp>span{height:100%;aspect-ratio:auto}.tr .sp img{height:0;min-height:100%;object-position:50% 20%}
 .tr figcaption{text-align:center;padding-top:12px;color:var(--leise)}
-.tr figcaption b{display:block;font:400 27px/1.15 "Antic Didone",serif;color:var(--text)}
+.tr figcaption b{display:block;font:400 27px/1.15 "Antic Didone","AD Ersatz",serif;color:var(--text)}
 .bw{display:grid;grid-template-columns:1fr 1fr;gap:20px 30px;align-content:space-between}
 .bw blockquote{text-wrap:pretty;font-size:16.5px;line-height:1.45}
 .bw .w{grid-column:1/3}
 .bw cite{display:block;font-style:normal;color:var(--leise);font-size:15px;margin-top:5px}
 .bw .g{grid-column:1/3;display:flex;align-items:baseline;gap:12px;font-weight:550}
-.bw .g b{font:400 44px/1 "Antic Didone",serif;color:var(--licht)}
+.bw .g b{font:400 44px/1 "Antic Didone","AD Ersatz",serif;color:var(--licht)}
 /* Salon */
 .sa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.12fr);gap:22px;margin-top:24px;align-items:stretch}
 .sa button{border:0;padding:0;background:none;cursor:zoom-in;display:block;width:100%}
 .sa .sp>span{aspect-ratio:3/4}
 .pa{display:flex;flex-direction:column;justify-content:center;padding-left:14px}
-.pa h3{font:400 clamp(27px,2.4vw,36px)/1.12 "Antic Didone",serif;margin:14px 0 10px;color:var(--licht)}
+.pa h3{font:400 clamp(27px,2.4vw,36px)/1.12 "Antic Didone","AD Ersatz",serif;margin:14px 0 10px;color:var(--licht)}
 .pa p{color:var(--leise);text-wrap:pretty}.pa svg{width:58px;height:74px}
 dialog{border:0;padding:0;background:none;margin:auto;max-width:94vw;max-height:94vh;overflow:visible}
 dialog::backdrop{background:rgba(4,16,17,.9)}
@@ -136,7 +139,7 @@ footer .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;justify-c
 .auf .f{align-self:end;padding-top:12px}.auf .sl .la{width:60px;height:42px;margin:-21px 0 0 -30px}
 .tm{grid-template-columns:1fr}
 .pg{display:block}.reiter{display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px;box-shadow:inset 0 -1px 0 #3b6164}
-.reiter button{font:600 16px/1.2 "Hanken Grotesk",sans-serif;color:var(--leise);background:none;border:0;min-height:48px;cursor:pointer;box-shadow:inset 0 -1px 0 transparent;transition:color .2s,box-shadow .2s}
+.reiter button{font:600 16px/1.2 "Hanken Grotesk","HG Ersatz",sans-serif;color:var(--leise);background:none;border:0;min-height:48px;cursor:pointer;box-shadow:inset 0 -1px 0 transparent;transition:color .2s,box-shadow .2s}
 .reiter button[aria-pressed=true]{color:var(--licht);box-shadow:inset 0 -3px 0 var(--messing)}
 .gr h3{line-height:28px}.gr{grid-template-rows:28px 1fr}.gr.h{grid-template-rows:0 1fr;min-height:416px}.gr.h h3{overflow:hidden}
 .pg[data-r="0"] .gr:not(.h),.pg[data-r="1"] .gr.h{display:none}
@@ -254,6 +257,7 @@ function naechste(s,y){var b=0,m=1e9;s.reihen.forEach(function(r,k){var d=Math.a
 function stelle(g,sofort){var s=S[g];if(!s.f.offsetHeight)return;var k=s.reihen.findIndex(function(r){return $('input',r).value===W[g]});s.nach(mitte(s,k),sofort)}
 function setze(g,w,zug){W[g]=w;
   zeige();G.forEach(function(x){if(!(zug&&x===g))stelle(x)})}
+function weich(es,f){var a=es.map(function(e){return e.offsetHeight});es.forEach(function(e){if(e._w)e._w.cancel()});f();if(ruhig)return;es.forEach(function(e,i){var h=e.offsetHeight;if(a[i]&&Math.abs(h-a[i])>2&&e.animate)e._w=e.animate([{height:a[i]+'px',overflow:'hidden'},{height:h+'px',overflow:'hidden'}],{duration:260,easing:'cubic-bezier(.3,.7,.2,1)'})})}
 function zeige(){
   G.forEach(function(g){S[g].reihen.forEach(function(r){var i=$('input',r),a=i.value===W[g];i.checked=a;r.classList.toggle('an',a)});S[g].licht(W[g]?1:.4)});
   var t=G.filter(function(g){return W[g]}).map(function(g){return L[g][W[g]]}),su=t.reduce(function(a,b){return a+b[1]},0),pk='',n,z,ab=W.haar==='farbe'?'ab ':'';
@@ -263,7 +267,7 @@ function zeige(){
   else if(t.length===1&&W.extra!=='beide'){n=t[0][0];z='30 Min.'}
   else{n=t.map(function(x){return x[0]}).join(' + ');z='Einzelpreise zusammen'}
   if(W.haar==='fade'&&W.bart==='pflege'&&W.extra==='braue')z='Mit Haarwäsche als Komplettpaket 59';
-  $('#sn').textContent=n;$('#sz').textContent=ab+'CHF '+su;$('#sd').textContent=z;
+  weich([$('#sn'),$('.su .z')],function(){$('#sn').textContent=n;$('#sz').textContent=ab+'CHF '+su;$('#sd').textContent=z});
   $$('.pk button').forEach(function(b){var a=b.dataset.p===pk;b.classList.toggle('an',a);b.setAttribute('aria-pressed',a)});G.forEach(function(g){S[g].mass()})}
 $$('.pk button').forEach(function(b){b.addEventListener('click',function(){var p=PK[b.dataset.p];W={haar:p[0],bart:p[1],extra:p[2]};zeige();G.forEach(function(g){stelle(g)})})});
 $$('.reiter button').forEach(function(b,k){b.addEventListener('click',function(){pg.dataset.r=k;$$('.reiter button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});G.forEach(function(g){S[g].mass();stelle(g,true)})})});
@@ -273,7 +277,7 @@ var rt,rw=innerWidth,rh=innerHeight;addEventListener('resize',function(){if(inne
 /* Kopf */
 var kopf=$('header'),ly=scrollY;addEventListener('scroll',function(){var y=Math.max(0,scrollY);if(Math.abs(y-ly)<5&&y>5)return;kopf.classList.toggle('fest',y>40);kopf.classList.toggle('weg',y>ly&&y>120);ly=y},{passive:true});
 /* Fotos gross */
-var dl=$('#foto');$$('.sa button').forEach(function(b){b.addEventListener('click',function(){var i=$('img',b),d=$('img',dl);d.src=i.getAttribute('src');d.alt=i.alt;dl.showModal()})});
+var dl=$('#foto');$$('.sa button').forEach(function(b){b.addEventListener('click',function(){var i=$('img',b),d=$('img',dl);var v=(i.naturalWidth||3)/(i.naturalHeight||4),n=dl._n=(dl._n||0)+1,da=function(){if(n===dl._n)d.style.opacity=1};d.style.cssText='opacity:0;aspect-ratio:'+v+';width:min('+(i.naturalWidth||900)+'px,92vw,'+88*v+'vh)';d.src=i.getAttribute('src');d.alt=i.alt;d.decode?d.decode().then(da,da):da();dl.showModal()})});
 dl.addEventListener('click',function(){dl.close()});
 $$('footer button').forEach(function(b){b.addEventListener('click',function(){document.getElementById(b.dataset.d).showModal()})});
 $$('dialog.tx').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.closest('button'))d.close()})});
