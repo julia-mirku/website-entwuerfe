@@ -603,6 +603,56 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 @media (min-width:861px) and (max-width:1200px){.fach span i{display:none}}
 @media (min-width:861px) and (max-width:1000px){.erst .raster{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}.fach span{font-size:14.5px;letter-spacing:-.03em}}
 .saalbox{width:100%}
+/* Letztes Feld, Ansicht 2: der Merkzettel haengt noch einmal unter der Klammer */
+.haken{display:none}
+.u12{position:absolute;right:16px;top:-42px;z-index:3;display:flex;gap:2px;padding:3px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(74,44,14,.4),0 6px 14px -4px rgba(38,20,4,.6)}
+.u12 button{width:40px;height:38px;padding:0;border:0;border-radius:4px;background:none;font-weight:700;font-size:16px;color:var(--tinte)}
+.u12 button[aria-pressed=true]{background:var(--rot);color:#fff}
+@media print{.u12{display:none}}
+[data-u="2"] .haken{display:block;position:relative;min-width:0}
+[data-u="2"] #k-zettel{display:none}
+[data-u="2"] .wege,[data-u="2"] .wege.drei{grid-template-columns:minmax(0,1fr);gap:0;margin-top:12px;padding-top:0}
+[data-u="2"] .weg,[data-u="2"] .weg:first-child,[data-u="2"] .ort{grid-template-columns:30px minmax(0,1fr);align-items:center;border-left:0;border-bottom:1px solid var(--linie);padding:7px 0}
+[data-u="2"] .ort{border-bottom:0}
+.haken .klemme{position:absolute;z-index:2;left:50%;top:-9px;width:68px;height:32px;margin-left:-34px;border-radius:3px;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 22%,rgba(255,255,255,.5) 40%,transparent 62%,rgba(0,0,0,.3)),var(--stahl);box-shadow:0 5px 7px -2px rgba(38,20,4,.5)}
+.blatt{position:relative;height:100%;background:#fff;box-shadow:0 0 0 1px rgba(120,90,50,.18),0 16px 22px -14px rgba(60,36,12,.6)}
+.haken.fall .blatt{transform:translateY(-44px) rotate(-1.6deg);opacity:0}
+.haken.fall.da .blatt{transform:none;opacity:1;transition:transform .5s cubic-bezier(.3,.05,.3,1),opacity .18s}
+.blatt .notiz{display:flex;flex-direction:column;height:100%;padding:34px 22px 16px;background:linear-gradient(180deg,rgba(120,90,50,.10),rgba(120,90,50,0) 36px)}
+.blatt .notiz p{flex:1;margin:0 0 12px;font-size:17px;line-height:1.42;text-wrap:pretty}
+.blatt.lang .notiz p{font-size:15px;line-height:1.36}
+.blatt .notiz .kn{align-self:flex-start;min-height:46px}
+.haken.mit .klemme{left:calc(100% - 59px)}
+.blatt .notiz i{display:none;position:absolute;right:20px;top:12px;width:78px;height:calc(100% - 34px);max-height:215px;background:var(--f,none) 50% 0/100% 100% no-repeat}
+.blatt.mit .notiz i{display:block}.blatt.mit .notiz p,.blatt.mit .notiz .kn{margin-right:98px}
+.blatt .saalfoto{display:none;height:100%;padding:9px}
+.blatt .saalfoto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.blatt.foto .notiz{display:none}.blatt.foto .saalfoto{display:block}
+@media (min-width:561px){
+  [data-u="2"] #kontakt .fachwand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto auto 1fr;column-gap:clamp(22px,4vw,64px)}
+  [data-u="2"] #kontakt h2,[data-u="2"] #kontakt .unter,[data-u="2"] #kontakt .wege{grid-column:1;min-width:0}
+  [data-u="2"] .haken{grid-column:2;grid-row:1/4;margin-top:4px}
+  .blatt .saalfoto{position:absolute;inset:0}
+}
+@media (min-width:1241px){
+  [data-u="2"] .wege,[data-u="2"] .wege.drei{margin-top:10px}[data-u="2"] .weg,[data-u="2"] .weg:first-child,[data-u="2"] .ort{padding:3px 0}
+  .blatt .notiz p{font-size:20px;line-height:1.45}.blatt.lang .notiz p{font-size:17px}
+  .haken:has(.foto){width:min(100%,470px);justify-self:end}
+}
+@media (min-width:561px) and (max-width:700px){
+  .mensch{grid-template-columns:82px minmax(0,1fr);gap:8px;padding-right:8px}.mensch img{width:82px}.mensch .kn{padding:0 6px;font-size:14px;letter-spacing:-.01em}
+  [data-u="2"] .weg b,[data-u="2"] .ort b{font-size:16px;white-space:nowrap}[data-u="2"] .ort em,[data-u="2"] .ort>span>span{white-space:nowrap}
+  .blatt .notiz{padding:34px 16px 14px}.blatt .notiz p{font-size:15px}.blatt .notiz .kn{padding:0 12px;font-size:15px}
+  .blatt .notiz i{right:12px;width:58px;height:calc(100% - 84px);max-height:190px}.haken .klemme{width:58px;margin-left:-29px}.haken.mit .klemme{left:calc(100% - 41px)}
+  .blatt.mit .notiz p{margin-right:62px}.blatt.mit .notiz .kn{margin-right:0}
+}
+@media (max-width:560px){
+  [data-u="2"] .haken{margin-top:20px}
+  [data-u="2"] .weg,[data-u="2"] .weg:first-child,[data-u="2"] .ort{padding:6px 0}
+  .blatt .notiz{padding:32px 16px 14px}.blatt .notiz p{font-size:16px}
+  .haken .klemme{width:60px;margin-left:-30px}.haken.mit .klemme{left:calc(100% - 42px)}.blatt .notiz i{right:11px;width:62px;height:calc(100% - 84px);max-height:200px}.blatt.mit .notiz p{margin-right:70px}.blatt.mit .notiz .kn{margin-right:0}
+  .blatt .saalfoto{height:150px}.blatt .saalfoto img{object-position:50% 58%}
+}
 /* Papierstreifen: die zuletzt notierten Worte, solange der Merkzettel noch unter dem Bildschirm liegt */
 .streifen{display:none}
 @media (max-width:860px),(max-height:480px) and (orientation:landscape){
@@ -856,6 +906,7 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 <section id="kontakt" aria-labelledby="h-kon">
   <div class="wrap">
     <div class="fachwand">
+    <div class="u12" role="group" aria-label="Ansicht"><button type="button" data-u-wahl="1" aria-label="Ansicht 1" aria-pressed="true">1</button><button type="button" data-u-wahl="2" aria-label="Ansicht 2" aria-pressed="false">2</button></div>
     <h2 id="h-kon">Wir freuen uns <span class="rot">auf Sie</span></h2>
     <p class="unter" id="k-status">Am Telefon erreichen Sie uns von Dienstag bis Samstag.</p>
     <div class="wege drei">
@@ -865,6 +916,10 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
         <a class="ort" href="https://www.google.com/maps/dir/?api=1&amp;destination=Roger+Bieri+Hairstyling+Obere+Bahnhofstrasse+11+9500+Wil" target="_blank" rel="noopener">
         <span class="rund"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.5s7-6.4 7-12a7 7 0 10-14 0c0 5.600 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.400"/></svg></span><span><small>Adresse</small><b>Obere Bahnhofstrasse 11</b><span>9500 Wil SG</span><br><em>Route planen →</em></span></a>
     </div>
+    <div class="haken" id="haken"><span class="klemme" aria-hidden="true"></span><div class="blatt foto">
+      <div class="notiz"><i aria-hidden="true"></i><p></p><a class="kn" href="tel:+41719115566"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>071 911 55 66 anrufen</a></div>
+      <div class="saalfoto"><img src="img/salon1.webp" width="525" height="700" loading="lazy" alt="Der Salon mit Arbeitsplätzen am Fenster und Altholzwand"></div>
+    </div></div>
   </div>
 </section>
 </main>
@@ -943,7 +998,7 @@ bild.addEventListener('pointerleave',function(){lupe.classList.remove('an')});
 /* erste Bilder jedes Farbtons und die Nachbarbilder vorab holen, damit der Wechsel sofort beginnt */
 var geholt={};function hol(n){if(geholt[n])return;var h=geholt[n]=new Image();h.onerror=function(){delete geholt[n]};h.src='img/w'+n+'-880.webp'}
 function nachbarn(){var B=T[ti].b;hol(B[(bi+1)%B.length]);hol(B[(bi+B.length-1)%B.length])}
-if('IntersectionObserver' in window){var vor=new IntersectionObserver(function(e){if(!e.some(function(x){return x.isIntersecting}))return;vor.disconnect();T.forEach(function(t){hol(t.b[0])});nachbarn()},{rootMargin:'500px'});vor.observe($('#farbe'))}
+if('IntersectionObserver' in window){var vor=new IntersectionObserver(function(e){if(!e.some(function(x){return x.isIntersecting}))return;vor.disconnect();T.forEach(function(t){hol(t.b[0])})},{rootMargin:'500px'});vor.observe($('#farbe'));var nah=new IntersectionObserver(function(e){if(!e.some(function(x){return x.isIntersecting}))return;nah.disconnect();nachbarn()});nah.observe($('.buehne'))}
 var toene=$('#toene'),ti=2,bi=0,img=$('#b-img');
 T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='ton';b.style.setProperty('--f','url(img/c_straehne-'+t.k+'.webp)');b.setAttribute('aria-pressed',i===ti);b.innerHTML='<i><s></s></i><span>'+t.n.replace('&','&amp;')+'</span>';b.addEventListener('click',function(){ton(i)});toene.appendChild(b)});
 function zeig(){
@@ -955,7 +1010,6 @@ function zeig(){
   wechsel(src,t.n+', Bild '+(bi+1),richt);if(geholt[T[0].b[0]])nachbarn();
   var dm=$('#daumen');if(dm.getAttribute('data-k')!==t.k){dm.setAttribute('data-k',t.k);dm.innerHTML='';t.b.forEach(function(id,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',t.n+', Bild '+(j+1));b.innerHTML='<img src="img/w'+id+'-440.webp" width="54" height="68" alt="" loading="lazy">';b.addEventListener('click',function(){richt=j>bi?1:-1;bi=j;zeig()});dm.appendChild(b)})}
   $$('button',dm).forEach(function(b,j){b.setAttribute('aria-pressed',j===bi)});
-  [bi+1,bi-1].forEach(function(j){var p=new Image();p.src='img/w'+t.b[(j+t.b.length)%t.b.length]+'-880.webp'});
 }
 function ton(i,still){if(i!==ti)richt=i>ti?1:-1;ti=i;bi=0;$$('.ton').forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});zeig();if(!still){var b=$$('.ton')[i],p=toene;p.scrollTo({left:b.offsetLeft-p.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}}
 function schritt(d){richt=d;var n=T[ti].b.length;bi=(bi+d+n)%n;zeig()}
@@ -1005,12 +1059,22 @@ if('IntersectionObserver' in window)(function(){
     io=new IntersectionObserver(function(e){e.forEach(function(x){imBild[x.target.id==='satz'?'satz':'g'+$$('.gruppe').indexOf(x.target)]=x.isIntersecting});streifZeig()},{rootMargin:quer.matches?'-6px 0px -66px':'-64px 0px -112px'});
     $$('.gruppe').forEach(function(x){io.observe(x)});io.observe($('#satz'))}
   schau();if(quer.addEventListener)quer.addEventListener('change',schau);addEventListener('resize',streifVoll)})();
+/* Letztes Feld: derselbe Merkzettel, nichts wird zweimal eingegeben */
+function unten(kurz){
+  var b=$('#haken .blatt'),p=$('p',b),k='';T.forEach(function(t){if(t.n===M.ton)k=t.k});
+  b.classList.toggle('foto',!kurz);b.classList.toggle('lang',M.was.length>3);b.classList.toggle('mit',!!k);b.parentNode.classList.toggle('mit',!!k);
+  if(k)$('.notiz i',b).style.setProperty('--f','url(img/c_straehne-'+k+'.webp)');
+  p.textContent='';$$('#satz>*').forEach(function(x){var e=document.createElement(x.tagName);e.textContent=x.textContent;p.appendChild(e);p.appendChild(document.createTextNode(' '))})}
+function ansicht(n){document.documentElement.setAttribute('data-u',n);$$('[data-u-wahl]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-u-wahl')===n)})}
+(function(){var n='1',h=$('#haken');try{n=localStorage.getItem('rb-unten')||n}catch(e){}ansicht(n==='2'?'2':'1');
+  $$('[data-u-wahl]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-u-wahl');ansicht(v);try{localStorage.setItem('rb-unten',v)}catch(e){}})});
+  if('IntersectionObserver' in window&&!ruhe){h.classList.add('fall');var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();h.classList.add('da');setTimeout(function(){h.classList.remove('fall','da')},900)}},{threshold:.35});io.observe(h)}})();
 function mal(){
   if(!M.bei)M.bei=EGAL;var wahl=M.bei!==EGAL;$('.zettel').classList.toggle('lang',M.was.length>3);
   var w={wer:M.wer,was:M.was.join(', '),ton:M.ton,bei:M.bei};
   Object.keys(w).forEach(function(k){$$('[data-merk="'+k+'"]').forEach(function(d){d.textContent=w[k]||'noch offen';d.classList.toggle('leer',!w[k]);if(d.tagName==='DD')d.hidden=d.previousElementSibling.hidden=!w[k]})});
   var kurz=[M.wer,M.was.join(', '),M.ton,wahl?'bei '+M.bei:''].filter(Boolean).join(' · ');
-  $$('[data-merk="kurz"]').forEach(function(d){d.textContent=kurz});$('.zettel').classList.toggle('nichts',!kurz);$('#k-zettel').hidden=!kurz;$('.wege').classList.toggle('drei',!kurz);satz();streifen(!!kurz);
+  $$('[data-merk="kurz"]').forEach(function(d){d.textContent=kurz});$('.zettel').classList.toggle('nichts',!kurz);$('#k-zettel').hidden=!kurz;$('.wege').classList.toggle('drei',!kurz);satz();streifen(!!kurz);unten(!!kurz);
   $$('.chips').forEach(function(c){var f=c.getAttribute('data-feld');$$('.chip',c).forEach(function(b){var v=b.textContent;b.setAttribute('aria-pressed',f==='wer'?M.wer===v:f==='bei'?M.bei===v:M.was.indexOf(v)>-1)})});
   $$('[data-bei]').forEach(function(b){var n=b.getAttribute('data-bei');b.textContent=M.bei===n?'✓ '+n+' vorgemerkt':n+' vormerken';var za=b.nextElementSibling;if(za)za.hidden=M.bei!==n;b.setAttribute('aria-pressed',M.bei===n);b.setAttribute('aria-label',M.bei===n?n+' ist vorgemerkt':n+' vormerken')});
   try{localStorage.setItem('rb-merk',JSON.stringify(M))}catch(e){}
@@ -1032,10 +1096,11 @@ function uhr(h){var m=Math.round((h%1)*60);return ('0'+Math.floor(h)).slice(-2)+
 $$('.tag').forEach(function(li){var t=+li.getAttribute('data-t'),v=li.getAttribute('data-von');if(v){var a=+v,b=+li.getAttribute('data-bis'),i=$('.spur i',li);i.style.left=((a-8)/12*100)+'%';i.style.width=((b-a)/12*100)+'%';Z[t]=[a,b]}});
 /* Variante 2: aus der Wahl entsteht ein ganzer Satz zum Vorlesen, neue Woerter erscheinen nacheinander */
 var FEST=['25.12','26.12','01.01','02.01'];
+function bew(j){var a=j%19,b=Math.floor(j/100),c=j%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114,o=Date.UTC(j,Math.floor(n/31)-1,n%31+1);return [-2,1,39,50].map(function(k){var d=new Date(o+k*864e5);return (d.getUTCMonth()+1)*100+d.getUTCDate()})}
 function jetzt(){
-  var p={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value})}catch(e){return}
+  var p={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',year:'numeric',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value})}catch(e){return}
   var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),h=(+p.hour%24)+(+p.minute)/60,z=Z[d],s,k;
-  function fest(i){var t=new Date(Date.UTC(2000+(+p.month<2?1:0),+p.month-1,+p.day+i));return FEST.indexOf(('0'+t.getUTCDate()).slice(-2)+'.'+('0'+(t.getUTCMonth()+1)).slice(-2))>-1}
+  function fest(i){var t=new Date(Date.UTC(+p.year,+p.month-1,+p.day+i));return bew(t.getUTCFullYear()).indexOf((t.getUTCMonth()+1)*100+t.getUTCDate())>-1||FEST.indexOf(('0'+t.getUTCDate()).slice(-2)+'.'+('0'+(t.getUTCMonth()+1)).slice(-2))>-1}
   var f=z&&fest(0),KF='Unsere Zeiten über die Feiertage nennen wir Ihnen gern auf Anfrage.';
   function naechst(){for(var i=1;i<8;i++){var n=(d+i)%7;if(Z[n]&&fest(i))return (i===1?'morgen':'am '+N[n])+' Zeiten auf Anfrage';if(Z[n])return (i===1?'morgen':'am '+N[n])+' ab '+uhr(Z[n][0])+' Uhr'}}
   if(f){s='Heute Zeiten auf Anfrage';k=KF}
@@ -1043,7 +1108,7 @@ function jetzt(){
   else if(z&&h<z[1]){s='Jetzt geöffnet, heute bis '+uhr(z[1])+' Uhr';k='Wir sind jetzt am Telefon erreichbar, heute bis '+uhr(z[1])+' Uhr.'}
   else{var nx=naechst(),af=/Anfrage/.test(nx);s=(z?'Für heute geschlossen':'Heute geschlossen')+', '+nx+(af?'':' wieder geöffnet');k=af?KF:'Wir sind '+nx+' wieder am Telefon erreichbar.'}
   $('#heute').firstChild.nodeValue=s;k=k.replace(/ Uhr/g,'\u00a0Uhr');$('#k-status').textContent=k;$('#z-status').textContent=k;
-  $$('.tag').forEach(function(li){var ist=+li.getAttribute('data-t')===d;li.classList.toggle('ist',ist);var zt=$('.zeit',li);if(!zt.hasAttribute('data-n'))zt.setAttribute('data-n',zt.textContent);var i=(+li.getAttribute('data-t')-d+7)%7,ff=!!Z[(d+i)%7]&&fest(i);zt.textContent=ff?'auf Anfrage':zt.getAttribute('data-n');li.classList.toggle('frage',ff);if(ff){var q=new Date(Date.UTC(2000+(+p.month<2?1:0),+p.month-1,+p.day+i));$('b',li).setAttribute('data-d',q.getUTCDate()+'.'+(q.getUTCMonth()+1)+'.')}else $('b',li).removeAttribute('data-d');var u=$('.spur u',li);if(u)u.remove();if(ist&&z&&!f&&h>=8&&h<=20){u=document.createElement('u');u.style.left=((h-8)/12*100)+'%';u.title='Jetzt';$('.spur',li).appendChild(u)}});
+  $$('.tag').forEach(function(li){var ist=+li.getAttribute('data-t')===d;li.classList.toggle('ist',ist);var zt=$('.zeit',li);if(!zt.hasAttribute('data-n'))zt.setAttribute('data-n',zt.textContent);var i=(+li.getAttribute('data-t')-d+7)%7,ff=!!Z[(d+i)%7]&&fest(i);zt.textContent=ff?'auf Anfrage':zt.getAttribute('data-n');li.classList.toggle('frage',ff);if(ff){var q=new Date(Date.UTC(+p.year,+p.month-1,+p.day+i));$('b',li).setAttribute('data-d',q.getUTCDate()+'.'+(q.getUTCMonth()+1)+'.')}else $('b',li).removeAttribute('data-d');var u=$('.spur u',li);if(u)u.remove();if(ist&&z&&!f&&h>=8&&h<=20){u=document.createElement('u');u.style.left=((h-8)/12*100)+'%';u.title='Jetzt';$('.spur',li).appendChild(u)}});
 }
 jetzt();setInterval(jetzt,60000);
 
