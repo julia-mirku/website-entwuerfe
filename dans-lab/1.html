@@ -189,7 +189,8 @@ dialog .knopf{margin-top:8px}
  .v2 .stimmen .malerei{display:block}.v2 .stimmen .malerei img{width:100%;height:calc((100vw - 40px)*1.05)}
  .zitate{grid-template-columns:minmax(0,1fr);gap:28px}
 }
-@media(max-width:345px){.trinken{font-size:17px}.mk{font-size:16px!important;padding:0 6px!important}}
+@media(max-width:345px){.trinken{font-size:17px}.mk{font-size:16px!important;padding:0 6px!important}.motive{flex-wrap:nowrap;gap:4px 8px}.motive button{font-size:25px}.tun{flex-wrap:nowrap;gap:12px;margin-top:8px}.tun .knopf{padding:14px 15px;font-size:17px;white-space:nowrap}.heute{gap:7px;font-size:16px;line-height:1.25;min-width:0}}
+@media(max-width:760px) and (max-height:430px){.blatt{padding:0 20px 8px;max-height:calc(100svh - 58px);overflow-y:auto}.kopf .blatt a{padding:9px 0}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .wahl{position:fixed;left:16px;bottom:16px;z-index:15;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;background:#212A68;color:#fff;font-size:16px;font-weight:600;box-shadow:0 0 0 2px #ffffffb3}
 .wahl a{width:40px;height:40px;text-align:center;line-height:40px;color:#fff;text-decoration:none}
@@ -463,11 +464,11 @@ document.querySelectorAll('[data-auf]').forEach(function(b){var d=document.getEl
       grund.src=b[0].src;
       var tausch=function(){if(w!==wahl)return;m=M[n];leeren();lade('leer',b[0]);lade('foto',b[1]);lade('karte',b[2]);Z=zeitkarte(b[2]);bereit=true;welle=0;schritt(0);male();cv.style.transition='none';cv.style.opacity=1;warte=setTimeout(function(){if(sicht&&!giesst)start(true);else if(!sicht)warte=-1},erst?1000:650)};
       if(erst)tausch();else{cv.style.transition='opacity .28s';cv.style.opacity=0;setTimeout(tausch,300)}
-    },function(){if(w===wahl&&!bereit)schlicht()});
+    },function(){if(w!==wahl)return;if(!bereit)return schlicht();for(var a in M)if(M[a]===m){name=a;knoepfe(a);text(m)}cv.style.transition='none';cv.style.opacity=1;if(!fertig&&!giesst)warte=setTimeout(function(){start(true)},500)});
   }
   kn.forEach(function(b){b.addEventListener('click',function(){waehle(b.dataset.m,false)});b.addEventListener('pointerenter',function(){['-leer.webp','.webp','-karte.png'].forEach(function(e){bild(b.dataset.m+e).catch(function(){})})})});
   function neu(){leeren();schritt(0);start(true)}
-  noch.addEventListener('click',function(e){e.stopPropagation();cv.style.transition='opacity .25s';cv.style.opacity=0;setTimeout(function(){leeren();schritt(0);male();cv.style.transition='none';cv.style.opacity=1;warte=setTimeout(function(){start(true)},500)},260)});
+  noch.addEventListener('click',function(e){e.stopPropagation();var w=wahl;clearTimeout(warte);cv.style.transition='opacity .25s';cv.style.opacity=0;setTimeout(function(){if(w!==wahl)return;leeren();schritt(0);male();cv.style.transition='none';cv.style.opacity=1;warte=setTimeout(function(){start(true)},500)},260)});
 
   /* Maus: ueber der Tasse fliesst die Milch zum Zeiger */
   box.addEventListener('pointermove',function(e){
