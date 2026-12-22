@@ -615,6 +615,7 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 .chips[data-feld=was] .chip::before{border-radius:4px}
 .stand{justify-content:flex-start}
 @media (min-width:861px){.erst .raster{min-height:min(760px,calc(100svh - 72px))}}
+@media (min-width:1201px){.erst .raster{min-height:min(888px,calc(100svh - 72px))}}
 .laut{display:none}
 .leiste{transition:transform .3s,visibility .3s}.leiste.ruht{transform:translateY(110%);visibility:hidden}
 @media (max-width:860px){.laut{display:block;margin-top:12px;font-size:15px;line-height:1.4;color:var(--tinte2)}}
@@ -707,6 +708,8 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 @media(min-width:408px) and (max-width:860px),(max-width:380px){.note span{white-space:normal!important}.zettel .unten{flex-wrap:wrap!important}.zettel .unten .kn{white-space:normal!important}}
 @media(max-width:860px){.stimme-klein b{display:inline-block!important;white-space:normal!important}}
 @media(min-width:408px) and (max-width:860px),(max-width:340px){.gruppe .chips[data-feld=was]{display:flex!important;flex-wrap:wrap!important}.chips[data-feld=was] .chip{flex:0 1 calc(50% - 3px)!important;min-width:min-content!important;padding-right:2px!important}}
+@media(min-width:381px) and (max-width:407px){.gross .note span{white-space:normal!important}.gross .zettel .unten{flex-wrap:wrap!important}.gross .zettel .unten .kn{white-space:normal!important}}
+@media(min-width:341px) and (max-width:407px){.gross .gruppe .chips[data-feld=was]{display:flex!important;flex-wrap:wrap!important}.gross .chips[data-feld=was] .chip{flex:0 1 calc(50% - 3px)!important;min-width:min-content!important;padding-right:2px!important}}
 </style>
 </head>
 <body>
@@ -1117,6 +1120,11 @@ $('#b-merk').addEventListener('click',function(){var v=T[ti].n;if(T[ti].k==='bal
 $$('[data-bei]').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-bei');M.bei=M.bei===n?'':n;mal()})});
 $$('[data-leeren]').forEach(function(b){b.addEventListener('click',function(){M={wer:'',was:[],ton:'',bei:''};mal()})});
 mal();
+
+/* Grosse Schrift am Handy: umbrechen nur, wenn Text wirklich übersteht */
+(function(){var r=document.createRange(),w=document.documentElement;function re(e){r.selectNodeContents(e);return r.getBoundingClientRect().right}
+function mess(){w.classList.remove('gross');if(innerWidth<341||innerWidth>407)return;var u=$$('.note span').some(function(e){return re(e)>innerWidth-2})||$$('.chips[data-feld=was] .chip').some(function(e){return re(e)>e.getBoundingClientRect().right+1});w.classList.toggle('gross',u)}
+mess();addEventListener('load',mess);addEventListener('resize',mess);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mess)})();
 
 /* Öffnungszeiten: Lichtleisten von 8 bis 20 Uhr, heutiger Tag und Uhrzeit von Wil */
 var N=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],Z={};
