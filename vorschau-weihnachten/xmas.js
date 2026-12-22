@@ -280,8 +280,8 @@ function starEgg() {
   var kiste = document.createElement('div'); kiste.style.display = 'contents'; document.body.appendChild(kiste);
   function pos() { var hr = h.getBoundingClientRect(), r = mk.getBoundingClientRect(); b.style.left = (r.right - hr.left - 13) + 'px'; b.style.top = (r.top - hr.top - 10) + 'px'; }
   pos(); addEventListener('resize', pos); addEventListener('load', pos);
-  var weg = false;
-  addEventListener('pageshow', function (e) { if (!e.persisted) return; [].forEach.call(document.querySelectorAll('.xtoast,.xblur'), function (x) { x.remove(); }); H.classList.remove('xgr-an', 'xgr-ruhe'); dispatchEvent(new Event('xgr-ende')); weg = false; b.style.visibility = ''; pos(); });
+  var weg = false, stopp = null;
+  addEventListener('pageshow', function (e) { if (!e.persisted) return; if (stopp) stopp(); [].forEach.call(document.querySelectorAll('.xtoast,.xblur'), function (x) { x.remove(); }); H.classList.remove('xgr-an', 'xgr-ruhe'); dispatchEvent(new Event('xgr-ende')); weg = false; b.style.visibility = ''; pos(); });
   b.addEventListener('click', function () {
     /* 22.12.2026 (Julia): nach dem Klick weg bis zum nächsten Laden der Seite */
     if (weg) return; weg = true;
@@ -298,13 +298,18 @@ function starEgg() {
     var m = el('<div class="xtoast" role="status"><b data-xt="star_h"></b><span data-xh="star_p"></span></div>'), bl = el('<div class="xblur" aria-hidden="true"></div>');
     var wr = document.createElement('div'); wr.appendChild(m); applyT(wr); kiste.appendChild(bl); kiste.appendChild(m); grussKette(m); H.classList.add('xgr-an', 'xgr-ruhe');
     /* geht nach der Lesezeit von selbst, unabhängig von der Maus; Berühren oder Esc schliesst früher; einmal begonnen, läuft es zu Ende */
-    var geht = false, seit = performance.now(), uhr = setTimeout(gehen, RM ? 5500 : 6500);
+    var geht = false, raus = 0, seit = performance.now(), uhr = setTimeout(gehen, RM ? 5500 : 6500);
+    /* Sprache oder Breite gewechselt: Lichterkette neu um den Gruss legen */
+    var gr = m.offsetWidth + 'x' + m.offsetHeight, ro = window.ResizeObserver ? new ResizeObserver(function () {
+      var g2 = m.offsetWidth + 'x' + m.offsetHeight; if (geht || g2 === gr || !m.isConnected) return; gr = g2; var sv = m.querySelector('svg'); if (sv) sv.remove(); grussKette(m);
+    }) : null; if (ro) ro.observe(m);
+    stopp = function () { clearTimeout(uhr); clearTimeout(raus); removeEventListener('keydown', taste); if (ro) ro.disconnect(); geht = true; stopp = null; };
     function gehen() {
       if (geht) return;
       var rest = RM ? 0 : 1000 - (performance.now() - seit); if (rest > 0) { clearTimeout(uhr); uhr = setTimeout(gehen, rest); return; }
       geht = true; clearTimeout(uhr); removeEventListener('keydown', taste); m.removeEventListener('click', gehen);
       m.classList.add('out'); bl.classList.add('out'); H.classList.remove('xgr-an');
-      setTimeout(function () { m.remove(); bl.remove(); H.classList.remove('xgr-ruhe'); dispatchEvent(new Event('xgr-ende')); }, RM ? 60 : 1950);
+      raus = setTimeout(function () { if (stopp) stopp(); m.remove(); bl.remove(); H.classList.remove('xgr-ruhe'); dispatchEvent(new Event('xgr-ende')); }, RM ? 60 : 1950);
     }
     function taste(e) { if (e.key === 'Escape') gehen(); }
     addEventListener('keydown', taste); m.addEventListener('click', gehen);
