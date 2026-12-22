@@ -252,7 +252,7 @@ function headerGarland() {
 /* ---------- 2. Stern in der Kopfzeile: einmal pro Seitenaufruf ---------- */
 /* Lichterkette rund um den Gruss: bunte Lämpchen, Kabel in kleinen Bögen */
 function grussKette(m) {
-  var w = m.offsetWidth, h = m.offsetHeight, r = 26, F = ['#D9362B', '#1E9350', '#2C6BD8', '#F07C1B', '#FFC81A'];
+  var w = m.offsetWidth, h = m.offsetHeight, r = 26, F = ['#F0483B', '#6FDD93', '#5A9BFF', '#FF8F2E', '#FFD23A'];
   var L = 2 * (w + h - 4 * r) + 2 * Math.PI * r, n = Math.round(L / 34 / 5) * 5, st = L / n, d = '', s = '';
   function pt(t) { /* Punkt auf dem Rand mit Richtung nach aussen */
     var a = w - 2 * r, b = h - 2 * r, q = Math.PI * r / 2, k = [a, q, b, q, a, q, b, q], i = 0, u; t = ((t % L) + L) % L;
@@ -266,7 +266,7 @@ function grussKette(m) {
     var e = pt((i + .5) * st), f = F[i % 5], b = e[2] * Math.PI / 180;
     s += '<g transform="translate(' + (e[0] + 22 + Math.cos(b) * 5).toFixed(1) + ' ' + (e[1] + 22 + Math.sin(b) * 5).toFixed(1) + ') rotate(' + (e[2] - 90).toFixed(1) + ')"><g class="xgr-l" style="--d:-' + ((i * 1.13) % 2.8).toFixed(2) + 's"><circle class="xgr-h" cy="8" r="9.5" fill="' + f + '"/><rect x="-2.3" y="-1" width="4.6" height="4.4" rx="1" fill="#0F3523"/><ellipse cy="8.4" rx="4.4" ry="6" fill="' + f + '"/><ellipse cx="-1.4" cy="6.8" rx="1" ry="2" fill="#fff" opacity=".65"/></g></g>';
   }
-  m.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" width="' + (w + 44) + '" height="' + (h + 44) + '"><path d="' + d + 'Z" fill="none" stroke="#0F3523" stroke-width="1.8" stroke-linejoin="round"/>' + s + '</svg>');
+  m.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" width="' + (w + 44) + '" height="' + (h + 44) + '"><path d="' + d + 'Z" fill="#FFF3C4" stroke="#0F3523" stroke-width="1.8" stroke-linejoin="round"/>' + s + '</svg>');
 }
 
 function starEgg() {
@@ -277,7 +277,7 @@ function starEgg() {
   function pos() { var hr = h.getBoundingClientRect(), r = mk.getBoundingClientRect(); b.style.left = (r.right - hr.left - 13) + 'px'; b.style.top = (r.top - hr.top - 10) + 'px'; }
   pos(); addEventListener('resize', pos); addEventListener('load', pos);
   var weg = false;
-  addEventListener('pageshow', function (e) { if (!e.persisted) return; var t = document.querySelector('.xtoast'); if (t) t.remove(); weg = false; b.style.visibility = ''; pos(); });
+  addEventListener('pageshow', function (e) { if (!e.persisted) return; var t = document.querySelector('.xtoast'); if (t) t.remove(); H.classList.remove('xgr-an'); weg = false; b.style.visibility = ''; pos(); });
   b.addEventListener('click', function () {
     /* 22.12.2026 (Julia): nach dem Klick weg bis zum nächsten Laden der Seite */
     if (weg) return; weg = true;
@@ -292,8 +292,8 @@ function starEgg() {
       setTimeout(function () { s.remove(); }, 1500);
     }
     var m = el('<div class="xtoast" role="status"><b data-xt="star_h"></b><span data-xh="star_p"></span></div>');
-    var wr = document.createElement('div'); wr.appendChild(m); applyT(wr); document.body.appendChild(m); grussKette(m);
-    setTimeout(function () { m.classList.add('out'); setTimeout(function () { m.remove(); }, RM ? 60 : 1950); }, RM ? 5500 : 6000);
+    var wr = document.createElement('div'); wr.appendChild(m); applyT(wr); document.body.appendChild(m); grussKette(m); H.classList.add('xgr-an');
+    setTimeout(function () { m.classList.add('out'); H.classList.remove('xgr-an'); setTimeout(function () { m.remove(); }, RM ? 60 : 1950); }, RM ? 5500 : 6000);
   });
 }
 
