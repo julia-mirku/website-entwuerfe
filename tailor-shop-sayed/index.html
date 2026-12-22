@@ -106,6 +106,17 @@ border-left:4px double var(--linie);border-right:4px double var(--linie)}
 .eti dt{font-size:16.5px}
 .eti dl div::after{content:"";order:1;flex:1;border-bottom:1.5px dotted #b9ad97;transform:translateY(-4px);min-width:16px}
 .eti dd{order:2;font-weight:600;font-variant-numeric:tabular-nums}
+/* Preis wird beim Überfahren oder Antippen zum Anhänger, die Nachbarzeilen bleiben stehen */
+.eti dl div{cursor:default;-webkit-tap-highlight-color:transparent}
+.eti dt{transition:transform .35s cubic-bezier(.3,1.5,.5,1),color .2s}
+.eti dl div::after{transition:opacity .25s}
+.eti dd{position:relative;isolation:isolate;transform-origin:-14px 50%;transition:transform .35s cubic-bezier(.3,1.6,.5,1),color .15s}
+.eti dd::before{content:"";position:absolute;z-index:-1;inset:-4px -9px -4px -23px;border-radius:0 5px 5px 0;background:radial-gradient(circle at 11px 50%,#fff 2.6px,transparent 3.2px),linear-gradient(var(--gruen),var(--gruen2));clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);opacity:0;transform:scaleX(.35);transform-origin:100% 50%;transition:transform .3s cubic-bezier(.3,1.5,.5,1),opacity .15s}
+.eti .an dt{transform:translateX(6px);color:var(--gruen2)}
+.eti .an::after{opacity:.25}
+.eti .an dd{color:#fff;transform:scale(1.1);animation:haengt .75s ease-in-out}
+.eti .an dd::before{opacity:1;transform:none}
+@keyframes haengt{0%{rotate:0deg}25%{rotate:-7deg}50%{rotate:4.5deg}75%{rotate:-2deg}100%{rotate:0deg}}
 .re{display:grid;gap:22px}
 .tafel{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center}
 .tafel .bild{aspect-ratio:1;overflow:hidden;border-radius:50%}
@@ -183,6 +194,18 @@ figcaption span{font-size:15px;color:var(--leise)}
 .wahl .fr .z2 path{transition-delay:.38s}
 .wahl .fr .fg{stroke-dashoffset:0;opacity:1;transition:opacity .12s .34s}
 .wahl .fr .z2 .fg{transition-delay:.58s}
+.sch{transition:opacity .2s .2s}.frs{opacity:0;transition:opacity .1s}
+.wahl .fes{opacity:0;transition:opacity .1s}.wahl .frs{opacity:1;transition:opacity .3s .3s}
+/* Mittwoch: der Faden färbt sich, während der Knopf dreht */
+[data-d=Wed] .fr path{stroke-dashoffset:0;opacity:0;transition:opacity .2s}
+.wahl[data-d=Wed] .fr path{opacity:1;transition:opacity .3s .34s}
+.wahl[data-d=Wed] .fe path{stroke-dashoffset:0;opacity:0;transition:opacity .3s .34s}
+/* Donnerstag: vier Stiche ringsum, dann der Knoten */
+.wahl[data-d=Thu] .fr path{transition:stroke-dashoffset .15s .14s linear}
+.wahl[data-d=Thu] .fr .z2 path{transition-delay:.29s}.wahl[data-d=Thu] .fr .z3 path{transition-delay:.44s}.wahl[data-d=Thu] .fr .z4 path{transition-delay:.59s}
+.wahl[data-d=Thu] .fr .fg{transition:opacity .1s .28s}.wahl[data-d=Thu] .fr .z2 .fg{transition-delay:.43s}.wahl[data-d=Thu] .fr .z3 .fg{transition-delay:.58s}.wahl[data-d=Thu] .fr .z4 .fg{transition-delay:.73s}
+.knoten{opacity:0;transform-box:view-box;transform-origin:51.5px 51.5px;transform:scale(1.9) rotate(-50deg);transition:opacity .1s,transform 0s .1s}
+.wahl .knoten{opacity:1;transform:none;transition:opacity .1s .74s,transform .42s .74s cubic-bezier(.3,1.5,.5,1)}
 /* roter Kreis, Stich für Stich */
 .ring g{opacity:0;transition:opacity .05s calc((24 - var(--i))*7ms)}
 .wahl .ring g{opacity:1;transition:opacity .07s calc(120ms + var(--i)*24ms)}
@@ -193,13 +216,19 @@ figcaption span{font-size:15px;color:var(--leise)}
 .tag:active .kk{transform:scale(.94)}
 @media (hover:hover){
 .tag:hover .kk{transform:translateY(-5px) rotate(-9deg)}
+[data-d=Tue] .tag:hover .kk{transform:translateY(-5px) rotate(9deg)}
+[data-d=Wed] .tag:hover .kk{transform:translateY(-4px) rotate(-38deg)}
+[data-d=Thu] .tag:hover .kk{transform:translateY(-5px) rotate(5deg)}
+[data-d=Fri] .tag:hover .kk{transform:translateY(-5px) scale(1.06)}
+[data-d=Sat] .tag:hover .kk{transform:translateY(-6px)}
 .tag:hover .knopf::before{transform:translate(3px,5px) scale(1.04);opacity:.72}
 .tag:hover .glanz::before{transform:translateX(101%);transition:transform .7s .05s}
-.tag:hover:active .kk{transform:translateY(0) scale(.93)}
+.kno li .tag:hover:active .kk{transform:translateY(0) scale(.93)}
 .tag:hover:active .knopf::before{transform:none;opacity:1}
 }
 .kno em{display:none;font:600 15px/1.2 var(--sans);font-style:normal;color:#b3371f}
 .kno .heute em{display:block;margin-top:6px}
+.kno .fest:not(.heute) em{display:block;margin-top:6px;color:var(--leise)}
 .zu .knopf::before{display:none}
 .knopf .ring{inset:-13.6%;width:127.2%;height:127.2%}
 .kon{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center;margin-top:20.5px}
@@ -235,7 +264,7 @@ dialog p{font-size:16px;margin-bottom:22px}
 h1{font-size:clamp(46px,13.2vw,76px)}
 .lead{margin-top:16px;font-size:17px}
 .buehne{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:20px 0 0;height:clamp(296px,82vw,400px)}
-.stoffe{position:static;transform:none;margin-top:18px;display:flex;justify-content:space-between;gap:2px;max-width:420px}
+.stoffe{position:static;transform:none;margin-top:clamp(30px,7.8vw,40px);display:flex;justify-content:space-between;gap:2px;max-width:420px}
 .stoffe button{height:44px;padding:0 9px 0 4px;gap:5px;font-size:15px}
 .stoffe button i{width:25px;height:25px}
 .stoffe .auf{order:9;margin:0;min-width:102px;padding:0 10px;justify-content:center}
@@ -285,7 +314,7 @@ footer .von{margin-right:0;flex-basis:100%}
 .karte p{font:500 italic 25.5px/1.1 var(--serif);white-space:nowrap}
 .karte a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font:600 18px/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;text-underline-offset:6px;text-decoration-thickness:1px;pointer-events:auto}
 .karte a:hover{color:var(--gruen)}
-@media (hover:hover){.tasche:hover{transform:translateY(-2px)}}
+@media (hover:hover){.tasche:hover{transform:translateY(-2px)}.tasche:hover #tkn::after{content:"";position:absolute;left:0;right:0;top:100%;height:4px}}
 .kont{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,4vw,60px);align-items:end}
 .fenster img{width:auto;height:432px;aspect-ratio:736/838;object-fit:cover}
 #kontakt{padding:30px 0 16px}
@@ -301,11 +330,26 @@ footer .fr{display:flex;gap:4px 22px;min-height:40px}
 @media (max-width:1100px){.kont{gap:26px}.fenster img{height:380px}footer .fk nav{gap:18px}.kont .knopf{width:72px;height:72px}.kno .wahl span{transform:scale(1.13)}}
 @media (max-width:1100px) and (min-width:700px){.kno .zu.wahl span{transform:none}}
 @media (max-width:699px){.kno .wahl span{transform:scale(1.2)}}
+@media (max-width:1100px) and (min-width:700px){.kno .fest span i{width:min-content;white-space:normal;margin-inline:auto}}
+@media (max-width:699px){.kno .fest span{font-size:14px}.kno .fest.wahl span{transform:scale(1.08)}}
 @media (max-width:400px){.karte{right:22px;padding:10px 9px 0}.karte p{font-size:21px}}
 @media (max-width:899px){.kont{grid-template-columns:minmax(0,1fr);gap:24px}.fenster img{width:100%;height:auto}.schn{row-gap:34px}.teil:first-child{grid-row:auto}.tasche{grid-column:auto;height:108px;margin-top:-14px}#tpr{font-size:30px}.karte{right:30px;height:128px;padding:10px 13px 0;transform:translateY(-58px) rotate(-1.4deg)}.karte p{font-size:23px}.karte a{font-size:17px}.tkl{clip-path:inset(-200px -20px 70px)}footer .fk{flex-wrap:wrap;gap:6px 18px;padding-top:16px}footer .fk nav{order:3;flex:0 0 100%;flex-wrap:wrap;gap:0 20px}footer .fk nav a{padding:10px 0;min-height:44px}footer .fr{margin-top:6px;flex-wrap:wrap}footer .von{flex:0 0 100%}}
 .kno span{white-space:nowrap}.kno span i{display:block}
 @media (min-width:700px) and (max-width:899px){.kont{grid-template-columns:minmax(0,1fr) 250px;align-items:end}.kont .kon{grid-template-columns:auto 1fr;gap:18px}.kont .kno{gap:6px}.kont .knopf{width:54px;height:54px}.kno span{font-size:14px}}
 </style>
+<style id="schalter-css">
+/* 22.12.2026 Grund der Seite: 1 Fischgrat wie bisher, 2 Nessel (ungefärbter Stoff für die erste Anprobe) */
+html[data-v="2"] body{background-image:url(neu/stoff-nessel.webp)}
+.v12{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--gruen2);box-shadow:0 0 0 1px rgba(255,253,248,.7),0 5px 14px rgba(40,34,24,.28)}
+.v12 button{all:unset;box-sizing:border-box;position:relative;width:40px;height:36px;border-radius:9px;display:grid;place-items:center;font:600 16px/1 var(--sans);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v12 button::after{content:"";position:absolute;inset:-5px 0}
+.v12 button[aria-pressed=true]{background:#FBF8F2;color:var(--tinte)}
+.v12 button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media(hover:hover){.v12 button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.18)}}
+.v12{transition:opacity .2s,visibility .2s}.v12.weg{opacity:0;visibility:hidden}
+@media print{.v12{display:none}}
+</style>
+<script>try{if(new URLSearchParams(location.search).get("v")==="2")document.documentElement.setAttribute("data-v","2")}catch(e){}</script>
 </head>
 <body>
 <header class="kopf"><div class="in">
@@ -537,15 +581,30 @@ var NS='http://www.w3.org/2000/svg',ruhig=matchMedia('(prefers-reduced-motion:re
 (function(){
 var tag='';try{tag=new Intl.DateTimeFormat('en-GB',{weekday:'short',timeZone:'Europe/Zurich'}).format(new Date())}catch(_){}
 var N={Mon:'mo',Tue:'di',Wed:'mi',Thu:'do_v2',Fri:'fr_v2',Sat:'sa_v2'},ohne={Fri:1,Sat:1};/* bezogener Knopf und Jeansknopf haben keine Löcher */
+/* Tage ohne Angabe des Betriebs, «Zeiten auf Anfrage»: Feiertage in Zürich, dazu 24.12., 31.12. und 02.01. Gilt für den nächsten Tag mit diesem Namen, also heute bis in sechs Tagen. */
+var KURZ=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],heut=null;try{var hp=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');heut=Date.UTC(+hp[0],hp[1]-1,+hp[2])}catch(_){}
+function feier(t){var d=new Date(t),j=d.getUTCFullYear(),k=(d.getUTCMonth()+1)*100+d.getUTCDate();if([101,102,501,801,1224,1225,1226,1231].indexOf(k)>=0)return true;
+ var a=j%19,b=Math.floor(j/100),c=j%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114,o=Date.UTC(j,Math.floor(n/31)-1,n%31+1),x=Math.round((t-o)/864e5);return [-2,1,39,50].indexOf(x)>=0}
+if(heut)for(var fi=0;fi<7;fi++){var ft=heut+fi*864e5,fd0=new Date(ft),fl=$('#kno li[data-d='+KURZ[fd0.getUTCDay()]+']');if(fl.dataset.d!=='Sun'&&feier(ft)){fl.classList.add('fest');$('span',fl).innerHTML='Zeiten <i>auf Anfrage</i>';if(fi)$('em',fl).textContent=('0'+fd0.getUTCDate()).slice(-2)+'.'+('0'+(fd0.getUTCMonth()+1)).slice(-2)+'.'}}
 var ROT=['#8f2413','#d2492f','#f08a72'];
 function kreis(n){var o='';for(var i=0;i<n;i++){var a=(i*15+72)*Math.PI/180,e=a+7.6/52,p=function(x,y){return 'M'+(x+52*Math.cos(a)).toFixed(2)+' '+(y+52*Math.sin(a)).toFixed(2)+'A52 52 0 0 1 '+(x+52*Math.cos(e)).toFixed(2)+' '+(y+52*Math.sin(e)).toFixed(2)};
  o+='<g style="--i:'+i+'"><path d="'+p(56.8,57.3)+'" stroke="#6b3a20" stroke-opacity=".35"/><path d="'+p(56,56)+'" stroke="#d2492f"/></g>'}
  return '<svg class="ring" viewBox="0 0 112 112" fill="none" stroke-width="2.8" stroke-linecap="round" aria-hidden="true">'+o+'</svg>'}
+/* Jeder Tag hat seinen eigenen Handgriff: Mo Kreuzstich, Di zwei gerade Stiche, Mi Knopf dreht am Faden, Do Viereck mit Knoten, Fr federt, Sa wird eingeschlagen, So loser Faden */
+var ART={Mon:[{scale:'.88'},{scale:'1.09',offset:.3},{scale:'.965',offset:.55},{scale:'1.02',offset:.78},{scale:'1'}],
+ Tue:[{scale:'1',translate:'0 0'},{scale:'.94',translate:'0 2px',offset:.2},{scale:'1.02',translate:'0 0',offset:.42},{scale:'.94',translate:'0 2px',offset:.64},{scale:'1.02',translate:'0 0',offset:.84},{scale:'1',translate:'0 0'}],
+ Wed:[{rotate:'0deg',scale:'1'},{rotate:'-24deg',scale:'1.05',offset:.18},{rotate:'372deg',scale:'1.05',offset:.76},{rotate:'355deg',scale:'1',offset:.9},{rotate:'360deg',scale:'1'}],
+ Thu:[{rotate:'0deg',scale:'1'},{rotate:'0deg',scale:'1',offset:.6},{rotate:'7deg',scale:'.94',offset:.74},{rotate:'-4deg',scale:'1.02',offset:.87},{rotate:'0deg',scale:'1'}],
+ Sat:[{scale:'1',translate:'0 0'},{scale:'1.12',translate:'0 -7px',offset:.36},{scale:'.87',translate:'0 2px',offset:.52},{scale:'1.03',translate:'0 0',offset:.74},{scale:'1',translate:'0 0'}]},DAUER={Tue:760,Wed:1050,Thu:1250,Sat:560};
 $$('#kno li').forEach(function(li){var d=li.dataset.d,h=d===tag,a='';if(h)li.classList.add('heute','wahl');
  if(N[d]){
   function f(F,k,x1,y1,x2,y2){return '<g class="'+k+'">'+[4.6,3.6,1.1].map(function(w,i){return '<path pathLength="1"'+(i>1?' class="fg"':'')+' d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+F[i]+'" stroke-width="'+w+'" stroke-linecap="'+(i>1?'butt':'round')+'"/>'}).join('')+'</g>'}
-  function kreuz(F,k){return '<g class="fa '+k+'">'+f(F,'z1',36.5,36.5,51.5,51.5)+f(F,'z2',51.5,36.5,36.5,51.5)+'</g>'}
-  a='<div class="kk"><img src="neu/knopf-'+N[d]+'.webp" width="176" height="176" alt="" draggable="false"><i class="glanz"></i>'+(ohne[d]?'':'<svg viewBox="0 0 88 88" fill="none" aria-hidden="true"><path d="M37.5 38 51.5 52M51.5 38 37.5 52" stroke="#000" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>'+kreuz(d==='Tue'||d==='Fri'?['#1b4136','#2f6f59','#6fa38f']:['#9c8a64','#efe4c8','#fffaf0'],'fe')+kreuz(ROT,'fr')+'</svg>')+'</div>'+kreis(24)
+  /* Stiche in der Reihenfolge, in der genäht wird: Kreuz, zwei gerade Stiche, Viereck */
+  var X=[[36.5,36.5,51.5,51.5],[51.5,36.5,36.5,51.5]],BILD={Tue:[[36.5,36.5,51.5,36.5],[51.5,51.5,36.5,51.5]],Thu:[[51.5,51.5,36.5,51.5],[36.5,51.5,36.5,36.5],[36.5,36.5,51.5,36.5],[51.5,36.5,51.5,51.5]]};
+  function naht(F,k,L){return '<path class="sch '+k+'s" d="'+L.map(function(q){return 'M'+(q[0]+.5)+' '+(q[1]+1.2)+'L'+(q[2]+.5)+' '+(q[3]+1.2)}).join('')+'" stroke="#000" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><g class="fa '+k+'">'+L.map(function(q,i){return f(F,'z'+(i+1),q[0],q[1],q[2],q[3])}).join('')+'</g>'}
+  /* Donnerstag: der Faden wird am Ende verknotet */
+  var KN=d!=='Thu'?'':'<g class="knoten" fill="none" stroke-linecap="round" stroke-linejoin="round">'+[['#000',5,.28,.8],[ROT[0],4.2,1,0],[ROT[1],3,1,0]].map(function(q){return '<path transform="translate('+q[3]*.6+' '+q[3]*1.4+')" stroke="'+q[0]+'" stroke-width="'+q[1]+'" stroke-opacity="'+q[2]+'" d="M51.5 51.5C56 54 58 59 56.5 65M51.5 51.5C57 51 62 53 64.5 58"/>'}).join('')+'<circle cx="51.8" cy="51.8" r="3.7" fill="'+ROT[1]+'" stroke="'+ROT[0]+'" stroke-width="1"/><path d="M49.8 52.6C50.4 50.6 52.4 49.8 53.8 50.4" stroke="'+ROT[2]+'" stroke-width="1.1"/></g>'
+  a='<div class="kk"><img src="neu/knopf-'+N[d]+'.webp" width="176" height="176" alt="" draggable="false"><i class="glanz"></i>'+(ohne[d]?'':'<svg viewBox="0 0 88 88" fill="none" aria-hidden="true">'+naht(d==='Tue'?['#1b4136','#2f6f59','#6fa38f']:['#9c8a64','#efe4c8','#fffaf0'],'fe',X)+naht(ROT,'fr',BILD[d]||X)+KN+'</svg>')+'</div>'+kreis(24)
  }else{li.classList.add('zu');
   /* Sonntag: der Kreis bleibt offen, dort hängt der lose Faden heraus */
   a='<svg viewBox="0 0 88 88" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="44" cy="44" r="41" fill="#8a7448" fill-opacity=".07"/><circle cx="44.6" cy="44.9" r="41" stroke="#6b5628" stroke-opacity=".3" stroke-width="1.6" stroke-dasharray="6.4 5.3"/><circle cx="44" cy="44" r="41" stroke="#fffdf6" stroke-width="2.2" stroke-dasharray="6.4 5.3"/><g fill="#6b5a38" fill-opacity=".75"><circle cx="36.5" cy="36.5" r="2"/><circle cx="51.5" cy="36.5" r="2"/><circle cx="36.5" cy="51.5" r="2"/><circle cx="51.5" cy="51.5" r="2"/></g><g class="faden"><path d="M52 52.6C59 57 53 66 61 67S70 77 64 82" stroke="#5d4a23" stroke-opacity=".28" stroke-width="2.6"/><path d="M51.5 51.5C58 56 52 65 60 66S69 76 63 81" stroke="#8c7a55" stroke-width="2.3"/><path d="M51.5 51.5C58 56 52 65 60 66S69 76 63 81" stroke="#d8c79d" stroke-width="1.2"/></g></svg>'+kreis(21)}
@@ -555,7 +614,8 @@ $$('#kno li').forEach(function(li){var d=li.dataset.d,h=d===tag,a='';if(h)li.cla
  function pendeln(m){spiel(fd,[0,-26,19,-13,8,-4,1.5,0].map(function(w){return {transform:'rotate('+w*m+'deg)'}}),1900*(.5+m/2))}
  if(fd)b.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')pendeln(.4)});
  b.addEventListener('click',function(){$$('#kno li').forEach(function(o){var w=o===li;o.classList.toggle('wahl',w);$('.tag',o).setAttribute('aria-pressed',w)});
-  spiel(kk,[{scale:'.88'},{scale:'1.09',offset:.3},{scale:'.965',offset:.55},{scale:'1.02',offset:.78},{scale:'1'}],620);if(fd)pendeln(1)})})})();
+  spiel(kk,ART[d]||ART.Mon,DAUER[d]||620);if(d==='Sat'&&!ruhig)try{las.push($('.glanz',b).animate([{transform:'translateX(-101%)'},{transform:'translateX(101%)'}],{duration:620,delay:230,easing:'ease-out',fill:'backwards',pseudoElement:'::before'}))}catch(_){}
+  if(fd)pendeln(1)})})})();
 
 /* Weste mit Reissverschluss. T: 0 = zu, 1 = ganz offen.
    Der Schieber läuft auf den Zähnen, die Vorderteile klappen wie ein Revers nach aussen und zeigen das Futter.
@@ -596,6 +656,7 @@ function bahn(im){var f=fein(),c=neu(Math.round(BW*f),Math.round(BH*f)),g=c.getC
   g.fillStyle=pt;g.fillRect(-42,-13,84,24);var v=g.createLinearGradient(0,-13,0,11);v.addColorStop(0,'rgba(255,255,255,.26)');v.addColorStop(.25,'rgba(255,255,255,.05)');v.addColorStop(1,'rgba(0,0,0,.24)');g.fillStyle=v;g.fillRect(-42,-13,84,24);
   g.fillStyle='rgba(0,0,0,.62)';g.fillRect(-41,-16.2,82,3.4);g.fillStyle='rgba(255,255,255,.34)';g.fillRect(-42,-12.9,84,.9);
   p=new Path2D();p.rect(-38,-9,76,16);stich(g,p,s.naht,[5.2,3.6]);[-40.5,40.5].forEach(function(x){for(var j=0;j<7;j++){g.strokeStyle=j%2?s.naht:'rgba(0,0,0,.45)';g.lineWidth=1.5;g.beginPath();g.moveTo(x-2.4,-10+j*3);g.lineTo(x+2.4,-9+j*3);g.stroke()}});g.restore();
+  if(stoff==='jeans')leiste(g,X,m,s);
   /* Kragen, Armloch, Saum */
   p=new Path2D();p.moveTo(C,80);p.quadraticCurveTo(X(70),82,X(118),70);rinne(g,p);p=new Path2D();p.moveTo(X(24),86.5);p.quadraticCurveTo(X(72),88,X(122),78);stich(g,p,s.naht);
   p=new Path2D();p.moveTo(X(198),99);p.bezierCurveTo(X(187),154,X(189),222,X(257),256);stich(g,p,s.naht);
@@ -605,6 +666,22 @@ function bahn(im){var f=fein(),c=neu(Math.round(BW*f),Math.round(BH*f)),g=c.getC
  /* Kantendicke: Licht oben links, Schatten unten rechts */
  g.lineWidth=2.4;g.strokeStyle='rgba(0,0,0,.42)';g.stroke(u);g.save();g.translate(1.1,1.5);g.lineWidth=1.3;g.strokeStyle='rgba(255,255,255,.30)';g.stroke(u);g.restore();
  g.restore();return c}
+/* Köper: schräge Fadenbindung, kurze Garnstücke mit Licht und Schatten */
+function koeper(g,x0,y0,w,h,ri,hell,dunkel){var a=3.3,i;g.save();g.beginPath();g.rect(x0,y0,w,h);g.clip();g.lineCap='round';
+ [[dunkel,1.15,1.1],[hell,.95,0]].forEach(function(q){g.strokeStyle=q[0];g.lineWidth=q[1];for(i=-h;i<w+h;i+=a){g.setLineDash([3.1,1.5]);g.lineDashOffset=(i*7.3)%4.6;g.beginPath();var u=ri>0?x0+i:x0+w-i;g.moveTo(u+q[2]*.6,y0+h+q[2]);g.lineTo(u+ri*h*.8+q[2]*.6,y0+q[2]);g.stroke()}});g.restore()}
+/* fester Zufall, damit der Stoff bei jedem Aufbau gleich aussieht */
+function zufall(n){return function(){n=(n*16807)%2147483647;return n/2147483647}}
+/* Jeans an der Leiste: Bindung sichtbar, ausgewaschene Wellen entlang der Naht, zweite Steppnaht */
+function leiste(g,X,m,s){var f=fein(),w=74,c=neu(Math.round(w*f),Math.round(BH*f)),q=c.getContext('2d'),z=zufall(m>0?41:97),y;q.scale(f,f);koeper(q,0,0,w,BH,m,'rgba(214,226,246,.34)','rgba(8,16,40,.34)');
+ for(y=84;y<BH;y+=6+z()*6){var e=q.createRadialGradient(0,0,0,0,0,1);e.addColorStop(0,'rgba(206,220,243,'+(.20+z()*.16)+')');e.addColorStop(1,'rgba(206,220,243,0)');q.save();q.translate(24+(z()-.5)*7,y);q.rotate(-.55);q.scale(10+z()*5,2+z()*1.4);q.fillStyle=e;q.fillRect(-1,-1,2,2);q.restore()}
+ q.globalCompositeOperation='destination-in';var v=q.createLinearGradient(0,0,w,0);v.addColorStop(0,'#000');v.addColorStop(.42,'rgba(0,0,0,.9)');v.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=v;q.fillRect(0,0,w,BH);
+ g.save();g.translate(C,0);g.scale(m,1);g.drawImage(c,0,0,w,BH);g.restore();
+ var p=new Path2D();p.moveTo(X(24),86);p.lineTo(X(24),BH);stich(g,p,s.naht);p=new Path2D();p.moveTo(X(31.5),88);p.lineTo(X(31.5),BH);stich(g,p,s.naht);p=new Path2D();p.moveTo(X(24),26);p.lineTo(X(24),74);stich(g,p,s.naht)}
+/* Kehrseite der Jeans: hell, Köper in der Gegenrichtung, mit der Steppnaht der Leiste */
+function kehrseite(im){var f=fein(),c=neu(Math.round(64*f),Math.round(BH*f)),g=c.getContext('2d'),z=zufall(7),i;g.scale(f,f);g.fillStyle=muster(g,im,f);g.fillRect(0,0,64,BH);g.fillStyle='rgba(196,206,222,.66)';g.fillRect(0,0,64,BH);
+ koeper(g,0,0,64,BH,-1,'rgba(246,249,253,.62)','rgba(48,70,118,.50)');
+ for(i=0;i<420;i++){g.fillStyle=z()>.5?'rgba(255,255,255,.22)':'rgba(44,66,116,.20)';g.fillRect(z()*64,z()*BH,.7,4+z()*12)}
+ var p=new Path2D();p.moveTo(28.5,0);p.lineTo(28.5,BH);stich(g,p,ST.jeans.naht);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(32.8,0,.9,BH);return c}
 function maske(){var f=fein(),c=neu(Math.round(BW*f),Math.round(BH*f)),g=c.getContext('2d');g.scale(f,f);g.fillStyle='#fff';g.fill(umriss());return c}
 /* Rückenteil innen: Besatz aus dem Stoff der Weste, Aufhänger, eingenähtes Etikett */
 function besatz(im){var f=fein(),c=neu(Math.round(BW*f),Math.round(BH*f)),g=c.getContext('2d'),s=ST[stoff];g.scale(f,f);
@@ -624,14 +701,14 @@ function innen(){var f=k*Q,w=Math.round(BW*1.16*f),h=Math.round(BH*1.16*f);ci.wi
 
 /* Falte: f = Abstand der Umschlagkante, r = Rundung, e = freie Kante mit den Zähnen */
 function gl01(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
-var s0=46,s1=508,S=0,P=0,na=0,nv=0,tempo=0,lx=0,WEG=.70;
+var s0=46,s1=521,S=0,P=0,na=0,nv=0,tempo=0,lx=0,WEG=.70;
 function lage(){S=s0+(s1-s0)*Math.min(1,T/WEG);P=gl01(WEG-.05,1,T)}
 function falz(y){var a=50+36*gl01(20,210,y),z=Math.max(0,S-y),v=a*(1-Math.exp(-(Math.sqrt(z*z+100)-10)/150)),o=52+38*gl01(20,210,y)-8*gl01(330,560,y);return (v+(o-v)*P)*(1+na)}
 function kanteX(y){var f=falz(y);return 2*f-3.1416*Math.min(11,f*.28)}
 function zahnX(y){return kanteX(y)+4.5*(1-2*gl01(0,9,falz(y)))}
 
 var VS='attribute vec2 a;varying vec2 p;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5)*vec2(600.,560.);gl_Position=vec4(a,0.,1.);}';
-var FS='precision highp float;varying vec2 p;uniform float S,P,A,L,K,V,X,M;uniform vec3 B,F,G;uniform sampler2D t,n,m;\
+var FS='precision highp float;varying vec2 p;uniform float S,P,A,L,K,V,X,M;uniform vec3 B,F,G;uniform float J;uniform sampler2D t,n,m,kS;\
 const vec2 Z=vec2(600.,560.);\
 float falz(float y){float a=50.+36.*smoothstep(20.,210.,y),z=max(0.,S-y),v=a*(1.-exp(-(sqrt(z*z+100.)-10.)/150.));float o=52.+38.*smoothstep(20.,210.,y)-8.*smoothstep(330.,560.,y);return mix(v,o,P)*(1.+A);}\
 vec3 licht(){return normalize(vec3(-.5+M*.35,-.62,.92));}\
@@ -654,7 +731,8 @@ float aP=mP;\
 float ph=clamp((f-d)/max(r,.01),-1.,1.),fl;vec3 N2;vec2 q2;if(d<f){float u=asin(max(ph,0.));fl=f-3.14159*r+r*u;}else fl=E-d;\
 fl=max(fl,0.);q2=vec2(si*(fl+40.),p.y);N2=falten(q2*vec2(1.25,1.),.8);N2=normalize(vec3(-N2.x*si,N2.y,N2.z)+vec3(-si*max(ph,0.)*2.4*step(d,f),0.,0.)+vec3(si*.55*exp(-(E-d)/9.),0.,0.));\
 vec3 cF=seide(q2,N2,1.04);float rp=.84+.16*sin(p.y*2.2);vec3 ta=B*1.25*rp*(.55+.6*max(dot(N2,licht()),0.));\
-float bandb=smoothstep(12.6,13.4,fl);cF*=1.-.42*exp(-max(fl-13.,0.)/3.);cF=mix(ta,cF,bandb);float pa=smoothstep(1.7,.8,abs(fl-17.));cF=mix(cF,F*(.55+.55*max(dot(N2,licht()),0.)),pa*smoothstep(20.,34.,f));\
+float bandb=smoothstep(12.6,13.4,fl);cF*=1.-.42*exp(-max(fl-13.,0.)/3.);cF=mix(ta,cF,bandb);float pa=smoothstep(1.7,.8,abs(fl-17.))*(1.-J);cF=mix(cF,F*(.55+.55*max(dot(N2,licht()),0.)),pa*smoothstep(20.,34.,f));\
+if(J>.5){vec3 hb=texture2D(kS,vec2(fl/64.,p.y/560.)).rgb*(.40+.74*max(dot(N2,licht()),0.));cF*=1.-.45*exp(-max(fl-34.,0.)/2.6)*step(34.,fl);cF=mix(cF,hb,smoothstep(12.8,13.8,fl)*(1.-smoothstep(33.6,34.4,fl)));}\
 cF*=1.-.5*exp(-max(d-xi,0.)/1.6);\
 float mF=texture2D(m,vec2(300.+si*fl,p.y)/Z).a;float aF=offen*smoothstep(xi-X,xi+X,d)*(1.-smoothstep(E-X,E+X,d))*mF;\
 aP*=smoothstep(f-r*.5-X,f-r*.5+X,d+step(f,.4)*9.);\
@@ -663,12 +741,12 @@ function glStart(){try{gl=cs.getContext('webgl',{premultipliedAlpha:true,alpha:t
  function sh(t,q){var o=gl.createShader(t);gl.shaderSource(o,q);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 1;gl.useProgram(pr);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
- ['S','P','A','L','K','V','X','M','B','F','G','t','n','m'].forEach(function(x){U[x]=gl.getUniformLocation(pr,x)});gl.uniform1i(U.t,0);gl.uniform1i(U.n,1);gl.uniform1i(U.m,2)}catch(x){gl=null;var n=cs.cloneNode();cs.replaceWith(n);cs=n}}
+ ['S','P','A','L','K','V','X','M','B','F','G','t','n','m','kS','J'].forEach(function(x){U[x]=gl.getUniformLocation(pr,x)});gl.uniform1i(U.t,0);gl.uniform1i(U.n,1);gl.uniform1i(U.m,2);gl.uniform1i(U.kS,3)}catch(x){gl=null;var n=cs.cloneNode();cs.replaceWith(n);cs=n}}
 function lade(i,c){tx[i]=tx[i]||gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx[i]);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)}
 glStart();
 var flach=null,ruck=null,mk=null,bilder={};
 function rgb(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)/255})}
-function stoffbau(){var im=bilder[stoff],s=ST[stoff];if(!im)return;flach=bahn(im);ruck=besatz(im);mk=maske();if(gl){lade(0,flach);lade(1,ruck);lade(2,mk);gl.uniform3fv(U.B,rgb(s.band));gl.uniform3fv(U.F,rgb(s.naht));gl.uniform3fv(U.G,rgb(s.futter));gl.uniform1f(U.L,s.glanz);gl.uniform1f(U.K,s.korn)}innen();male()}
+function stoffbau(){var im=bilder[stoff],s=ST[stoff];if(!im)return;flach=bahn(im);ruck=besatz(im);mk=maske();if(gl){lade(0,flach);lade(1,ruck);lade(2,mk);lade(3,stoff==='jeans'?kehrseite(im):neu(1,1));gl.uniform1f(U.J,stoff==='jeans'?1:0);gl.uniform3fv(U.B,rgb(s.band));gl.uniform3fv(U.F,rgb(s.naht));gl.uniform3fv(U.G,rgb(s.futter));gl.uniform1f(U.L,s.glanz);gl.uniform1f(U.K,s.korn)}innen();male()}
 /* Stoffbild holen, bei Aussetzer bis zu drei Mal neu */
 function hol(n,fertig){if(bilder[n])return fertig&&fertig();var v=0;(function los(){var i=new Image();i.onload=function(){bilder[n]=i;if(fertig)fertig()};i.onerror=function(){if(++v<4)setTimeout(los,[1500,4000,10000][v-1])};i.src='neu/'+(n==='leder'?'leder_v2':n)+'.webp'+(v?'?r='+v:'')})()}
 function waehle(n){stoff=n;hol(n,function(){if(stoff===n)stoffbau()})}
@@ -758,6 +836,12 @@ if(!ruhig){if('IntersectionObserver' in window){io=new IntersectionObserver(func
 $$('[data-teil]').forEach(function(tl){var kn=$$('li button',tl);function zeig(b){kn.forEach(function(o){o.setAttribute('aria-pressed',o===b)});$$('.hl',tl).forEach(function(h){h.classList.toggle('an',h.dataset.k===b.dataset.k)})}
  kn.forEach(function(b){b.addEventListener('click',function(){zeig(b)});b.addEventListener('mouseenter',function(){zeig(b)});b.addEventListener('focus',function(){zeig(b)})});
  if('IntersectionObserver' in window&&!ruhig){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){zeig(kn[0]);io.disconnect()}},{threshold:.4});io.observe(tl)}else zeig(kn[0])});
+
+/* Preise: Maus darüber oder antippen */
+(function(){var an=null;function zeig(z){if(an===z)return;if(an)an.classList.remove('an');an=z;if(z)z.classList.add('an')}
+$$('.eti dl div').forEach(function(z){var tipp=false;z.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')zeig(z)});z.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch'&&an===z)zeig(null)});
+ z.addEventListener('pointerdown',function(e){tipp=e.pointerType==='touch'});z.addEventListener('click',function(){if(tipp)zeig(an===z?null:z);tipp=false})});
+document.addEventListener('click',function(e){if(an&&!e.target.closest('.eti dl div'))zeig(null)})})();
 
 /* Fotos und Bewertungen: nur von Hand, eine Seite nach der anderen */
 $$('[data-kar]').forEach(function(k){var b=$('.bahn',k),z=$('[data-zahl]',k),pf=$$('.pf',k);
@@ -865,5 +949,16 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<div class="v12" role="group" aria-label="Stoff im Hintergrund"><button type="button" data-v="1" aria-pressed="true" aria-label="Hintergrund 1, Fischgrat">1</button><button type="button" data-v="2" aria-pressed="false" aria-label="Hintergrund 2, Nessel">2</button></div>
+<script id="schalter-js">(function(){var d=document.documentElement,w=document.querySelector(".v12"),b=w.querySelectorAll("button"),soll=d.getAttribute("data-v")||"1";
+function knopf(v){for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",b[i].dataset.v===v?"true":"false")}
+function zeig(v){soll=v;knopf(v);function da(){if(soll===v)d.setAttribute("data-v",v)}
+if(v==="2"){var i=new Image();i.onload=da;i.onerror=da;i.src="neu/stoff-nessel.webp"}else da()}
+knopf(soll);
+w.addEventListener("click",function(e){var k=e.target.closest("button");if(!k||k.dataset.v===soll)return;zeig(k.dataset.v);try{var u=new URL(location.href);u.searchParams.set("v",k.dataset.v);history.replaceState(null,"",u)}catch(x){}});
+/* macht Platz, solange er über einem Knopf oder Link läge */
+var kn=[].slice.call(document.querySelectorAll("a,button")).filter(function(e){return !w.contains(e)&&!e.closest("dialog")}),rq=0;
+function platz(){rq=0;var l=w.offsetLeft,t=w.offsetTop,r=l+w.offsetWidth,u=t+w.offsetHeight;w.classList.toggle("weg",kn.some(function(e){var q=e.getBoundingClientRect();return q.width&&q.left<r+4&&q.right>l-4&&q.top<u+4&&q.bottom>t-4}))}
+function an(){if(!rq)rq=requestAnimationFrame(platz)}addEventListener("scroll",an,{passive:true});addEventListener("resize",an);addEventListener("load",an);platz()})();</script>
 </body>
 </html>
