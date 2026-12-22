@@ -528,13 +528,14 @@ for(const k of['pointerup','pointercancel'])addEventListener(k,()=>{if(f&&f[1]){
 zeigen();document.fonts.ready.then(()=>S.forEach(o=>o.mal()));
 
 /* ---- Bewertungen: Perlen sitzen am Rand der Karte, beim Zeigen laufen sie ab ---- */
-document.querySelectorAll('.sg figure').forEach((f,n)=>{const cv=document.createElement('canvas');f.prepend(cv);cv.setAttribute('aria-hidden','true');let c,W=0,H=0,P=[],lauf=0,an=false,vt=0;
+document.querySelectorAll('.sg figure').forEach((f,n)=>{const cv=document.createElement('canvas');f.prepend(cv);cv.setAttribute('aria-hidden','true');let c,W=0,H=0,P=[],T=[],lauf=0,an=false,vt=0;
+ /* laufende Perlen verblassen vor dem Text und kommen danach wieder (22.12) */const nah=q=>q.v>0&&T.some(t=>q.x+q.r>t[0]&&q.x-q.r<t[2]&&q.y+q.r*1.4+32>t[1]&&q.y-q.r*1.4<t[3]);
  const bau=()=>{[c,W,H]=form(cv);const z=zufall(311+n*577);P=[];
-  const F=f.getBoundingClientRect(),T=[f.querySelector('.sn'),f.querySelector('blockquote'),...f.querySelectorAll('figcaption')].map(e=>{const g=document.createRange();g.selectNodeContents(e);return[...g.getClientRects()]}).flat().map(r=>[r.left-F.left-5,r.top-F.top-4,r.right-F.left+5,r.bottom-F.top+4]);
+  const F=f.getBoundingClientRect();T=[f.querySelector('.sn'),f.querySelector('blockquote'),...f.querySelectorAll('figcaption')].map(e=>{const g=document.createRange();g.selectNodeContents(e);return[...g.getClientRects()]}).flat().map(r=>[r.left-F.left-5,r.top-F.top-4,r.right-F.left+5,r.bottom-F.top+4]);
   const frei=(x,y,r)=>!T.some(t=>x+r>t[0]&&x-r<t[2]&&y+r>t[1]&&y-r<t[3]);
-  for(let v=0;v<1600&&P.length<34;v++){const r=2.4+z()**2.2*12.5,u=z(),x=W-r-4-u*u*W*.62,y=r+5+z()*(H-2*r-10);if(!frei(x,y,r)||P.some(q=>Math.hypot(q.x-x,q.y-y)<q.r+r+3))continue;P.push({x,y,hy:y,r,g:r>6.5&&!(window.V2&&T.some(t=>x+r>t[0]&&x-r<t[2])),w:z()*.9,v:0})}mal()};
- const mal=()=>{c.clearRect(0,0,W,H);for(const q of P){if(!q.b){const[b,g]=blatt(q.r*5,q.r*5,c._d);perle(g,q.r*2.5,q.r*2.5,q.r,true);q.b=b}const z=Math.min(1,q.v/150),w=q.r*5*(1-z*.12),h=q.r*5*(1+z*.28);c.drawImage(q.b,q.x-w/2,q.y-h/2,w,h)}};
- const tick=t=>{const dt=Math.min(.04,(t-vt)/1000);vt=t;let noch=false;for(const q of P){if(!q.g)continue;if(an||q.v>0){if(q.t>0){q.t-=dt;noch=true;continue}q.v=Math.min(190,q.v+dt*(90+q.r*9));q.y+=q.v*dt;noch=true;if(q.y>H+q.r*2){q.y=-q.r*2;q.auf=true}if(q.auf&&q.y>=q.hy){q.y=q.hy;q.v=0;q.auf=false;q.t=1.4+q.w*3;if(!an)q.t=0}}}mal();lauf=noch?requestAnimationFrame(tick):0};
+  for(let v=0;v<1600&&P.length<34;v++){const r=2.4+z()**2.2*12.5,u=z(),x=W-r-4-u*u*W*.62,y=r+5+z()*(H-2*r-10);if(!frei(x,y,r)||P.some(q=>Math.hypot(q.x-x,q.y-y)<q.r+r+3))continue;P.push({x,y,hy:y,r,g:r>6.5,w:z()*.9,v:0})}mal()};
+ const mal=()=>{c.clearRect(0,0,W,H);for(const q of P){if(!q.b){const[b,g]=blatt(q.r*5,q.r*5,c._d);perle(g,q.r*2.5,q.r*2.5,q.r,true);q.b=b}const z=Math.min(1,q.v/150),w=q.r*5*(1-z*.12),h=q.r*5*(1+z*.28);c.globalAlpha=q.al??1;c.drawImage(q.b,q.x-w/2,q.y-h/2,w,h)}c.globalAlpha=1};
+ const tick=t=>{const dt=Math.min(.04,(t-vt)/1000);vt=t;let noch=false;for(const q of P){if(!q.g)continue;const zs=nah(q)?0:1,al=q.al??1;if(al!=zs){q.al=zs?Math.min(1,al+dt*6):Math.max(0,al-dt*9);noch=true}if(an||q.v>0){if(q.t>0){q.t-=dt;noch=true;continue}q.v=Math.min(190,q.v+dt*(90+q.r*9));q.y+=q.v*dt;noch=true;if(q.y>H+q.r*2){q.y=-q.r*2;q.auf=true}if(q.auf&&q.y>=q.hy){q.y=q.hy;q.v=0;q.auf=false;q.t=1.4+q.w*3;if(!an)q.t=0}}}mal();lauf=noch?requestAnimationFrame(tick):0};
  const los=()=>{if(ruhig)return;P.forEach(q=>{if(!q.v)q.t=q.w});an=true;if(!lauf){vt=performance.now();lauf=requestAnimationFrame(tick)}};
  f.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&los());f.addEventListener('pointerleave',()=>an=false);f.addEventListener('click',()=>{los();an=false;P.forEach(q=>{if(q.g&&!q.v)q.v=1,q.t=q.w*.5})});
  let b0=0;new ResizeObserver(()=>{const k=f.clientWidth+'x'+f.clientHeight;if(k!=b0){b0=k;bau()}}).observe(f);document.fonts.ready.then(bau)});
