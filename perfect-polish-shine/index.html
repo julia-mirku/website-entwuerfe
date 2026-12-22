@@ -189,8 +189,12 @@ dialog h2{font-size:26px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
  .anf{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:18px}.anf .lb{margin-top:18px}.wahl{gap:8px}.teil .wahl button{padding:0 11px;gap:10px;font-size:16px}
  .zettel{padding:20px 18px}.zettel .text{min-height:0}
  .kont{grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:44px}.box{aspect-ratio:1.35}.box img{object-position:50% 82%}.daten{gap:14px}
- .fuss .w>span{flex-basis:100%}
 }
+/* Fuss: so wenige Zeilen wie moeglich, umbrochen wird nur zwischen ganzen Angaben */
+.fuss i{font-style:normal;white-space:nowrap}.fuss button:last-child{margin-right:0}
+@media(max-width:1250px){.fuss .w{column-gap:16px}}
+@media(max-width:559px){.fuss{padding:8px 0}.fuss .w>span{flex-basis:100%}}
+@media(max-width:385px){.fuss{font-size:14.5px}}
 @media(min-width:560px) and (max-width:820px){.sechs{grid-template-columns:1fr 1fr}.box{aspect-ratio:1.6}.box img{object-position:50% 28%}.probe .b{aspect-ratio:2/1}}
 @media(max-width:480px){.kopf nav{display:none}.kopf .marke{font-size:17px}}
 @media(max-width:400px){.teil .wahl button{font-size:15.5px;padding:0 9px;gap:8px}}
@@ -318,7 +322,7 @@ dialog h2{font-size:26px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
 <div class="links"><a class="t" href="https://www.google.com/maps/search/?api=1&amp;query=Perfect+Polish+Shine+Industriestrasse+13+4543+Deitingen" target="_blank" rel="noopener">Route planen</a><a class="t" href="https://www.instagram.com/perfect_polish_shine/" target="_blank" rel="noopener">Instagram</a></div></div>
 </div></section>
 </main>
-<footer class="fuss"><div class="w"><span>Perfect Polish Shine Bunjaku · CHE-182.259.987</span><span><button type="button" data-d="impressum">Impressum</button><button type="button" data-d="datenschutz">Datenschutz</button></span><span>Website von Julia &amp; Robin Mirku · nur zur Ansicht</span></div></footer>
+<footer class="fuss"><div class="w"><span><i>Perfect Polish Shine Bunjaku</i> · <i>CHE-182.259.987</i></span><span><button type="button" data-d="impressum">Impressum</button><button type="button" data-d="datenschutz">Datenschutz</button></span><span><i>Website von Julia &amp; Robin Mirku</i> · <i>nur zur Ansicht</i></span></div></footer>
 <dialog id="impressum" aria-labelledby="di"><h2 id="di">Impressum</h2><p>Perfect Polish Shine Bunjaku<br>Industriestrasse 13<br>4543 Deitingen</p><p>UID CHE-182.259.987</p><p>Telefon <a class="t" href="tel:+41799441642">079 944 16 42</a></p><form method="dialog"><button class="knopf rot">Schliessen</button></form></dialog>
 <dialog id="datenschutz" aria-labelledby="dd"><h2 id="dd">Datenschutz</h2><p>Diese Seite setzt keine Cookies und zählt keine Besuche. Beim Aufruf verarbeitet der Hoster technische Daten wie die IP-Adresse.</p><p>Ihre Angaben im Anfragetext bleiben in Ihrem Browser.</p><p>Google Maps und Instagram öffnen sich erst, wenn Sie den Link anklicken. Dort gelten die Regeln dieser Anbieter.</p><form method="dialog"><button class="knopf rot">Schliessen</button></form></dialog>
 
