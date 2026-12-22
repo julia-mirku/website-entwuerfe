@@ -73,7 +73,7 @@ h1{font-size:clamp(40px,3.88vw,57px)}
 .rolle:focus-visible{outline:0}.rolle:focus-visible .t{text-decoration:underline;text-underline-offset:4px}
 .rolle .f{position:absolute;left:0;top:0;width:var(--a);height:var(--a);border-radius:50%;box-shadow:0 22px 36px -8px rgba(6,3,24,.8);transform:scale(var(--k,1));transition:transform .7s cubic-bezier(.3,.7,.25,1)}
 .rolle .f img{position:absolute;border-radius:50%;object-fit:cover}
-.rolle .f .e{inset:4.5%;width:91%;height:91%;transition:opacity .45s}.rolle .f .e+.e{opacity:0}.rolle .f.zwei .e+.e{opacity:1}
+.rolle .f .e{inset:4.5%;width:91%;height:91%;transition:opacity .45s}.rolle .f .e+.e{opacity:0}.rolle .f.zwei .e+.e{opacity:1}.rolle .f .e.alt{transition:opacity .45s;pointer-events:none}
 .rolle .f .ri{inset:0;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.25,1)}
 .rolle .t{position:absolute;left:0;right:0;top:calc(var(--a) + 14px);transition:transform .7s cubic-bezier(.3,.7,.25,1),color .3s}
 .rolle[aria-selected=true] .t{color:var(--honig)}
@@ -329,7 +329,11 @@ var namen={},ba=$('bahn'),re=$('reihe'),ta=$('tafeln'),akt=-1,RO=[],voll=false;
 K.forEach(function(k){k[2].forEach(function(g){if(g[3])namen[g[3]]=g[0]})});
 var innenBild=matchMedia('(max-width:639px)');
 /* ein Gericht mit Foto zeigt sich im gewaehlten Fass */
-function zeig(f){var o=RO[akt],n=o.f.querySelectorAll('.e')[1],i='img/'+f+'.webp';if(n.getAttribute('src')!==i)n.src=i;o.f.classList.add('zwei');
+/* 22.12: von Gericht zu Gericht blendet das Foto weich, vorher sprang es */
+function wechsel(o,n,i){if(!n.getAttribute('src')||!o.f.classList.contains('zwei')){n.src=i;return}
+  var a=n.cloneNode();a.classList.add('alt');n.after(a);n.src=i;var weg=0,geh=function(){if(weg++)return;a.offsetWidth;a.style.opacity=0;setTimeout(function(){a.remove()},500)};
+  if(n.decode)n.decode().then(geh,geh);else geh();setTimeout(geh,600)}
+function zeig(f){var o=RO[akt],n=o.f.querySelectorAll('.e')[1],i='img/'+f+'.webp';if(n.getAttribute('src')!==i)wechsel(o,n,i);o.f.classList.add('zwei');
  document.querySelectorAll('.g[data-f]').forEach(function(g){g.classList.toggle('an',g.dataset.f===f)})}
 /* Telefon: das Gericht rollt als runder Teller im Fass unter die Zeile und wieder zurueck */
 function teller(e,f){var r=e.querySelector('.roll'),auf=!e.classList.contains('auf');
