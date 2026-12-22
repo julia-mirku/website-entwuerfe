@@ -275,9 +275,9 @@ function mass(){U=Math.max(44,Math.min(72,U));const z=Math.round(U/Math.PI*10)/1
 mass();
 /* Skala wie auf dem Ringmass des Juweliers */
 {let s='';for(let i=0;i<72;i++){const a=i*Math.PI/36,l=i%6?5:11;for(const r of[94]){const c=Math.cos(a),n=Math.sin(a);s+=`<path d="M${(c*r).toFixed(1)} ${(n*r).toFixed(1)}L${(c*(r+l)).toFixed(1)} ${(n*(r+l)).toFixed(1)}"/>`}}$('.ska').innerHTML='<circle r="94"/>'+s}
-/* der Ring legt sich einmal hin */
-function leg(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const z=kr.querySelector('.rg');z.animate([{transform:'translate(34px,-74px) rotate(38deg) scale(1.16)',opacity:0},{opacity:1,offset:.35},{transform:'none',opacity:1}],{duration:850,easing:'cubic-bezier(.25,.8,.3,1)'});try{kr.animate([{opacity:0},{opacity:0,offset:.35},{opacity:1}],{duration:850,pseudoElement:'::before'})}catch{}}
-new IntersectionObserver((a,o)=>{if(a[0].isIntersecting){o.disconnect();leg()}},{threshold:.7}).observe(kr.parentNode);
+/* der Ring waechst einmal ruhig auf sein Mass, mit Schatten und Masslinie als ein Stueck, vorher nie leer */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&kr.animate){const w=kr.animate([{transform:'scale(.86)'},{transform:'none'}],{duration:1000,easing:'cubic-bezier(.33,0,.2,1)',fill:'backwards'});w.pause();
+new IntersectionObserver((a,o)=>{if(a.some(e=>e.isIntersecting)){o.disconnect();w.play()}},{threshold:.6}).observe(kr.parentNode)}
 })();
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
