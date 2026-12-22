@@ -396,7 +396,10 @@ function zeig(n){schild.textContent=JT[L].n1+n+' · '+name(n);
   var f=foto.getBoundingClientRect(),r=G[n].querySelector('polygon').getBoundingClientRect(),b=schild.offsetWidth,
       x=Math.max(8,Math.min(f.width-b-8,r.left-f.left+r.width/2-b/2)),y=Math.max(8,Math.min(f.height-42,r.bottom-f.top-40));
   schild.style.transform='translate('+x+'px,'+y+'px)';schild.classList.add('da')}
-function wahl(n){if(aus[n])delete aus[n];else aus[n]=1;malen();wasser&&wasser.stoss(n)}
+/* 16 und 7 sind nur ein Beispiel: die erste eigene Wahl je Reihe ersetzt sie */
+var vor={w:16,t:7};
+function wahl(n){var r=n<9?'t':'w',b=vor[r];vor[r]=0;if(b&&b!==n){delete aus[b];wasser&&wasser.stoss(b)}
+  if(aus[n])delete aus[n];else aus[n]=1;malen();wasser&&wasser.stoss(n)}
 function reihe(a,nr,chf,preis,leer){var el=$(nr);el.classList.toggle('leer',!a.length);
   el.textContent=a.length===1?JT[L].n1+a[0]+' '+name(a[0]).replace(/ /g,'\u00a0'):a.length?JT[L].nm+a.join(', '):leer;$(chf).textContent=a.length?'CHF '+a.length*preis:''}
 function malen(){var w=[],t=[],J=JT[L];Object.keys(G).forEach(function(k){var n=+k,an=!!aus[n];G[n].classList.toggle('an',an);G[n].setAttribute('aria-pressed',an);
@@ -486,31 +489,32 @@ var wasser=(function(){
   ' f+=vec3(.93,.97,1.)*.07*h*smoothstep(.22,.0,abs(q.x*.8+q.y*.45+.18))*(1.-smoothstep(.45,.95,e));',
   ' al*=rand;gl_FragColor=vec4(clamp(f,0.,1.)*al,al);}'].join('\n');
   function sh(ty,s){var x=gl.createShader(ty);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x}
-  var P,U={},tex,bereit=false,zu={},roh=0,letzt=0,zeit=0,sicht=true;
+  var P,U={},tex,bereit=false,zu={},roh=0,letzt=0,uhr=0,sicht=true,WASCH=3.8,AUSKLANG=2;
   function start(){P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,vs));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(P);gl.useProgram(P);
     var bu=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bu);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
     var a=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
     ['u','r','w','t','h','k','z','art','px'].forEach(function(n){U[n]=gl.getUniformLocation(P,n)});tex=gl.createTexture()}
   try{start()}catch(e){return null}
-  Object.keys(M).forEach(function(k){var an=!!aus[k];zu[k]={h:0,k:0,z:0,vz:0,an:an}});
+  Object.keys(M).forEach(function(k){var an=!!aus[k];zu[k]={h:0,k:0,z:0,vz:0,an:an,w:99,t:0}});
   function laden(){if(!bild.naturalWidth)return;gl.bindTexture(gl.TEXTURE_2D,tex);
     var q=document.createElement('canvas'),mx=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),2197);q.width=mx;q.height=Math.round(mx*1166/2197);q.getContext('2d').drawImage(bild,0,0,q.width,q.height);
     try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,q)}catch(e){return}
     [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(x){gl.texParameteri(gl.TEXTURE_2D,x[0],x[1])});
     bereit=true;groesse()}
   function groesse(){var b=cv.clientWidth,d=Math.min(devicePixelRatio||1,2),B=Math.min(2197,Math.round(b*d));if(!b)return;if(cv.width!==B){cv.width=B;cv.height=Math.round(B*1166/2197)}weck()}
-  function weck(){if(!roh&&bereit&&sicht&&!document.hidden){letzt=0;roh=requestAnimationFrame(bildchen)}}
-  function bildchen(j){roh=0;var dt=letzt?Math.min(.05,(j-letzt)/1000):.016;letzt=j;var weiter=false,fluss=0;
+  function weck(){if(uhr){clearTimeout(uhr);uhr=0}if(!roh&&bereit&&sicht&&!document.hidden){letzt=0;roh=requestAnimationFrame(bildchen)}}
+  function bildchen(j){roh=0;var dt=letzt?Math.min(.1,(j-letzt)/1000):.016;letzt=j;var weiter=false,leise=false;
     gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     gl.uniform2f(U.r,2197,1166);
     Object.keys(M).forEach(function(n){var s=zu[n],ziel=aus[n]?1:0;
-      if(ruhig){s.h=ziel;s.k=s.z=0}else{s.h+=(ziel-s.h)*(1-Math.exp(-dt*3.4));if(Math.abs(ziel-s.h)<.003)s.h=ziel;s.k*=Math.exp(-dt*2.1);s.vz+=(-s.z*38-s.vz*2.3)*dt;s.z+=s.vz*dt;
+      if(ruhig){s.h=ziel;s.k=s.z=0}else{s.h+=(ziel-s.h)*(1-Math.exp(-dt*3.4));if(Math.abs(ziel-s.h)<.003)s.h=ziel;/* waschen: knapp 6 Sekunden hin und her, dann weich in ruhiges Wasser */
+        s.w+=dt;var ziK=!ziel||s.w>WASCH+AUSKLANG?0:s.w<WASCH?1:.5+.5*Math.cos(Math.PI*(s.w-WASCH)/AUSKLANG);s.k+=(ziK-s.k)*(1-Math.exp(-dt*6));s.t+=dt*(.32+.68*s.k);
+        s.vz+=(-s.z*38-s.vz*2.3+(ziel?s.k*13*Math.sin(s.w*3.7):0))*dt;s.z+=s.vz*dt;
         if(s.k<.004)s.k=0;if(Math.abs(s.z)+Math.abs(s.vz)<.004)s.z=s.vz=0;
-        var e=Math.max(Math.abs(ziel-s.h),s.k,Math.abs(s.z),Math.abs(s.vz)*.3);if(e>0)weiter=true;fluss=Math.max(fluss,Math.min(1,e*4))}});
-    zeit+=dt*fluss;
+        var e=Math.max(Math.abs(ziel-s.h),s.k,Math.abs(s.z),Math.abs(s.vz)*.3);if(e>0)weiter=true;if(ziel)leise=true}});
     Object.keys(M).forEach(function(n){var s=zu[n],g=M[n].g;if(s.h<=0)return;gl.uniform4f(U.u,g[0],g[1],g[2],g[3]);gl.uniform1f(U.w,(g[4]||0)*Math.PI/180);
-      gl.uniform1f(U.t,zeit+n*3.7);gl.uniform1f(U.h,s.h);gl.uniform1f(U.k,Math.min(s.k,1));gl.uniform1f(U.z,Math.max(-1,Math.min(1,s.z)));gl.uniform1f(U.art,n<9?1:0);gl.uniform1f(U.px,2197/cv.width/Math.min(g[2],g[3]));gl.drawArrays(gl.TRIANGLE_STRIP,0,4)});
-    if(weiter&&sicht&&!document.hidden)roh=requestAnimationFrame(bildchen)}
+      gl.uniform1f(U.t,s.t+n*3.7);gl.uniform1f(U.h,s.h);gl.uniform1f(U.k,Math.min(s.k,1));gl.uniform1f(U.z,Math.max(-1,Math.min(1,s.z)));gl.uniform1f(U.art,n<9?1:0);gl.uniform1f(U.px,2197/cv.width/Math.min(g[2],g[3]));gl.drawArrays(gl.TRIANGLE_STRIP,0,4)});
+    if(!sicht||document.hidden)return;if(weiter)roh=requestAnimationFrame(bildchen);else if(leise)uhr=setTimeout(function(){uhr=0;if(!roh&&bereit&&sicht&&!document.hidden)roh=requestAnimationFrame(bildchen)},45)}
   bild.addEventListener('load',laden);if(bild.complete)laden();
   if('ResizeObserver' in window)new ResizeObserver(groesse).observe(cv);else addEventListener('resize',groesse);
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){sicht=e[0].isIntersecting;weck()}).observe(foto);
@@ -518,8 +522,8 @@ var wasser=(function(){
   cv.addEventListener('webglcontextlost',function(e){e.preventDefault();bereit=false;cancelAnimationFrame(roh);roh=0});
   cv.addEventListener('webglcontextrestored',function(){start();laden()});
   var lx=null;foto.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var g=e.target.closest&&e.target.closest('.m'),x=e.clientX;if(g&&aus[g.dataset.n]&&lx!==null){var s=zu[g.dataset.n];s.vz+=Math.max(-.5,Math.min(.5,(x-lx)*.03));s.vz=Math.max(-3,Math.min(3,s.vz));weck()}lx=x},{passive:true});
-  Object.keys(aus).forEach(function(n){zu[n].k=1});
-  return {neu:function(){weck()},stoss:function(n){var s=zu[n];s.k=1;if(!ruhig)s.vz+=1.6;weck()},stand:function(){return {roh:!!roh,zu:zu}}};
+  Object.keys(aus).forEach(function(n){zu[n].w=0});
+  return {neu:function(){weck()},stoss:function(n){var s=zu[n];s.w=aus[n]?0:99;if(!ruhig)s.vz+=1.6;weck()},stand:function(){return {roh:!!roh,leise:!!uhr,zu:zu}}};
 })();
 window.__wasser=wasser;
 sprache('de');
