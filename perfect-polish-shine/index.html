@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfect Polish Shine · Fahrzeugaufbereitung</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Lackkorrektur, Keramikversiegelung und Innenraumaufbereitung bei Perfect Polish Shine in Deitingen.">
+<meta name="theme-color" content="#E4E1DA">
+<meta property="og:title" content="Perfect Polish Shine">
+<meta property="og:description" content="Lackkorrektur, Keramikversiegelung und Innenraumaufbereitung">
+<meta property="og:image" content="https://julia-mirku.github.io/website-entwuerfe/perfect-polish-shine/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23D4000A'/%3E%3Cpath d='M16 5l2.6 8.4L27 16l-8.4 2.6L16 27l-2.6-8.4L5 16l8.4-2.6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="img/porsche.webp" as="image">
+<style>
+@font-face{font-family:"Libre Baskerville";src:url(fonts/LibreBaskerville-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+ --grund:#E4E1DA;--flaeche:#F1EFEA;--text:#1C1B19;--text2:#56524B;--rot:#D4000A;--rot-d:#B00008;--auf-rot:#fff;--bildgrund:#CBC7BF;--fuss:#D8D4CB;
+ --schrift:"Hanken Grotesk",system-ui,sans-serif;--titel:"Libre Baskerville",Georgia,serif;--titel-w:400;
+ --r:4px;--kopf:66px;--rand:clamp(86px,calc((100vw - 1300px)/2),900px);--luft:92px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--grund)}
+body{font:400 17px/1.5 var(--schrift);color:var(--text);background:var(--grund) url(img/wand.webp) 0 0/115.5px auto;overflow-x:hidden}
+p,blockquote{text-wrap:pretty}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--rot-d);outline-offset:3px;border-radius:var(--r)}
+/* gemeinsam mit dem ersten Block */
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:var(--r);background:none;box-shadow:inset 0 0 0 1.5px var(--text);color:var(--text);font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background .22s,color .22s,box-shadow .22s}
+.knopf:hover{background:var(--text);color:var(--flaeche)}
+.knopf.rot{background:var(--rot);color:var(--auf-rot);box-shadow:none}
+.knopf.rot:hover{background:var(--rot-d);box-shadow:0 0 0 4px rgba(212,0,10,.16)}
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:20;height:var(--kopf);background:var(--grund) url(img/wand.webp) 0 0/115.5px auto;transition:transform .38s cubic-bezier(.4,0,.2,1)}
+.kopf.weg{transform:translateY(-101%)}
+.kopf .w{display:flex;align-items:center;gap:32px;height:100%}
+.marke{margin-right:auto;padding:13px 0;font:400 18px/1 var(--titel);letter-spacing:.01em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:color .2s}.marke:hover{color:var(--rot-d)}
+.kopf nav{display:flex;gap:30px}
+.kopf nav a,.tel{font-weight:500;text-decoration:none;padding:12px 0;white-space:nowrap;background:linear-gradient(var(--rot),var(--rot)) 0 calc(100% - 9px)/0 2px no-repeat;transition:background-size .25s}
+.kopf nav a:hover,.tel:hover{background-size:100% 2px}
+.tel svg{display:none}
+.ig{display:grid;place-items:center;width:44px;height:44px;margin:0 -10px;transition:color .2s}.ig:hover{color:var(--rot-d)}
+.ic{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* alles unter dem ersten Block */
+.w{margin-inline:var(--rand)}
+.teil{padding-top:var(--luft);scroll-margin-top:-24px}
+.teil ul{list-style:none;padding:0}
+.teil button{border:0;background:none;padding:0}
+.teil h2,.teil h3,dialog h2{font-family:var(--titel);font-weight:var(--titel-w);line-height:1.18;text-wrap:balance}
+.teil h2{font-size:clamp(28px,2.6vw,38px);letter-spacing:-.012em}
+.teil h3{font-size:18.5px;line-height:1.25}
+.unter{color:var(--text2);margin-top:8px}
+.t{font-weight:600;text-decoration:underline;text-decoration-color:var(--rot);text-decoration-thickness:2px;text-underline-offset:5px;transition:color .2s}.t:hover{color:var(--rot-d)}
+/* Arbeiten */
+.wahlauto{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 14px}
+.teil .wa{display:flex;align-items:center;gap:13px;text-align:left;font-weight:500;line-height:1.2;border-radius:var(--r);overflow:hidden;background:var(--flaeche);transition:box-shadow .2s;padding-right:8px}
+.wa .b{flex:none;width:84px;height:60px;overflow:hidden}
+.wa img{width:100%;height:100%;object-fit:cover;object-position:60% 78%;transition:transform .5s ease}
+.wa:hover img{transform:scale(1.1)}
+.wa:hover,.wa[aria-pressed=true]{box-shadow:0 0 0 2px var(--rot)}
+.schau{position:relative}
+.auto{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:26px}
+.foto{position:relative;aspect-ratio:5/3;border-radius:var(--r);overflow:hidden;background:var(--bildgrund);touch-action:pan-y}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.foto img.da{opacity:1}
+.liste{display:flex;flex-direction:column;gap:8px}
+.liste h3{font-size:25px;margin-bottom:5px}
+.teil .job{flex:1;display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:48px;padding:6px 20px;border-radius:var(--r);background:var(--flaeche);font-weight:500;line-height:1.3;transition:background .2s,color .2s}
+.job::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--rot);transition:box-shadow .2s}
+.job span{transition:transform .25s;text-wrap:balance}
+.job:hover span{transform:translateX(5px)}.job:hover::before{box-shadow:inset 0 0 0 5px var(--rot)}
+.teil .job[aria-pressed=true]{background:var(--rot);color:var(--auf-rot)}
+.job[aria-pressed=true]::before{box-shadow:inset 0 0 0 5px var(--auf-rot)}
+.teil .pf{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;display:grid;place-items:center;background:var(--flaeche);transition:background .2s,color .2s}
+.teil .pf:hover{background:var(--rot);color:var(--auf-rot)}
+.pf svg{transition:transform .25s}.pf.vor:hover svg{transform:translateX(2px)}.pf.zur:hover svg{transform:translateX(-2px)}
+.pf.zur{left:-67px}.pf.vor{right:-67px}
+/* Halb und halb */
+.halb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 176px;gap:22px;margin-top:20px}
+.ganz{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;background:var(--bildgrund);touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.ganz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .4s}.ganz img.da{opacity:1}
+.rahmen{position:absolute;left:0;top:0;border:2.5px solid #fff;border-radius:var(--r);pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 3px 14px rgba(0,0,0,.35);will-change:transform}
+.rahmen:not(.fertig){border-style:dashed}
+.paar{display:flex;flex-direction:column;min-width:0}
+.namen{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-weight:600;line-height:1.3;margin-bottom:9px}
+.namen span{display:flex;align-items:center;gap:9px}
+.namen i{flex:none;width:18px;height:18px;border-radius:3px;border:2px dashed var(--text)}.namen .f i{border-style:solid}
+.nah{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:var(--r);overflow:hidden}
+.nah div{position:relative;background:var(--bildgrund)}
+.nah canvas{position:absolute;inset:0;width:100%;height:100%}
+.was{margin-top:9px;color:var(--text2);line-height:1.3}
+.proben{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:12px}
+.teil .probe{position:relative;display:flex;flex-direction:column;text-align:left;font-weight:500;line-height:1.2;border-radius:var(--r);overflow:hidden;background:var(--flaeche);transition:box-shadow .2s;min-height:0}
+.probe .b{flex:1;min-height:0;width:100%;overflow:hidden;position:relative}
+.probe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}.probe:hover img{transform:scale(1.07)}
+.probe .n{padding:8px 12px 9px}
+.probe:hover,.probe[aria-pressed=true]{box-shadow:0 0 0 2px var(--rot)}
+/* Leistungen */
+.sechs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.karte{display:grid;grid-template-columns:150px minmax(0,1fr);border-radius:var(--r);overflow:hidden;background:var(--flaeche);min-height:226px}
+.karte .b{position:relative;overflow:hidden;background:var(--bildgrund)}
+.karte .b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .55s ease,transform .9s ease}
+.karte .b img+img{opacity:0}
+.karte:hover .b img{transform:scale(1.045)}.karte:hover .b img+img,.karte.an .b img+img{opacity:1}
+.karte .x{padding:18px 16px 8px 19px;display:flex;flex-direction:column}
+.karte p{font-size:16px;line-height:1.42;margin-top:8px;color:var(--text2)}
+.teil .merk{margin-top:auto;align-self:flex-start;min-height:46px;font-weight:600;font-size:16px;display:flex;align-items:center;gap:10px;transition:color .2s}
+.teil .merk:hover{color:var(--rot-d)}
+.haken{width:20px;height:20px;border-radius:var(--r);box-shadow:inset 0 0 0 2px var(--rot);display:grid;place-items:center;flex:none;transition:background .2s}
+.haken svg{width:14px;height:14px;fill:none;stroke:var(--auf-rot);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .25s}
+[aria-pressed=true]>.haken{background:var(--rot)}[aria-pressed=true]>.haken svg{stroke-dashoffset:0}
+/* Stimmen */
+.skopf{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+.stimmen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.stimmen figure{background:var(--flaeche);border-radius:var(--r);padding:22px 25px 20px;display:flex;flex-direction:column}
+.stimmen blockquote{line-height:1.52}
+.stimmen b{font-weight:600;background:linear-gradient(var(--rot),var(--rot)) 0 100%/0 2px no-repeat;transition:background-size .7s ease}
+.stimmen figure:hover b{background-size:100% 2px}
+.stimmen figcaption{margin-top:auto;padding-top:16px;font-weight:600}
+.sterne{color:var(--rot);letter-spacing:2px;font-size:15px;margin-bottom:9px}
+/* Anfrage */
+.anf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px}
+.anf label,.anf .lb{display:block;font-weight:600;margin-bottom:9px}
+.anf input{width:100%;height:54px;padding:0 18px;border:0;border-radius:var(--r);background:var(--flaeche);box-shadow:inset 0 0 0 1.5px rgba(28,27,25,.3);transition:box-shadow .2s}
+.anf input:hover,.anf input:focus{box-shadow:inset 0 0 0 2px var(--rot)}
+.anf input::placeholder{color:#6B665E;opacity:1}
+.anf .lb{margin-top:22px}
+.anf>div:first-child{display:flex;flex-direction:column}.anf .wahl{flex:1}
+.wahl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.teil .wahl button{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 16px;text-align:left;border-radius:var(--r);background:var(--flaeche);font-weight:500;line-height:1.25;transition:box-shadow .2s}
+.wahl button:hover,.wahl button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--rot)}
+.zettel{background:var(--flaeche);border-radius:var(--r);padding:22px 28px;display:flex;flex-direction:column}
+.zettel .text{white-space:pre-line;overflow-wrap:anywhere;min-width:0;margin-top:12px;flex:1;min-height:210px}
+.zettel mark{background:none;color:var(--rot-d);font-weight:600}
+.zt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.teil .zt .knopf{padding:0 10px}.teil .zt .rot{background:var(--rot)}.teil .zt .rot:hover{background:var(--rot-d)}
+.klein{font-size:16px;color:var(--text2);margin-top:14px}
+/* Kontakt */
+.kont{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:56px;padding-bottom:72px}
+.box{display:block;aspect-ratio:1.565;max-height:560px;width:100%;border-radius:var(--r);overflow:hidden;background:var(--bildgrund)}
+.box img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;transform-origin:50% 0;transition:transform .9s ease}.box:hover img{transform:scale(1.03)}
+.daten{display:flex;flex-direction:column;justify-content:space-between}
+.daten dl{display:contents}
+.daten h2{margin-top:-4px}
+.daten dt{color:var(--text2)}
+.daten dd{margin:0;font-size:20px;line-height:1.4;font-weight:500}
+.nr{font:400 30px/1.35 var(--titel);text-decoration:none;background:linear-gradient(var(--rot),var(--rot)) 0 100%/0 2px no-repeat;transition:background-size .3s}.nr:hover{background-size:100% 2px}
+.links{display:flex;gap:28px}
+.fuss{background:var(--fuss);font-size:15.5px;padding:12px 0}
+.fuss .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 30px}
+.fuss button{border:0;background:none;padding:0;font-weight:600;min-height:40px;margin-right:22px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.fuss button:hover{color:var(--rot-d);text-decoration-thickness:2px}
+dialog{margin:auto;border:0;border-radius:var(--r);padding:30px 32px;width:min(520px,calc(100% - 32px));background:var(--flaeche);color:var(--text)}dialog::backdrop{background:rgba(28,27,25,.6)}
+dialog h2{font-size:26px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .knopf{margin-top:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.teil .nurtel{display:none}
+@media(max-width:1240px) and (min-width:821px){
+ .kopf .w{gap:20px}.kopf nav{gap:18px}.marke{font-size:16px}
+ .wa .b{width:56px}.teil .wa{font-size:15.5px;gap:9px}
+ .teil .job{padding:5px 14px;font-size:16px}.auto{gap:18px}
+ .foto{aspect-ratio:auto}
+ .halb{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}.proben{grid-column:1/-1;grid-template-rows:120px;grid-template-columns:repeat(3,1fr)}
+ .sechs{grid-template-columns:1fr 1fr}
+ .stimmen{gap:14px}.stimmen figure{padding:20px 18px}
+ .kont{gap:32px}.nr{font-size:25px}
+}
+@media(max-width:1020px) and (min-width:821px){.kopf nav a:nth-child(2),.kopf .ig{display:none}.wahl,.zt{grid-template-columns:1fr}}
+@media(max-width:820px){
+ :root{--rand:16px;--luft:62px;--kopf:58px}
+ .teil{scroll-margin-top:-6px}
+ .kopf .w{gap:12px}.marke{font-size:14.5px}
+ .kopf nav a+a{display:none}.kopf nav a{font-size:16px}
+ .tel{display:grid;place-items:center;width:44px;height:44px;padding:0;margin-right:-10px;background:none}.tel svg{display:block}.tel span{display:none}
+ .ig{margin:0 -8px 0 -4px}
+ .wahlauto{gap:7px;margin:16px 0 12px}.teil .wa{padding:0}.wa .b{width:100%;height:auto;aspect-ratio:1}.wa .n{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wa img{object-position:52% 60%}
+ .auto{display:block}
+ .teil .nurtel{display:grid;place-items:center;height:48px;margin-bottom:10px;font-size:21px}
+ .liste h3{display:none}.liste{margin-top:10px;gap:6px}.teil .job{min-height:50px;padding:5px 15px}
+ .foto{aspect-ratio:4/3}
+ .teil .pf{top:0;margin:0}.pf.zur{left:0}.pf.vor{right:0}
+ .halb{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}.proben{order:-1;grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.probe .b{flex:none;aspect-ratio:16/10}.probe .n{padding:7px 9px 8px;font-size:16px}
+ .nah{flex:none;height:min(50vw,320px)}
+ .sechs{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}.karte{min-height:0;grid-template-columns:122px minmax(0,1fr)}.karte .x{padding:15px 14px 3px 16px}.teil .merk{margin-top:4px}
+ .skopf{display:block}.skopf .t{display:inline-block;margin-top:10px}
+ .stimmen{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}.stimmen figure{padding:18px 18px 16px}.stimmen figcaption{padding-top:10px}
+ .anf{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:18px}.anf .lb{margin-top:18px}.wahl{gap:8px}.teil .wahl button{padding:0 11px;gap:10px;font-size:16px}
+ .zettel{padding:20px 18px}.zettel .text{min-height:0}
+ .kont{grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:44px}.box{aspect-ratio:1.35}.box img{object-position:50% 82%}.daten{gap:14px}
+ .fuss .w>span{flex-basis:100%}
+}
+@media(min-width:560px) and (max-width:820px){.sechs{grid-template-columns:1fr 1fr}.box{aspect-ratio:1.6}.box img{object-position:50% 28%}.probe .b{aspect-ratio:2/1}}
+@media(max-width:480px){.kopf nav{display:none}.kopf .marke{font-size:17px}}
+@media(max-width:400px){.teil .wahl button{font-size:15.5px;padding:0 9px;gap:8px}}
+@media(max-width:350px){.probe .n{font-size:14.5px;padding:7px 5px 8px}.wahl,.zt{grid-template-columns:1fr}.kopf .marke{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}html{scroll-behavior:auto}}
+/* erster Block */
+.oben{position:relative;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);min-height:560px;height:calc(100svh - var(--kopf));max-height:860px}
+.oben .wort{align-self:center;padding:0 12px 0 var(--rand);position:relative;z-index:2}
+.oben h1{font-family:var(--titel);font-weight:var(--titel-w,600);font-size:clamp(46px,5.1vw,84px);line-height:1;letter-spacing:-.01em;margin:0 0 20px}
+.oben p{max-width:25em;font-size:19px;line-height:1.5;margin:0 0 28px}
+.tun{display:flex;flex-wrap:wrap;gap:12px}
+.tun .knopf{padding:0 16px}.tun .rot{min-width:172px}
+.buehne{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}
+.buehne img,.buehne canvas{position:absolute;display:block;max-width:none;-webkit-user-drag:none;pointer-events:none}
+.buehne canvas{inset:0;width:100%;height:100%}
+.buehne .ersatz{transition:opacity .6s}
+.buehne.greifbar{cursor:grab}.buehne.zieht{cursor:grabbing}
+.wink{position:absolute;z-index:3;pointer-events:none;background:#fff;color:#1b1a19;font-size:16px;line-height:1;padding:11px 15px;border-radius:4px;box-shadow:0 6px 18px rgba(40,10,10,.22);display:flex;gap:9px;align-items:center;white-space:nowrap;opacity:0;transition:opacity .35s}
+.wink.da{opacity:1}.wink svg{width:22px;height:12px}
+.szene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.szene.an{opacity:1;visibility:visible;transition:opacity .45s}
+.autos{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:26px}
+.autos button{font:inherit;font-size:17px;color:var(--text2,#56524b);background:none;border:0;border-bottom:2px solid transparent;padding:9px 0 7px;cursor:pointer;transition:color .2s,border-color .2s}
+.autos button:hover{color:var(--text,#1c1b19)}
+.autos button[aria-pressed=true]{color:var(--text,#1c1b19);border-color:var(--rot,#d4000a)}
+@media(max-width:820px) and (orientation:portrait),(max-width:600px){
+ .oben{display:flex;flex-direction:column;padding-bottom:8px;height:auto;max-height:none;min-height:0}
+ .oben .wort{display:contents}.buehne{order:-2}.autos{order:-1}
+ .oben h1,.oben p,.tun,.autos{margin-left:var(--rand);margin-right:var(--rand)}
+ .tun{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tun .knopf{padding:0 6px;min-width:0}
+ .oben h1{font-size:clamp(33px,10.7vw,60px);margin-bottom:12px}
+ .oben p{font-size:18px;margin-bottom:20px}
+ .buehne{height:min(98vw,58svh);-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+ .autos{margin-top:6px;margin-bottom:16px}
+}
+@media(max-width:380px){.tun .knopf{font-size:15.5px}}
+/* Telefon quer: Bild, Text und Knopf passen in die Hoehe */
+@media(max-height:520px) and (min-width:601px) and (orientation:landscape){
+ .oben{min-height:300px}.oben h1{font-size:30px;margin-bottom:8px}.oben p{font-size:16px;line-height:1.35;margin-bottom:12px}
+ .tun{gap:8px}.tun .knopf{min-height:42px;height:42px;font-size:15.5px;padding:0 10px}.tun .rot{min-width:136px}.autos{margin-top:4px;gap:0 16px}.autos button{font-size:15.5px;padding:7px 0 5px}
+}
+@media(max-width:350px){.tun{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.wink,.szene,.buehne .ersatz{transition:none}}
+</style>
+</head>
+<body>
+<header class="kopf"><div class="w">
+<a class="marke" href="#">Perfect Polish Shine</a>
+<nav aria-label="Seite"><a href="#leistungen">Leistungen</a><a href="#arbeiten">Arbeiten</a><a href="#kontakt">Kontakt</a></nav>
+<a class="ig" href="https://www.instagram.com/perfect_polish_shine/" target="_blank" rel="noopener" aria-label="Perfect Polish Shine auf Instagram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></a>
+<a class="tel" href="tel:+41799441642" aria-label="Anrufen, 079 944 16 42"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.500h3l1.500 4-2 1.500a12 12 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/></svg><span>079 944 16 42</span></a>
+</div></header>
+<main>
+<section class="oben" id="oben">
+<div class="wort"><h1>Zum Enthüllen schön</h1><p>Lackkorrektur, Keramikversiegelung und Innenraumaufbereitung. Betim Bunjaku bringt Ihr Auto in Handarbeit zum Glänzen.</p>
+<div class="tun"><button class="knopf rot" type="button" id="enthuellen">Auto enthüllen</button><a class="knopf" href="#anfrage">Anfrage vorbereiten</a></div>
+<div class="autos" role="group" aria-label="Auto unter dem Tuch"><button type="button" data-a="porsche" aria-pressed="true">Porsche 911 Turbo 9FF</button><button type="button" data-a="m140i" aria-pressed="false">BMW M140i</button></div></div>
+<div class="buehne" id="buehne"><div class="szene an" data-a="porsche"><img class="grund" src="img/porsche.webp" alt="Schwarzer Porsche 911 Turbo 9FF in der Werkstatt von Perfect Polish Shine" width="2000" height="1500" fetchpriority="high" draggable="false"><canvas aria-hidden="true"></canvas></div>
+<div class="szene" data-a="m140i"><img class="grund" src="img/m140i.webp" alt="Weisser BMW M140i in der Werkstatt von Perfect Polish Shine" width="2000" height="1500" draggable="false"><canvas aria-hidden="true"></canvas></div>
+<span class="wink" aria-hidden="true">Am Tuch ziehen <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h19M15 1l5 5-5 5"/></svg></span>
+</div>
+</section>
+
+
+<section class="teil" id="arbeiten"><div class="w">
+<h2>Fünf Autos und was daran gemacht wurde</h2>
+<p class="unter">Bilder zu den einzelnen Arbeiten</p>
+<div class="wahlauto" role="group" aria-label="Auto wählen"></div>
+<div class="schau">
+<div class="auto"><h3 class="name nurtel" aria-hidden="true"></h3><div class="foto"></div><div class="liste"><h3 aria-live="polite"></h3></div></div>
+<button class="pf zur" type="button" aria-label="Vorheriges Auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.500 8 12l6.500 6.500"/></svg></button>
+<button class="pf vor" type="button" aria-label="Nächstes Auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.500 16 12l-6.500 6.500"/></svg></button>
+</div></div></section>
+
+<section class="teil" id="halb"><div class="w">
+<h2>Halb und halb</h2><p class="unter">Eine Hälfte ist bearbeitet, die andere noch nicht. Bewegen Sie den Rahmen und vergleichen Sie beide aus&nbsp;der&nbsp;Nähe.</p>
+<div class="halb">
+<div class="ganz" tabindex="0" role="group" aria-label="Aufnahme mit zwei Hälften. Mit den Pfeiltasten verschieben Sie den Ausschnitt."><div class="rahmen"></div><div class="rahmen fertig"></div></div>
+<div class="paar"><div class="namen" aria-hidden="true"><span><i></i>Unbearbeitet</span><span class="f"><i></i>Bearbeitet</span></div>
+<div class="nah" aria-hidden="true"><div><canvas></canvas></div><div><canvas></canvas></div></div><p class="was" aria-live="polite"></p></div>
+<div class="proben" role="group" aria-label="Aufnahme wählen"></div>
+</div></div></section>
+
+<section class="teil" id="leistungen"><div class="w">
+<h2>Vom Lack bis in den Motorraum</h2>
+<div class="sechs"></div>
+</div></section>
+
+<section class="teil" id="stimmen"><div class="w">
+<div class="skopf"><h2>5,0 bei 47 Google-Rezensionen</h2><a class="t" href="https://www.google.com/maps/search/?api=1&amp;query=Perfect+Polish+Shine+Industriestrasse+13+4543+Deitingen" target="_blank" rel="noopener">Auf Google lesen</a></div>
+<div class="stimmen">
+<figure><div class="sterne" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>Ich habe meine Felgen bei Perfect Polish Shine keramikversiegeln lassen und bin absolut begeistert! Das Ergebnis ist perfekt. Der Glanz ist deutlich besser als vorher und <b>der Bremsstaub haftet kaum noch</b>. Das Waschen der Felgen ist jetzt ein Kinderspiel. Top Arbeit, sehr professionell und absolut empfehlenswert!</blockquote><figcaption>Tobias Studer</figcaption></figure>
+<figure><div class="sterne" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>Ich bin mit der Fahrzeugaufbereitung sehr zufrieden. Ich hatte bereits zwei Fahrzeuge dort. Er macht eine top Arbeit, alles sauber und professionell. <b>Das Wasser perlt jetzt richtig schön vom Lack ab.</b> Absolut empfehlenswert!</blockquote><figcaption>Sandro Kölliker</figcaption></figure>
+<figure><div class="sterne" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>Mein C63s sieht nach der Keramikversiegelung <b>besser aus als am Tag der Auslieferung</b>. Super Service, pünktlich und handwerklich perfekt. Wer sein Auto liebt, bringt es zu Perfect Polish Shine!</blockquote><figcaption>Narain Parameswaran</figcaption></figure>
+</div></div></section>
+
+<section class="teil" id="anfrage"><div class="w">
+<h2>Was wünschen Sie sich für Ihr Auto?</h2>
+<div class="anf">
+<div><label for="marke">Marke und Modell</label><input id="marke" type="text" maxlength="48" autocomplete="off" placeholder="zum Beispiel VW Golf 7 GTI">
+<div class="lb" id="lbw">Gewünschte Arbeiten</div><div class="wahl" role="group" aria-labelledby="lbw"></div></div>
+<div class="zettel"><h3>Ihr Text</h3><p class="text" id="text"></p>
+<div class="zt"><button class="knopf rot" type="button" id="kopie">Text kopieren</button><a class="knopf" href="tel:+41799441642">079 944 16 42</a></div>
+<p class="klein"><span id="kstat" role="status">Von hier wird nichts verschickt.</span> Der Text passt für eine Nachricht auf <a class="t" href="https://www.instagram.com/perfect_polish_shine/" target="_blank" rel="noopener">Instagram</a> oder für&nbsp;den&nbsp;Anruf.</p></div>
+</div></div></section>
+
+<section class="teil" id="kontakt"><div class="w kont">
+<a class="box" href="https://www.google.com/maps/search/?api=1&amp;query=Perfect+Polish+Shine+Industriestrasse+13+4543+Deitingen" target="_blank" rel="noopener" aria-label="Perfect Polish Shine auf Google Maps öffnen"><img src="img/box.webp" srcset="img/box_s.webp 900w,img/box.webp 1800w" sizes="(max-width:820px) 94vw,700px" width="1800" height="1461" alt="Werkstatt von Perfect Polish Shine: roter Audi, davor ein demontiertes Rad" loading="lazy" decoding="async"></a>
+<div class="daten"><h2>Kontakt</h2><dl>
+<div><dt>Telefon</dt><dd><a class="nr" href="tel:+41799441642">079 944 16 42</a></dd></div>
+<div><dt>Adresse</dt><dd>Industriestrasse 13<br>4543 Deitingen</dd></div>
+<div><dt>Öffnungszeiten</dt><dd>Auf Anfrage</dd></div></dl>
+<div class="links"><a class="t" href="https://www.google.com/maps/search/?api=1&amp;query=Perfect+Polish+Shine+Industriestrasse+13+4543+Deitingen" target="_blank" rel="noopener">Route planen</a><a class="t" href="https://www.instagram.com/perfect_polish_shine/" target="_blank" rel="noopener">Instagram</a></div></div>
+</div></section>
+</main>
+<footer class="fuss"><div class="w"><span>Perfect Polish Shine Bunjaku · CHE-182.259.987</span><span><button type="button" data-d="impressum">Impressum</button><button type="button" data-d="datenschutz">Datenschutz</button></span><span>Website von Julia &amp; Robin Mirku · nur zur Ansicht</span></div></footer>
+<dialog id="impressum" aria-labelledby="di"><h2 id="di">Impressum</h2><p>Perfect Polish Shine Bunjaku<br>Industriestrasse 13<br>4543 Deitingen</p><p>UID CHE-182.259.987</p><p>Telefon <a class="t" href="tel:+41799441642">079 944 16 42</a></p><form method="dialog"><button class="knopf rot">Schliessen</button></form></dialog>
+<dialog id="datenschutz" aria-labelledby="dd"><h2 id="dd">Datenschutz</h2><p>Diese Seite setzt keine Cookies und zählt keine Besuche. Beim Aufruf verarbeitet der Hoster technische Daten wie die IP-Adresse.</p><p>Ihre Angaben im Anfragetext bleiben in Ihrem Browser.</p><p>Google Maps und Instagram öffnen sich erst, wenn Sie den Link anklicken. Dort gelten die Regeln dieser Anbieter.</p><form method="dialog"><button class="knopf rot">Schliessen</button></form></dialog>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,e){return (e||document).querySelector(s)},$$=function(s,e){return [].slice.call((e||document).querySelectorAll(s))};
+var ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,BILD='img/';
+function el(t,k,x){var e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e}
+function taste(k,x){var b=el('button',k,x);b.type='button';return b}
+function druck(b,an){b.setAttribute('aria-pressed',an?'true':'false')}
+/* Bilder ausserhalb der Seite: nach einem Fehler mehrmals neu holen */
+window.zaeh=function(m){var n=0,u=m.src,ss=m.getAttribute('srcset');m.addEventListener('error',function(){if(++n>7)return;setTimeout(function(){var q='.webp?z='+n;if(ss)m.srcset=ss.replace(/\.webp/g,q);m.src=u.replace(/\.webp.*$/,q)},500*n)});return m};
+function bild(u,alt){var i=new Image;i.decoding='async';i.alt=alt||'';i.draggable=false;i.src=BILD+u+'.webp';return i}
+
+/* Kopf: runter weg, hoch zurueck */
+(function(){var k=$('.kopf'),a=scrollY,w=false;
+addEventListener('scroll',function(){if(w)return;w=true;requestAnimationFrame(function(){w=false;var y=Math.max(0,scrollY);if(Math.abs(y-a)<7)return;k.classList.toggle('weg',y>a&&y>120);a=y})},{passive:true});
+k.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible'))k.classList.remove('weg')})})();
+
+/* Arbeiten: nur was im Beitrag zum jeweiligen Auto steht. Bild 0 = fertiges Auto, 1 bis 5 = Bild zur Arbeit */
+(function(){
+var A=[
+['rs3','Audi RS3',['Lackkorrektur in drei Stufen','Lack zweifach entfettet','Keramikversiegelung auf dem Lack','Felgen demontiert, innen und aussen versiegelt','Bremssättel und Radhausverkleidungen versiegelt']],
+['golf','VW Golf 7 GTI',['Lackkorrektur in mehreren Durchgängen','Keramikversiegelung auf dem Lack','Leder, Armaturen und Verkleidungen gepflegt','Motorraum gereinigt und gepflegt','Felgen demontiert und samt Bremssätteln versiegelt']],
+['m4','BMW M4',['Lack mehrstufig poliert und keramikversiegelt','Felgen demontiert und innen versiegelt','Bremssättel und Radkästen beschichtet','Motorraum gereinigt und gepflegt','Lenkrad umgebaut und veredelt']],
+['m3','BMW M3',['Lack auf Hochglanz poliert und keramikversiegelt','Felgen innen und aussen aufbereitet','Keramikbremsen aufbereitet','Motorraum aufbereitet','Innenraum komplett aufbereitet']],
+['kia','Kia Stinger GT',['Aussen aufbereitet','Keramikversiegelung auf dem Lack','Felgen demontiert, innen und aussen versiegelt','Bremssättel gereinigt und versiegelt','Innenraum tiefengereinigt und shampooniert']]];
+var s=$('#arbeiten'),foto=$('.foto',s),liste=$('.liste',s),n1=$('.liste h3',s),n2=$('.name',s),wahl=$('.wahlauto',s),i=0,j=0,lauf=0,vorrat={},nah=false;
+var T=A.map(function(a,k){var b=taste('wa'),h=el('span','b');h.append(bild(a[0]+'_tuch'));b.append(h,el('span','n',a[1]));b.onclick=function(){auto(k)};wahl.append(b);return b});
+var J=[1,2,3,4,5].map(function(n){var b=taste('job'),x=el('span');b.append(x);b.onclick=function(){zeig(j===n?0:n)};liste.append(b);return b});
+function lade(k,n){var id=A[k][0]+'_'+n;if(vorrat[id])return vorrat[id];var m=new Image;m.decoding='async';m.sizes='(max-width:820px) 94vw, 690px';m.srcset=BILD+id+'_s.webp 800w,'+BILD+id+'.webp 1360w';m.src=BILD+id+'.webp';m.alt=A[k][1]+(n?': '+A[k][2][n-1]:', fertig aufbereitet');m.draggable=false;return vorrat[id]=zaeh(m)}
+function zeig(n){j=n;var m=lade(i,n),me=++lauf;J.forEach(function(b,k){druck(b,k+1===n)});
+ function rein(){if(me!==lauf||foto.lastChild===m&&m.classList.contains('da'))return;m.classList.remove('da');foto.append(m);m.offsetWidth;m.classList.add('da');
+  /* das neue Bild blendet ueber dem alten ein, darum nie ein leerer Moment */
+  setTimeout(function(){if(me===lauf)$$('img',foto).forEach(function(x){if(x!==m){x.remove();x.classList.remove('da')}})},ruhig?0:480)}
+ (m.decode?m.decode():Promise.resolve()).then(rein,function(){m.addEventListener('load',rein,{once:true})})}
+function rest(){[1,2,3,4,5].forEach(function(n){lade(i,n)});lade((i+1)%A.length,0);lade((i+A.length-1)%A.length,0)}
+function auto(k){i=(k+A.length)%A.length;n1.textContent=n2.textContent=A[i][1];T.forEach(function(b,x){druck(b,x===i)});J.forEach(function(b,x){b.firstChild.textContent=A[i][2][x]});zeig(0);if(nah)rest()}
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();nah=true;rest()}},{rootMargin:'100px'}).observe(foto);
+$('.zur',s).onclick=function(){auto(i-1)};$('.vor',s).onclick=function(){auto(i+1)};
+var x0=null;foto.addEventListener('pointerdown',function(e){x0=e.pointerType==='mouse'?null:e.clientX});
+foto.addEventListener('pointerup',function(e){if(x0!==null&&Math.abs(e.clientX-x0)>45)auto(i+(e.clientX<x0?1:-1));x0=null});
+foto.addEventListener('pointercancel',function(){x0=null});
+auto(0);
+})();
+
+/* Halb und halb: ein Ausschnitt und sein Zwilling auf der anderen Seite der Grenze, beide als Nahaufnahme.
+   Masse im Raster 1800 x 1200: g = Grenze von A nach B, seite 1 = bearbeitet liegt rechts, -1 = links, b = Breite des Ausschnitts,
+   t und d = erlaubter Bereich entlang der Grenze und Abstand von ihr, s = Anfang */
+(function(){
+var H={
+bremssattel:{n:'Bremssattel',w:'Bremssattel an einem Porsche 911',g:[900,403,668,923],seite:1,b:190,t:[.2,.66],d:[150,235],s:[.33,185]},
+leder:{n:'Leder',w:'Sitz in einem Mercedes-Benz',g:[1002,196,756,1159],seite:1,b:260,t:[.2,.86],d:[165,400],s:[.45,190]},
+lack:{n:'Lack',w:'Lack an einem Mercedes-Benz',g:[907,300,898,1140],seite:-1,b:190,t:[.16,.82],d:[106,300],s:[.5,112]}};
+var M=[1800,1200],s=$('#halb'),f=$('.ganz',s),R=$$('.rahmen',s),C=$$('canvas',s),proben=$('.proben',s),was=$('.was',s),akt,q={},ist=null,soll=null,takt=0,auf=false,benutzt=false,start=0;
+var T=Object.keys(H).map(function(k){var b=taste('probe'),h=el('span','b');h.append(bild('h_'+k+'_s'));b.append(h,el('span','n',H[k].n));b.onclick=function(){nimm(k)};proben.append(b);b.k=k;return b});
+Object.keys(H).forEach(function(k){var h=H[k],g=h.g,x=g[2]-g[0],y=g[3]-g[1],l=Math.hypot(x,y);h.l=l;h.u=[x/l,y/l];h.no=[y/l*h.seite,-x/l*h.seite]});
+function klemm(v,a,b){return v<a?a:v>b?b:v}
+function mass(){var d=Math.min(devicePixelRatio||1,2);C.forEach(function(c){var r=c.parentNode;c.width=Math.round(r.clientWidth*d);c.height=Math.round(r.clientHeight*d)});mal()}
+function mal(){if(!ist||!C[0].width)return;var h=H[akt],k=f.clientWidth/M[0],gr=q[akt].gross,hoch=h.b*C[0].height/C[0].width,ax=h.g[0]+h.u[0]*ist.t*h.l,ay=h.g[1]+h.u[1]*ist.t*h.l;
+ [-1,1].forEach(function(v,i){var px=ax+h.no[0]*ist.d*v,py=ay+h.no[1]*ist.d*v,r=R[i].style;r.width=h.b*k+'px';r.height=hoch*k+'px';r.transform='translate3d('+(px-h.b/2)*k+'px,'+(py-hoch/2)*k+'px,0)';
+  if(!gr)return;var c=C[i],x=c.getContext('2d'),z=gr.naturalWidth/M[0];x.imageSmoothingQuality='high';x.drawImage(gr,(px-h.b/2)*z,(py-hoch/2)*z,h.b*z,hoch*z,0,0,c.width,c.height)})}
+function geh(){if(!takt)takt=requestAnimationFrame(schritt)}
+function schritt(zeit){takt=0;var h=H[akt];
+ if(start&&!benutzt){/* einmal zeigen, dass sich der Rahmen bewegt */var u=Math.max(0,zeit-start)/2600;if(u<1){soll.t=h.s[0]+(h.t[1]-h.s[0])*.7*Math.sin(u*Math.PI);geh()}else{start=0;soll.t=h.s[0]}}
+ var a=soll.t-ist.t,b=soll.d-ist.d,v=ruhig?1:.22;ist.t+=a*v;ist.d+=b*v;mal();if(Math.abs(a)>.0006||Math.abs(b)>.4)geh()}
+function lade(k){if(q[k])return q[k];var o=q[k]={klein:zaeh(bild('h_'+k,H[k].w+', eine Hälfte ist bearbeitet')),gross:null},b=zaeh(bild('nah_'+k));function da(){if(b.naturalWidth){o.gross=b;if(akt===k)mal()}}b.addEventListener('load',da);da();return o}
+function nimm(k){akt=k;var h=H[k],o=lade(k);start=0;T.forEach(function(b){druck(b,b.k===k)});was.textContent=h.w;ist={t:h.s[0],d:h.s[1]};soll={t:h.s[0],d:h.s[1]};
+ $$('img',f).forEach(function(m){if(m!==o.klein)m.classList.remove('da')});if(!o.klein.parentNode)f.prepend(o.klein);o.klein.offsetWidth;o.klein.classList.add('da');mal()}
+function hin(e){benutzt=true;var h=H[akt],r=f.getBoundingClientRect(),k=r.width/M[0],x=(e.clientX-r.left)/k-h.g[0],y=(e.clientY-r.top)/k-h.g[1];
+ soll.t=klemm((x*h.u[0]+y*h.u[1])/h.l,h.t[0],h.t[1]);soll.d=klemm(Math.abs(x*h.no[0]+y*h.no[1]),h.d[0],h.d[1]);geh()}
+f.addEventListener('pointermove',function(e){if(akt&&(e.pointerType==='mouse'||auf))hin(e)});
+f.addEventListener('pointerdown',function(e){if(!akt)return;auf=true;hin(e)});
+['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(){auf=false})});
+f.addEventListener('keydown',function(e){var v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!v||!akt)return;e.preventDefault();benutzt=true;var h=H[akt],w=26;
+ soll.t=klemm(soll.t+(v[0]*h.u[0]+v[1]*h.u[1])*w/h.l,h.t[0],h.t[1]);soll.d=klemm(soll.d+(v[0]*h.no[0]+v[1]*h.no[1])*w,h.d[0],h.d[1]);geh()});
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();nimm('bremssattel');new ResizeObserver(mass).observe(f);mass()}},{rootMargin:'600px'}).observe(s);
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();if(!ruhig&&!benutzt&&akt){start=performance.now()+300;geh()}Object.keys(H).forEach(lade)}},{threshold:.6}).observe(f);
+})();
+
+/* Leistungen, gleichzeitig Auswahl fuer den Anfragetext */
+(function(){
+var OK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.500 6.500 12 13 4.500"/></svg>';
+/* Name, Text, Wortlaut im Anfragetext, Bildbeschreibung, Lage der beiden Bilder */
+var L=[
+['korr','Lackkorrektur','Der Lack wird in mehreren Durchgängen poliert, damit feine Kratzer verschwinden und die Farbe wieder tief wirkt.','eine Lackkorrektur','Schwarzer Lack unter der Lampe, eine Hälfte ist poliert','38% 50%','60% 50%'],
+['keramik','Keramik\u00adversiegelung','Sie schützt den Lack, lässt Wasser abperlen und macht die Pflege im Alltag einfacher.','eine Keramikversiegelung','Himmel und Wolken spiegeln sich im Lack eines Porsche 911','45% 50%','66% 50%'],
+['innen','Innenraum\u00adaufbereitung','Leder, Polster und Armaturen werden gründlich gereinigt und gepflegt. So steigen Sie wieder gern ein.','eine Innenraumaufbereitung','Ein Lenkrad wird mit dem Pinsel gereinigt','46% 50%','40% 50%'],
+['motor','Motorraum','Gründlich gereinigt und gepflegt, damit Ihr Auto auch unter der Haube gut aussieht.','die Pflege des Motorraums','Sauberer Motorraum eines BMW M4','32% 50%','24% 50%'],
+['felgen','Felgen und Bremsen','Demontiert, innen und aussen versiegelt. Bremsstaub haftet weniger und das Waschen geht leichter.','die Aufbereitung von Felgen und Bremsen','Felge mit rotem Bremssattel an einem Mercedes-AMG','62% 50%','55% 50%'],
+['wasch','Handwäsche','Ihr Auto wird von Hand gewaschen. Ein Keramikspray kann dem Lack zum Schluss Glanz und Schutz geben.','eine Handwäsche','Porsche 911 voller Schaum','50% 50%','60% 50%']];
+var k=$('.sechs'),w=$('.wahl'),an={},P={},marke=$('#marke'),text=$('#text'),stat=$('#kstat'),uhr;
+function setz(id){an[id]=!an[id];P[id].forEach(function(b){druck(b,an[id])});P[id][0].lastChild.textContent=an[id]?'In Ihrer Anfrage':'Für die Anfrage';P[id].karte.classList.toggle('an',an[id]);schreib()}
+L.forEach(function(l){var id=l[0],nm=l[1].replace('\u00ad',''),c=el('article','karte'),b=el('div','b'),x=el('div','x'),m=taste('merk'),h=taste();
+ [0,1].forEach(function(n){var i=new Image;i.loading='lazy';i.decoding='async';i.alt=n?'':l[4];i.style.objectPosition=l[5+n];i.src=BILD+'l_'+id+'_'+n+'.webp';b.append(i)});
+ m.innerHTML=h.innerHTML='<span class="haken">'+OK+'</span>';m.append(el('span','','Für die Anfrage'));m.setAttribute('aria-label','Für die Anfrage: '+nm);
+ h.append(el('span','',l[1]));druck(m);druck(h);m.onclick=h.onclick=function(){setz(id)};P[id]=[m,h];P[id].karte=c;
+ x.append(el('h3','',l[1]),el('p','',l[2]),m);c.append(b,x);k.append(c);w.append(h)});
+function schreib(){var a=marke.value.trim(),g=L.filter(function(l){return an[l[0]]}).map(function(l){return l[3]}),t=function(x){return document.createTextNode(x)};
+ text.textContent='';text.append(t('Guten Tag Herr Bunjaku\n\n'));
+ if(a)text.append(t('Es geht um mein Auto: '),el('mark','',a),t('\n'));
+ if(g.length){text.append(t('Ich interessiere mich für '));g.forEach(function(x,i){if(i)text.append(t(i===g.length-1?' und ':', '));text.append(el('mark','',x))});text.append(t('.'))}
+ else text.append(t('Welche Arbeiten empfehlen Sie '+(a?'dafür':'für mein Auto')+'?'));
+ text.append(t('\n\nWann passt es Ihnen und mit welchem Preis darf ich rechnen?\n\nFreundliche Grüsse'))}
+marke.addEventListener('input',schreib);schreib();
+$('#kopie').onclick=function(){var b=this,x=text.textContent;
+ function gut(){b.textContent='Text kopiert';stat.textContent='Kopiert und bereit.';clearTimeout(uhr);uhr=setTimeout(function(){b.textContent='Text kopieren';stat.textContent='Von hier wird nichts verschickt.'},3500)}
+ function sonst(){var a=el('textarea','sr');a.value=x;document.body.append(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();b.focus({preventScroll:true});if(ok)gut();else{var r=document.createRange();r.selectNodeContents(text);var s=getSelection();s.removeAllRanges();s.addRange(r);stat.textContent='Der Text ist markiert und lässt sich nun kopieren.'}}
+ if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(x).then(gut,sonst);else sonst()};
+})();
+$$('[data-d]').forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.d).showModal()}});
+$$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+})();
+</script>
+<script src="tuch.js"></script>
+<script>/* Buehne: je Auto eine Szene aus Foto und Tuch, beide im selben Ausschnitt */
+(function(){
+var b=document.getElementById('buehne'),wink=b.querySelector('.wink'),kn=document.getElementById('enthuellen'),wahl=document.querySelectorAll('.autos button'),
+    still=matchMedia('(prefers-reduced-motion:reduce)'),tel=matchMedia('(max-width:820px) and (orientation:portrait),(max-width:600px)'),S={},zug=null,tw=0,A={},a;
+b.querySelectorAll('.szene').forEach(function(s){A[s.dataset.a]={n:s.dataset.a,s:s,foto:s.querySelector('.grund'),cv:s.querySelector('canvas'),T:null,ersatz:null,offen:false}});a=A.porsche;
+function ausschnitt(){var w=b.clientWidth,h=b.clientHeight,hoch=tel.matches,s=Math.max(w/(hoch?1085:1200),h/900*(hoch?1.02:1));if(!w)return;
+  var s0=s;for(var n in A){var z=A[n];s=!hoch&&n==='m140i'&&h/s0<=770?Math.max(s0,h/748):s0;var x=hoch?Math.max(0,Math.min(n==='m140i'?85:115,1200-w/s)):(1200-w/s)/2,y=Math.max(0,Math.min(900-h/s,n==='m140i'?(hoch?60:900-h/s-(h/s0<=770?0:66)):(hoch?130:Math.max(862-h/s,Math.min(112,900-h/s)))));
+    z.S={s:s,x:x,y:y};z.foto.style.cssText='left:'+(-x*s)+'px;top:'+(-y*s)+'px;width:'+1200*s+'px;height:'+900*s+'px';
+    var k=TUCH_AUTOS[n].kasten;if(z.ersatz)z.ersatz.style.cssText='left:'+((k[0]-x)*s)+'px;top:'+((k[1]-y)*s)+'px;width:'+k[2]*s+'px;height:'+k[3]*s+'px;opacity:'+(z.offen?0:1);
+    if(z.T){var d=Math.min(2,devicePixelRatio||1);z.T.sicht([x,y,w/s,h/s],Math.round(w*d),Math.round(h*d))}}
+  S=a.S;var ww=wink.offsetWidth||180;wink.style.left=Math.min(w-ww-14,(905-S.x)*s-ww*.5)+'px';wink.style.top=((a.n==='m140i'?182:320)-S.y)*s+'px'}
+function schrift(){kn.textContent=a.offen?'Wieder zudecken':'Auto enthüllen'}
+function stand(o){a.offen=o;schrift()}
+function fahre(z,ms){cancelAnimationFrame(tw);var T=a.T;if(!T)return;if(still.matches){T.setze(z);return}
+  var v=T.wert(),n0=performance.now();(function f(n){var p=Math.min(1,Math.max(0,(n-n0)/ms)),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;T.ziel(v+(z-v)*e);if(p<1)tw=requestAnimationFrame(f)})(n0)}
+function weg(){wink.classList.remove('da')}
+kn.addEventListener('click',function(){var o=!a.offen;weg();stand(o);if(!a.T){if(a.ersatz)a.ersatz.style.opacity=o?0:1;return}a.T.ziel(null,.42);fahre(o?2.45:0,1500)});
+wahl.forEach(function(k){k.addEventListener('click',function(){var n=k.dataset.a;if(n===a.n)return;cancelAnimationFrame(tw);if(zug)return;
+  if(a.T)a.T.setze(a.offen?2.45:0); /* halbe Fahrt sauber beenden */
+  a.s.classList.remove('an');a=A[n];a.s.classList.add('an');lade(a);if(a.T)a.T.setze(0);if(a.ersatz)a.ersatz.style.opacity=1;stand(false);S=a.S;ausschnitt();
+  wahl.forEach(function(q){q.setAttribute('aria-pressed',q===k)});b.classList.remove('greifbar')})});
+function ort(e){var r=b.getBoundingClientRect();return [(e.clientX-r.left)/S.s+S.x,(e.clientY-r.top)/S.s+S.y]}
+function trifft(p){var T=a.T;if(!T)return null;var o=T.ort(p[0],p[1]);return o&&o[2]<14&&o[0]>T.stand()-.1&&o[0]<1.9&&T.stand()<1.6?o:null}
+b.addEventListener('pointerdown',function(e){if(e.button||zug)return;var p=ort(e),o=trifft(p),T=a.T;if(!o)return;cancelAnimationFrame(tw);weg();
+  zug={id:e.pointerId,u:Math.max(.12,Math.min(.9,o[1])),d:T.wert()};zug.t=T.tBeiX(p[0],zug.u);T.ziel(null,zug.u);try{b.setPointerCapture(e.pointerId)}catch(x){}});
+b.addEventListener('pointermove',function(e){var p=ort(e),T=a.T;
+  if(!zug){if(e.pointerType==='mouse')b.classList.toggle('greifbar',!!trifft(p));return}
+  if(e.pointerId!==zug.id)return;if(!zug.an){zug.an=1;T.zieht(true);b.classList.add('zieht')}
+  T.ziel(Math.min(1.7,zug.d+T.tBeiX(p[0],zug.u)-zug.t))});
+function los(e){if(!zug||e.pointerId!==zug.id)return;var an=zug.an&&zug,T=a.T;zug=null;T.zieht(false);b.classList.remove('zieht');if(!an)return;
+  var w=T.wert(),r=b.getBoundingClientRect(),rand=T.tBeiX((Math.min(r.right,innerWidth)-r.left)/S.s+S.x,an.u)-an.t; /* so weit kommt die Hand bis zum Rand */
+  if(w>.7||w-an.d>Math.max(.12,rand*.55)){stand(true);fahre(2.45,Math.max(500,(2.45-w)*750))}else{stand(false);if(w<.06)fahre(0,300)}}
+b.addEventListener('pointerup',los);b.addEventListener('pointercancel',los);
+b.addEventListener('dragstart',function(e){e.preventDefault()});
+function lade(z,dann){if(z.bild)return;var i=z.bild=new Image(),q={porsche:'img/tuch2.webp',m140i:'img/m140i-tuch2.webp'}[z.n],e={porsche:'img/tuch.webp',m140i:'img/m140i-tuch.webp'}[z.n];
+  function neu(){try{z.T=window.Tuch&&Tuch(z.cv,{bild:i,auto:TUCH_AUTOS[z.n]})}catch(x){z.T=null}}
+  i.onload=function(){i.onload=null;neu();if(z.T&&z.offen)z.T.setze(2.45);if(!z.T){var x=z.ersatz=new Image();x.className='ersatz';x.alt='';x.src=e;z.cv.replaceWith(x)}
+    z.cv.addEventListener('webglcontextlost',function(v){v.preventDefault()});
+    z.cv.addEventListener('webglcontextrestored',function(){neu();ausschnitt();z.T&&z.T.setze(z.offen?2.45:0)});
+    ausschnitt();dann&&dann()};i.src=q;window.zaeh&&zaeh(i)}
+lade(a,function(){b.dataset.bereit=1;if(a.T&&!a.offen)wink.classList.add('da');
+  if(a.T&&!still.matches)setTimeout(function(){if(!zug&&a.n==='porsche'&&!a.offen&&a.T.wert()===0){fahre(.09,700);setTimeout(function(){if(!zug&&!a.offen&&a.T.wert()<.12)fahre(0,900)},900)}},900);
+  setTimeout(function(){lade(A.m140i)},1800)});
+if(window.ResizeObserver)new ResizeObserver(ausschnitt).observe(b);else addEventListener('resize',ausschnitt);ausschnitt();
+window.__buehne={T:function(){return a.T},S:function(){return S}};
+})();
+</script>
+<script>/* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
+   wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
+   Sucht alles selbst: alle <img> (auch lazy und spaeter eingefuegte) und alle url(...) in den Stilen der Seite.
+   Aendert nichts am Aussehen. Fasst keine data:-Bilder, keine #-Verweise und keine <img> ohne src an. */
+(function(){
+"use strict";
+if(window.__bildNachladen)return;window.__bildNachladen=1;
+var WARTE=[1500,4000,10000],MAX=WARTE.length,doc=document;
+
+function mitR(u,n){/* ?r=N setzen, vorhandene Parameter und #Anker bleiben */
+  try{var x=new URL(u,doc.baseURI);if(x.protocol!=="http:"&&x.protocol!=="https:")return u;x.searchParams.set("r",n);return x.href}catch(e){return u}}
+function ohneR(u){try{var x=new URL(u,doc.baseURI);x.searchParams.delete("r");return x.href}catch(e){return u}}
+function brauchbar(u){return !!u&&!/^\s*(data:|blob:|#|about:)/i.test(u)}
+function wennOnline(f){if(navigator.onLine!==false)return f();addEventListener("online",function g(){removeEventListener("online",g);f()})}
+function srcsetMitR(s,n){return s.split(",").map(function(t){t=t.trim();var i=t.search(/\s/),u=i<0?t:t.slice(0,i),r=i<0?"":t.slice(i);return brauchbar(u)?mitR(u,n)+r:t}).join(", ")}
+
+/* ---------- Fotos <img> ---------- */
+var kaputtImg=[];
+function imgNeu(img,n){
+  var p=img.parentNode;
+  if(p&&p.tagName==="PICTURE")[].forEach.call(p.querySelectorAll("source[srcset]"),function(s){s.srcset=srcsetMitR(s.getAttribute("srcset"),n)});
+  if(img.getAttribute("srcset"))img.srcset=srcsetMitR(img.getAttribute("srcset"),n);
+  img.src=mitR(img.getAttribute("src"),n)}
+function imgFehler(img){
+  var s=img.getAttribute("src");if(!brauchbar(s))return;
+  /* v3: nur ein echter, abgeschlossener Fehler zaehlt. Ein Versuch wartet schon: nichts tun.
+     Laedt das Bild gerade neu (z. B. abgebrochener Abruf nach srcset+src): nicht fertig, nichts tun. */
+  if(img.__nlWartet||!img.complete||img.naturalWidth>0)return;
+  var n=+(img.getAttribute("data-nachladen")||0);
+  if(kaputtImg.indexOf(img)<0)kaputtImg.push(img);
+  if(n>=MAX)return;/* aufgeben, nur "online" versucht es noch einmal */
+  img.setAttribute("data-nachladen",n+1);img.__nlWartet=1;
+  setTimeout(function(){wennOnline(function(){img.__nlWartet=0;imgNeu(img,n+1)})},WARTE[n])}
+function imgOk(img){var i=kaputtImg.indexOf(img);if(i>=0)kaputtImg.splice(i,1)}
+doc.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgFehler(t)},true);
+doc.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgOk(t)},true);
+function imgPruefen(){[].forEach.call(doc.images,function(img){
+  /* schon vor diesem Skript kaputt: fertig, aber ohne Breite (SVG ohne Groesse auslassen) */
+  if(img.complete&&img.naturalWidth===0&&brauchbar(img.getAttribute("src"))&&!/\.svg(\?|#|$)/i.test(img.getAttribute("src"))&&!img.hasAttribute("data-nachladen"))imgFehler(img)})}
+
+/* ---------- Hintergruende aus CSS ---------- */
+var URLRE=/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,karte={},stand={},fremd={},maske={},bild={};/* karte: absolute Adresse -> [[Stil, Basisadresse]] */
+/* v3: Kurzschreibweisen mit var() zerlegt der Browser nicht, die Einzelwerte sind dann leer: diese auch lesen */
+var KURZ=["background","background-image","mask","-webkit-mask","mask-image","-webkit-mask-image","border-image","list-style","content","cursor"];
+function namen(st){var n=[].slice.call(st);KURZ.forEach(function(k){if(n.indexOf(k)<0&&st.getPropertyValue(k))n.push(k)});return n}
+function sammle(st,basis){if(!st)return;var N=namen(st);for(var i=0;i<N.length;i++){var v=st.getPropertyValue(N[i]);if(v.indexOf("url(")<0)continue;
+  v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;var a;try{a=ohneR(new URL(u,basis).href)}catch(e){return m}
+    var l=karte[a]=karte[a]||[];if(!l.some(function(x){return x[0]===st}))l.push([st,basis]);if(/mask/i.test(N[i]))maske[a]=1;else bild[a]=1;return m})}}
+function regeln(rs,basis){if(!rs)return;for(var i=0;i<rs.length;i++){var r=rs[i];
+  if(r.type===5)continue;/* @font-face: Schriften nicht */
+  if(r.style)sammle(r.style,basis);
+  if(r.cssRules)regeln(r.cssRules,basis)}}
+function scanne(){karte={};
+  [].forEach.call(doc.styleSheets,function(sh){var rs;try{rs=sh.cssRules}catch(e){return}regeln(rs,sh.href||doc.baseURI)});
+  [].forEach.call(doc.querySelectorAll("[style*='url(']"),function(el){sammle(el.style,doc.baseURI)})}
+function ersetze(a,n){var neu=mitR(a,n);(karte[a]||[]).forEach(function(x){var st=x[0],basis=x[1],N=namen(st);
+  /* erst die Einzelwerte; was danach noch die alte Adresse hat (Kurzschreibweise mit var()), dort ersetzen */
+  for(var i=0;i<N.length;i++){var p=N[i],v=st.getPropertyValue(p);if(v.indexOf("url(")<0)continue;
+    var w=v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;try{return ohneR(new URL(u,basis).href)===a?'url("'+neu+'")':m}catch(e){return m}});
+    if(w!==v)st.setProperty(p,w,st.getPropertyPriority(p))}})}
+function bgVersuch(a){var s=stand[a];if(s.ok||s.n>=MAX)return;var n=++s.n;
+  setTimeout(function(){wennOnline(function(){var im=new Image();if(maske[a]&&!bild[a])im.crossOrigin="anonymous";
+    im.onload=function(){s.ok=1;ersetze(a,n)};
+    im.onerror=function(){bgVersuch(a)};
+    im.src=mitR(a,n)})},WARTE[n-1])}
+function bgFehler(a){if(!karte[a])return;var s=stand[a]=stand[a]||{n:0,ok:0};if(s.ok||s.lauf)return;s.lauf=1;bgVersuch(a)}
+function bgPruefen(a,status){
+  if(!karte[a]&&!fremd[a]){scanne();if(!karte[a])fremd[a]=1}if(!karte[a]||stand[a])return;
+  if(status>=400){bgFehler(a);return}
+  if(status>=200)return;/* Browser meldet Erfolg */
+  /* Kein Status (Safari, Netzfehler): mit einem Probebild im Speicher nachsehen.
+     v2: Masken laedt der Browser im CORS-Modus, deshalb das Probebild fuer Masken auch so (crossOrigin),
+     sonst findet Safari sie nicht im Speicher und holt sie neu (Fehler v1: Logo doppelt, Eleganz).
+     Nicht sofort im Speicher: nie sofort als kaputt werten. Kaputt nur, wenn das Probebild nicht laedt,
+     oder wenn es laedt, aber dafuer neu aus dem Netz geholt wurde (der erste Abruf kam also nicht an). */
+  var im=new Image(),vor=abrufe(a);if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.src=a;if(im.complete&&im.naturalWidth>0)return;
+  im.onerror=function(){bgFehler(a)};
+  im.onload=function(){setTimeout(function(){if(abrufe(a)>vor)bgFehler(a)},60)}}
+function abrufe(a){try{return performance.getEntriesByName(a).length}catch(e){return 0}}
+function eintrag(e){if(/^(img|image)$/.test(e.initiatorType))return;/* <img> laeuft ueber error */
+  var a=ohneR(e.name);if(!/^https?:/.test(a))return;
+  if(!karte[a]&&!/\.(webp|png|jpe?g|gif|avif|svg)(\?|#|$)/i.test(a))return;
+  bgPruefen(a,typeof e.responseStatus==="number"?e.responseStatus:0)}
+
+function start(){scanne();imgPruefen();
+  if(window.PerformanceObserver){try{new PerformanceObserver(function(l){l.getEntries().forEach(eintrag)}).observe({type:"resource",buffered:true})}catch(e){performance.getEntriesByType("resource").forEach(eintrag)}}}
+addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einmal */
+  kaputtImg.slice().forEach(function(img){imgNeu(img,"o"+Date.now()%1e4)});
+  Object.keys(stand).forEach(function(a){var s=stand[a];if(s.ok)return;var im=new Image(),k="o"+Date.now()%1e4;if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.onload=function(){s.ok=1;ersetze(a,k)};im.src=mitR(a,k)})});
+if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
+</body>
+</html>
