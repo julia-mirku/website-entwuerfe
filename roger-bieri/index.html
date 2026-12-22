@@ -704,6 +704,9 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 .probe b{transition:opacity .2s}.zettel.mit .probe b{transition:opacity .5s .35s}
 .zettel .satz{transition:margin 0s .24s}.zettel.mit .satz{transition:none}
 .ton:last-child i{background-size:100% 56%}
+@media(min-width:408px) and (max-width:860px),(max-width:380px){.note span{white-space:normal!important}.zettel .unten{flex-wrap:wrap!important}.zettel .unten .kn{white-space:normal!important}}
+@media(max-width:860px){.stimme-klein b{display:inline-block!important;white-space:normal!important}}
+@media(min-width:408px) and (max-width:860px),(max-width:340px){.gruppe .chips[data-feld=was]{display:flex!important;flex-wrap:wrap!important}.chips[data-feld=was] .chip{flex:0 1 calc(50% - 3px)!important;min-width:min-content!important;padding-right:2px!important}}
 </style>
 </head>
 <body>
@@ -917,7 +920,7 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
     <div class="paar">
       <article class="kachel">
         <img src="img/gutschein-440.webp" srcset="img/gutschein-440.webp 440w, img/gutschein-880.webp 880w" sizes="(max-width:520px) 90vw, 220px" width="440" height="550" loading="lazy" alt="Geschenkgutschein von Roger Bieri Hairstyling auf einem Tischchen im Salon" style="object-position:50% 92%">
-        <div class="innen"><h3>Geschenkgutschein</h3><p>Gutscheine von Roger Bieri Hairstyling gibt es bei uns im Salon.</p><a class="tel" href="tel:+41719115566">071 911 55 66</a></div>
+        <div class="innen"><h3>Geschenk&shy;gutschein</h3><p>Gutscheine von Roger Bieri Hairstyling gibt es bei uns im Salon.</p><a class="tel" href="tel:+41719115566">071 911 55 66</a></div>
       </article>
       <article class="kachel">
         <img src="img/salon1.webp" width="525" height="700" loading="lazy" alt="Arbeitsplätze am Fenster im Salon" style="object-position:30% 70%">
