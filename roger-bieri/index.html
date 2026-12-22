@@ -603,6 +603,31 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 @media (min-width:861px) and (max-width:1200px){.fach span i{display:none}}
 @media (min-width:861px) and (max-width:1000px){.erst .raster{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}.fach span{font-size:14.5px;letter-spacing:-.03em}}
 .saalbox{width:100%}
+/* Papierstreifen: die zuletzt notierten Worte, solange der Merkzettel noch unter dem Bildschirm liegt */
+.streifen{display:none}
+@media (max-width:860px),(max-height:480px) and (orientation:landscape){
+  .streifen{--hoch:64px;position:fixed;z-index:44;left:50%;bottom:calc(var(--hoch) + env(safe-area-inset-bottom) - 8px);width:min(100% - 20px,600px);height:50px;padding:0 12px 8px 14px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinte);font-size:16.5px;line-height:1.2;background:linear-gradient(0deg,rgba(120,90,50,.16),rgba(120,90,50,0) 16px),#fff;box-shadow:0 0 0 1px rgba(120,90,50,.24),0 -8px 16px -8px rgba(60,36,12,.5);transform:translate(-50%,calc(100% + 12px));visibility:hidden;transition:transform .4s var(--ruhig),visibility 0s .4s;-webkit-tap-highlight-color:transparent}
+  .streifen.an{transform:translate(-50%,0);visibility:visible;transition:transform .45s var(--ruhig),visibility 0s}
+  .streifen::before{content:"";position:absolute;z-index:-2;inset:0;background:#FBF6EC;box-shadow:0 0 0 1px rgba(120,90,50,.2);transform:rotate(-.7deg)}
+  .streifen::after{content:"";position:absolute;z-index:-1;inset:0;background:inherit}
+  .streifen .worte{flex:1;min-width:0;overflow:hidden;display:flex;justify-content:flex-end;white-space:nowrap}
+  .streifen .worte.voll{-webkit-mask:linear-gradient(90deg,transparent,#000 34px);mask:linear-gradient(90deg,transparent,#000 34px)}
+  .streifen .worte span{flex:none;margin-right:auto}
+  .streifen .worte i{font-style:normal;white-space:pre}
+  .streifen svg{flex:none;color:var(--rot)}.streifen.auf svg{transform:rotate(180deg)}
+  .streifen b.kommt{animation:kommt .45s ease-out backwards}
+}
+@media (max-width:860px) and (max-height:480px) and (orientation:landscape){
+  .streifen{left:10px;bottom:calc(9px + env(safe-area-inset-bottom));width:calc(46% - 14px);height:46px;padding-bottom:0;z-index:46;transform:translate(0,calc(100% + 20px));box-shadow:0 0 0 1px rgba(120,90,50,.3),0 4px 10px -6px rgba(60,36,12,.5)}
+  .streifen.an{transform:none}
+  .streifen.an+.leiste{padding-left:46%}
+}
+@media (min-width:861px) and (max-height:480px) and (orientation:landscape){.streifen{--hoch:0px}}
+@media (min-width:861px){.ton[aria-pressed=true] i{transform:translateY(14px) scale(1.07,.97)}}
+.probe i,.probe i.voll{background:var(--f,none) 50% 0/100% 100% no-repeat;transition:opacity .22s}.probe i.voll{transition:opacity .5s .25s}
+.probe{transition:left .7s var(--ruhig) .24s}.zettel.mit .probe{transition:left .75s var(--ruhig)}
+.probe b{transition:opacity .2s}.zettel.mit .probe b{transition:opacity .5s .35s}
+.zettel .satz{transition:margin 0s .24s}.zettel.mit .satz{transition:none}
 .ton:last-child i{background-size:100% 56%}
 </style>
 </head>
@@ -857,6 +882,7 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
   </div></div>
 </footer>
 
+<a class="streifen" id="streifen" href="#zettel" aria-label="Zum Merkzettel"><span class="worte"><span><i></i><b></b></span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 <div class="leiste">
   <a class="kn" href="tel:+41719115566">Anrufen</a>
   <a class="kn hell" href="https://www.google.com/maps/dir/?api=1&amp;destination=Roger+Bieri+Hairstyling+Obere+Bahnhofstrasse+11+9500+Wil" target="_blank" rel="noopener">Route</a>
@@ -955,12 +981,36 @@ function satz(){
   p.textContent='';t.forEach(function(x,i){var e=document.createElement(x[1]?'b':'span');e.textContent=x[0]+(x[2]||'');if(satzAlt.length&&i>=ab&&!ruhe){e.className='kommt';e.style.animationDelay=Math.min((i-ab)*55,900)+'ms'}p.appendChild(e);p.appendChild(document.createTextNode(' '))});
   satzAlt=neuSatz}
 var EGAL='Egal';if(M.bei==='Egal, wer')M.bei=EGAL;
+/* Papierstreifen auf dem Telefon */
+var streif=$('#streifen'),zuletzt='',vorher=null,imBild={},hatWas=false;
+function streifVoll(){var w=$('.worte',streif);w.classList.toggle('voll',w.firstChild.offsetWidth>w.clientWidth)}
+function streifZeig(){streif.classList.toggle('auf',$('#satz').getBoundingClientRect().bottom<80);streif.classList.toggle('an',!!(hatWas&&!imBild.satz&&(imBild.g0||imBild.g1||imBild.g2||imBild.g3)))}
+function streifen(kurz){
+  var h={wer:M.wer,was:M.was.join('|'),ton:M.ton,bei:M.bei},da={bei:M.bei!==EGAL,ton:!!M.ton,was:!!M.was.length,wer:!!WER[M.wer]};
+  if(vorher)Object.keys(h).forEach(function(k){if(h[k]!==vorher[k])zuletzt=k});vorher=h;
+  if(!da[zuletzt]&&!(zuletzt==='bei'&&kurz))zuletzt=Object.keys(da).filter(function(k){return da[k]})[0]||'';
+  if(kurz){
+    var W=M.was.map(function(x){return DING[x]||x}),n=W.length,A,B;
+    if(zuletzt==='was'){A='Es geht um '+(n>1?W.slice(0,-1).join(', ')+' und ':'');B=W[n-1]}
+    else if(zuletzt==='ton'){A='Als Farbton gefällt mir ';B=M.ton}
+    else if(zuletzt==='wer'){A='Einen Termin ';B=WER[M.wer]}
+    else if(da.bei){A='Am liebsten bei ';B=M.bei}else{A='Bei wem, ist mir ';B='egal'}
+    var a=$('i',streif),b=$('b',streif);
+    if(a.textContent!==A||b.textContent!==B){a.textContent=A;var c=document.createElement('b');c.textContent=B;if(hatWas&&!ruhe)c.className='kommt';b.replaceWith(c);streifVoll()}
+  }
+  hatWas=kurz;streifZeig()}
+if('IntersectionObserver' in window)(function(){
+  var quer=matchMedia('(max-height:480px) and (orientation:landscape)'),io;
+  function schau(){if(io)io.disconnect();
+    io=new IntersectionObserver(function(e){e.forEach(function(x){imBild[x.target.id==='satz'?'satz':'g'+$$('.gruppe').indexOf(x.target)]=x.isIntersecting});streifZeig()},{rootMargin:quer.matches?'-6px 0px -66px':'-64px 0px -112px'});
+    $$('.gruppe').forEach(function(x){io.observe(x)});io.observe($('#satz'))}
+  schau();if(quer.addEventListener)quer.addEventListener('change',schau);addEventListener('resize',streifVoll)})();
 function mal(){
   if(!M.bei)M.bei=EGAL;var wahl=M.bei!==EGAL;$('.zettel').classList.toggle('lang',M.was.length>3);
   var w={wer:M.wer,was:M.was.join(', '),ton:M.ton,bei:M.bei};
   Object.keys(w).forEach(function(k){$$('[data-merk="'+k+'"]').forEach(function(d){d.textContent=w[k]||'noch offen';d.classList.toggle('leer',!w[k]);if(d.tagName==='DD')d.hidden=d.previousElementSibling.hidden=!w[k]})});
   var kurz=[M.wer,M.was.join(', '),M.ton,wahl?'bei '+M.bei:''].filter(Boolean).join(' · ');
-  $$('[data-merk="kurz"]').forEach(function(d){d.textContent=kurz});$('.zettel').classList.toggle('nichts',!kurz);$('#k-zettel').hidden=!kurz;$('.wege').classList.toggle('drei',!kurz);satz();
+  $$('[data-merk="kurz"]').forEach(function(d){d.textContent=kurz});$('.zettel').classList.toggle('nichts',!kurz);$('#k-zettel').hidden=!kurz;$('.wege').classList.toggle('drei',!kurz);satz();streifen(!!kurz);
   $$('.chips').forEach(function(c){var f=c.getAttribute('data-feld');$$('.chip',c).forEach(function(b){var v=b.textContent;b.setAttribute('aria-pressed',f==='wer'?M.wer===v:f==='bei'?M.bei===v:M.was.indexOf(v)>-1)})});
   $$('[data-bei]').forEach(function(b){var n=b.getAttribute('data-bei');b.textContent=M.bei===n?'✓ '+n+' vorgemerkt':n+' vormerken';var za=b.nextElementSibling;if(za)za.hidden=M.bei!==n;b.setAttribute('aria-pressed',M.bei===n);b.setAttribute('aria-label',M.bei===n?n+' ist vorgemerkt':n+' vormerken')});
   try{localStorage.setItem('rb-merk',JSON.stringify(M))}catch(e){}
