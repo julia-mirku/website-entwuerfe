@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH">
+<html data-v="2" lang="de-CH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,7 +47,7 @@ section{padding:0 0 46px;position:relative;scroll-margin-top:14px}
 
 /* Kopfzeile */
 .kopf{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 rgba(74,44,14,.35),0 10px 22px -12px rgba(38,20,4,.55);transition:transform .35s ease}
-.kopf.weg{transform:translateY(-110%)}
+.kopf.kopf-weg{transform:translateY(-110%)}
 .kopf .wrap{display:flex;align-items:center;gap:24px;height:72px}
 .logo{display:block;flex:none}
 .logo img{width:176px;height:auto}
@@ -572,12 +572,11 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 .karten{touch-action:pan-y}
 .dinge{gap:0}.dinge li{padding:9px 0;border-left:0;border-top:1px solid var(--linie)}
 .wege.drei{grid-template-columns:1fr 1.050fr 1.250fr}
-.v12{position:fixed;left:14px;bottom:14px;z-index:30;display:flex;gap:2px;padding:3px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(74,44,14,.4),0 6px 14px -4px rgba(38,20,4,.6)}
-.v12 button{width:32px;height:36px;padding:0;border:0;border-radius:4px;background:none;font-weight:700;font-size:16px;color:var(--tinte)}
-.v12 button[aria-pressed=true]{background:var(--rot);color:#fff}
-@media (max-width:1460px){.zwei{position:relative}.v12{position:absolute;left:auto;right:18px;bottom:auto;top:16px}}
+
+
+
+@media (max-width:1460px){.zwei{position:relative}}
 @media (max-width:1240px){.wege.drei{grid-template-columns:1fr 1fr}}
-@media (min-width:861px) and (max-width:1460px){.v12{right:auto;left:calc(100% - 560px);top:18px}}
 @media (max-width:860px){
   .haar{left:-15.800%;right:-15.800%}
   .heute small{display:none}
@@ -585,10 +584,9 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
   .zettel.mit .satz{margin-right:98px}
   .satz,.wozu{font-size:19px}
   #zettel{scroll-margin-top:24px}
-  .v12{position:static;order:2;justify-self:end;width:max-content;margin-top:18px}.zwei .zettel{margin-top:14px}
+  .zwei .zettel{margin-top:26px}
 }
 @media (min-width:561px) and (max-width:860px){.wege.drei{grid-template-columns:1fr 1fr}}
-@media print{.v12{display:none}}
 .chips[data-feld=was] .chip::before{border-radius:4px}
 .stand{justify-content:flex-start}
 @media (min-width:861px){.erst .raster{min-height:min(760px,calc(100svh - 72px))}}
@@ -602,7 +600,10 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 @media (min-width:861px) and (max-width:1240px){.zwei .zettel{align-self:start;min-height:540px}}
 @media (max-width:380px){.gruppe .chips[data-feld=wer]{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.gruppe .chips[data-feld=was]{grid-template-columns:repeat(2,minmax(0,1fr))}.gruppe .chip{padding:0 6px;gap:7px;font-size:14.5px;letter-spacing:-.03em}}
 @media (min-width:861px){#salon .txt .dinge{margin-top:20px;flex:1;display:flex;flex-direction:column}#salon .txt .dinge li{flex:1;display:flex;align-items:center}}
+@media (min-width:861px) and (max-width:1200px){.fach span i{display:none}}
+@media (min-width:861px) and (max-width:1000px){.erst .raster{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}.fach span{font-size:14.5px;letter-spacing:-.03em}}
 .saalbox{width:100%}
+.ton:last-child i{background-size:100% 56%}
 </style>
 </head>
 <body>
@@ -657,12 +658,12 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
       <div class="links">
         <div class="kopft">
           <h2 id="h-farbe">Welcher <span class="rot">Farbton</span><br> darf es sein?</h2>
-          <p class="unter">Sieben Farbrichtungen und kurze Schnitte. Ihr Farbton kommt mit einem Klick auf den Merkzettel.</p>
+          <p class="unter">Sechs Farbtöne, Balayage und kurze Schnitte. Ihr Farbton kommt mit einem Klick auf den Merkzettel.</p>
         </div>
         <div class="toene" role="group" aria-label="Farbton wählen" id="toene"></div>
         <div class="dazu" aria-live="polite">
           <div class="kopfz"><div><h3 id="b-name">Balayage</h3><p class="zahl" id="b-zahl">Bild 1 von 8</p></div>
-          <button class="kn" type="button" id="b-merk">Diesen Farbton merken</button></div>
+          <button class="kn" type="button" id="b-merk">Balayage merken</button></div>
           <p class="t" id="b-text">Weiche Übergänge vom Ansatz in die Längen</p>
           <div class="daumen" id="daumen" role="group" aria-label="Bilder dieses Farbtons"></div>
           <p class="ok" id="b-ok"></p>
@@ -721,7 +722,6 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
         <div class="preise"><p class="preis">Die Preise nennen wir Ihnen gern am Telefon.</p>
         <p class="stimme-klein">«Superservice schon seit vielen Jahren! Wir gehen fast mit der ganzen Familie. Die Preise sind absolut in Ordnung.» <b>Andreas Sommer, Google-Rezension</b></p></div>
       </div>
-      <div class="v12" role="group" aria-label="Merkzettel, Variante"><button type="button" data-v="1" aria-pressed="true" aria-label="Variante 1">1</button><button type="button" data-v="2" aria-pressed="false" aria-label="Variante 2">2</button></div>
       <aside class="zettel" id="zettel" aria-labelledby="h-zettel">
         <div class="probe" id="probe" aria-hidden="true"><i></i><b></b></div>
         <h3 id="h-zettel">Ihr Merkzettel zum Vorlesen</h3>
@@ -836,7 +836,7 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
     <div class="wege drei">
         <a class="weg" href="tel:+41719115566"><span class="rund"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg></span><span><small>Telefon und Termine</small><b>071 911 55 66</b></span></a>
         <a class="weg" href="mailto:info@rogerbieri.ch"><span class="rund"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><span><small>E-Mail</small><b>info@rogerbieri.ch</b></span></a>
-        <a class="weg" href="#zettel" id="k-zettel" hidden><span class="rund"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span><small>Ihr Merkzettel für den Anruf</small><b data-merk="kurz"></b></span></a>
+        <a class="weg" href="#zettel" id="k-zettel" aria-label="Zum Merkzettel" hidden><span class="rund"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span><small>Ihr Merkzettel für den Anruf</small><b data-merk="kurz"></b></span></a>
         <a class="ort" href="https://www.google.com/maps/dir/?api=1&amp;destination=Roger+Bieri+Hairstyling+Obere+Bahnhofstrasse+11+9500+Wil" target="_blank" rel="noopener">
         <span class="rund"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.5s7-6.4 7-12a7 7 0 10-14 0c0 5.600 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.400"/></svg></span><span><small>Adresse</small><b>Obere Bahnhofstrasse 11</b><span>9500 Wil SG</span><br><em>Route planen →</em></span></a>
     </div>
@@ -871,8 +871,8 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 
 /* Kopfzeile: fährt beim Runterscrollen weg, beim Hochscrollen zurück */
 var kopf=$('#kopf'),alt=0;
-var sprung=0;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')!=='#oben'){sprung=Date.now()+1400;kopf.classList.add('weg')}});
-addEventListener('scroll',function(){var y=scrollY;if(Date.now()<sprung){alt=y;return}if(y>alt+6&&y>160)kopf.classList.add('weg');else if(y<alt-6||y<160)kopf.classList.remove('weg');alt=y},{passive:true});
+var sprung=0;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')!=='#oben'){sprung=Date.now()+1400;kopf.classList.add('kopf-weg')}});
+addEventListener('scroll',function(){var y=scrollY;if(Date.now()<sprung){alt=y;return}if(y>alt+6&&y>160)kopf.classList.add('kopf-weg');else if(y<alt-6||y<160)kopf.classList.remove('kopf-weg');alt=y},{passive:true});
 
 /* Farbtöne */
 var T=[
@@ -923,9 +923,9 @@ T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b
 function zeig(){
   var t=T[ti],src='img/w'+t.b[bi]+'-880.webp';
   $('#b-name').textContent=t.n;$('#b-text').textContent=t.t;$('#b-zahl').textContent='Bild '+(bi+1)+' von '+t.b.length;
-  var gem=M.ton===t.n;
+  var tech=t.k==='balayage',gem=tech?M.was.indexOf(t.n)>-1:M.ton===t.n;
   $('#b-ok').innerHTML=gem?'Steht auf Ihrem Merkzettel. <a href="#zettel">Zum Merkzettel</a>':'';
-  $('#b-merk').hidden=t.k==='kurz';$('#b-merk').textContent=gem?'Gemerkt':'Diesen Farbton merken';
+  $('#b-merk').hidden=t.k==='kurz';$('#b-merk').textContent=gem?'Gemerkt':tech?'Balayage merken':'Diesen Farbton merken';
   wechsel(src,t.n+', Bild '+(bi+1),richt);if(geholt[T[0].b[0]])nachbarn();
   var dm=$('#daumen');if(dm.getAttribute('data-k')!==t.k){dm.setAttribute('data-k',t.k);dm.innerHTML='';t.b.forEach(function(id,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',t.n+', Bild '+(j+1));b.innerHTML='<img src="img/w'+id+'-440.webp" width="54" height="68" alt="" loading="lazy">';b.addEventListener('click',function(){richt=j>bi?1:-1;bi=j;zeig()});dm.appendChild(b)})}
   $$('button',dm).forEach(function(b,j){b.setAttribute('aria-pressed',j===bi)});
@@ -939,8 +939,10 @@ $$('.fach').forEach(function(a){a.addEventListener('click',function(){var k=a.ge
 /* Merkzettel: bleibt nur im Browser */
 var M={wer:'',was:[],ton:'',bei:''};
 try{var g=JSON.parse(localStorage.getItem('rb-merk')||'null');if(g&&typeof g==='object'){M.wer=String(g.wer||'');M.was=Array.isArray(g.was)?g.was.map(String):[];M.ton=String(g.ton||'');M.bei=String(g.bei||'')}}catch(e){}
-T.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='farbe';b.style.setProperty('--f','url(img/c_straehne-'+t.k+'.webp)');b.innerHTML='<i></i>'+t.n.replace('&','&amp;');b.addEventListener('click',function(){M.ton=M.ton===t.n?'':t.n;mal()});if(t.k!=='kurz')$('#farben').appendChild(b)});
-if(M.ton==='Kurz & Herren')M.ton='';
+var FT=T.filter(function(t){return t.k!=='kurz'&&t.k!=='balayage'});
+FT.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='farbe';b.style.setProperty('--f','url(img/c_straehne-'+t.k+'.webp)');b.innerHTML='<i></i>'+t.n.replace('&','&amp;');b.addEventListener('click',function(){M.ton=M.ton===t.n?'':t.n;mal()});$('#farben').appendChild(b)});
+if(M.ton==='Balayage'&&M.was.indexOf(M.ton)<0)M.was.push(M.ton);
+if(!FT.some(function(t){return t.n===M.ton}))M.ton='';
 var warte=null;function wennDa(el,f){if(warte)warte.disconnect();if(!('IntersectionObserver' in window))return f();warte=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){warte.disconnect();warte=null;f()}},{threshold:.4});warte.observe(el)}
 var DING={'Haare schneiden':'Haareschneiden','Frisurenberatung':'eine Frisurenberatung','Kopfmassage':'eine Kopfmassage','Hochsteckfrisur':'eine Hochsteckfrisur','Hochzeitsfrisur':'eine Hochzeitsfrisur'},WER={Damen:'für eine Dame',Herren:'für einen Herrn',Kinder:'für ein Kind'},satzAlt=[];
 function satz(){
@@ -962,14 +964,14 @@ function mal(){
   $$('.chips').forEach(function(c){var f=c.getAttribute('data-feld');$$('.chip',c).forEach(function(b){var v=b.textContent;b.setAttribute('aria-pressed',f==='wer'?M.wer===v:f==='bei'?M.bei===v:M.was.indexOf(v)>-1)})});
   $$('[data-bei]').forEach(function(b){var n=b.getAttribute('data-bei');b.textContent=M.bei===n?'✓ '+n+' vorgemerkt':n+' vormerken';var za=b.nextElementSibling;if(za)za.hidden=M.bei!==n;b.setAttribute('aria-pressed',M.bei===n);b.setAttribute('aria-label',M.bei===n?n+' ist vorgemerkt':n+' vormerken')});
   try{localStorage.setItem('rb-merk',JSON.stringify(M))}catch(e){}
-  $$('.farbe').forEach(function(b,j){b.setAttribute('aria-pressed',T[j].n===M.ton)});$('.zettel').classList.toggle('mit',!!M.ton);if(M.ton)$('#probe b').textContent=M.ton;
+  $$('.farbe').forEach(function(b,j){b.setAttribute('aria-pressed',FT[j].n===M.ton)});$('.zettel').classList.toggle('mit',!!M.ton);if(M.ton)$('#probe b').textContent=M.ton;
   var ps=$('#probe i'),kt='';T.forEach(function(t){if(t.n===M.ton)kt=t.k});
   if(ps.getAttribute('data-k')!==kt){var erst=!ps.hasAttribute('data-k');ps.setAttribute('data-k',kt);ps.classList.toggle('voll',!!kt);if(kt)ps.style.setProperty('--f','url(img/c_straehne-'+kt+'.webp)');
     if(kt&&!erst&&!ruhe&&ps.animate)wennDa($('#probe'),function(){ps.animate([{transform:'rotate(7deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(2deg)'},{transform:'rotate(0)'}],{duration:1700,easing:'ease-in-out'})})}
   zeig();
 }
 $$('.chips').forEach(function(c){var f=c.getAttribute('data-feld');$$('.chip',c).forEach(function(b){b.addEventListener('click',function(){var v=b.textContent;if(f==='wer')M.wer=M.wer===v?'':v;else if(f==='bei')M.bei=M.bei===v?'':v;else{var i=M.was.indexOf(v);if(i>-1)M.was.splice(i,1);else M.was.push(v)}mal()})})});
-$('#b-merk').addEventListener('click',function(){var v=T[ti].n;M.ton=M.ton===v?'':v;mal()});
+$('#b-merk').addEventListener('click',function(){var v=T[ti].n;if(T[ti].k==='balayage'){var i=M.was.indexOf(v);if(i>-1)M.was.splice(i,1);else M.was.push(v)}else M.ton=M.ton===v?'':v;mal()});
 $$('[data-bei]').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-bei');M.bei=M.bei===n?'':n;mal()})});
 $$('[data-leeren]').forEach(function(b){b.addEventListener('click',function(){M={wer:'',was:[],ton:'',bei:''};mal()})});
 mal();
@@ -979,7 +981,7 @@ var N=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'
 function uhr(h){var m=Math.round((h%1)*60);return ('0'+Math.floor(h)).slice(-2)+'.'+('0'+m).slice(-2)}
 $$('.tag').forEach(function(li){var t=+li.getAttribute('data-t'),v=li.getAttribute('data-von');if(v){var a=+v,b=+li.getAttribute('data-bis'),i=$('.spur i',li);i.style.left=((a-8)/12*100)+'%';i.style.width=((b-a)/12*100)+'%';Z[t]=[a,b]}});
 /* Variante 2: aus der Wahl entsteht ein ganzer Satz zum Vorlesen, neue Woerter erscheinen nacheinander */
-var FEST=['24.12','25.12','26.12','31.12','01.01','02.01'];
+var FEST=['25.12','26.12','01.01','02.01'];
 function jetzt(){
   var p={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value})}catch(e){return}
   var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),h=(+p.hour%24)+(+p.minute)/60,z=Z[d],s,k;
@@ -1009,10 +1011,6 @@ $$('[data-auf]').forEach(function(b){b.addEventListener('click',function(){var d
 $$('dialog').forEach(function(d){$('.kn',d).addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()})});
 })();
 </script>
-<script id="schalter-js">(function(){var d=document.documentElement,b=[].slice.call(document.querySelectorAll('.v12 button'));
-function zeig(v){d.setAttribute('data-v',v);b.forEach(function(k){k.setAttribute('aria-pressed',k.dataset.v===v)})}
-zeig(/[?&]v=2(&|$)/.test(location.search)?'2':'1');
-b.forEach(function(k){k.addEventListener('click',function(){zeig(k.dataset.v);try{var u=new URL(location.href);u.searchParams.set('v',k.dataset.v);history.replaceState(null,'',u)}catch(x){}})})})();</script>
 <script id="bild-nachladen-js">
 /* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
    wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
