@@ -537,7 +537,7 @@ html[data-v="2"] .fuss :is(button,a):hover{color:#3f6a48}
   <div class="ein-t rv"><h2>Termin in einer&nbsp;Nachricht</h2><p>Leistung wählen, Auto angeben und per WhatsApp&nbsp;senden</p>
     <div class="rechner"><label class="s">Was soll gemacht werden?<select id="rwas"></select></label>
       <label class="s">Ihr Auto<input type="text" id="rauto" placeholder="Marke und Modell" autocomplete="off" maxlength="40"></label>
-      <label><span class="f-z">Kilometerstand <b id="rw"></b></span><input type="range" id="rkm" min="0" max="300000" step="5000" value="80000" aria-label="Kilometerstand"></label>
+      <label><span class="f-z">Kilometerstand <b id="rw"></b></span><input type="range" id="rkm" min="0" max="300000" step="5000" value="0" autocomplete="off" aria-label="Kilometerstand"></label>
       <div class="erg"><div aria-live="polite"><small id="rl">Ihre Anfrage</small><b id="re"></b></div><a class="k k1" id="rwa" href="https://wa.me/41798185848?text=Gr%C3%BCezi%2C%20gerne%20m%C3%B6chte%20ich%20einen%20Termin%20vereinbaren." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.800zM9 8.600c-.6 2.600 3.800 7 6.400 6.400l.5-1.700-2-1-1 .9c-1-.5-1.600-1.100-2.100-2.100l.9-1-1-2z"/></svg> Anfrage senden</a></div></div></div>
   <div class="ein-b rv"><img src="img/hero_smart_h.webp" alt="Blauer Smart auf dem Lift" loading="lazy"></div>
 </div></section>
@@ -655,12 +655,12 @@ $$("[data-dlg]").forEach(function(b){b.onclick=function(){zeigD($("#"+b.dataset.
 $$(".stu button").forEach(function(b,i){b.onclick=function(){$$(".stu>div").forEach(function(d,k){d.classList.toggle("an",k===i);$("button",d).setAttribute("aria-expanded",k===i)});$$(".abl-r img").forEach(function(m,k){m.classList.toggle("an",k===i)});setTimeout(function(){var y=b.getBoundingClientRect().top,o=$(".kopf").getBoundingClientRect().bottom;if(y<Math.max(o,0)+6)scrollBy({top:y-84,behavior:ruhig?"auto":"smooth"})},460)}});
 
 /* Termin in einer Nachricht */
-var rs=$("#rwas"),ra=$("#rauto"),rk=$("#rkm");
+var rs=$("#rwas"),ra=$("#rauto"),rk=$("#rkm"),km=false; /* km: erst wahr, wenn der Gast den Regler bewegt */
 rs.innerHTML='<option value="">Noch offen, ich beschreibe es selbst</option>'+L.map(function(a,i){return '<option value="'+i+'">'+a.t+(a.p&&a.t.length<12?" "+a.p:"")+'</option>'}).join("");
-function rechne(){var k=+rk.value,a=rs.value===""?null:L[+rs.value],auto=ra.value.replace(/\s+/g," ").trim();rk.style.setProperty("--p",k/3000+"%");$("#rw").textContent=z(k)+" km";rk.setAttribute("aria-valuetext",z(k)+" Kilometer");$("#re").textContent=a?a.t:"Termin";
-$("#rwa").href=wa((a?"gerne möchte ich einen Termin vereinbaren. Es geht um: "+a.n+".":"gerne möchte ich einen Termin vereinbaren.")+(auto?" Mein Auto: "+auto+", rund "+z(k)+" km.":" Kilometerstand: rund "+z(k)+" km."))}
-rs.onchange=rk.oninput=ra.oninput=rechne;rs.value="3";rechne();
-$$("input[type=range]").forEach(function(s){var v=s.value;s.addEventListener("pointerdown",function(){v=s.value},true);s.addEventListener("pointercancel",function(){var w=v;requestAnimationFrame(function(){s.value=w;s.dispatchEvent(new Event("input"))})})});
+function rechne(){var k=+rk.value,a=rs.value===""?null:L[+rs.value],auto=ra.value.replace(/\s+/g," ").trim();rk.style.setProperty("--p",k/3000+"%");$("#rw").textContent=km?z(k)+" km":"nicht angegeben";$("#rw").style.fontWeight=km?"":"500";rk.setAttribute("aria-valuetext",km?z(k)+" Kilometer":"nicht angegeben");$("#re").textContent=a?a.t:"Termin";
+$("#rwa").href=wa((a?"gerne möchte ich einen Termin vereinbaren. Es geht um: "+a.n+".":"gerne möchte ich einen Termin vereinbaren.")+(auto?" Mein Auto: "+auto+(km?", rund "+z(k)+" km.":"."):km?" Kilometerstand: rund "+z(k)+" km.":""))}
+rs.onchange=ra.oninput=rechne;rk.oninput=function(){km=true;rechne()};rk.value=0;rs.value="3";rechne();
+$$("input[type=range]").forEach(function(s){var v=s.value,kv=km;s.addEventListener("pointerdown",function(){v=s.value;kv=km},true);s.addEventListener("pointercancel",function(){var w=v,kw=kv;requestAnimationFrame(function(){s.value=w;km=kw;rechne()})})});
 
 /* Karussell: ein Schritt pro Klick */
 $$(".kar").forEach(function(k){var s=$(".spur,.haken",k),wort=s.classList.contains("haken")?"Bewertung":"Foto",l=$(".pf.l",k),r=$(".pf.r",k),d=$(".dots",k),n=0;function w(){return s.children[1].offsetLeft-s.children[0].offsetLeft}function idx(){return Math.round(s.scrollLeft/w())}
@@ -676,8 +676,8 @@ $$(".platz .spur>button").forEach(function(b){b.onclick=function(){$("#gimg").sr
 var TG=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],Z=[[]];for(var i=1;i<6;i++)Z.push([[480,720],[i===3?780:810,1080]]);Z.push([]);
 function hm(m){return ("0"+Math.floor(m/60)).slice(-2)+"."+("0"+m%60).slice(-2)}
 function jetzt(){var d=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"}));return [d.getDay(),d.getHours()*60+d.getMinutes()]}
-/* Tage ohne Angabe der Firma, «Zeiten auf Anfrage»: Feiertage im Kanton St. Gallen (Neujahr, Karfreitag, Ostermontag, Auffahrt, Pfingstmontag, 1. August, Allerheiligen, Weihnachten, Stephanstag), dazu 24.12. und 31.12. Nur Montag bis Freitag: Samstag und Sonntag sind immer geschlossen */
-function feier(x){if(x.getDay()%6===0)return false;var y=x.getFullYear(),t=x.getMonth()+1+"."+x.getDate();if(["1.1","1.2","8.1","11.1","12.24","12.25","12.26","12.31"].indexOf(t)>=0)return true;
+/* Tage ohne Angabe der Firma, «Zeiten auf Anfrage»: Feiertage im Kanton St. Gallen (Neujahr, Karfreitag, Ostermontag, Auffahrt, Pfingstmontag, 1. August, Allerheiligen, Weihnachten, Stephanstag), dazu 02.01. Am 24.12. und 31.12. gelten die üblichen Zeiten. Nur Montag bis Freitag: Samstag und Sonntag sind immer geschlossen */
+function feier(x){if(x.getDay()%6===0)return false;var y=x.getFullYear(),t=x.getMonth()+1+"."+x.getDate();if(["1.1","1.2","8.1","11.1","12.25","12.26"].indexOf(t)>=0)return true;
 var a=y%19,b=Math.floor(y/100),c=y%100,g=Math.floor((8*b+13)/25),h=(19*a+b-Math.floor(b/4)-g+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),q=h+l-7*m+114,o=new Date(y,Math.floor(q/31)-1,q%31+1);
 return [-2,1,39,50].some(function(k){var e=new Date(o);e.setDate(e.getDate()+k);return e.getMonth()+1+"."+e.getDate()===t})}
 function plus(k){var x=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"}));x.setHours(12,0,0,0);x.setDate(x.getDate()+k);return x}
