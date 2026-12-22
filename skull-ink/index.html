@@ -360,7 +360,7 @@ function neu(){fertig=false;welle=null;ziel.fill(0);letzt=null;text(false);H.cla
 K.onclick=function(){auto=null;fertig?neu():ende()};
 var WEG=[[565,355],[600,318],[720,255],[850,335],[880,375]];
 function start(){auto={t:performance.now()+500};nx=sx=WEG[0][0];ny=sy=WEG[0][1];los()}
-var zz=0;
+var zz=0,tot=false;
 function bild(t){laeuft=false;if(!sichtbar)return;var weiter=false;
  if(auto){var q=(t-auto.t)/1900;if(q>=0){da=true;q=Math.min(1,q);var e=q*q*(3-2*q)*(WEG.length-1),i=Math.min(WEG.length-2,Math.floor(e)),r=e-i;strich(WEG[i][0]+(WEG[i+1][0]-WEG[i][0])*r,WEG[i][1]+(WEG[i+1][1]-WEG[i][1])*r);if(q>=1){auto=null;letzt=null}}weiter=true}
  if(welle){var R=(t-welle.t)*1.15,alles=true;for(var j=0;j<MH;j++)for(var k=0;k<MW;k++){var n=j*MW+k;if(ziel[n]<1){var a=Math.hypot(k*8-welle.x,j*8-welle.y);if(a<R)ziel[n]=Math.min(1,ziel[n]+.07);if(ziel[n]<1)alles=false}}if(alles)welle=null;weiter=true}
@@ -371,9 +371,9 @@ function bild(t){laeuft=false;if(!sichtbar)return;var weiter=false;
  N.style.transform="translate3d("+(px-nw/2)+"px,"+(py-nh*346/350+zit)+"px,0) rotate("+(24+Math.max(-7,Math.min(7,(nx-sx)*.06)))+"deg)";N.classList.toggle("da",da&&!fertig);
  male();if(!fertig&&motiv&&(zz||!weiter)&&anteil()>.7)ende();
  if(weiter)los()}
-function los(){if(!laeuft&&sichtbar){laeuft=true;requestAnimationFrame(bild)}}
+function los(){if(!tot&&!laeuft&&sichtbar){laeuft=true;requestAnimationFrame(bild)}}
 function ort(e){var b=H.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;return y>sch.ph?null:[sch.x+x/sch.f,sch.y+y/sch.f]}
-function zeig(e){if(fertig)return;var o=ort(e);if(!o){letzt=null;return}if(auto){auto=null;letzt=null}if(!da){sx=o[0];sy=o[1]}da=true;strich(o[0],o[1])}
+function zeig(e){if(tot||fertig)return;var o=ort(e);if(!o){letzt=null;return}if(auto){auto=null;letzt=null}if(!da){sx=o[0];sy=o[1]}da=true;strich(o[0],o[1])}
 function an(){H.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;letzt=null;zeig(e)});
  H.addEventListener("pointermove",function(e){if(e.target.closest("button"))return;(e.getCoalescedEvents?e.getCoalescedEvents():[]).concat([e]).slice(-8).forEach(zeig)});
  ["pointerleave","pointercancel","pointerup"].forEach(function(n){H.addEventListener(n,function(){letzt=null})})}
@@ -383,7 +383,7 @@ function bereit(){if(--offen)return;if(!bau()){gl=null;einfach();return}tex(0,A)
  male();H.classList.add("gl");an();
  new IntersectionObserver(function(l){sichtbar=l[0].isIntersecting;if(sichtbar)los()}).observe(H);
  new ResizeObserver(function(){mass();male();los()}).observe(H);
- C.addEventListener("webglcontextlost",function(e){e.preventDefault();H.classList.remove("gl");H.classList.toggle("fertig",fertig);N.classList.remove("da");sichtbar=false;einfach()});start()}
+ C.addEventListener("webglcontextlost",function(e){e.preventDefault();H.classList.remove("gl");H.classList.toggle("fertig",fertig);N.classList.remove("da");sichtbar=false;tot=true;einfach();text(fertig)});start()}
 lade("img/held_stencil"+w+".webp",function(i){A=i;bereit()});lade("img/held_tattoo"+w+".webp",function(i){B=i;bereit()});
 lade("img/held_folge.webp",function(i){Z=i;bereit()});
 window.__nadel={anteil:anteil,fertig:function(){return fertig}}})();
