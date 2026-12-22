@@ -51,7 +51,7 @@ nav a:hover{background-size:100% 2px}
 .links{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
 h1{font-size:clamp(38px,3.6vw,54px);font-weight:900}
 .links .kopf{padding-top:22px}.links .unter{margin-top:10px;font-size:17px;line-height:1.4}
-.foto{position:relative;aspect-ratio:2197/1166;align-self:start;width:100%;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px #7f93ba66,0 24px 50px -24px #050c1ecc;background:#1d2f57}
+.foto{position:relative;aspect-ratio:2197/1166;align-self:start;width:100%;border-radius:var(--r);overflow:hidden;overflow:clip;box-shadow:0 0 0 1px #7f93ba66,0 24px 50px -24px #050c1ecc;background:#1d2f57}
 .innen{position:absolute;left:0;top:0;width:100%}
 .innen img{width:100%;height:auto}
 .innen canvas,.innen svg{position:absolute;inset:0;width:100%;height:100%}
@@ -145,7 +145,7 @@ h1{font-size:clamp(38px,3.6vw,54px);font-weight:900}
 .service .knopf{margin-top:18px}
 .sp{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
 .sp div{font-weight:700;font-size:17px;line-height:1.3}
-.sp div span{display:block;font:900 44px/1.05 D,system-ui,sans-serif;color:#1f2f86;letter-spacing:-.02em}
+.sp div i{display:block;text-wrap:balance}.sp div span{display:block;white-space:nowrap;font:900 44px/1.05 D,system-ui,sans-serif;color:#1f2f86;letter-spacing:-.02em}
 .sp li{padding-left:26px;text-indent:-26px}.sp ul{grid-column:1/-1;list-style:none;padding:14px 0 0;margin-top:16px;border-top:1px solid #a9b2bc;display:grid;grid-template-columns:1fr 1fr;gap:7px 28px;font-size:16.5px}
 .sp li::before,.haken::before{content:"";display:inline-block;width:13px;height:7px;border:solid var(--blau);border-width:0 0 3px 3px;transform:rotate(-45deg);margin:0 11px 4px 1px}
 
@@ -175,6 +175,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
 @media(min-width:1021px) and (max-width:1399px){.links{display:contents}.links .kopf{grid-column:1/-1;padding-top:14px}.links .unter{max-width:none;margin-top:6px}.erst{gap:18px 24px;grid-template-columns:320px minmax(0,1fr)}.tafel{display:flex;flex-direction:column;justify-content:space-between}.unterfoto{margin-top:0}}
 @media(max-width:1020px){nav{display:none}.spr{margin-left:auto}
  .erst{grid-template-columns:1fr;gap:16px}.erst .foto{order:0}.links{display:contents}
+ .links:nth-last-child(-n+3) .tafel{display:none}
  .links .kopf{order:-1}.tafel{order:2}.unterfoto{order:3;margin-top:0}
  .preise,.service{grid-template-columns:1fr}.links .unter{max-width:none}}
 @media(max-width:760px){
@@ -205,7 +206,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
  .service{padding:22px 20px}.sp ul{grid-template-columns:1fr}.sp{gap:0 14px}.sp div span{font-size:38px}.sp div{font-size:16px}
  footer .b{flex-direction:column;align-items:flex-start}footer .wir{margin-left:0}
 }
-@media(max-width:385px){h1{font-size:31px}}
+@media(max-width:385px){h1{font-size:31px}.zeile{grid-template-columns:80px 1fr auto;gap:2px 8px}.zeile .nr{font-size:18px}.zeile .chf{font-size:18px}.sp div span{font-size:32px}}
 /* Variante 2: helle Fliesen aus dem Salon Ost, Blau als Akzent */
 .v2{--hell:#12294a;--matt:#3d5273;--linie:#c6d1df}
 .v2 body{background:#eef1f5 url(fliesen.webp) 50% 0/480px}
@@ -233,6 +234,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
 .v2 footer{background:#2b4270;color:#d5dfee}
 @media(max-width:640px){.v2 body{background-position:0 0;background-size:200vw}.v2 .foto{border-radius:0}.wahl{padding:3px;right:8px;bottom:8px}.wahl span{display:none}}
 .wahl{position:fixed;z-index:30;right:12px;bottom:12px;display:flex;align-items:center;gap:4px;background:#fff;color:#12294a;border-radius:12px;padding:4px 4px 4px 12px;font-weight:600;font-size:15px;box-shadow:0 0 0 1px #c6d1df,0 8px 22px -8px #0007}
+body:has(.wahl) footer{padding-bottom:72px}
 .wahl button{width:40px;height:40px;border-radius:9px;font-weight:700}.wahl button[aria-pressed=true]{background:#0a56c2;color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -291,7 +293,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
 <section class="b" id="gaeste">
  <div class="gkopf"><h2 data-t="g0">Das sagen unsere Gäste</h2><p class="note">Google <b data-z>4,8</b>West <span aria-hidden="true">·</span> <b data-z>4,9</b>Ost</p></div>
  <div class="gaeste" tabindex="0" role="group" aria-label="Google">
-  <article class="gast"><i aria-label="5/5">★★★★★</i><q lang="en">Absolutely one of the cleanest and best operated laundry mats my wife and I have ever been to!! Very friendly and willing to help us tourists out. Thank you and we wish you nothing but success my friend</q><p>Jeff Fordyce<span>Google, West</span></p></article>
+  <article class="gast"><i aria-label="5/5">★★★★★</i><q lang="en">Absolutely one of the cleanest and best operated laundry mats my wife and I have ever been to!! Very friendly and willing to help us tourists out. Thank you and we wish you nothing but success my friend</q><p>Jeff Fordyce<span>Google, West</span></p></article>
   <article class="gast"><i aria-label="5/5">★★★★★</i><q lang="en">After traveling around Switzerland, it was nice to find a place that made getting laundry done so easy and stress-free.</q><p>Dustin Lake<span>Google, Ost</span></p></article>
   <article class="gast"><i aria-label="5/5">★★★★★</i><q lang="en">I was especially impressed by how thoroughly he cleaned each washing machine making sure everything was spotless for the next customer. You can tell he genuinely cares about providing excellent service.</q><p>Ahmed Osman<span>Google, Ost</span></p></article>
   <article class="gast"><i aria-label="5/5">★★★★★</i><q lang="de">Hier stimmt einfach alles: Sauberkeit, Qualität, Service und eine angenehme Atmosphäre. Absolut empfehlenswert!</q><p>Patrick Dittmann<span>Google, West</span></p></article>
@@ -309,7 +311,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
  <h2 data-t="f0">Unsere Filialen</h2>
  <div class="orte">
   <article class="ort"><div class="bild"><img loading="lazy" src="west2.webp" width="1200" height="900" alt="Wash &amp; Go West"></div><div class="t"><h3>Wash &amp; Go West</h3><p>Postgasse 1<br>3800 Interlaken</p><a class="tel" href="tel:+41764166262">076 416 62 62</a><small data-t="f1">Bus 21, 102, 103, 108 bis Jungfraustrasse</small><a class="knopf" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wash+%26+Go+Interlaken+GmbH+Postgasse+1+3800+Interlaken" data-t="f3">Route öffnen</a></div></article>
-  <article class="ort"><div class="bild"><img loading="lazy" src="ost.webp" width="1200" height="900" alt="Wash &amp; Go Ost" style="object-position:60% 50%"></div><div class="t"><h3>Wash &amp; Go Ost</h3><p>Höheweg 72<br>3800 Interlaken</p><a class="tel" href="tel:+41793988743">079 398 87 43</a><small data-t="f2">Bus bis Drei Tannen</small><a class="knopf" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wash+%26+Go+Interlaken+Ost+H%C3%B6heweg+72+3800+Interlaken" data-t="f3">Route öffnen</a></div></article>
+  <article class="ort"><div class="bild"><img loading="lazy" src="ost2.webp" width="682" height="660" alt="Wash &amp; Go Ost" style="object-position:50% 8%"></div><div class="t"><h3>Wash &amp; Go Ost</h3><p>Höheweg 72<br>3800 Interlaken</p><a class="tel" href="tel:+41793988743">079 398 87 43</a><small data-t="f2">Bus bis Drei Tannen</small><a class="knopf" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wash+%26+Go+Interlaken+Ost+H%C3%B6heweg+72+3800+Interlaken" data-t="f3">Route öffnen</a></div></article>
  </div>
  <p class="zeiten" id="status2"><span class="punkt"></span><b></b> <span data-t="f4">Beide Filialen sind täglich von 06.30 bis 00.00 Uhr offen. Am 25. und 26. Dezember sowie am 1. und 2. Januar: Zeiten auf Anfrage</span></p>
 </section>
@@ -396,7 +398,7 @@ function zeig(n){schild.textContent=JT[L].n1+n+' · '+name(n);
   schild.style.transform='translate('+x+'px,'+y+'px)';schild.classList.add('da')}
 function wahl(n){if(aus[n])delete aus[n];else aus[n]=1;malen();wasser&&wasser.stoss(n)}
 function reihe(a,nr,chf,preis,leer){var el=$(nr);el.classList.toggle('leer',!a.length);
-  el.textContent=a.length===1?JT[L].n1+a[0]+' '+name(a[0]):a.length?JT[L].nm+a.join(', '):leer;$(chf).textContent=a.length?'CHF '+a.length*preis:''}
+  el.textContent=a.length===1?JT[L].n1+a[0]+' '+name(a[0]).replace(/ /g,'\u00a0'):a.length?JT[L].nm+a.join(', '):leer;$(chf).textContent=a.length?'CHF '+a.length*preis:''}
 function malen(){var w=[],t=[],J=JT[L];Object.keys(G).forEach(function(k){var n=+k,an=!!aus[n];G[n].classList.toggle('an',an);G[n].setAttribute('aria-pressed',an);
     G[n].setAttribute('aria-label',(n<9?J.t:J.w)+' '+J.ni+n+', '+name(n)+', CHF '+(n<9?8:14));if(an)(n<9?t:w).push(n)});
   reihe(w,'#nw','#cw',14,J.lw);reihe(t,'#nt','#ct',8,J.lt);
@@ -427,8 +429,14 @@ function status(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zur
   ['#status1','#status2'].forEach(function(s){$(s).classList.toggle('offen',auf);$(s+' b').textContent=t})}
 setInterval(status,30000);
 
+/* Telefon: Maschinen ausserhalb der gezeigten Haelfte sind nicht per Taste erreichbar */
+var eng=matchMedia('(max-width:640px)');
+function tasten(){var l=foto.classList.contains('l');Object.keys(G).forEach(function(k){var links=(k-1)%8<4,weg=eng.matches&&links!==l;G[k].setAttribute('tabindex',weg?-1:0);if(weg)G[k].setAttribute('aria-hidden','true');else G[k].removeAttribute('aria-hidden')})}
+eng.addEventListener?eng.addEventListener('change',tasten):eng.addListener(tasten);tasten();
+foto.addEventListener('scroll',function(){foto.scrollLeft=foto.scrollTop=0});
+
 /* Telefon: linke oder rechte Haelfte der Wand */
-$$('#haelften button').forEach(function(b){b.onclick=function(){foto.classList.remove('l','r');foto.classList.add(b.dataset.h);
+$$('#haelften button').forEach(function(b){b.onclick=function(){foto.classList.remove('l','r');foto.classList.add(b.dataset.h);tasten();
   $$('#haelften button').forEach(function(c){c.setAttribute('aria-pressed',c===b)});wasser&&wasser.neu()}});
 
 /* Bewertungen auf dem Telefon: eine pro Bild, nur von Hand */
