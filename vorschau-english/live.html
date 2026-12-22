@@ -1005,6 +1005,19 @@ html body .hero .cta a.btn[href$="#books"]{background:#2B4272!important;border-c
 <style>/* 21.12 night check: no 1-word tails in card captions; no sliced letters on the Lost and Found spine */
 .kind,.lt-book small{text-wrap:balance}
 .b3d:has(img[src*="N9Sx6"]) .bk-spine{background-size:auto,3600% 100%!important}</style>
+<style>/* 22.12: phone on its side, whole menu fits; no sliced letters on the Lost and Found preview spine */
+@media (max-width:1000px){header.menu-open nav{max-height:calc(100vh - 76px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}}
+@media (max-width:1000px) and (max-height:480px){header.menu-open nav{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:28px}
+ header.menu-open nav a:nth-child(3){border-bottom:0}}
+.fb-host[style*="N9Sx6"] .fb-thick::before{background-size:auto,3600% 100%}/* 22.12: hovering the lower edge no longer flickers: the lifted element keeps its mouse area */
+@media (hover:hover){
+ .hbtn:hover::after,.how-item:hover::after,.book:hover::after,.btn:hover::after,.btn2:hover::after,.cbtn:hover::after,.why-card:hover::after,.msg:hover>:last-child::after{content:"";position:absolute;inset:-2px -2px -11px;z-index:-1;display:block;width:auto;height:auto;background:none}
+ .res-card:hover::after{content:"";position:absolute;inset:-14px;z-index:-1;display:block!important;width:auto;height:auto;background:none;transform:none}
+ #services .acc-item:hover{transform:none}
+}
+/* 22.12: hidden parts of the 3D covers are drawn only while a book opens (smoother scrolling in Safari) */
+.book:not(.opening) .b3d :is(.bk-flap,.bk-page,.bk-back,.bk-edge){display:none}
+</style>
 </head>
 <body id="top">
 <header><div class="wrap">
