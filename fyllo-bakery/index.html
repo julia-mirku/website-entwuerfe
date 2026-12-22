@@ -531,6 +531,8 @@ body:not(.v2) .a2,body.v2 .a1{display:none!important}
   var F=document.getElementById('film');if(F&&!ruhig)new IntersectionObserver(function(x){if(x[0].isIntersecting){if(!F.src)F.src=F.dataset.src;var p=F.play();if(p)p.catch(function(){})}else F.pause()},{threshold:.25}).observe(F);else if(F){F.src=F.dataset.src;F.controls=true}
 })();
 
+// Vasilopita ist ein Neujahrskuchen: ab 03.01.2027 (Zuercher Zeit) ist der Abschnitt weg, in beiden Varianten
+(function(){function v(){var d=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'}).format(window.__jetzt||new Date());document.getElementById('vasilopita').hidden=d>='2027-01-03'}v();setInterval(v,60000)})();
 (function(){var B=[].slice.call(document.querySelectorAll('.wahl button')),m=/[?&]v=([12])/.exec(location.search);
  function w(n){var a=document.querySelectorAll('main section'),i,z=null,o;for(i=0;i<a.length;i++){o=a[i].getBoundingClientRect();if(o.top<=innerHeight*.4&&o.bottom>innerHeight*.4)z=a[i]}var t=z&&z.getBoundingClientRect().top;
   document.body.classList.toggle('v2',n===2);B.forEach(function(b,q){b.setAttribute('aria-pressed',q===n-1)});if(z&&scrollY>40)scrollBy({top:z.getBoundingClientRect().top-Math.min(80,Math.max(0,t)),behavior:'instant'});dispatchEvent(new Event('resize'))}
