@@ -428,10 +428,10 @@ var st=$('#stimmen'),pf=$$('.pf');function pfeile(){var i=Math.round(st.scrollLe
 pf.forEach(function(b){b.addEventListener('click',function(){st.scrollTo({left:(Math.round(st.scrollLeft/st.clientWidth)+ +b.dataset.r)*st.clientWidth,behavior:ruhig?'auto':'smooth'})})});st.addEventListener('scroll',pfeile,{passive:true});
 /* Zeiten: Status und Tabelle aus derselben Quelle */
 var Z={1:[12,21],2:null,3:[18,21],4:[18,21],5:[12,22],6:[12,23],0:[12,21]},A='anfrage';
-var FEST={'12-24':A,'12-31':A,'01-01':A,'01-02':A,'12-25':A,'12-26':A},FIX={'2026-12-25':[12,22],'2026-12-26':[12,23],'2027-03-26':A,'2027-03-29':A,'2027-05-06':A,'2027-05-17':A,'2027-08-01':A};
+var FEST={'01-01':A,'01-02':A,'12-25':A,'12-26':A},FIX={'2026-12-25':[12,22],'2026-12-26':[12,23],'2027-03-26':A,'2027-03-29':A,'2027-05-06':A,'2027-05-17':A,'2027-08-01':A};
 var TAG=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 function jetzt(){var t=window.__jetzt?new Date(window.__jetzt):new Date(),p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(t).forEach(function(x){p[x.type]=x.value});return{j:+p.year,m:p.month,t:p.day,min:+p.hour*60+ +p.minute}}
-function zeiten(j,m,t){var k=m+'-'+t;return FIX[j+'-'+k]||FEST[k]||Z[new Date(Date.UTC(j,m-1,t)).getUTCDay()]}
+function zeiten(j,m,t){var k=m+'-'+t;var w=Z[new Date(Date.UTC(j,m-1,t)).getUTCDay()];return FIX[j+'-'+k]||(w&&FEST[k])||w}
 function status(){var n=jetzt(),d=new Date(Date.UTC(n.j,n.m-1,n.t)),z=zeiten(n.j,n.m,n.t),w=d.getUTCDay(),s=$('#status'),tx,auf=false;
   $$('#zt tr').forEach(function(r){var k=+r.dataset.d,e=new Date(d.getTime()+((k-w+7)%7)*864e5),mm=('0'+(e.getUTCMonth()+1)).slice(-2),tt=('0'+e.getUTCDate()).slice(-2),q=zeiten(e.getUTCFullYear(),mm,tt);r.classList.toggle('h',k===w);r.cells[0].textContent=TAG[k]+(FEST[mm+'-'+tt]||FIX[e.getUTCFullYear()+'-'+mm+'-'+tt]?', '+tt+'.'+mm+'.':'');r.cells[1].textContent=q===A?'auf Anfrage':q?q[0]+' bis '+q[1]+' Uhr':'geschlossen'});
   if(z===A)tx='Heute Zeiten auf Anfrage';
@@ -440,8 +440,8 @@ function status(){var n=jetzt(),d=new Date(Date.UTC(n.j,n.m-1,n.t)),z=zeiten(n.j
   else{tx='Heute geschlossen';if(z)tx='Für heute geschlossen';for(var i=1;i<8;i++){var e=new Date(d.getTime()+i*864e5),q=zeiten(e.getUTCFullYear(),('0'+(e.getUTCMonth()+1)).slice(-2),('0'+e.getUTCDate()).slice(-2));if(q===A){tx+=', '+(i===1?'morgen':TAG[e.getUTCDay()])+' Zeiten auf Anfrage';break}if(q){tx+=', öffnet '+(i===1?'morgen':TAG[e.getUTCDay()])+' um '+q[0]+' Uhr';break}}}
   s.innerHTML='<span class="pkt'+(auf?' auf':'')+'"></span>';s.appendChild(document.createTextNode(tx));s.hidden=false;
   var md=n.m+'-'+n.t,f=$('#fest');
-  if(n.j===2026&&n.m==='12'&&+n.t<=26)f.textContent='25.12.: 12 bis 22 Uhr, 26.12.: 12 bis 23 Uhr; 24.12., 31.12., 01.01. und 02.01.: Zeiten auf Anfrage';
-  else if((n.m==='12'&&+n.t>26)||(n.m==='01'&&+n.t<=2))f.textContent='31.12., 01.01. und 02.01.: Zeiten auf Anfrage';
+  if(n.j===2026&&n.m==='12'&&+n.t<=26)f.textContent='25.12.: 12 bis 22 Uhr, 26.12.: 12 bis 23 Uhr; 01.01. und 02.01.: Zeiten auf Anfrage';
+  else if((n.m==='12'&&+n.t>26)||(n.m==='01'&&+n.t<=2))f.textContent='01.01. und 02.01.: Zeiten auf Anfrage';
   else f.textContent='An Feiertagen: Zeiten auf Anfrage'}
 status();setInterval(status,60000);window.__status=status;
 })();
