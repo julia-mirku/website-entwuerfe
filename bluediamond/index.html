@@ -6,7 +6,7 @@
 <title>BlueDiamond Fahrzeugpflege</title>
 <meta name="description" content="Keramikversiegelung, Politur und Lackschutzfolie bei BlueDiamond Fahrzeugpflege.">
 <script>window.V2=new URLSearchParams(location.search).get('v')=='2';if(V2)document.documentElement.className='v2';
-document.write(V2?'<link rel="preload" as="image" href="halle_3_haube_k.webp" media="(max-width:700px)"><link rel="preload" as="image" href="halle_3_haube.webp" media="(min-width:701px)">':'<link rel="preload" as="image" href="lack_bd1.webp">')</script>
+document.write(V2?'<link rel="preload" as="image" href="halle_3_haube_k.webp" media="(max-width:700px)"><link rel="preload" as="image" href="halle_3_haube.webp" media="(min-width:701px)">':'<link rel="preload" as="image" href="lack_bd2.webp">')</script>
 <style>
 @font-face{font-family:"Krona One";src:url(krona-one.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Schibsted Grotesk";src:url(schibsted-grotesk.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -28,7 +28,7 @@ p{text-wrap:pretty}.wort p{margin-top:28px;max-width:520px;color:var(--grau)}
 .reihe{display:flex;align-items:center;gap:24px;margin-top:30px;flex-wrap:wrap}
 .kn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:10px;padding:0 24px;font-weight:600;background:var(--rot);color:#fff;transition:background .2s,box-shadow .2s;white-space:nowrap}.kn svg{width:18px;height:18px;flex:none}
 .stern{font-size:16px;line-height:1.35}.stern svg{width:15px;height:15px;vertical-align:-2px;fill:#d79a1e}
-.lack{position:relative;min-width:0;overflow:hidden;background:#0b4f70 url(lack_bd1.webp) 50% 0/cover;border-radius:34px 0 0 34px;user-select:none;-webkit-user-select:none}
+.lack{position:relative;min-width:0;overflow:hidden;background:#0b4f70 url(lack_bd2.webp) 50% 0/cover;border-radius:34px 0 0 34px;user-select:none;-webkit-user-select:none}
 .lack canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:none}
 .tuch{position:absolute;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;pointer-events:none;border:2px solid #fff;background:#ffffff1f;opacity:0;transition:opacity .2s}
 .marke{position:absolute;bottom:104px;color:#fff;font-weight:600;font-size:16px;line-height:1.25;background:#06283acc;border-radius:12px;padding:9px 15px;pointer-events:none;transition:opacity .5s}.marke.a{left:28px}.marke.b{right:28px;text-align:right}
@@ -334,7 +334,7 @@ gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,ID.byteLength,gl
 const v2=gl.createVertexArray();gl.bindVertexArray(v2);gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
 const tx=(lin)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const a of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,a,gl.CLAMP_TO_EDGE);for(const a of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,a,gl.LINEAR);return t};
 const tf=tx(),tb=tx(),tc=tx(),fb=gl.createFramebuffer(),t1=tx(),t2=tx(),fg=gl.createFramebuffer();let bt=[1,1,0,0],fw=1,fh=1;
-const bild=new Image;bild.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tb);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,bild);bereit=true;mass();start()};/* kam das Bild nicht (z. B. 503), noch bis zu 3 Mal holen: nach 1,5 / 4 / 10 s mit ?r=N (Julia 20.12) */let bv=0;bild.onerror=()=>{if(bv<3){const n=++bv;setTimeout(()=>{bild.src='lack_bd1.webp?r='+n},[1500,4000,10000][n-1])}};bild.src='lack_bd1.webp';
+const bild=new Image;bild.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tb);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,bild);bereit=true;mass();start()};/* kam das Bild nicht (z. B. 503), noch bis zu 3 Mal holen: nach 1,5 / 4 / 10 s mit ?r=N (Julia 20.12) */let bv=0;bild.onerror=()=>{if(bv<3){const n=++bv;setTimeout(()=>{bild.src='lack_bd2.webp?r='+n},[1500,4000,10000][n-1])}};bild.src='lack_bd2.webp';
 function mass(){const r=box.getBoundingClientRect();const alt=W;W=r.width;H=r.height;S=Math.max(.62,Math.min(1.25,W/820));pultO=$('.pult').offsetTop;dpr=Math.min(devicePixelRatio||1,W>700?1.5:2)*qu;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
  fw=Math.round(cv.width*.75);fh=Math.round(cv.height*.75);gl.bindTexture(gl.TEXTURE_2D,tf);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,fw,fh,0,gl.RGBA,gl.HALF_FLOAT,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tf,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  const a=W/H,ia=1080/1300;bt=a>ia?[1,ia/a,0,0]:[a/ia,1,(1-a/ia)*.25,0];if(bt[1]<.85)bt[3]=Math.min(1-bt[1],.015);
