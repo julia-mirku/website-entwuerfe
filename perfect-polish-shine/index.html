@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://julia-mirku.github.io/website-entwuerfe/perfect-polish-shine/img/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23D4000A'/%3E%3Cpath d='M16 5l2.6 8.4L27 16l-8.4 2.6L16 27l-2.6-8.4L5 16l8.4-2.6z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="img/porsche.webp" as="image">
+<link rel="preload" href="img/tuch2.webp" as="image">
 <style>
 @font-face{font-family:"Libre Baskerville";src:url(fonts/LibreBaskerville-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -107,7 +108,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .karte:hover .b img{transform:scale(1.045)}.karte:hover .b img+img,.karte.an .b img+img{opacity:1}
 .karte .x{padding:18px 16px 8px 19px;display:flex;flex-direction:column}
 .karte p{font-size:16px;line-height:1.42;margin-top:8px;color:var(--text2)}
-.teil .merk{margin-top:auto;align-self:flex-start;min-height:46px;font-weight:600;font-size:16px;display:flex;align-items:center;gap:10px;transition:color .2s}
+.teil .merk{text-align:left;margin-top:auto;align-self:flex-start;min-height:46px;font-weight:600;font-size:16px;display:flex;align-items:center;gap:10px;transition:color .2s}
 .teil .merk:hover{color:var(--rot-d)}
 .haken{width:20px;height:20px;border-radius:var(--r);box-shadow:inset 0 0 0 2px var(--rot);display:grid;place-items:center;flex:none;transition:background .2s}
 .haken svg{width:14px;height:14px;fill:none;stroke:var(--auf-rot);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .25s}
@@ -201,11 +202,23 @@ dialog h2{font-size:26px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
 .oben h1{font-family:var(--titel);font-weight:var(--titel-w,600);font-size:clamp(46px,5.1vw,84px);line-height:1;letter-spacing:-.01em;margin:0 0 20px}
 .oben p{max-width:25em;font-size:19px;line-height:1.5;margin:0 0 28px}
 .tun{display:flex;flex-wrap:wrap;gap:12px}
-.tun .knopf{padding:0 16px}.tun .rot{min-width:172px}
+.tun .knopf{padding:0 16px}#enthuellen{min-width:172px}
+#enthuellen:not(.rot):hover{background:none;color:var(--text);box-shadow:inset 0 0 0 2px var(--text)}
 .buehne{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}
 .buehne img,.buehne canvas{position:absolute;display:block;max-width:none;-webkit-user-drag:none;pointer-events:none}
 .buehne canvas{inset:0;width:100%;height:100%}
 .buehne .ersatz{transition:opacity .6s}
+/* Auto erst zeigen, wenn auch das Tuch da ist; spaetestens nach 3,5 s */
+.buehne .grund{transition:opacity .3s}.buehne:not([data-bereit]) .grund{animation:warten .3s 3.5s both}
+@keyframes warten{from{opacity:0}to{opacity:1}}
+/* Lichtreflex laeuft nach dem Enthuellen einmal ueber den Lack, die Maske laesst Scheiben und Raeder frei */
+.glanz{position:absolute;overflow:hidden;pointer-events:none;visibility:hidden;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.szene[data-a=porsche] .glanz{-webkit-mask-image:url(img/porsche-lack.webp);mask-image:url(img/porsche-lack.webp)}
+.szene[data-a=m140i] .glanz{-webkit-mask-image:url(img/m140i-lack.webp);mask-image:url(img/m140i-lack.webp)}
+.glanz i{position:absolute;top:0;bottom:0;left:0;width:34%;transform:translateX(-60%) skewX(-24deg);background:linear-gradient(90deg,transparent 0,rgba(255,255,255,.1) 22%,rgba(255,255,255,.62) 50%,rgba(255,255,255,.12) 66%,rgba(255,255,255,.3) 76%,transparent 88%)}
+.szene[data-a=m140i] .glanz i{background:linear-gradient(90deg,transparent 0,rgba(255,255,255,.25) 22%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.3) 66%,rgba(255,255,255,.7) 76%,transparent 88%)}
+.glanz.laeuft{visibility:visible}.glanz.laeuft i{animation:glanz 1.7s cubic-bezier(.4,.1,.5,1) both;will-change:transform}
+@keyframes glanz{to{transform:translateX(300%) skewX(-24deg)}}
 .buehne.greifbar{cursor:grab}.buehne.zieht{cursor:grabbing}
 .wink{position:absolute;z-index:3;pointer-events:none;background:#fff;color:#1b1a19;font-size:16px;line-height:1;padding:11px 15px;border-radius:4px;box-shadow:0 6px 18px rgba(40,10,10,.22);display:flex;gap:9px;align-items:center;white-space:nowrap;opacity:0;transition:opacity .35s}
 .wink.da{opacity:1}.wink svg{width:22px;height:12px}
@@ -219,7 +232,7 @@ dialog h2{font-size:26px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
  .oben{display:flex;flex-direction:column;padding-bottom:8px;height:auto;max-height:none;min-height:0}
  .oben .wort{display:contents}.buehne{order:-2}.autos{order:-1}
  .oben h1,.oben p,.tun,.autos{margin-left:var(--rand);margin-right:var(--rand)}
- .tun{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tun .knopf{padding:0 6px;min-width:0}
+ .tun{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tun .knopf,#enthuellen{padding:0 6px;min-width:0}
  .oben h1{font-size:clamp(33px,10.7vw,60px);margin-bottom:12px}
  .oben p{font-size:18px;margin-bottom:20px}
  .buehne{height:min(98vw,58svh);-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
@@ -228,8 +241,8 @@ dialog h2{font-size:26px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
 @media(max-width:380px){.tun .knopf{font-size:15.5px}}
 /* Telefon quer: Bild, Text und Knopf passen in die Hoehe */
 @media(max-height:520px) and (min-width:601px) and (orientation:landscape){
- .oben{min-height:300px}.oben h1{font-size:30px;margin-bottom:8px}.oben p{font-size:16px;line-height:1.35;margin-bottom:12px}
- .tun{gap:8px}.tun .knopf{min-height:42px;height:42px;font-size:15.5px;padding:0 10px}.tun .rot{min-width:136px}.autos{margin-top:4px;gap:0 16px}.autos button{font-size:15.5px;padding:7px 0 5px}
+ .oben{height:auto;max-height:none;min-height:max(300px,calc(100svh - var(--kopf)))}.oben .wort{padding-top:10px;padding-bottom:14px}.oben h1{font-size:30px;margin-bottom:8px}.oben p{font-size:16px;line-height:1.35;margin-bottom:12px}
+ .tun{gap:8px}.tun .knopf{min-height:42px;height:42px;font-size:15.5px;padding:0 10px}#enthuellen{min-width:144px}.autos{margin-top:4px;gap:0 16px}.autos button{font-size:15.5px;padding:7px 0 5px}
 }
 @media(max-width:350px){.tun{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.wink,.szene,.buehne .ersatz{transition:none}}
@@ -245,10 +258,10 @@ dialog h2{font-size:26px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
 <main>
 <section class="oben" id="oben">
 <div class="wort"><h1>Zum Enthüllen schön</h1><p>Lackkorrektur, Keramikversiegelung und Innenraumaufbereitung. Betim Bunjaku bringt Ihr Auto in Handarbeit zum Glänzen.</p>
-<div class="tun"><button class="knopf rot" type="button" id="enthuellen">Auto enthüllen</button><a class="knopf" href="#anfrage">Anfrage vorbereiten</a></div>
+<div class="tun"><button class="knopf rot" type="button" id="enthuellen">Auto enthüllen</button><a class="knopf" id="anfragen" href="#anfrage">Anfrage vorbereiten</a></div>
 <div class="autos" role="group" aria-label="Auto unter dem Tuch"><button type="button" data-a="porsche" aria-pressed="true">Porsche 911 Turbo 9FF</button><button type="button" data-a="m140i" aria-pressed="false">BMW M140i</button></div></div>
-<div class="buehne" id="buehne"><div class="szene an" data-a="porsche"><img class="grund" src="img/porsche.webp" alt="Schwarzer Porsche 911 Turbo 9FF in der Werkstatt von Perfect Polish Shine" width="2000" height="1500" fetchpriority="high" draggable="false"><canvas aria-hidden="true"></canvas></div>
-<div class="szene" data-a="m140i"><img class="grund" src="img/m140i.webp" alt="Weisser BMW M140i in der Werkstatt von Perfect Polish Shine" width="2000" height="1500" draggable="false"><canvas aria-hidden="true"></canvas></div>
+<div class="buehne" id="buehne"><div class="szene an" data-a="porsche"><img class="grund" src="img/porsche.webp" alt="Schwarzer Porsche 911 Turbo 9FF in der Werkstatt von Perfect Polish Shine" width="2000" height="1500" fetchpriority="high" draggable="false"><span class="glanz" aria-hidden="true"><i></i></span><canvas aria-hidden="true"></canvas></div>
+<div class="szene" data-a="m140i"><img class="grund" src="img/m140i.webp" alt="Weisser BMW M140i in der Werkstatt von Perfect Polish Shine" width="2000" height="1500" draggable="false"><span class="glanz" aria-hidden="true"><i></i></span><canvas aria-hidden="true"></canvas></div>
 <span class="wink" aria-hidden="true">Am Tuch ziehen <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h19M15 1l5 5-5 5"/></svg></span>
 </div>
 </section>
@@ -265,7 +278,7 @@ dialog h2{font-size:26px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
 </div></div></section>
 
 <section class="teil" id="halb"><div class="w">
-<h2>Halb und halb</h2><p class="unter">Eine Hälfte ist bearbeitet, die andere noch nicht. Bewegen Sie den Rahmen und vergleichen Sie beide aus&nbsp;der&nbsp;Nähe.</p>
+<h2>Halb und halb</h2><p class="unter">Eine Hälfte ist bearbeitet, die andere noch nicht. Bewegen Sie die Rahmen und vergleichen Sie beide Hälften aus&nbsp;der&nbsp;Nähe.</p>
 <div class="halb">
 <div class="ganz" tabindex="0" role="group" aria-label="Aufnahme mit zwei Hälften. Mit den Pfeiltasten verschieben Sie den Ausschnitt."><div class="rahmen"></div><div class="rahmen fertig"></div></div>
 <div class="paar"><div class="namen" aria-hidden="true"><span><i></i>Unbearbeitet</span><span class="f"><i></i>Bearbeitet</span></div>
@@ -293,7 +306,7 @@ dialog h2{font-size:26px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
 <div class="lb" id="lbw">Gewünschte Arbeiten</div><div class="wahl" role="group" aria-labelledby="lbw"></div></div>
 <div class="zettel"><h3>Ihr Text</h3><p class="text" id="text"></p>
 <div class="zt"><button class="knopf rot" type="button" id="kopie">Text kopieren</button><a class="knopf" href="tel:+41799441642">079 944 16 42</a></div>
-<p class="klein"><span id="kstat" role="status">Von hier wird nichts verschickt.</span> Der Text passt für eine Nachricht auf <a class="t" href="https://www.instagram.com/perfect_polish_shine/" target="_blank" rel="noopener">Instagram</a> oder für&nbsp;den&nbsp;Anruf.</p></div>
+<p class="klein"><span id="kstat" role="status">Von hier wird nichts verschickt.</span> Verwenden Sie den Text für eine Nachricht auf <a class="t" href="https://www.instagram.com/perfect_polish_shine/" target="_blank" rel="noopener">Instagram</a> oder für Ihren&nbsp;Anruf.</p></div>
 </div></div></section>
 
 <section class="teil" id="kontakt"><div class="w kont">
@@ -337,7 +350,7 @@ var A=[
 var s=$('#arbeiten'),foto=$('.foto',s),liste=$('.liste',s),n1=$('.liste h3',s),n2=$('.name',s),wahl=$('.wahlauto',s),i=0,j=0,lauf=0,vorrat={},nah=false;
 var T=A.map(function(a,k){var b=taste('wa'),h=el('span','b');h.append(bild(a[0]+'_tuch'));b.append(h,el('span','n',a[1]));b.onclick=function(){auto(k)};wahl.append(b);return b});
 var J=[1,2,3,4,5].map(function(n){var b=taste('job'),x=el('span');b.append(x);b.onclick=function(){zeig(j===n?0:n)};liste.append(b);return b});
-function lade(k,n){var id=A[k][0]+'_'+n;if(vorrat[id])return vorrat[id];var m=new Image;m.decoding='async';m.sizes='(max-width:820px) 94vw, 690px';m.srcset=BILD+id+'_s.webp 800w,'+BILD+id+'.webp 1360w';m.src=BILD+id+'.webp';m.alt=A[k][1]+(n?': '+A[k][2][n-1]:', fertig aufbereitet');m.draggable=false;return vorrat[id]=zaeh(m)}
+function lade(k,n){var id=A[k][0]+'_'+n;if(vorrat[id])return vorrat[id];var m=new Image;m.decoding='async';m.sizes='(max-width:820px) 94vw, 690px';m.srcset=BILD+id+'_s.webp 800w,'+BILD+id+'.webp 1360w';m.src=BILD+id+'.webp';m.alt=A[k][1]+(id==='rs3_2'?' von hinten, fertig aufbereitet':n?': '+A[k][2][n-1]:', fertig aufbereitet');m.draggable=false;return vorrat[id]=zaeh(m)}
 function zeig(n){j=n;var m=lade(i,n),me=++lauf;J.forEach(function(b,k){druck(b,k+1===n)});
  function rein(){if(me!==lauf||foto.lastChild===m&&m.classList.contains('da'))return;m.classList.remove('da');foto.append(m);m.offsetWidth;m.classList.add('da');
   /* das neue Bild blendet ueber dem alten ein, darum nie ein leerer Moment */
@@ -362,26 +375,28 @@ bremssattel:{n:'Bremssattel',w:'Bremssattel an einem Porsche 911',g:[900,403,668
 leder:{n:'Leder',w:'Sitz in einem Mercedes-Benz',g:[1002,196,756,1159],seite:1,b:260,t:[.2,.86],d:[165,400],s:[.45,190]},
 lack:{n:'Lack',w:'Lack an einem Mercedes-Benz',g:[907,300,898,1140],seite:-1,b:190,t:[.16,.82],d:[106,300],s:[.5,112]}};
 var M=[1800,1200],s=$('#halb'),f=$('.ganz',s),R=$$('.rahmen',s),C=$$('canvas',s),proben=$('.proben',s),was=$('.was',s),akt,q={},ist=null,soll=null,takt=0,auf=false,benutzt=false,start=0;
-var T=Object.keys(H).map(function(k){var b=taste('probe'),h=el('span','b');h.append(bild('h_'+k+'_s'));b.append(h,el('span','n',H[k].n));b.onclick=function(){nimm(k)};proben.append(b);b.k=k;return b});
+var T=Object.keys(H).map(function(k){var b=taste('probe'),h=el('span','b');h.append(bild('h_'+k+'_s'));b.append(h,el('span','n',H[k].n));b.onclick=function(){nimm(k);scharf()};proben.append(b);b.k=k;return b});
 Object.keys(H).forEach(function(k){var h=H[k],g=h.g,x=g[2]-g[0],y=g[3]-g[1],l=Math.hypot(x,y);h.l=l;h.u=[x/l,y/l];h.no=[y/l*h.seite,-x/l*h.seite]});
 function klemm(v,a,b){return v<a?a:v>b?b:v}
 function mass(){var d=Math.min(devicePixelRatio||1,2);C.forEach(function(c){var r=c.parentNode;c.width=Math.round(r.clientWidth*d);c.height=Math.round(r.clientHeight*d)});mal()}
-function mal(){if(!ist||!C[0].width)return;var h=H[akt],k=f.clientWidth/M[0],gr=q[akt].gross,hoch=h.b*C[0].height/C[0].width,ax=h.g[0]+h.u[0]*ist.t*h.l,ay=h.g[1]+h.u[1]*ist.t*h.l;
+function mal(){if(!ist||!C[0].width)return;var h=H[akt],k=f.clientWidth/M[0],gr=q[akt].gross||(q[akt].klein.naturalWidth?q[akt].klein:null),hoch=h.b*C[0].height/C[0].width,ax=h.g[0]+h.u[0]*ist.t*h.l,ay=h.g[1]+h.u[1]*ist.t*h.l;
  [-1,1].forEach(function(v,i){var px=ax+h.no[0]*ist.d*v,py=ay+h.no[1]*ist.d*v,r=R[i].style;r.width=h.b*k+'px';r.height=hoch*k+'px';r.transform='translate3d('+(px-h.b/2)*k+'px,'+(py-hoch/2)*k+'px,0)';
   if(!gr)return;var c=C[i],x=c.getContext('2d'),z=gr.naturalWidth/M[0];x.imageSmoothingQuality='high';x.drawImage(gr,(px-h.b/2)*z,(py-hoch/2)*z,h.b*z,hoch*z,0,0,c.width,c.height)})}
 function geh(){if(!takt)takt=requestAnimationFrame(schritt)}
 function schritt(zeit){takt=0;var h=H[akt];
  if(start&&!benutzt){/* einmal zeigen, dass sich der Rahmen bewegt */var u=Math.max(0,zeit-start)/2600;if(u<1){soll.t=h.s[0]+(h.t[1]-h.s[0])*.7*Math.sin(u*Math.PI);geh()}else{start=0;soll.t=h.s[0]}}
  var a=soll.t-ist.t,b=soll.d-ist.d,v=ruhig?1:.22;ist.t+=a*v;ist.d+=b*v;mal();if(Math.abs(a)>.0006||Math.abs(b)>.4)geh()}
-function lade(k){if(q[k])return q[k];var o=q[k]={klein:zaeh(bild('h_'+k,H[k].w+', eine Hälfte ist bearbeitet')),gross:null},b=zaeh(bild('nah_'+k));function da(){if(b.naturalWidth){o.gross=b;if(akt===k)mal()}}b.addEventListener('load',da);da();return o}
+function lade(k){if(q[k])return q[k];var o=q[k]={klein:zaeh(bild('h_'+k,H[k].w+', eine Hälfte ist bearbeitet')),gross:null};o.klein.addEventListener('load',function(){if(akt===k)mal()});return o}
+/* Das grosse Bild (rund 20 MB Speicher) erst bei der ersten Beruehrung und immer nur das gewaehlte; bis dahin zeigt die Lupe das kleine */
+function scharf(){var k=akt,o=k&&q[k];if(!o||o.holt)return;Object.keys(q).forEach(function(n){if(n!==k)q[n].gross=q[n].holt=null});var b=o.holt=zaeh(bild('nah_'+k));function da(){if(b.naturalWidth&&o.holt===b&&!o.gross){o.gross=b;if(akt===k)mal()}}b.addEventListener('load',da);da()}
 function nimm(k){akt=k;var h=H[k],o=lade(k);start=0;T.forEach(function(b){druck(b,b.k===k)});was.textContent=h.w;ist={t:h.s[0],d:h.s[1]};soll={t:h.s[0],d:h.s[1]};
  $$('img',f).forEach(function(m){if(m!==o.klein)m.classList.remove('da')});if(!o.klein.parentNode)f.prepend(o.klein);o.klein.offsetWidth;o.klein.classList.add('da');mal()}
-function hin(e){benutzt=true;var h=H[akt],r=f.getBoundingClientRect(),k=r.width/M[0],x=(e.clientX-r.left)/k-h.g[0],y=(e.clientY-r.top)/k-h.g[1];
+function hin(e){benutzt=true;scharf();var h=H[akt],r=f.getBoundingClientRect(),k=r.width/M[0],x=(e.clientX-r.left)/k-h.g[0],y=(e.clientY-r.top)/k-h.g[1];
  soll.t=klemm((x*h.u[0]+y*h.u[1])/h.l,h.t[0],h.t[1]);soll.d=klemm(Math.abs(x*h.no[0]+y*h.no[1]),h.d[0],h.d[1]);geh()}
 f.addEventListener('pointermove',function(e){if(akt&&(e.pointerType==='mouse'||auf))hin(e)});
 f.addEventListener('pointerdown',function(e){if(!akt)return;auf=true;hin(e)});
 ['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(){auf=false})});
-f.addEventListener('keydown',function(e){var v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!v||!akt)return;e.preventDefault();benutzt=true;var h=H[akt],w=26;
+f.addEventListener('keydown',function(e){var v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!v||!akt)return;e.preventDefault();benutzt=true;scharf();var h=H[akt],w=26;
  soll.t=klemm(soll.t+(v[0]*h.u[0]+v[1]*h.u[1])*w/h.l,h.t[0],h.t[1]);soll.d=klemm(soll.d+(v[0]*h.no[0]+v[1]*h.no[1])*w,h.d[0],h.d[1]);geh()});
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();nimm('bremssattel');new ResizeObserver(mass).observe(f);mass()}},{rootMargin:'600px'}).observe(s);
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();if(!ruhig&&!benutzt&&akt){start=performance.now()+300;geh()}Object.keys(H).forEach(lade)}},{threshold:.6}).observe(f);
@@ -393,27 +408,27 @@ var OK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.500 6.500 12 1
 /* Name, Text, Wortlaut im Anfragetext, Bildbeschreibung, Lage der beiden Bilder */
 var L=[
 ['korr','Lackkorrektur','Der Lack wird in mehreren Durchgängen poliert, damit feine Kratzer verschwinden und die Farbe wieder tief wirkt.','eine Lackkorrektur','Schwarzer Lack unter der Lampe, eine Hälfte ist poliert','38% 50%','60% 50%'],
-['keramik','Keramik\u00adversiegelung','Sie schützt den Lack, lässt Wasser abperlen und macht die Pflege im Alltag einfacher.','eine Keramikversiegelung','Himmel und Wolken spiegeln sich im Lack eines Porsche 911','45% 50%','66% 50%'],
+['keramik','Keramik\u00adversiegelung','Die Versiegelung schützt den Lack, lässt Wasser abperlen und macht die Pflege im Alltag einfacher.','eine Keramikversiegelung','Himmel und Wolken spiegeln sich im Lack eines Porsche 911','45% 50%','66% 50%'],
 ['innen','Innenraum\u00adaufbereitung','Leder, Polster und Armaturen werden gründlich gereinigt und gepflegt. So steigen Sie wieder gern ein.','eine Innenraumaufbereitung','Ein Lenkrad wird mit dem Pinsel gereinigt','46% 50%','40% 50%'],
 ['motor','Motorraum','Gründlich gereinigt und gepflegt, damit Ihr Auto auch unter der Haube gut aussieht.','die Pflege des Motorraums','Sauberer Motorraum eines BMW M4','32% 50%','24% 50%'],
-['felgen','Felgen und Bremsen','Demontiert, innen und aussen versiegelt. Bremsstaub haftet weniger und das Waschen geht leichter.','die Aufbereitung von Felgen und Bremsen','Felge mit rotem Bremssattel an einem Mercedes-AMG','62% 50%','55% 50%'],
-['wasch','Handwäsche','Ihr Auto wird von Hand gewaschen. Ein Keramikspray kann dem Lack zum Schluss Glanz und Schutz geben.','eine Handwäsche','Porsche 911 voller Schaum','50% 50%','60% 50%']];
+['felgen','Felgen und Bremsen','Die Felgen werden demontiert und innen wie aussen versiegelt, die Bremssättel ebenfalls. Bremsstaub haftet weniger und das Waschen geht leichter.','die Aufbereitung von Felgen und Bremsen','Felge mit rotem Bremssattel an einem Mercedes-AMG','62% 50%','55% 50%'],
+['wasch','Handwäsche','Ihr Auto wird von Hand gewaschen. Zum Schluss kann ein Keramikspray dem Lack Glanz und Schutz geben.','eine Handwäsche','Porsche 911 voller Schaum','50% 50%','60% 50%']];
 var k=$('.sechs'),w=$('.wahl'),an={},P={},marke=$('#marke'),text=$('#text'),stat=$('#kstat'),uhr;
-function setz(id){an[id]=!an[id];P[id].forEach(function(b){druck(b,an[id])});P[id][0].lastChild.textContent=an[id]?'In Ihrer Anfrage':'Für die Anfrage';P[id].karte.classList.toggle('an',an[id]);schreib()}
+function setz(id){an[id]=!an[id];P[id].forEach(function(b){druck(b,an[id])});P[id][0].lastChild.textContent=an[id]?'In Ihrer Anfrage':'Zur Anfrage hinzufügen';P[id].karte.classList.toggle('an',an[id]);schreib()}
 L.forEach(function(l){var id=l[0],nm=l[1].replace('\u00ad',''),c=el('article','karte'),b=el('div','b'),x=el('div','x'),m=taste('merk'),h=taste();
  [0,1].forEach(function(n){var i=new Image;i.loading='lazy';i.decoding='async';i.alt=n?'':l[4];i.style.objectPosition=l[5+n];i.src=BILD+'l_'+id+'_'+n+'.webp';b.append(i)});
- m.innerHTML=h.innerHTML='<span class="haken">'+OK+'</span>';m.append(el('span','','Für die Anfrage'));m.setAttribute('aria-label','Für die Anfrage: '+nm);
+ m.innerHTML=h.innerHTML='<span class="haken">'+OK+'</span>';m.append(el('span','','Zur Anfrage hinzufügen'));m.setAttribute('aria-label','Zur Anfrage hinzufügen: '+nm);
  h.append(el('span','',l[1]));druck(m);druck(h);m.onclick=h.onclick=function(){setz(id)};P[id]=[m,h];P[id].karte=c;
  x.append(el('h3','',l[1]),el('p','',l[2]),m);c.append(b,x);k.append(c);w.append(h)});
 function schreib(){var a=marke.value.trim(),g=L.filter(function(l){return an[l[0]]}).map(function(l){return l[3]}),t=function(x){return document.createTextNode(x)};
  text.textContent='';text.append(t('Guten Tag Herr Bunjaku\n\n'));
  if(a)text.append(t('Es geht um mein Auto: '),el('mark','',a),t('\n'));
- if(g.length){text.append(t('Ich interessiere mich für '));g.forEach(function(x,i){if(i)text.append(t(i===g.length-1?' und ':', '));text.append(el('mark','',x))});text.append(t('.'))}
+ if(g.length){text.append(t('Ich interessiere mich für '));g.forEach(function(x,i){if(i)text.append(t(i===g.length-1?(g.some(function(y){return / und /.test(y)})?' sowie ':' und '):', '));text.append(el('mark','',x))});text.append(t('.'))}
  else text.append(t('Welche Arbeiten empfehlen Sie '+(a?'dafür':'für mein Auto')+'?'));
  text.append(t('\n\nWann passt es Ihnen und mit welchem Preis darf ich rechnen?\n\nFreundliche Grüsse'))}
 marke.addEventListener('input',schreib);schreib();
 $('#kopie').onclick=function(){var b=this,x=text.textContent;
- function gut(){b.textContent='Text kopiert';stat.textContent='Kopiert und bereit.';clearTimeout(uhr);uhr=setTimeout(function(){b.textContent='Text kopieren';stat.textContent='Von hier wird nichts verschickt.'},3500)}
+ function gut(){b.textContent='Text kopiert';stat.textContent='Der Text ist kopiert.';clearTimeout(uhr);uhr=setTimeout(function(){b.textContent='Text kopieren';stat.textContent='Von hier wird nichts verschickt.'},3500)}
  function sonst(){var a=el('textarea','sr');a.value=x;document.body.append(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();b.focus({preventScroll:true});if(ok)gut();else{var r=document.createRange();r.selectNodeContents(text);var s=getSelection();s.removeAllRanges();s.addRange(r);stat.textContent='Der Text ist markiert und lässt sich nun kopieren.'}}
  if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(x).then(gut,sonst);else sonst()};
 })();
@@ -424,21 +439,23 @@ $$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.tar
 <script src="tuch.js"></script>
 <script>/* Buehne: je Auto eine Szene aus Foto und Tuch, beide im selben Ausschnitt */
 (function(){
-var b=document.getElementById('buehne'),wink=b.querySelector('.wink'),kn=document.getElementById('enthuellen'),wahl=document.querySelectorAll('.autos button'),
+var b=document.getElementById('buehne'),wink=b.querySelector('.wink'),kn=document.getElementById('enthuellen'),anf=document.getElementById('anfragen'),gl=0,wahl=document.querySelectorAll('.autos button'),
     still=matchMedia('(prefers-reduced-motion:reduce)'),tel=matchMedia('(max-width:820px) and (orientation:portrait),(max-width:600px)'),S={},zug=null,tw=0,A={},a;
-b.querySelectorAll('.szene').forEach(function(s){A[s.dataset.a]={n:s.dataset.a,s:s,foto:s.querySelector('.grund'),cv:s.querySelector('canvas'),T:null,ersatz:null,offen:false}});a=A.porsche;
+b.querySelectorAll('.szene').forEach(function(s){A[s.dataset.a]={n:s.dataset.a,s:s,foto:s.querySelector('.grund'),glanz:s.querySelector('.glanz'),cv:s.querySelector('canvas'),T:null,ersatz:null,offen:false}});a=A.porsche;
 function ausschnitt(){var w=b.clientWidth,h=b.clientHeight,hoch=tel.matches,s=Math.max(w/(hoch?1085:1200),h/900*(hoch?1.02:1));if(!w)return;
   var s0=s;for(var n in A){var z=A[n];s=!hoch&&n==='m140i'&&h/s0<=770?Math.max(s0,h/748):s0;var x=hoch?Math.max(0,Math.min(n==='m140i'?85:115,1200-w/s)):(1200-w/s)/2,y=Math.max(0,Math.min(900-h/s,n==='m140i'?(hoch?60:900-h/s-(h/s0<=770?0:66)):(hoch?130:Math.max(862-h/s,Math.min(112,900-h/s)))));
-    z.S={s:s,x:x,y:y};z.foto.style.cssText='left:'+(-x*s)+'px;top:'+(-y*s)+'px;width:'+1200*s+'px;height:'+900*s+'px';
+    z.S={s:s,x:x,y:y};z.glanz.style.cssText=z.foto.style.cssText='left:'+(-x*s)+'px;top:'+(-y*s)+'px;width:'+1200*s+'px;height:'+900*s+'px';
     var k=TUCH_AUTOS[n].kasten;if(z.ersatz)z.ersatz.style.cssText='left:'+((k[0]-x)*s)+'px;top:'+((k[1]-y)*s)+'px;width:'+k[2]*s+'px;height:'+k[3]*s+'px;opacity:'+(z.offen?0:1);
-    if(z.T){var d=Math.min(2,devicePixelRatio||1);z.T.sicht([x,y,w/s,h/s],Math.round(w*d),Math.round(h*d))}}
+    if(z.T){var d=devicePixelRatio||1;d=d<1.5?d*1.6:Math.min(2,d); /* feine Kante auch auf einfachen Bildschirmen */z.T.sicht([x,y,w/s,h/s],Math.round(w*d),Math.round(h*d))}}
   S=a.S;var ww=wink.offsetWidth||180;wink.style.left=Math.min(w-ww-14,(905-S.x)*s-ww*.5)+'px';wink.style.top=((a.n==='m140i'?182:320)-S.y)*s+'px'}
 function schrift(){kn.textContent=a.offen?'Wieder zudecken':'Auto enthüllen'}
-function stand(o){a.offen=o;schrift()}
+function stand(o){a.offen=o;schrift();kn.classList.toggle('rot',!o);anf.classList.toggle('rot',o);clearTimeout(gl);for(var n in A)A[n].glanz.classList.remove('laeuft');
+  if(o&&!still.matches){var z=a;gl=setTimeout(function(){z.glanz.classList.add('laeuft')},a.T?1050:500)}}
 function fahre(z,ms){cancelAnimationFrame(tw);var T=a.T;if(!T)return;if(still.matches){T.setze(z);return}
   var v=T.wert(),n0=performance.now();(function f(n){var p=Math.min(1,Math.max(0,(n-n0)/ms)),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;T.ziel(v+(z-v)*e);if(p<1)tw=requestAnimationFrame(f)})(n0)}
 function weg(){wink.classList.remove('da')}
-kn.addEventListener('click',function(){var o=!a.offen;weg();stand(o);if(!a.T){if(a.ersatz)a.ersatz.style.opacity=o?0:1;return}a.T.ziel(null,.42);fahre(o?2.45:0,1500)});
+kn.addEventListener('click',function(){var o=!a.offen;weg();stand(o);if(!a.T){if(a.ersatz)a.ersatz.style.opacity=o?0:1;return}a.T.ziel(null,.42);if(!o&&!still.matches&&a.T.wert()>1.2)a.T.setze(Math.min(1.5,a.T.tBeiX(b.clientWidth/S.s+S.x,.4)+.16)); /* gleich am Bildrand beginnen */
+  fahre(o?2.45:0,o?1500:1350)});
 wahl.forEach(function(k){k.addEventListener('click',function(){var n=k.dataset.a;if(n===a.n)return;cancelAnimationFrame(tw);if(zug)return;
   if(a.T)a.T.setze(a.offen?2.45:0); /* halbe Fahrt sauber beenden */
   a.s.classList.remove('an');a=A[n];a.s.classList.add('an');lade(a);if(a.T)a.T.setze(0);if(a.ersatz)a.ersatz.style.opacity=1;stand(false);S=a.S;ausschnitt();
@@ -446,10 +463,10 @@ wahl.forEach(function(k){k.addEventListener('click',function(){var n=k.dataset.a
 function ort(e){var r=b.getBoundingClientRect();return [(e.clientX-r.left)/S.s+S.x,(e.clientY-r.top)/S.s+S.y]}
 function trifft(p){var T=a.T;if(!T)return null;var o=T.ort(p[0],p[1]);return o&&o[2]<14&&o[0]>T.stand()-.1&&o[0]<1.9&&T.stand()<1.6?o:null}
 b.addEventListener('pointerdown',function(e){if(e.button||zug)return;var p=ort(e),o=trifft(p),T=a.T;if(!o)return;cancelAnimationFrame(tw);weg();
-  zug={id:e.pointerId,u:Math.max(.12,Math.min(.9,o[1])),d:T.wert()};zug.t=T.tBeiX(p[0],zug.u);T.ziel(null,zug.u);try{b.setPointerCapture(e.pointerId)}catch(x){}});
+  zug={id:e.pointerId,u:Math.max(.12,Math.min(.9,o[1])),d:T.wert()};zug.t=T.tBeiX(p[0],zug.u);zug.x=e.clientX;try{b.setPointerCapture(e.pointerId)}catch(x){}});
 b.addEventListener('pointermove',function(e){var p=ort(e),T=a.T;
   if(!zug){if(e.pointerType==='mouse')b.classList.toggle('greifbar',!!trifft(p));return}
-  if(e.pointerId!==zug.id)return;if(!zug.an){zug.an=1;T.zieht(true);b.classList.add('zieht')}
+  if(e.pointerId!==zug.id)return;if(!zug.an){if(Math.abs(e.clientX-zug.x)<4)return;zug.an=1;T.ziel(null,zug.u);T.zieht(true);b.classList.add('zieht')}
   T.ziel(Math.min(1.7,zug.d+T.tBeiX(p[0],zug.u)-zug.t))});
 function los(e){if(!zug||e.pointerId!==zug.id)return;var an=zug.an&&zug,T=a.T;zug=null;T.zieht(false);b.classList.remove('zieht');if(!an)return;
   var w=T.wert(),r=b.getBoundingClientRect(),rand=T.tBeiX((Math.min(r.right,innerWidth)-r.left)/S.s+S.x,an.u)-an.t; /* so weit kommt die Hand bis zum Rand */
@@ -458,7 +475,7 @@ b.addEventListener('pointerup',los);b.addEventListener('pointercancel',los);
 b.addEventListener('dragstart',function(e){e.preventDefault()});
 function lade(z,dann){if(z.bild)return;var i=z.bild=new Image(),q={porsche:'img/tuch2.webp',m140i:'img/m140i-tuch2.webp'}[z.n],e={porsche:'img/tuch.webp',m140i:'img/m140i-tuch.webp'}[z.n];
   function neu(){try{z.T=window.Tuch&&Tuch(z.cv,{bild:i,auto:TUCH_AUTOS[z.n]})}catch(x){z.T=null}}
-  i.onload=function(){i.onload=null;neu();if(z.T&&z.offen)z.T.setze(2.45);if(!z.T){var x=z.ersatz=new Image();x.className='ersatz';x.alt='';x.src=e;z.cv.replaceWith(x)}
+  i.onload=function(){i.onload=null;neu();ausschnitt();if(z.T&&z.offen)z.T.setze(2.45);if(!z.T){var x=z.ersatz=new Image();x.className='ersatz';x.alt='';x.src=e;z.cv.replaceWith(x)}
     z.cv.addEventListener('webglcontextlost',function(v){v.preventDefault()});
     z.cv.addEventListener('webglcontextrestored',function(){neu();ausschnitt();z.T&&z.T.setze(z.offen?2.45:0)});
     ausschnitt();dann&&dann()};i.src=q;window.zaeh&&zaeh(i)}
