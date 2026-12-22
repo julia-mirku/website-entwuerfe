@@ -573,7 +573,14 @@ function treeAndGifts() {
       return;
     }
     var s2 = wa.querySelector('.xp-s2'), done = function () { s2.textContent = t('c_copied'); wa.classList.add('copied'); setTimeout(function () { s2.textContent = t('c_copy'); wa.classList.remove('copied'); }, 1800); };
-    try { navigator.clipboard.writeText(cur.code).then(done, function () { done(); }); } catch (e) { done(); }
+    /* «Kopiert» nur, wenn es geklappt hat; sonst bleibt der Code markiert */
+    var selbst = function () {
+      var s = window.getSelection(), r = document.createRange(), ok = false;
+      r.selectNodeContents(pz.querySelector('.xp-code b')); s.removeAllRanges(); s.addRange(r);
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      if (ok) { s.removeAllRanges(); done(); }
+    };
+    try { navigator.clipboard.writeText(cur.code).then(done, selbst); } catch (e) { selbst(); }
     track('xmas-gift-copy', { code: cur.code });
   });
   /* bereits aktivierter Code: beim nächsten Besuch gleich anzeigen */
