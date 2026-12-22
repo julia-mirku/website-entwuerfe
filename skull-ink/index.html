@@ -17,7 +17,7 @@ img{display:block;max-width:100%}
 h1,h2,.wort{font-family:Grenze,serif;font-weight:560;line-height:.95;letter-spacing:.002em}
 h2{font-size:clamp(44px,4.6vw,66px);margin-bottom:clamp(20px,2.4vw,32px)}
 section{padding:clamp(36px,3.5vw,54px) var(--rand);max-width:1560px;margin:auto;position:relative}
-.kopf{position:fixed;inset:0 0 auto;z-index:20;height:64px;display:flex;align-items:center;gap:30px;padding:0 var(--rand);background:var(--tief);transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.kopf{position:fixed;inset:0 0 auto;z-index:20;height:64px;display:flex;align-items:center;gap:30px;padding:0 max(var(--rand),calc((100vw - 1560px)/2 + var(--rand)));background:var(--tief);transition:transform .45s cubic-bezier(.3,.7,.2,1)}
 .kopf.weg{transform:translateY(-102%)}
 .marke{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 25px/1 Grenze,serif;margin-right:auto;white-space:nowrap}
 .marke img{width:42px;height:46px}
@@ -133,7 +133,7 @@ dialog.recht .blatt{background:var(--flaeche);border-radius:6px;padding:30px 32p
  .drei,.stimmen{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--rand));padding:0 var(--rand);scroll-padding:0 var(--rand);gap:14px;scrollbar-width:none;overscroll-behavior-x:contain}
  .drei::-webkit-scrollbar,.stimmen::-webkit-scrollbar{display:none}.drei .bild{flex:0 0 68vw;scroll-snap-align:start}.stimmen figure{flex:0 0 100%;scroll-snap-align:start}.stimmen{gap:28px}.stimmen figcaption{text-align:center;min-height:44px}
  .wort{font-size:36px;min-height:44px}.stechen,.danach .reihe,.kontakt{grid-template-columns:1fr}.stechen{gap:22px}.stechen>.bild i{aspect-ratio:1/1}.danach .reihe{gap:12px}.danach a.karte{padding:18px 20px}
- .stimmenkopf{gap:0}.stimmenkopf h2{margin-bottom:8px}.stimmenkopf p{margin-bottom:18px}.studio{min-height:0;aspect-ratio:5/4}.studio img{object-position:50% 12%}.kontakt{gap:26px}
+ .stimmenkopf{gap:0}.stimmenkopf h2{margin-bottom:8px}.stimmenkopf p{margin-bottom:18px}.studio{min-height:0;height:calc((100vw - 40px)*.8)}.studio img{object-position:50% 12%}.kontakt{gap:26px}
  dialog .rahmen{grid-template-columns:1fr 1fr;gap:12px}dialog img{grid-column:1/-1;grid-row:1;max-width:92vw;max-height:74svh}dialog .vor{justify-self:start}dialog .rueck{justify-self:end}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -339,7 +339,7 @@ $("[data-schmuck]").onclick=function(){gross([["schmuck","Gezeigt am Ohrmodell",
 var ziel=new Float32Array(MW*MH),ist=new Float32Array(MW*MH),bytes=new Uint8Array(MW*MH),motiv=null,motivN=0,gl,prog,U={},laeuft=false,fertig=false,welle=null,auto=null,nx=720,ny=255,sx=720,sy=255,da=false,letzt=null,ruht=0,sichtbar=true,sch={};
 function text(f){T.textContent=f?"Coverup von Onkel Nasty":"Fahren Sie mit der Nadel über die Linien";K.textContent=f?"Noch einmal":"Fertig zeigen"}
 function einfach(){K.onclick=function(){fertig=!fertig;H.classList.toggle("fertig",fertig);text(fertig)};H.style.cursor="default";T.textContent="Stencil";var t=text;text=function(f){t(f);if(!f)T.textContent="Stencil"}}
-function lade(src,cb,n){n=n||0;var i=new Image();i.onload=function(){cb(i)};i.onerror=function(){if(n<3)setTimeout(function(){lade(src,cb,n+1)},[1500,4000,10000][n])};i.src=src+(n?"?r="+n:"")}
+function lade(src,cb,n){n=n||0;var i=new Image();i.onload=function(){var f=0;function ok(){if(!f){f=1;cb(i)}}if(i.decode){i.decode().then(ok,ok);setTimeout(ok,2500)}else ok()};i.onerror=function(){if(n<3)setTimeout(function(){lade(src,cb,n+1)},[1500,4000,10000][n])};i.src=src+(n?"?r="+n:"")}
 try{gl=C.getContext("webgl",{alpha:false,antialias:false,preserveDrawingBuffer:false})}catch(e){}
 if(!gl||RUHIG){einfach();return}
 var VS="attribute vec2 p;uniform vec4 a;varying vec2 u;void main(){vec2 q=p*.5+.5;u=a.xy+vec2(q.x,1.-q.y)*a.zw;gl_Position=vec4(p,0.,1.);}";
@@ -354,7 +354,7 @@ function mass(){var b=H.getBoundingClientRect(),w=b.width,h=b.height-$(".unter",
 function male(){gl.viewport(0,0,C.width,C.height);gl.uniform4f(U.a,sch.x/IW,sch.y/IH,sch.w/IW,sch.h/IH);gl.activeTexture(gl.TEXTURE2);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,MW,MH,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,bytes);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 function stich(x,y,k){var R=Math.max(74,34/sch.f)*MW/IW,cx=x*MW/IW,cy=y*MH/IH;for(var j=Math.max(0,Math.floor(cy-R));j<=Math.min(MH-1,cy+R);j++)for(var i=Math.max(0,Math.floor(cx-R));i<=Math.min(MW-1,cx+R);i++){var q=1-((i-cx)*(i-cx)+(j-cy)*(j-cy))/(R*R);if(q>0){var n=j*MW+i;ziel[n]=Math.min(1,ziel[n]+k*q)}}}
 function strich(x,y){if(!letzt){letzt=[x,y];stich(x,y,.3)}var dx=x-letzt[0],dy=y-letzt[1],l=Math.hypot(dx,dy),n=Math.floor(l/20);for(var i=1;i<=n;i++)stich(letzt[0]+dx*i/n,letzt[1]+dy*i/n,.13);if(n)letzt=[x,y];nx=x;ny=y;ruht=0;los()}
-function anteil(){if(!motiv)return 0;var s=0;for(var i=0;i<motiv.length;i++)if(motiv[i]&&ziel[i]>.5)s++;return s/motivN}
+function anteil(){if(!motiv||!motivN)return 0;var s=0;for(var i=0;i<motiv.length;i++)if(motiv[i]&&ziel[i]>.5)s++;return s/motivN}
 function ende(){if(fertig)return;fertig=true;welle={x:nx,y:ny,t:performance.now()};auto=null;text(true);los()}
 function neu(){fertig=false;welle=null;ziel.fill(0);letzt=null;text(false);H.classList.remove("satt");los()}
 K.onclick=function(){auto=null;fertig?neu():ende()};
@@ -379,7 +379,7 @@ function an(){H.addEventListener("pointerdown",function(e){if(e.target.closest("
  ["pointerleave","pointercancel","pointerup"].forEach(function(n){H.addEventListener(n,function(){letzt=null})})}
 var w=innerWidth*Math.min(devicePixelRatio||1,2)*(innerWidth>760?.47:1)>900?"":"_m",A,B,Z,offen=3;
 function bereit(){if(--offen)return;if(!bau()){gl=null;einfach();return}tex(0,A);tex(1,B);tex(2);tex(3,Z);mass();
- var c=document.createElement("canvas");c.width=MW;c.height=MH;var x=c.getContext("2d",{willReadFrequently:true});function px(i){x.drawImage(i,0,0,MW,MH);return x.getImageData(0,0,MW,MH).data}var a=px(A).slice(),b=px(B);motiv=new Uint8Array(MW*MH);for(var i=0;i<motiv.length;i++){var d=(a[i*4]+a[i*4+1]+a[i*4+2]-b[i*4]-b[i*4+1]-b[i*4+2])/3;if(d>32){motiv[i]=1;motivN++}}
+ var c=document.createElement("canvas");c.width=MW;c.height=MH;var x=c.getContext("2d",{willReadFrequently:true});function px(i){x.drawImage(i,0,0,MW,MH);return x.getImageData(0,0,MW,MH).data}function zaehle(v){var a=px(A).slice(),b=px(B);motiv=new Uint8Array(MW*MH);motivN=0;for(var i=0;i<motiv.length;i++){var d=(a[i*4]+a[i*4+1]+a[i*4+2]-b[i*4]-b[i*4+1]-b[i*4+2])/3;if(d>32){motiv[i]=1;motivN++}}if(!motivN&&v<6)setTimeout(function(){zaehle(v+1)},400)}zaehle(0);
  male();H.classList.add("gl");an();
  new IntersectionObserver(function(l){sichtbar=l[0].isIntersecting;if(sichtbar)los()}).observe(H);
  new ResizeObserver(function(){mass();male();los()}).observe(H);
