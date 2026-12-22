@@ -31,7 +31,7 @@ de: {
   small1: 'Gültig, wenn Sie den Code bis 31.01.2027 an uns senden. Ein Geschenk pro Betrieb. Der Code gilt nur für den angegebenen Betrieb.',
   small2: 'Mit Empfehlung zusätzlich 5' + NB + '%, zusammen max. 15' + NB + '%.',
   m_gift: 'Mein Geschenk', m_code: 'Code', m_b: 'Betrieb', m_ref: 'Empfohlen von', m_subj: 'Mein Weihnachtsgeschenk',
-  a_h: 'Adventskalender', a_l: 'Jeden Tag ein Türchen mit einem kleinen Tipp für Ihren Betrieb<br>Die Türchen der vergangenen Tage können Sie nachlesen.',
+  a_h: 'Adventskalender', a_l: 'Jeden Tag ein Türchen mit einem kleinen Tipp für Ihren Betrieb.<br>Die Türchen der vergangenen Tage können Sie nachlesen.',
   a_today: 'Heute', a_door: 'Türchen', a_fut: 'Dieses Türchen öffnet sich am {d}.', a_past: 'Dieses Türchen war am {d} dran.',
   sg_h: 'Schneekugel', sg_l: 'Schneekugel: drücken oder ziehen', sg_hint: 'Drücken oder ziehen, dann schneit es.',
   w_k: 'Wunschzettel', w_h: 'Was wünschen Sie sich für Ihr Geschäft?', w1: 'Website', w2: 'Google-Profil', w3: 'Social Media',
@@ -79,7 +79,7 @@ en: {
   small1: 'Valid if you send us the code by 31 January 2027. One gift per business. The code is only valid for the business named.',
   small2: 'With a referral, an extra 5' + NB + '%, up to 15' + NB + '% in total.',
   m_gift: 'My gift', m_code: 'Code', m_b: 'Business', m_ref: 'Recommended by', m_subj: 'My Christmas gift',
-  a_h: 'Advent calendar', a_l: 'A door a day, each with a small tip for your business<br>You can reread the doors of past days.',
+  a_h: 'Advent calendar', a_l: 'A door a day, each with a small tip for your business.<br>You can reread the doors of past days.',
   a_today: 'Today', a_door: 'Door', a_fut: 'This door opens on {d}.', a_past: 'This door was for {d}.',
   sg_h: 'Snow globe', sg_l: 'Snow globe: press or drag', sg_hint: 'Press or drag to make it snow.',
   w_k: 'Wish list', w_h: 'What would you like for your business?', w1: 'Website', w2: 'Google profile', w3: 'Social media',
@@ -127,7 +127,7 @@ fr: {
   small1: 'Valable si vous nous envoyez le code d’ici au 31.01.2027. Un cadeau par entreprise. Le code n’est valable que pour l’entreprise indiquée.',
   small2: 'Avec une recommandation, 5' + NB + '% de plus, au maximum 15' + NB + '%' + NB + 'au' + NB + 'total.',
   m_gift: 'Mon cadeau', m_code: 'Code', m_b: 'Entreprise', m_ref: 'Recommandé par', m_subj: 'Mon cadeau de Noël',
-  a_h: 'Calendrier de l’Avent', a_l: 'Chaque jour une petite fenêtre avec un conseil pour votre entreprise<br>Vous pouvez relire les fenêtres des jours passés.',
+  a_h: 'Calendrier de l’Avent', a_l: 'Chaque jour une petite fenêtre avec un conseil pour votre entreprise.<br>Vous pouvez relire les fenêtres des jours passés.',
   a_today: 'Aujourd’hui', a_door: 'Fenêtre', a_fut: 'Cette fenêtre s’ouvre le {d}.', a_past: 'Cette fenêtre était celle du {d}.',
   sg_h: 'Boule à neige', sg_l: 'Boule à neige : appuyer ou glisser', sg_hint: 'Appuyez ou glissez pour faire neiger.',
   w_k: 'Liste de souhaits', w_h: 'Que souhaitez-vous pour votre entreprise ?', w1: 'Site web', w2: 'Profil Google', w3: 'Réseaux sociaux',
@@ -252,15 +252,14 @@ function headerGarland() {
 /* ---------- 2. Stern in der Kopfzeile (einmal) ---------- */
 function starEgg() {
   var h = document.querySelector('header.top'), mk = h && h.querySelector('.brand-mark'); if (!mk) return;
-  try { if (localStorage.getItem('jr-xmas-star')) return; } catch (e) {}
   var b = el('<button type="button" class="xstar" data-xl="star_l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.8 6.1 6.6.7-5 4.4 1.5 6.6L12 16.8l-5.9 3.4 1.5-6.6-5-4.4 6.6-.7z"/></svg></button>');
   applyT(b.parentNode || (function () { var d = document.createElement('div'); d.appendChild(b); return d; })());
   h.appendChild(b);
   function pos() { var hr = h.getBoundingClientRect(), r = mk.getBoundingClientRect(); b.style.left = (r.right - hr.left - 13) + 'px'; b.style.top = (r.top - hr.top - 10) + 'px'; }
   pos(); addEventListener('resize', pos); addEventListener('load', pos);
   b.addEventListener('click', function () {
-    try { localStorage.setItem('jr-xmas-star', '1'); } catch (e) {}
-    var r = b.getBoundingClientRect(); b.remove();
+    /* 22.12.2026: der Stern kommt nach dem Gruss wieder, früher nur einmal pro Browser */
+    var r = b.getBoundingClientRect(); b.style.visibility = 'hidden';
     if (!RM) {
       var s = el('<div class="xshoot" aria-hidden="true"><i></i></div>');
       var dx = Math.min(innerWidth * 0.72, 760), dy = Math.min(innerHeight * 0.6, 460);
@@ -272,7 +271,7 @@ function starEgg() {
     }
     var m = el('<div class="xtoast" role="status"><b data-xt="star_h"></b><span data-xh="star_p"></span></div>');
     var wr = document.createElement('div'); wr.appendChild(m); applyT(wr); document.body.appendChild(m);
-    setTimeout(function () { m.classList.add('out'); setTimeout(function () { m.remove(); }, 500); }, RM ? 5000 : 4600);
+    setTimeout(function () { m.classList.add('out'); setTimeout(function () { m.remove(); b.style.visibility = ''; pos(); }, 500); }, RM ? 5000 : 4600);
   });
 }
 
@@ -398,7 +397,7 @@ function treeSvg() {
   function im(n, w, h, c) { return '<img class="' + c + '" src="baum/' + n + '.webp" width="' + w + '" height="' + h + '" alt="" decoding="async" draggable="false">'; }
   return '<div class="xt-w" aria-hidden="true"><i class="xt-boden"></i>' + im('tanne', 960, 1200, 'xt-i') +
     [1, 2, 3, 4].map(function (n) { return im('licht' + n, 960, 1200, 'xt-i xt-l xt-l' + n); }).join('') +
-    im('geschenk_gelb', 200, 187, 'xt-p xt-p1') + im('geschenk_gruen', 200, 187, 'xt-p xt-p2') +
+    im('paket_gruen', 260, 243, 'xt-p xt-p1') + im('paket_gelb', 260, 243, 'xt-p xt-p2') + im('paket_weiss', 260, 243, 'xt-p xt-p3') +
     '<i class="xt-glow"></i>' + im('stern', 240, 230, 'xt-star') + '<i class="xt-glint"></i></div>';
 }
 /* schöner runder Ausschnitt pro Muster: [Mitte x, Mitte y, Kantenlänge in Bildhöhe] (Юля 11.12) */
