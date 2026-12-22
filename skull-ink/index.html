@@ -136,12 +136,27 @@ dialog.recht .blatt{background:var(--flaeche);border-radius:6px;padding:30px 32p
  .stimmenkopf{gap:0}.stimmenkopf h2{margin-bottom:8px}.stimmenkopf p{margin-bottom:18px}.studio{min-height:0;height:calc((100vw - 40px)*.8)}.studio img{object-position:50% 12%}.kontakt{gap:26px}
  dialog .rahmen{grid-template-columns:1fr 1fr;gap:12px}dialog img{grid-column:1/-1;grid-row:1;max-width:92vw;max-height:74svh}dialog .vor{justify-self:start}dialog .rueck{justify-self:end}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
-@media(max-width:350px){.schmuck .bild{width:140px}.schmuck>div{min-width:0}}</style></head><body>
+@media(max-width:350px){.schmuck .bild{width:140px}.schmuck>div{min-width:0}}
+/* Leder, Preise im Rahmen, Zeichnung */
+.wortteil{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(18px,2vw,34px);align-content:center;justify-content:normal;background:radial-gradient(ellipse 58% 56% at 82% 38%,rgba(92,38,112,.62),rgba(92,38,112,0)),url(img/leder.webp) 0 0/520px #320f1b}
+.wortteil>*{grid-column:1;min-width:0}
+.wortteil .auge{grid-column:2;grid-row:1/5;align-self:center;width:auto;height:min(31vw,68vh,470px);max-width:none}
+.held h1{font-size:clamp(46px,min(5.9vw,14.5vh),92px);white-space:nowrap}.linie{color:#35111f}
+.preise{gap:14px;flex-wrap:nowrap}.preise p{flex:0 1 auto;border:1.5px solid #b8a0f7;border-radius:10px;background:rgba(24,6,12,.6);padding:12px 20px 13px;white-space:nowrap}
+.unter span{text-wrap:balance}
+@media(min-width:761px) and (max-width:1080px){.preise{gap:10px}.preise p{padding:10px 12px}.preise b{font-size:23px}.held .knopf{padding:0 16px}}
+@media(min-width:761px) and (max-width:930px){.wortteil{column-gap:12px}.wortteil .auge{grid-row:1/3;height:min(23vw,68vh)}.preise{gap:8px;font-size:15px}.preise p{padding:9px 10px}.preise b{font-size:20px}}
+@media(max-width:760px){.wortteil{column-gap:12px;background-position:0 0;background-size:auto,410px;background-image:radial-gradient(ellipse 62% 52% at 84% 34%,rgba(92,38,112,.66),rgba(92,38,112,0)),url(img/leder.webp)}
+ .wortteil .auge{grid-row:1/3;height:clamp(150px,46vw,215px);margin:0 4px 10px 0}.wortteil .knoepfe,.wortteil .status{grid-column:1/-1}
+ .held h1{font-size:clamp(37px,11.6vw,54px)}.preise{gap:6px;margin-left:-10px}.preise p{padding:6px 9px 8px;border-radius:9px;line-height:1.4}.preise b{font-size:clamp(17px,5.6vw,25px)}}
+@media(max-width:400px){.preise{gap:5px;font-size:14.5px}.preise p{padding:6px 8px 7px}}
+@media(max-width:350px){.wortteil{column-gap:8px}.preise{font-size:13px}.preise p{padding:6px 7px 7px}.wortteil .auge{height:142px;margin-right:0}.held h1{font-size:36px}}
+@media(max-width:760px){.held{min-height:calc(100svh - 44px)}}</style></head><body>
 <header class="kopf"><a class="marke" href="#oben"><img src="img/logo.webp" alt="" width="42" height="46">Skull Ink</a>
 <nav aria-label="Hauptmenü"><a href="#tattoo">Tattoo</a><a href="#piercing">Piercing</a><a href="#stimmen">Bewertungen</a><a href="#kontakt">Zeiten und Kontakt</a></nav>
 <a class="insta" href="https://www.instagram.com/skullink_aarau/" target="_blank" rel="noopener" aria-label="Instagram @skullink_aarau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg><span>Instagram</span></a></header>
 <main id="oben">
-<section class="held"><div class="wortteil"><h1><span class="linie">Erst die Linie,</span><span>dann die Tinte</span></h1>
+<section class="held"><div class="wortteil"><h1><span class="linie">Erst die Linie,</span><span>dann die Tinte</span></h1><img class="auge" src="img/auge_linie.svg" alt="" width="468" height="1066">
 <div class="preise"><p><em>Jedes Piercing</em><b>70 CHF</b><span>ohne Termin</span></p><p><em>Tattoo</em><b>ab 120 CHF</b><span>mit Termin</span></p></div>
 <div class="knoepfe"><a class="knopf" href="https://wa.me/message/NGLULPR2LYLQG1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.300-4A8.200 8.200 0 1 1 8.300 18.900z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.700-2-1-1 .9a5 5 0 0 1-2.400-2.400l.9-1-1-2z" fill="currentColor" stroke="none"/></svg>WhatsApp</a><a class="knopf zwei" href="tel:+41791775000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l1.600 4.400-2.200 1.500a12 12 0 0 0 5.700 5.700l1.500-2.200L20 15v4a1.500 1.500 0 0 1-1.600 1.500C10.600 20 4 13.400 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></svg>079 177 50 00</a></div>
 <div class="status"><span class="offen" data-status></span><span><b>4,9</b> bei 185 Google-Bewertungen</span></div></div>
