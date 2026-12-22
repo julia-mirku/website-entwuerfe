@@ -926,6 +926,10 @@ html body .hero .cta a.btn[href$="#books"]{background:#2B4272!important;border-c
 .lt-note{margin:16px 0 0;color:var(--ink2)}
 .lt-again{appearance:none;margin-top:10px;padding:10px 0;min-height:44px;border:0;background:none;color:var(--navy);font:700 1rem/1 var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .foot-legal{margin-top:6px}.foot .wrap{text-wrap:balance}
+/* 22.12.2026: footer slimmer, one line from 768px */
+.foot{padding:14px 0 calc(14px + env(safe-area-inset-bottom))}.foot-legal{margin-top:0}.foot-legal a{display:inline-block;padding:11px 0;margin:-11px 0}
+@media (min-width:768px){.foot{padding:16px 0 calc(16px + env(safe-area-inset-bottom))}.foot .wrap{display:inline;padding:0;margin:0}.foot .foot-legal{white-space:nowrap}.foot .wrap:first-child::after{content:" \0000b7  "}}
+@media (max-width:767px){.foot .wrap{padding-left:16px;padding-right:66px}}@media (min-width:768px) and (max-width:900px){.foot{padding-left:20px;padding-right:72px}}
 @media (max-width:860px){
  .lt-grid{grid-template-columns:1fr;gap:36px}
  .wotd{order:-1;margin-top:0}
