@@ -575,8 +575,7 @@ section{padding-bottom:28px}
 /* Runde 6: Nachtpruefung 22.12. */
 [hidden]{display:none!important}
 .haar{left:-15.800%;right:-15.800%}
-@media (prefers-reduced-motion:no-preference){.haar img{animation:schwung 2.2s cubic-bezier(.4,0,.3,1) calc(.15s + var(--n,0)*.09s) backwards}}
-@keyframes schwung{0%{transform:rotate(1.300deg)}34%{transform:rotate(-.900deg)}66%{transform:rotate(.350deg)}100%{transform:none}}
+/* 22.12: das Haar hängt beim Öffnen still */
 .tag.frage .spur i{opacity:0}.tag.frage .zeit{font-weight:600}
 .tag b[data-d]::after{content:" " attr(data-d);font-weight:600;color:var(--tinte2);font-size:15px}
 .tag.ist b[data-d]::after{content:" heute";color:var(--rot);font-size:inherit}
@@ -712,6 +711,9 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 @media(min-width:341px) and (max-width:407px){.gross .gruppe .chips[data-feld=was]{display:flex!important;flex-wrap:wrap!important}.gross .chips[data-feld=was] .chip{flex:0 1 calc(50% - 3px)!important;min-width:min-content!important;padding-right:2px!important}}
 .haargl{position:absolute;z-index:2;pointer-events:none;opacity:0;transition:opacity .6s}
 .lebt .haargl{opacity:1}.haar img{transition:transform 1s var(--ruhig)}/* 22.12: das Foto geht erst, wenn das lebendige Haar ganz da ist, so wird der Vorhang nicht blass */.lebt .haar img{opacity:0;transition:transform 1s var(--ruhig),opacity .3s .6s}
+.ton i .weich{position:absolute;z-index:1;pointer-events:none;max-width:none}
+.toene.lebt .ton i{background-image:none;pointer-events:none}
+.toene.lebt .ton:not([aria-pressed=true]):hover i{transform:translateY(5px)}
 </style>
 </head>
 <body>
@@ -1124,7 +1126,7 @@ $$('[data-bei]').forEach(function(b){b.addEventListener('click',function(){var n
 $$('[data-leeren]').forEach(function(b){b.addEventListener('click',function(){M={wer:'',was:[],ton:'',bei:''};mal()})});
 mal();
 
-/* Lebendiges Haar: Strähnen aus den Fotos als Netz, eine ruhige Welle läuft hindurch. Ohne WebGL oder bei reduzierter Bewegung bleiben die Bilder */
+/* Lebendiges Haar: Strähnen aus den Fotos als Netz, in Ruhe ganz still. Nur die Strähne unter Maus oder Finger bewegt sich, die Nachbarn kaum. Ohne WebGL oder bei reduzierter Bewegung bleiben die Bilder */
 (function(){
 var R=$('#vorhang');if(!R||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var F=$$('.fach',R),B=F.map(function(f){return $('.haar img',f)}),C=document.createElement('canvas'),g=null;
@@ -1148,18 +1150,16 @@ for(var i=0;i<5;i++){var hin=[],vor=[],fl=[],k,c;
 /* vordere Strähnen der Nachbarn abwechselnd, damit die Ränder ineinanderfallen */
 for(var r=0;r<14;r++)for(i=0;i<5;i++){var x=EB[(i*2)%5][1][r];if(x)strang.apply(null,x)}
 for(i=0;i<5;i++)EB[i][2].forEach(function(x){strang.apply(null,x)});
-var VS='attribute vec4 a,b,c;uniform vec4 U[5];uniform vec4 M[5];uniform vec2 S;uniform float T;uniform mediump float sch;varying vec2 q;varying vec2 uv;varying vec4 l;varying float art;varying float dk;'
+var VS='attribute vec4 a,b,c;uniform vec4 U[5];uniform vec4 M[5];uniform float N[5];uniform vec2 S;uniform float T;uniform mediump float sch;varying vec2 q;varying vec2 uv;varying vec4 l;varying float art;varying float dk;'
++'vec2 welle(float t,float y,float s){float ph=t*(1.04+.04*sin(a.x*2.4))-y*5.0-a.x*.75-b.x*.7-s*.35;return vec2((sin(ph)*.185+sin(t*.443-y*2.3-a.x*.4+s*2.+1.)*.055)*(.72+.28*sin(t*.37-a.x*.5))+sin(t*1.37+s*20.-y*7.)*.010,cos(ph));}'
 +'void main(){int i=int(a.x+.5);vec4 u=U[i],m=M[i];float s=a.y,v=a.w,L=b.w,y=v*L;'
 /* Ruhelage: Strähnen laufen unten zusammen, jede fällt ein wenig anders */
 +'float f=smoothstep(0.,1.,y);float mitte=mix(b.x,b.y,f)+sin(y*5.+s*6.283)*.012*y;'
 +'float brt=b.z*(1.+.12*sin(y*3.14))*mix(1.,.40,smoothstep(.72,1.,v));if(c.y>.5)brt=b.z;float mb='+(klein?'1.5':'1.0')+'/u.y;dk=min(1.,brt/mb);brt=max(brt,mb);'
 /* Welle: läuft von oben nach unten und von links nach rechts, an der Schiene null */
-+'float gew=pow(y,1.4);float ph=T*(1.04+.04*sin(a.x*2.4))-y*5.0-a.x*.75-b.x*.7-s*.35;'
-+'float boe=.72+.28*sin(T*.37-a.x*.5);'
-+'float d=(sin(ph)*.185+sin(T*.443-y*2.3-a.x*.4+s*2.+1.)*.055)*gew*c.x*boe;'
-+'d+=sin(T*1.37+s*20.-y*7.)*.010*gew*c.x;'
++'float gew=pow(y,1.4)*c.x*(a.x>3.5||(a.x>.5&&a.x<1.5)?1.38:1.);vec2 w0=welle(T,y,s),w1=welle(T+N[i],y,s),wm=mix(w0,w1,m.w);float d=wm.x*gew;'
 +'float e=smoothstep(m.x-.22,m.x+.16,y)*min(y*1.7,1.);d+=m.y*e*sin((y-m.x)*5.5-m.z+1.2)*c.x;'
-+'if(a.x>3.5||(a.x>.5&&a.x<1.5))d*=1.38;float st=cos(ph);'
++'float st=wm.y;'
 +'vec2 p=vec2(u.x+u.y*(mitte+d+a.z*brt),u.z+u.w*(y-.16*d*d-abs(d)*.05));'
 +'p+=sch*vec2(.055+a.z*.05,.05)*u.y*(.3+y);'
 +'gl_Position=vec4(p.x/S.x*2.-1.,1.-p.y/S.y*2.,0.,1.);'
@@ -1180,7 +1180,7 @@ var FS='precision mediump float;uniform sampler2D X,Y;uniform mediump float sch;
 function sh(t,s){var o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS)){console.warn(g.getShaderInfoLog(o));return null}return o}
 var pv=sh(g.VERTEX_SHADER,VS),pf=sh(g.FRAGMENT_SHADER,FS);if(!pv||!pf)return;
 var p=g.createProgram();g.attachShader(p,pv);g.attachShader(p,pf);['a','b','c'].forEach(function(n,k){g.bindAttribLocation(p,k,n)});g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS)){console.warn(g.getProgramInfoLog(p));return}g.useProgram(p);
-var u={};['U','M','S','T','sch','X','Y'].forEach(function(n){u[n]=g.getUniformLocation(p,n)});
+var u={};['U','M','N','S','T','sch','X','Y'].forEach(function(n){u[n]=g.getUniformLocation(p,n)});
 g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(P),g.STATIC_DRAW);
 g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),g.STATIC_DRAW);
 for(i=0;i<3;i++){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,4,g.FLOAT,false,48,i*16)}
@@ -1188,22 +1188,29 @@ g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
 var RA=0,dpr=1,U=new Float32Array(20),M=new Float32Array(20),W=0,HO=0,q=1;
 function mass(){var b=R.clientWidth+RA*2,h=R.clientHeight+16;dpr=Math.min(devicePixelRatio||1,2)*q;W=b;HO=h;C.width=Math.round(b*dpr);C.height=Math.round(h*dpr);C.style.cssText='left:'+-RA+'px;top:0;width:'+b+'px;height:'+h+'px';
   F.forEach(function(f,i){var x=$('.haar',f);U[i*4]=RA+f.offsetLeft+x.offsetLeft+x.offsetWidth/2+(2-i)*x.offsetWidth*.012;U[i*4+1]=x.offsetWidth;U[i*4+2]=x.offsetTop;U[i*4+3]=x.offsetHeight-6});
-  g.viewport(0,0,C.width,C.height);g.uniform2f(u.S,b,h);g.uniform4fv(u.U,U)}
-/* Maus: jede Strähne merkt sich Stelle, Stärke und Lauf ihrer eigenen kleinen Welle */
-var A=F.map(function(){return{y:.4,zy:.4,s:0,zs:0,p:0}}),mx=null,mt=0;
-if(matchMedia('(hover:hover)').matches)R.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var b=R.getBoundingClientRect(),x=e.clientX-b.left+RA,y=e.clientY-b.top,t=performance.now(),vx=mx===null?0:(x-mx)/Math.max(8,t-mt);mx=x;mt=t;
-  A.forEach(function(a,i){var n=1-Math.abs(x-U[i*4])/(U[i*4+1]*.75);if(n<=0)return;var ny=Math.max(.05,Math.min(.85,(y-U[i*4+2])/U[i*4+3]));if(a.zs<.01){a.y=ny;a.p=0}a.zy=ny;a.zs=Math.min(.13,a.zs+Math.min(.05,.006+Math.abs(vx)*.03)*n)})},{passive:true});
-R.addEventListener('pointerleave',function(){mx=null});
-var T=0,alt=0,lauf=0,da=false,rf=0,langsam=0,bilder=0;
-function bild(t){rf=0;if(!lauf)return;var d=alt?Math.min(50,t-alt):16;if(alt){bilder++;if(t-alt>38)langsam++;if(bilder===90){if(langsam>45){if(q>.55){q*=.75;mass()}else{aus();return}}bilder=langsam=0}}alt=t;T+=d/1000;
-  A.forEach(function(a,i){var f=d/1000;a.zs*=Math.exp(-f*1.25);a.s+=(a.zs-a.s)*(1-Math.exp(-f*5));a.y+=(a.zy-a.y)*(1-Math.exp(-f*4));a.p+=f*4.6;M[i*4]=a.y;M[i*4+1]=a.s;M[i*4+2]=a.p});
-  g.uniform4fv(u.M,M);g.uniform1f(u.T,T+20);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);
+  g.viewport(0,0,C.width,C.height);g.uniform2f(u.S,b,h);g.uniform4fv(u.U,U);if(da)malen()}
+/* Maus oder Finger: nur die berührte Strähne, direkte Nachbarn 8 Prozent, alles weich an und aus */
+var A=F.map(function(){return{y:.4,zy:.4,b1:0,b2:0,zb:0,p:0,w1:0,w2:0,t:0}}),N=new Float32Array(5),NB=[1,.08,0,0,0],mx=null,mt=0,akt=-1,fe=0;
+function zeiger(e){var b=R.getBoundingClientRect(),x=e.clientX-b.left+RA,y=e.clientY-b.top,t=performance.now(),vx=mx===null?0:Math.abs(x-mx)/Math.max(8,t-mt),i,k=0;mx=x;mt=t;clearTimeout(fe);
+  for(i=1;i<5;i++)if(Math.abs(x-U[i*4])<Math.abs(x-U[k*4]))k=i;akt=k;
+  A.forEach(function(a,i){var n=NB[Math.abs(i-k)],ny=Math.max(.05,Math.min(.85,(y-U[i*4+2])/U[i*4+3]));if(a.b2<.0005&&a.b1<.0005){a.y=ny;a.p=0}a.zy=ny;a.zb=Math.min(.085*n,a.zb+Math.min(.02,vx*.012)*n)});weiter()}
+function weg(){akt=-1;mx=null;weiter()}
+R.addEventListener('pointermove',zeiger,{passive:true});R.addEventListener('pointerdown',zeiger,{passive:true});R.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')weg()});
+R.addEventListener('pointercancel',weg);R.addEventListener('pointerup',function(e){if(e.pointerType==='touch'){clearTimeout(fe);fe=setTimeout(weg,600)}});
+var T=19,alt=0,lauf=0,da=false,rf=0,langsam=0,bilder=0;
+function malen(){g.uniform4fv(u.M,M);g.uniform1fv(u.N,N);g.uniform1f(u.T,T);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);
   g.uniform1f(u.sch,1);g.drawElements(g.TRIANGLES,I.length,g.UNSIGNED_SHORT,0);
-  g.uniform1f(u.sch,0);g.drawElements(g.TRIANGLES,I.length,g.UNSIGNED_SHORT,0);
-  if(!da){da=true;R.classList.add('lebt')}
-  rf=requestAnimationFrame(bild)}
+  g.uniform1f(u.sch,0);g.drawElements(g.TRIANGLES,I.length,g.UNSIGNED_SHORT,0)}
+/* gezeichnet wird nur, solange sich etwas bewegt */
+function weiter(){if(lauf&&!rf){alt=0;rf=requestAnimationFrame(bild)}}
+function bild(t){rf=0;if(!lauf)return;var d=alt?Math.min(50,t-alt):16,f=d/1000,wach=akt>-1;if(alt){bilder++;if(t-alt>38)langsam++;if(bilder===90){if(langsam>45){if(q>.55){q*=.75;mass()}else{aus();return}}bilder=langsam=0}}alt=t;
+  A.forEach(function(a,i){var z=akt<0?0:NB[Math.abs(i-akt)],v=1-Math.exp(-f*(z>a.w2?5.5:3)),k=1-Math.exp(-f*5);a.w1+=(z-a.w1)*v;a.w2+=(a.w1-a.w2)*v;a.zb*=Math.exp(-f*1.8);a.b1+=(a.zb-a.b1)*k;a.b2+=(a.b1-a.b2)*k;a.y+=(a.zy-a.y)*(1-Math.exp(-f*4));a.p+=f*3.6;
+    if(!z&&a.w1<.0008&&a.w2<.0008&&a.b1<.0002&&a.b2<.0002&&a.zb<.0002){a.w1=a.w2=a.b1=a.b2=a.zb=a.t=a.p=0}else{a.t+=f*1.75;wach=true}
+    M[i*4]=a.y;M[i*4+1]=a.b2;M[i*4+2]=a.p;M[i*4+3]=a.w2;N[i]=a.t});
+  malen();if(!da){da=true;R.classList.add('lebt')}
+  if(wach)rf=requestAnimationFrame(bild);else alt=0}
 function aus(){lauf=0;sicht=false;R.classList.remove('lebt');C.remove()}
-var sicht=false;function an(){var s=sicht&&!document.hidden;if(s&&!lauf){lauf=1;alt=0;bilder=langsam=0;if(!rf)rf=requestAnimationFrame(bild)}else if(!s)lauf=0}
+var sicht=false;function an(){var s=sicht&&!document.hidden;if(s&&!lauf){lauf=1;bilder=langsam=0;weiter()}else if(!s)lauf=0}
 Promise.all(B.map(function(b){return b.complete&&b.naturalWidth?b:new Promise(function(j,n){b.addEventListener('load',j);b.addEventListener('error',n)})})).then(function(){
   var k=document.createElement('canvas'),bb=klein?1024:2048,hh=klein?512:1024,c=k.getContext('2d');k.width=bb;k.height=hh;B.forEach(function(b,i){c.drawImage(b,i*bb/5,0,bb/5,hh)});
   g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,k);g.generateMipmap(g.TEXTURE_2D);
@@ -1216,6 +1223,59 @@ Promise.all(B.map(function(b){return b.complete&&b.naturalWidth?b:new Promise(fu
   R.appendChild(C);mass();if(window.ResizeObserver)new ResizeObserver(mass).observe(R);else addEventListener('resize',mass);
   C.addEventListener('webglcontextlost',function(e){e.preventDefault();aus()});
   document.addEventListener('visibilitychange',an);new IntersectionObserver(function(e){sicht=e[e.length-1].isIntersecting&&C.isConnected;an()}).observe(R)}).catch(function(){});
+})();
+/* Weiche Strähnen in der Farbwahl: dasselbe Foto als feines Netz. In Ruhe still und unverändert, unter Maus oder Finger bewegt sich nur diese Strähne, die Nachbarn kaum */
+(function(){
+var R=$('#toene');if(!R||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var B=$$('.ton',R),n=B.length,E=[],g=null,G=document.createElement('canvas'),u={},X=[],NX=14,NY=44,I=[],P=[],x,y;
+function los(){
+  try{g=G.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:true})}catch(e){}
+  if(!g)return;
+  /* q: Lage im Foto. Verschiebung wächst zur Spitze, oben an der Klemme null, einzelne Locken laufen leicht versetzt */
+  var VS='attribute vec2 q;uniform vec4 m;uniform vec2 h;uniform float t,k;varying vec2 uv;varying float li;'
+  +'vec2 w(float t){float p=t*1.04-q.y*4.6-q.x*1.1-k*.8;return vec2(sin(p)+.28*sin(t*.61-q.y*2.4-q.x*2.+k)+.10*sin(t*1.5-q.y*7.+q.x*9.),cos(p));}'
+  +'void main(){vec2 a=w(k*1.7),b=w(k*1.7+t);float g=pow(q.y,1.45);float d=(b.x-a.x)*g*.105*m.w;'
+  +'d+=m.y*smoothstep(m.x-.22,m.x+.16,q.y)*min(q.y*1.7,1.)*sin((q.y-m.x)*5.5-m.z+1.2+q.x*.5);'
+  +'li=m.w*smoothstep(.35,1.,b.y)*smoothstep(.05,.35,q.y);uv=q;'
+  +'vec2 p=vec2(.5+(q.x-.5+d)/h.x,(q.y-abs(d)*.05)*h.y);gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0.,1.);}';
+  var FS='precision mediump float;uniform sampler2D f;varying vec2 uv;varying float li;void main(){vec4 c=texture2D(f,uv,-.8);float s=.5+.5*sin(uv.x*31.);c.rgb+=c.rgb*(c.a-c.rgb)*li*(.18+.22*s);gl_FragColor=c;}';
+  function sh(t,s){var o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.warn(g.getShaderInfoLog(o));return o}
+  var p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,VS));g.attachShader(p,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return;g.useProgram(p);
+  ['m','h','t','k'].forEach(function(z){u[z]=g.getUniformLocation(p,z)});
+  for(y=0;y<=NY;y++)for(x=0;x<=NX;x++)P.push(x/NX,y/NY);
+  for(y=0;y<NY;y++)for(x=0;x<NX;x++){var a=y*(NX+1)+x,b=a+NX+1;I.push(a,a+1,b,a+1,b+1,b)}
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(P),g.STATIC_DRAW);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),g.STATIC_DRAW);
+  var l=g.getAttribLocation(p,'q');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+  g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+  Promise.all(B.map(function(b){return new Promise(function(j,no){var m=new Image();m.onload=function(){j(m)};m.onerror=no;m.src=b.style.getPropertyValue('--f').replace(/^\s*url\(["']?|["']?\)\s*$/g,'')})})).then(function(L){
+    L.forEach(function(m,i){var c=document.createElement('canvas'),z=c.getContext('2d');c.width=256;c.height=512;z.imageSmoothingQuality='high';z.drawImage(m,0,0,256,512);
+      X[i]=g.createTexture();g.bindTexture(g.TEXTURE_2D,X[i]);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,c);g.generateMipmap(g.TEXTURE_2D);
+      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+      var o=document.createElement('canvas');o.className='weich';$('i',B[i]).appendChild(o);E[i]={c:o,z:o.getContext('2d')}});
+    mass();R.classList.add('lebt');da=true;
+    if(window.ResizeObserver)new ResizeObserver(mass).observe(R);else addEventListener('resize',mass);
+    G.addEventListener('webglcontextlost',function(e){e.preventDefault();da=false;R.classList.remove('lebt')})}).catch(function(){})}
+/* jede Strähne hat ihre eigene Leinwand an der Klemme, breiter als das Foto, damit nichts abgeschnitten wird */
+var HX=2,HY=1.06,GW=0,da=false;
+function mass(){var gw=0,gh=0;E.forEach(function(e,i){var f=$('i',B[i]),w=f.clientWidth,h=f.clientHeight*(parseFloat((getComputedStyle(f).backgroundSize.split(' ')[1]||'100'))||100)/100,d=Math.min(devicePixelRatio||1,2)*1.1;e.c.width=Math.round(w*HX*d);e.c.height=Math.round(h*HY*d);e.c.style.cssText='width:'+w*HX+'px;height:'+h*HY+'px;left:'+-w*(HX-1)/2+'px;top:0';gw=Math.max(gw,e.c.width);gh=Math.max(gh,e.c.height)});GW=gw;G.width=gw*4;G.height=gh;malen([0,1,2,3]);malen([4,5,6,7])}
+var A=B.map(function(){return{y:.4,zy:.4,b1:0,b2:0,zb:0,p:0,w1:0,w2:0,t:0}}),akt=-1,mx=null,mt=0,fe=0,rf=0,alt=0;
+/* mehrere Strähnen in einem Zug, höchstens vier nebeneinander */
+function malen(L){L=L.filter(function(i){return E[i]});g.viewport(0,0,G.width,G.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.disable(g.BLEND);
+  L.forEach(function(i,j){var a=A[i],w=E[i].c.width,h=E[i].c.height;g.viewport(j*GW,G.height-h,w,h);g.bindTexture(g.TEXTURE_2D,X[i]);g.uniform4f(u.m,a.y,a.b2,a.p,a.w2);g.uniform2f(u.h,HX,1/HY);g.uniform1f(u.t,a.t);g.uniform1f(u.k,i);g.drawElements(g.TRIANGLES,I.length,g.UNSIGNED_SHORT,0)});
+  L.forEach(function(i,j){var e=E[i],w=e.c.width,h=e.c.height;e.z.clearRect(0,0,w,h);e.z.drawImage(G,j*GW,0,w,h,0,0,w,h)})}
+function nah(i){if(akt<0)return 0;var d=Math.abs(i-akt);return d&&Math.abs(B[i].offsetTop-B[akt].offsetTop)>9?0:[1,.1][d]||0}
+function hin(e){if(!da)return;var b=e.target.closest?e.target.closest('.ton'):null;if(!b)return;clearTimeout(fe);akt=B.indexOf(b);var f=$('i',b).getBoundingClientRect(),t=performance.now(),v=mx===null?0:Math.abs(e.clientX-mx)/Math.max(8,t-mt),ny=Math.max(.08,Math.min(.8,(e.clientY-f.top)/f.height));mx=e.clientX;mt=t;
+  A.forEach(function(a,i){var z=nah(i);if(a.b1<.0005&&a.b2<.0005){a.y=ny;a.p=0}a.zy=ny;a.zb=Math.max(a.zb,Math.min(.07*z,a.zb+Math.min(.02,v*.03)*z))});weiter()}
+function weg(){akt=-1;mx=null;weiter()}
+function weiter(){if(da&&!rf){alt=0;rf=requestAnimationFrame(bild)}}
+function bild(t){rf=0;if(!da||document.hidden)return;var f=(alt?Math.min(50,t-alt):16)/1000,wach=akt>-1,L=[];alt=t;
+  A.forEach(function(a,i){var z=nah(i),ruht=!z&&!a.w2&&!a.b2&&!a.w1&&!a.b1;if(ruht)return;var v=1-Math.exp(-f*(z>a.w2?5.5:3)),k=1-Math.exp(-f*5);a.w1+=(z-a.w1)*v;a.w2+=(a.w1-a.w2)*v;a.zb*=Math.exp(-f*1.8);a.b1+=(a.zb-a.b1)*k;a.b2+=(a.b1-a.b2)*k;a.y+=(a.zy-a.y)*(1-Math.exp(-f*4));a.p+=f*3.6;
+    if(!z&&a.w1<.001&&a.w2<.001&&a.b1<.0004&&a.b2<.0004&&a.zb<.0004)a.w1=a.w2=a.b1=a.b2=a.zb=a.t=a.p=0;else{a.t+=f*1.75;wach=true}L.push(i)});for(var j=0;j<L.length;j+=4)malen(L.slice(j,j+4));
+  if(wach)rf=requestAnimationFrame(bild)}
+R.addEventListener('pointermove',hin,{passive:true});R.addEventListener('pointerdown',hin,{passive:true});R.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')weg()});R.addEventListener('pointercancel',weg);
+R.addEventListener('pointerup',function(e){if(e.pointerType==='touch'){clearTimeout(fe);fe=setTimeout(weg,900)}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)weiter()});
+var o=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){o.disconnect();los()}},{rootMargin:'700px 0px'});o.observe(R);
 })();
 
 /* Grosse Schrift am Handy: umbrechen nur, wenn Text wirklich übersteht */
