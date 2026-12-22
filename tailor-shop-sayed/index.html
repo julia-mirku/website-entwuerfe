@@ -340,6 +340,19 @@ footer .fr{display:flex;gap:4px 22px;min-height:40px}
 /* Schieber erst zeigen, wenn die Weste steht */
 .weste:not(.steht) #zip{visibility:hidden}
 </style>
+<style id="schalter-css">
+/* 22.12.2026 Grund der Seite: 1 Fischgrat wie bisher, 2 Leinen wie im Brief */
+html[data-v="2"] body{background:#F1E8D9 url(neu/leinen.png) 0 0/180px 180px}
+.v12{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--gruen2);box-shadow:0 0 0 1px rgba(255,253,248,.7),0 5px 14px rgba(40,34,24,.28)}
+.v12 button{all:unset;box-sizing:border-box;position:relative;width:40px;height:36px;border-radius:9px;display:grid;place-items:center;font:600 16px/1 var(--sans);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v12 button::after{content:"";position:absolute;inset:-5px 0}
+.v12 button[aria-pressed=true]{background:#FBF8F2;color:var(--tinte)}
+.v12 button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media(hover:hover){.v12 button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.18)}}
+.v12{transition:opacity .2s,visibility .2s}.v12.weg{opacity:0;visibility:hidden}
+@media print{.v12{display:none}}
+</style>
+<script>try{if(new URLSearchParams(location.search).get("v")==="2")document.documentElement.setAttribute("data-v","2")}catch(e){}</script>
 </head>
 <body>
 <header class="kopf"><div class="in">
@@ -943,5 +956,16 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<div class="v12" role="group" aria-label="Stoff im Hintergrund"><button type="button" data-v="1" aria-pressed="true" aria-label="Hintergrund 1, Fischgrat">1</button><button type="button" data-v="2" aria-pressed="false" aria-label="Hintergrund 2, Leinen">2</button></div>
+<script id="schalter-js">(function(){var d=document.documentElement,w=document.querySelector(".v12"),b=w.querySelectorAll("button"),soll=d.getAttribute("data-v")||"1";
+function knopf(v){for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",b[i].dataset.v===v?"true":"false")}
+function zeig(v){soll=v;knopf(v);function da(){if(soll===v)d.setAttribute("data-v",v)}
+if(v==="2"){var i=new Image();i.onload=da;i.onerror=da;i.src="neu/leinen.png"}else da()}
+knopf(soll);
+w.addEventListener("click",function(e){var k=e.target.closest("button");if(!k||k.dataset.v===soll)return;zeig(k.dataset.v);try{var u=new URL(location.href);u.searchParams.set("v",k.dataset.v);history.replaceState(null,"",u)}catch(x){}});
+/* macht Platz, solange er über einem Knopf oder Link läge */
+var kn=[].slice.call(document.querySelectorAll("a,button")).filter(function(e){return !w.contains(e)&&!e.closest("dialog")}),rq=0;
+function platz(){rq=0;var l=w.offsetLeft,t=w.offsetTop,r=l+w.offsetWidth,u=t+w.offsetHeight;w.classList.toggle("weg",kn.some(function(e){var q=e.getBoundingClientRect();return q.width&&q.left<r+4&&q.right>l-4&&q.top<u+4&&q.bottom>t-4}))}
+function an(){if(!rq)rq=requestAnimationFrame(platz)}addEventListener("scroll",an,{passive:true});addEventListener("resize",an);addEventListener("load",an);platz()})();</script>
 </body>
 </html>
