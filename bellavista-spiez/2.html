@@ -6,17 +6,17 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Bellavista Spiez · Ristorante Pizzeria</title>
 <meta name="description" content="Typisch italienische Küche: hausgemachte Pasta, Pizza und Pinsa. Speisekarte mit Preisen, Öffnungszeiten und Reservation.">
-<meta name="theme-color" content="#231D4B">
-<link rel="icon" href="img/logo.webp">
+<meta name="theme-color" content="#33264F">
+<link rel="icon" href="img/logo_320.webp">
 <link rel="preload" href="fonts/YoungSerif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img2/fass.webp" as="image">
 <style>
 @font-face{font-family:"Young Serif";src:url(fonts/YoungSerif.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--nacht:#231D4B;--creme:#F6ECDC;--leise:#CFC3C6;--honig:#E8B76C;--dunkel:#241A3C;--rand:rgba(246,236,220,.3);--r:14px}
+:root{--nacht:#33264F;--stoff:url(img2/leinen_nacht.webp) 0 0/180px,#33264F;--creme:#F6ECDC;--leise:#CFC3C6;--honig:#E8B76C;--dunkel:#241A3C;--rand:rgba(246,236,220,.3);--r:14px}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:14px;-webkit-text-size-adjust:100%;background:var(--nacht)}
-body{font:400 17px/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--creme);background:url(img2/koeper.png),var(--nacht);overflow-x:clip}
+body{font:400 17px/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--creme);background:var(--stoff);overflow-x:clip}
 img{display:block;max-width:100%}a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--honig);outline-offset:3px;border-radius:6px}
@@ -32,7 +32,7 @@ section{overflow-x:clip}
 /* Kopf */
 .kopf{position:fixed;inset:0 0 auto;z-index:20;height:92px;transition:transform .38s cubic-bezier(.3,.7,.3,1),background .3s,height .3s,box-shadow .3s}
 .kopf.weg{transform:translateY(-120%)}
-.kopf.fest{height:74px;background:var(--nacht);box-shadow:0 10px 24px -12px rgba(6,3,24,.8)}
+.kopf.fest{height:74px;background:var(--stoff);box-shadow:0 10px 24px -12px rgba(6,3,24,.8)}
 .kopf .w{height:100%;display:flex;align-items:center;gap:26px}
 .kopf .logo img{width:112px;height:auto;transition:width .3s}.kopf.fest .logo img{width:98px}
 .kopf nav{display:flex;gap:24px}
@@ -132,7 +132,7 @@ dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2{font-size:26px;margin-bo
  .res{column-gap:44px}.wahl{grid-template-columns:repeat(4,1fr)}#zeit{grid-template-columns:repeat(5,1fr)}
  .kn .knopf{padding:0 20px}
 }
-@media (max-width:1250px) and (min-width:901px){.kopf,.kopf.fest{height:74px;background:var(--nacht)}.kopf .knopf{opacity:1;visibility:visible}.held{padding-top:0;--u:min(var(--h),49.4vw);height:max(600px,var(--u)*1.08)}.text{top:calc(74px + var(--u)*.1)}.buehne{position:absolute;inset:30px 0 0}}
+@media (max-width:1250px) and (min-width:901px){.kopf,.kopf.fest{height:74px;background:var(--stoff)}.kopf .knopf{opacity:1;visibility:visible}.held{padding-top:0;--u:min(var(--h),49.4vw);height:max(600px,var(--u)*1.08)}.text{top:calc(74px + var(--u)*.1)}.buehne{position:absolute;inset:30px 0 0}}
 @media (max-width:1100px) and (min-width:901px){.tafel{columns:2}.gaeste .w{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.stapel{column-gap:28px}.unter{flex-wrap:wrap;width:44vw;gap:8px 20px}}
 @media (max-width:900px){
  .w{width:calc(100% - 40px)}body{font-size:16.5px}h2{font-size:33px}
@@ -142,8 +142,8 @@ dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2{font-size:26px;margin-bo
  .menuk i,.menuk i::before,.menuk i::after{display:block;width:22px;height:2px;background:var(--creme);border-radius:2px;content:"";transition:transform .3s,background .3s}
  .menuk i::before{transform:translateY(-7px)}.menuk i::after{transform:translateY(5px)}
  .offen .menuk i{background:transparent}.offen .menuk i::before{transform:translateY(2px) rotate(45deg)}.offen .menuk i::after{transform:rotate(-45deg)}
- .kopf.offen{background:var(--nacht)}
- .kopf nav{position:absolute;top:64px;left:-20px;right:-20px;flex-direction:column;gap:0;padding:10px 20px 16px;background:var(--nacht);box-shadow:0 22px 26px -14px rgba(6,3,24,.85);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
+ .kopf.offen{background:var(--stoff)}
+ .kopf nav{position:absolute;top:64px;left:-20px;right:-20px;flex-direction:column;gap:0;padding:10px 20px 16px;background:var(--stoff);box-shadow:0 22px 26px -14px rgba(6,3,24,.85);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
  .kopf nav a{padding:12px 0;font-size:18px}.offen nav{opacity:1;visibility:visible;transform:none}
  .held{height:auto;padding:76px 20px 34px;--t:min(336px,100vw - 60px)}
  .text{position:static;width:auto}h1{font-size:min(34px,8.6vw)}.text p.lang{display:none}
@@ -201,7 +201,7 @@ dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2{font-size:26px;margin-bo
 </head>
 <body>
 <header class="kopf" id="kopf"><div class="w">
- <a class="logo" href="#start" aria-label="Bellavista, zum Anfang"><img src="img2/logo_hell.webp" width="640" height="367" alt="Ristorante Pizzeria Bella Vista, Cucina tipica italiana"></a>
+ <a class="logo" href="#start" aria-label="Bellavista, zum Anfang"><img src="img2/logo_hell_320.webp" width="320" height="184" alt="Ristorante Pizzeria Bella Vista, Cucina tipica italiana"></a>
  <nav id="nav"><a href="#karte">Speisekarte</a><a href="#kueche">Küche</a><a href="#gaeste">Gäste</a><a href="#kontakt">Kontakt</a><a href="https://www.instagram.com/bellavistaspiez/" target="_blank" rel="noopener">Instagram</a></nav>
  <a class="knopf" href="#kontakt">Reservieren</a>
  <button class="menuk" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><i></i></button>
@@ -318,7 +318,7 @@ var K=[["Antipasti und Salate","antipasto",[
 ["Incantevole, Teig mit Bio-Dinkelmehl","Auberginen, Scamorza, Cherrytomaten, Mozzarella","28.00"]]],
 ["Secondi","tagliata",[
 ["Pesce spada alla siciliana","Schwertfisch mit getrockneten Tomaten, Kapern, Oliven und Butterspinat","47.90"],
-["Branzino alla mugnaia","Wolfsbarsch in Butter und Zitronensauce, mit zwei Beilagen nach Wahl: Pommes frites, Spinat, Kartoffeln oder Caponata","43.90"],
+["Branzino alla mugnaia","Wolfsbarsch in Butter-Zitronen-Sauce, mit zwei Beilagen nach Wahl: Pommes frites, Spinat, Kartoffeln oder Caponata","43.90"],
 ["Tagliata di manzo","Rindfleisch in Tranchen mit Rucola, Cherrytomaten, Parmesan und Rosmarinkartoffeln","48.90","tagliata"],
 ["Ossobuco di manzo","Rindsossobuco mit Safranrisotto","48.90","ossobuco"],
 ["Parmigiana, vegetarisch","Auberginen, Tomaten, Grana Padano, Mozzarella und Basilikum","28.90"]]]];
