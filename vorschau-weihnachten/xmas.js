@@ -297,8 +297,8 @@ function starEgg() {
     }
     var m = el('<div class="xtoast" role="status"><b data-xt="star_h"></b><span data-xh="star_p"></span></div>'), bl = el('<div class="xblur" aria-hidden="true"></div>');
     var wr = document.createElement('div'); wr.appendChild(m); applyT(wr); kiste.appendChild(bl); kiste.appendChild(m); grussKette(m); H.classList.add('xgr-an', 'xgr-ruhe');
-    /* geht nach der Lesezeit von selbst, unabhängig von der Maus; Berühren oder Esc schliesst früher; einmal begonnen, läuft es zu Ende */
-    var geht = false, raus = 0, seit = performance.now(), uhr = setTimeout(gehen, RM ? 5500 : 6500);
+    /* geht nach der Lesezeit von selbst, unabhängig von der Maus; Esc schliesst früher, ein Klick darauf sofort */
+    var geht = false, raus = 0, seit = performance.now(), uhr = setTimeout(gehen, RM ? 1830 : 2170);
     /* Sprache oder Breite gewechselt: Lichterkette neu um den Gruss legen */
     var gr = m.offsetWidth + 'x' + m.offsetHeight, ro = window.ResizeObserver ? new ResizeObserver(function () {
       var g2 = m.offsetWidth + 'x' + m.offsetHeight; if (geht || g2 === gr || !m.isConnected) return; gr = g2; var sv = m.querySelector('svg'); if (sv) sv.remove(); grussKette(m);
@@ -307,12 +307,19 @@ function starEgg() {
     function gehen() {
       if (geht) return;
       var rest = RM ? 0 : 1000 - (performance.now() - seit); if (rest > 0) { clearTimeout(uhr); uhr = setTimeout(gehen, rest); return; }
-      geht = true; clearTimeout(uhr); removeEventListener('keydown', taste); m.removeEventListener('click', gehen);
+      geht = true; clearTimeout(uhr); removeEventListener('keydown', taste);
       m.classList.add('out'); bl.classList.add('out'); H.classList.remove('xgr-an');
-      raus = setTimeout(function () { if (stopp) stopp(); m.remove(); bl.remove(); H.classList.remove('xgr-ruhe'); dispatchEvent(new Event('xgr-ende')); }, RM ? 60 : 1950);
+      raus = setTimeout(ende, RM ? 60 : 1950);
+    }
+    function ende() { if (stopp) stopp(); m.remove(); bl.remove(); H.classList.remove('xgr-an', 'xgr-ruhe'); dispatchEvent(new Event('xgr-ende')); }
+    /* 22.12.2026 (Julia): Klick auf den Gruss nimmt ihn sofort weg, auch beim Erscheinen und Ausblenden; ein Doppelklick trifft nichts darunter */
+    function sofort(e) {
+      e.preventDefault(); e.stopPropagation(); ende();
+      function halt(k) { k.preventDefault(); k.stopImmediatePropagation(); }
+      addEventListener('click', halt, true); setTimeout(function () { removeEventListener('click', halt, true); }, 350);
     }
     function taste(e) { if (e.key === 'Escape') gehen(); }
-    addEventListener('keydown', taste); m.addEventListener('click', gehen);
+    addEventListener('keydown', taste); m.addEventListener('click', sofort);
   });
 }
 
@@ -807,6 +814,8 @@ function aboutOrnament() {
   w.appendChild(o);
   var b = o.querySelector('.xzk-b'), r = o.querySelector('.xzk-r'), h = o.querySelector('.xzk-h'), p = [].slice.call(h.querySelectorAll('path')), laeuft = [], frost = 0;
   function herz() {
+    /* 22.12.2026 (Julia): solange das Herz zu sehen ist, ist «Mehr über uns» gelb wie beim Überfahren */
+    w.classList.add('xhz'); clearTimeout(herz.g); herz.g = setTimeout(function () { w.classList.remove('xhz'); }, RM || !h.animate ? 3000 : 4700);
     laeuft.forEach(function (a) { a.cancel(); }); laeuft = [];
     if (RM || !h.animate) { h.style.opacity = 1; clearTimeout(herz.t); herz.t = setTimeout(function () { h.style.opacity = ''; }, 3000); return; }
     laeuft = p.map(function (l) { return l.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1100, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards' }); }).concat([

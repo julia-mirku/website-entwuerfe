@@ -53,7 +53,7 @@ html.xmas header.top{overflow:visible}
 .xtoast{position:fixed;z-index:901;left:50%;top:142px;width:min(100vw - 56px,430px);margin-left:calc(min(100vw - 56px,430px) / -2);box-sizing:border-box;color:#174B32;padding:20px 18px 18px;text-align:center;font:600 17px/1.45 'Albert Sans',system-ui,sans-serif;animation:xgr-in 1s cubic-bezier(.22,.8,.3,1) both}
 .xtoast b{display:block;font:800 21px/1.25 Sora,'Albert Sans',sans-serif;color:#174B32;margin-bottom:6px}
 .xtoast strong{display:block;font:800 19px/1.3 Sora,'Albert Sans',sans-serif;margin-top:8px}
-.xtoast.out{animation:xgr-aus 1.9s ease-in-out both;pointer-events:none}
+.xtoast.out{animation:xgr-aus 1.9s ease-in-out both}
 .xtoast.out .xgr-l{animation-play-state:paused}
 .xblur{position:fixed;inset:0;z-index:899;pointer-events:none;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:xbl-in .9s ease-out both}
 /* auf dem Telefon sind weiche Hintergründe sonst abgeschaltet; hier kurz erlaubt, der Schnee steht dabei */
@@ -63,7 +63,7 @@ html.xgr-ruhe .xgb{animation-play-state:paused}
 @keyframes xbl-in{from{opacity:0}to{opacity:1}}
 @keyframes xbl-aus{from{opacity:1}to{opacity:0}}
 .xtoast span{display:block;text-wrap:balance}
-.xtoast svg{position:absolute;z-index:-1;left:-22px;top:-22px;overflow:visible;pointer-events:none}
+.xtoast svg{position:absolute;z-index:-1;left:-22px;top:-22px;overflow:visible;pointer-events:auto}
 .xgr-l{animation:xgr-fl 2.8s ease-in-out infinite;animation-delay:var(--d)}
 .xgr-h{opacity:.34}
 @media (max-width:700px){html.xmas section.hero h1,html.xmas section.hero .sub{transition:opacity .9s ease}html.xgr-ruhe section.hero h1,html.xgr-ruhe section.hero .sub{transition-delay:1.05s!important}html.xgr-an section.hero h1,html.xgr-an section.hero .sub{opacity:.08!important;transition-delay:0s!important}}
@@ -424,3 +424,6 @@ html.xmas .usart .mini,html.xmas .usart .ring{display:none}
 @media (prefers-reduced-motion:no-preference){.xzk.lebt .xzk-b{animation:xzkw 6s ease-in-out infinite}.xzk.lebt .xzk-s{animation:xzkg 3.4s ease-in-out infinite}}
 @keyframes xzkw{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
 @keyframes xzkg{0%,100%{opacity:1}50%{opacity:.8}}
+
+/* 22.12.2026 (Julia): Kugel gedrückt, Herz sichtbar: «Mehr über uns» gelb wie beim Überfahren */
+.usw.xhz .ubar span{background:var(--sun);box-shadow:0 0 0 2px var(--ink)}
