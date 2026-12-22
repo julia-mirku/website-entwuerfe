@@ -164,10 +164,10 @@ h1{font-size:clamp(38px,3.6vw,54px);font-weight:900}
 .zeiten{margin-top:18px;color:var(--matt);font-size:16.5px}
 .zeiten b{color:#fff}.zeiten span[data-t]{display:block;margin-top:4px}
 
-footer{margin-top:clamp(40px,4vw,60px);padding:22px 0 26px;background:var(--tinte);font-size:15.5px;color:var(--matt)}
-footer .b{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}
+footer{margin-top:clamp(40px,4vw,60px);padding:8px 0;background:var(--tinte);font-size:15.5px;color:var(--matt)}
+footer .b{display:flex;flex-wrap:wrap;gap:0 28px;align-items:center}
 footer a,footer button{color:#fff;text-underline-offset:4px;text-decoration:underline;padding:8px 0}
-footer .wir{margin-left:auto}
+footer .wir{margin-left:auto;padding:4px 0;text-wrap:balance}
 dialog{border:0;border-radius:var(--r);padding:28px;max-width:520px;width:calc(100% - 32px);color:var(--tinte);margin:auto}
 dialog::backdrop{background:#0a1630c0}
 dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
@@ -205,7 +205,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
  .gaeste{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;gap:calc(2*var(--rand));margin-left:calc(-1*var(--rand));margin-right:calc(-1*var(--rand));padding:4px var(--rand) 36px;scroll-padding-left:var(--rand);scrollbar-width:none}
  .gaeste::-webkit-scrollbar{display:none}.pfeile{display:flex;justify-content:space-between;align-items:center;margin-top:-18px;position:relative;font-weight:600;color:var(--matt)}.pfeile button{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--tinte);display:grid;place-items:center;transition:opacity .2s}.pfeile svg{width:24px}.pfeile button:disabled{opacity:.35;cursor:default}.gast{scroll-snap-align:start;scroll-snap-stop:always}
  .service{padding:22px 20px}.sp ul{grid-template-columns:1fr}.sp{gap:0 14px}.sp div span{font-size:38px}.sp div{font-size:16px}
- footer .b{flex-direction:column;align-items:flex-start}footer .wir{margin-left:0}
+ footer{padding:10px 0 12px}footer .b{gap:0 20px}footer .b::before{content:"";flex-basis:100%;order:1}footer a,footer button{padding:10px 0}footer button{order:2}footer .wir{order:3;flex-basis:100%;margin-left:0}
 }
 @media(max-width:385px){h1{font-size:31px}.zeile{grid-template-columns:80px 1fr auto;gap:2px 8px}.zeile .nr{font-size:18px}.zeile .chf{font-size:18px}.sp div span{font-size:32px}}
 /* Variante 2: helle Fliesen aus dem Salon Ost, Blau als Akzent */
@@ -250,7 +250,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
  .wahl{padding:3px;right:8px;bottom:8px}.wahl span{display:none}}
 .luke{display:none}
 .wahl{position:fixed;z-index:30;right:12px;bottom:12px;display:flex;align-items:center;gap:4px;background:#fff;color:#12294a;border-radius:12px;padding:4px 4px 4px 12px;font-weight:600;font-size:15px;box-shadow:0 0 0 1px #c6d1df,0 8px 22px -8px #0007}
-body:has(.wahl) footer{padding-bottom:72px}
+body:has(.wahl) footer{padding-bottom:64px}@media(min-width:1400px){body:has(.wahl) footer{padding-bottom:8px}body:has(.wahl) footer .b{padding-right:calc(var(--rand) + 200px)}}
 .wahl button{width:40px;height:40px;border-radius:9px;font-weight:700}.wahl button[aria-pressed=true]{background:#0a56c2;color:#fff}
 /* Variante 3: wie 1, Grund heller stahlblau mit geschliffenem Metall (K/82) */
 .v3{--matt:#d9e3f2}
