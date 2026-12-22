@@ -17,7 +17,11 @@ html.xmas,html.xgift{--xg:#1E5E3F;--xg2:#174B32;--xg3:#2A7A52;--xy:#FFC81A;--xy2
 #xload .xl-mk i{font-style:normal;color:var(--xg);font-size:30px;margin:0 2px}
 #xload .xl-b{fill:#335E48;transition:fill .2s}
 #xload .xl-b.on{fill:var(--xy)}
-#xload .xl-b.on.w{fill:#FFF3C4}
+#xload g:nth-of-type(5n+1) .xl-b.on,#xload g:nth-of-type(5n+1) .xl-h{fill:#F0483B}
+#xload g:nth-of-type(5n+2) .xl-b.on,#xload g:nth-of-type(5n+2) .xl-h{fill:#6FDD93}
+#xload g:nth-of-type(5n+3) .xl-b.on,#xload g:nth-of-type(5n+3) .xl-h{fill:#5A9BFF}
+#xload g:nth-of-type(5n+4) .xl-b.on,#xload g:nth-of-type(5n+4) .xl-h{fill:#FF8F2E}
+#xload g:nth-of-type(5n+5) .xl-b.on,#xload g:nth-of-type(5n+5) .xl-h{fill:#FFD23A}
 #xload .xl-h{fill:var(--xy);opacity:0;transition:opacity .2s}
 #xload .xl-h.on{opacity:.28}
 #xload .xl-t{position:relative;min-height:3.2em;width:min(90vw,680px);color:var(--xc);font:600 19px/1.4 'Albert Sans',system-ui,sans-serif}
@@ -35,11 +39,8 @@ html.xmas,html.xgift{--xg:#1E5E3F;--xg2:#174B32;--xg3:#2A7A52;--xy:#FFC81A;--xy2
 html.xmas header.top{overflow:visible}
 .xg{position:absolute;left:0;right:0;top:100%;height:32px;margin-top:-9px;pointer-events:none;z-index:2}
 .xg svg{display:block;overflow:visible}
-.xgb ellipse{fill:var(--xy)}
-.xgb-w ellipse{fill:#FFF3C4;stroke:#E9D9A0;stroke-width:.6}
-.xgb-g ellipse{fill:var(--xy2)}
 .xgb{animation:xtw 2.6s ease-in-out infinite;animation-delay:var(--d)}
-.xgh{fill:#FFC81A;opacity:.2}.xgb-w .xgh{fill:#FFF3C4}
+.xgh{opacity:.28}
 @keyframes xtw{0%,100%{opacity:1}50%{opacity:.7}}
 
 /* ---------- Stern (Überraschung) ---------- */
@@ -211,8 +212,11 @@ html.xmas form.gform.xwish .xw-ref{grid-column:1/-1}
 .xsl i{position:absolute;left:1px;width:11px;height:15px;margin-top:-7px}
 .xsl i:before{content:"";position:absolute;left:3px;top:0;width:5px;height:4px;border-radius:1px;background:var(--xg)}
 .xsl i:after{content:"";position:absolute;left:0;top:3px;width:11px;height:12px;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:rgba(255,255,255,.25);border:1.2px solid rgba(30,94,63,.6);transition:background .3s,box-shadow .3s}
-.xsl i.on:after{background:var(--xy);box-shadow:0 0 8px 2px rgba(255,200,26,.6)}
-.xsl i.on.w:after{background:#FFF3C4}
+.xsl i.on:nth-child(5n+1):after{background:#F0483B;box-shadow:0 0 8px 2px rgba(240,72,59,.6)}
+.xsl i.on:nth-child(5n+2):after{background:#6FDD93;box-shadow:0 0 8px 2px rgba(111,221,147,.6)}
+.xsl i.on:nth-child(5n+3):after{background:#5A9BFF;box-shadow:0 0 8px 2px rgba(90,155,255,.6)}
+.xsl i.on:nth-child(5n+4):after{background:#FF8F2E;box-shadow:0 0 8px 2px rgba(255,143,46,.6)}
+.xsl i.on:nth-child(5n+5):after{background:#FFD23A;box-shadow:0 0 8px 2px rgba(255,210,58,.6)}
 
 /* ---------- Preise als Anhänger ---------- */
 html.xmas .j122kpg .kpc>b,html.xmas .pcard .pv,html.xmas .pkc:not(.pk0) .pkp{position:relative;display:inline-block;align-self:flex-start;background:var(--xc);border:2px solid var(--xi);border-radius:6px 12px 12px 6px;padding:5px 14px 5px 26px;transform:rotate(-3deg);transform-origin:10px 50%;margin-top:14px}

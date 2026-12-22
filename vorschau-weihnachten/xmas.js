@@ -231,6 +231,8 @@ function prizeName(p) { return t({ p5: 'pr_5', p10: 'pr_10', google: 'pr_g', spe
 function prizeDesc(p) { return t({ p5: 'pr_5d', p10: 'pr_10d', google: 'pr_gd', spezial: 'pr_sd' }[p]); }
 var PRIZE_DE = { p5: '5 %', p10: '10 %', google: 'Google-Profil gratis', spezial: 'Spezial-Block gratis' };
 
+/* Farben aller Lämpchen: rot, grün, blau, orange, gelb */
+var BUNT = ['#F0483B', '#6FDD93', '#5A9BFF', '#FF8F2E', '#FFD23A'];
 /* ---------- 1. Lichterkette an der Kopfzeile ---------- */
 function headerGarland() {
   var h = document.querySelector('header.top'); if (!h) return;
@@ -241,8 +243,8 @@ function headerGarland() {
     var step = w < 640 ? 34 : 46, n = Math.ceil(w / step), d = 'M0 2', s = '', i;
     for (i = 0; i < n; i++) { var x0 = i * step; d += ' Q' + (x0 + step / 2) + ' 21 ' + (x0 + step) + ' 2'; }
     for (i = 0; i < n; i++) {
-      var x = i * step + step / 2, cl = ['', 'xgb-w', 'xgb-g'][i % 3];
-      s += '<g class="xgb ' + cl + '" style="--d:' + ((i * 0.53) % 2.6).toFixed(2) + 's" transform="translate(' + x + ' 11.5)"><circle class="xgh" cx="0" cy="9" r="8.5"/><rect x="-2.2" y="-.5" width="4.4" height="3.6" rx=".8" fill="#0F3523"/><ellipse cx="0" cy="8.6" rx="4.1" ry="5.9"/></g>';
+      var x = i * step + step / 2, f = BUNT[i % 5];
+      s += '<g class="xgb" fill="' + f + '" style="--d:' + ((i * 0.53) % 2.6).toFixed(2) + 's" transform="translate(' + x + ' 11.5)"><circle class="xgh" cx="0" cy="9" r="8.5"/><rect x="-2.2" y="-.5" width="4.4" height="3.6" rx=".8" fill="#0F3523"/><ellipse cx="0" cy="8.6" rx="4.1" ry="5.9"/></g>';
     }
     g.innerHTML = '<svg width="' + w + '" height="32" viewBox="0 0 ' + w + ' 32"><path d="' + d + '" fill="none" stroke="#0F3523" stroke-width="1.8"/>' + s + '</svg>';
   }
@@ -252,7 +254,7 @@ function headerGarland() {
 /* ---------- 2. Stern in der Kopfzeile: einmal pro Seitenaufruf ---------- */
 /* Lichterkette rund um den Gruss: bunte Lämpchen, Kabel in kleinen Bögen */
 function grussKette(m) {
-  var w = m.offsetWidth, h = m.offsetHeight, r = 26, F = ['#F0483B', '#6FDD93', '#5A9BFF', '#FF8F2E', '#FFD23A'];
+  var w = m.offsetWidth, h = m.offsetHeight, r = 26, F = BUNT;
   var L = 2 * (w + h - 4 * r) + 2 * Math.PI * r, n = Math.round(L / 34 / 5) * 5, st = L / n, d = '', s = '';
   function pt(t) { /* Punkt auf dem Rand mit Richtung nach aussen */
     var a = w - 2 * r, b = h - 2 * r, q = Math.PI * r / 2, k = [a, q, b, q, a, q, b, q], i = 0, u; t = ((t % L) + L) % L;
@@ -417,8 +419,8 @@ function snowCaps() {
 function treeSvg() {
   /* 21.12.2026: echte Tanne in Schichten (baum/). Alte gezeichnete Tanne: xmas_alte_elka.js */
   function im(n, w, h, c) { return '<img class="' + c + '" src="baum/' + n + '.webp" width="' + w + '" height="' + h + '" alt="" decoding="async" draggable="false">'; }
-  return '<div class="xt-w" aria-hidden="true"><i class="xt-boden"></i>' + im('tanne', 960, 1200, 'xt-i') +
-    [1, 2, 3, 4].map(function (n) { return im('licht' + n, 960, 1200, 'xt-i xt-l xt-l' + n); }).join('') +
+  return '<div class="xt-w" aria-hidden="true"><i class="xt-boden"></i>' + im('tanne_bunt', 960, 1200, 'xt-i') +
+    [1, 2, 3, 4].map(function (n) { return im('licht' + n + '_bunt', 960, 1200, 'xt-i xt-l xt-l' + n); }).join('') +
     im('paket_gruen', 260, 243, 'xt-p xt-p1') + im('paket_gelb', 260, 243, 'xt-p xt-p2') + im('paket_weiss', 260, 243, 'xt-p xt-p3') +
     '<i class="xt-glow"></i>' + im('stern', 240, 230, 'xt-star') + '<i class="xt-glint"></i></div>';
 }
@@ -824,7 +826,7 @@ function wishList() {
 /* ---------- 9. Lichterkette als Scroll-Anzeige ---------- */
 function scrollLights() {
   var n = 14, h = '';
-  for (var i = 0; i < n; i++) h += '<i class="' + (i % 3 === 1 ? 'w' : '') + '" style="top:' + (i / (n - 1) * 100).toFixed(2) + '%"></i>';
+  for (var i = 0; i < n; i++) h += '<i style="top:' + (i / (n - 1) * 100).toFixed(2) + '%"></i>';
   var d = el('<div class="xsl" aria-hidden="true">' + h + '</div>'); document.body.appendChild(d);
   var bs = d.children, tk = false, lit = -1;
   function upd() {
