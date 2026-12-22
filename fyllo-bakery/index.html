@@ -114,7 +114,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--kruste);outline-off
 .besuch{padding-bottom:64px}
 .bes{display:grid;grid-template-columns:1.15fr 1fr 250px;gap:52px;align-items:center}
 .bes .bild{aspect-ratio:3/2;display:block}.bes .bild img{transition:transform .7s ease;object-position:60% 50%}.bes .bild:hover img{transform:scale(1.030)}
-.adr{display:flex;justify-content:space-between;gap:20px;margin-top:14px;align-items:baseline}
+.adr{display:flex;justify-content:space-between;gap:20px;margin-top:14px;align-items:baseline}.adr a{white-space:nowrap}
 .zeit{width:100%;border-collapse:collapse}
 .zeit td{padding:5.5px 0;border-bottom:1px solid var(--linie)}.zeit td+td{text-align:right;font-variant-numeric:tabular-nums}
 .zeit tr.heute td{font-weight:600;color:var(--kruste)}
@@ -279,10 +279,12 @@ dialog h2{font-size:30px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
   window.fylloStatus=function(){
     var n=jetzt(),d=heute(),w=d.getUTCDay(),x=tag(d),z=x.z;
     if(x.fest)return {tag:w,offen:null,text:'Heute: Zeiten auf Anfrage'};
-    if(z[0]&&(n.min<z[0]||!z[1]))return {tag:w,offen:z[1]?false:null,text:'Heute ab '+uhr(z[0])+' Uhr geöffnet'};
-    if(z[0]&&n.min<z[1])return {tag:w,offen:true,text:'Jetzt geöffnet bis '+uhr(z[1])+' Uhr'};
+    var offenEnde=z[0]&&!z[1]; // Schluss unbekannt: nach dem ueblichen Schluss dieses Wochentags den naechsten Tag nennen
+    if(z[0]&&(n.min<z[0]||offenEnde&&n.min<Z[w][1]))return {tag:w,offen:offenEnde?null:false,text:'Heute ab '+uhr(z[0])+' Uhr geöffnet'};
+    if(z[0]&&z[1]&&n.min<z[1])return {tag:w,offen:true,text:'Jetzt geöffnet bis '+uhr(z[1])+' Uhr'};
     for(var i=1,e,y;i<8;i++){e=new Date(+d+i*864e5);y=tag(e);if(y.fest||y.z[0])break}
-    if(y.fest)return {tag:w,offen:false,text:'Jetzt geschlossen. '+(i<2?'Morgen':T[e.getUTCDay()])+': Zeiten auf Anfrage'};
+    if(y.fest)return {tag:w,offen:false,text:(offenEnde?'':'Jetzt geschlossen. ')+(i<2?'Morgen':T[e.getUTCDay()])+': Zeiten auf Anfrage'};
+    if(offenEnde)return {tag:w,offen:null,text:T[e.getUTCDay()]+' ab '+uhr(y.z[0])+' Uhr geöffnet'};
     return {tag:w,offen:false,text:(z[0]?'Geschlossen. ':'Heute geschlossen. ')+T[e.getUTCDay()]+' ab '+uhr(y.z[0])+' Uhr'};
   };
 })();
