@@ -711,7 +711,7 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 @media(min-width:381px) and (max-width:407px){.gross .note span{white-space:normal!important}.gross .zettel .unten{flex-wrap:wrap!important}.gross .zettel .unten .kn{white-space:normal!important}}
 @media(min-width:341px) and (max-width:407px){.gross .gruppe .chips[data-feld=was]{display:flex!important;flex-wrap:wrap!important}.gross .chips[data-feld=was] .chip{flex:0 1 calc(50% - 3px)!important;min-width:min-content!important;padding-right:2px!important}}
 .haargl{position:absolute;z-index:2;pointer-events:none;opacity:0;transition:opacity .6s}
-.lebt .haargl{opacity:1}.haar img{transition:transform 1s var(--ruhig),opacity .6s}.lebt .haar img{opacity:0}
+.lebt .haargl{opacity:1}.haar img{transition:transform 1s var(--ruhig)}/* 22.12: das Foto geht erst, wenn das lebendige Haar ganz da ist, so wird der Vorhang nicht blass */.lebt .haar img{opacity:0;transition:transform 1s var(--ruhig),opacity .3s .6s}
 </style>
 </head>
 <body>
@@ -1005,22 +1005,23 @@ var MASS={'022':1.06,'048':1.09};/* Kopfhoehe der ersten Bilder angleichen, dami
 function mass(src){var m=/w(\d+)-/.exec(src);return m&&MASS[m[1]]||1}
 function kante(p){neu.style.setProperty('--o',(-1.82+1.64*p)*bild.clientWidth+'px')}
 function legAuf(src,d){nimg.src=src;nimg.style.setProperty('--s',mass(src));neu.classList.toggle('re',d>0);kante(0);neu.classList.add('an')}
-function fertig(){if(!ziel)return;cancelAnimationFrame(lauf);var z=ziel;ziel=null;img.src=z.src;img.alt=z.alt;img.style.setProperty('--s',mass(z.src));
+/* 22.12: ein noch nicht geladenes Foto kommt nie in den Rahmen, bis dahin bleibt das alte stehen */
+function fertig(){if(!ziel)return;cancelAnimationFrame(lauf);var z=ziel;ziel=null;if(z.da===0)return;img.src=z.src;img.alt=z.alt;img.style.setProperty('--s',mass(z.src));
   var weg=function(){if(!ziel&&!zug)neu.classList.remove('an')};if(img.decode)img.decode().then(weg,weg);else weg()}
 function fahre(von,bis,ms,ende){cancelAnimationFrame(lauf);if(ruhe){kante(bis);return ende()}var t0=null;
   (function bildlauf(t){if(t0===null&&t)t0=t;var q=t?Math.min(1,(t-t0)/ms):0,e=1-Math.pow(1-q,2.6);kante(von+(bis-von)*e);if(q<1)lauf=requestAnimationFrame(bildlauf);else ende()})()}
 function wechsel(src,alt,d){
   if(ziel){if(ziel.src===src)return;fertig()}
   if(img.getAttribute('src')===src){img.alt=alt;return}
-  var z=ziel={src:src,alt:alt},n=new Image();
-  n.onload=function(){if(ziel!==z)return;legAuf(src,d);var los=function(){if(ziel===z)fahre(.1,1,900,fertig)};if(nimg.decode)nimg.decode().then(los,los);else los()};
-  n.onerror=function(){if(ziel===z)fertig()};n.src=src}
+  var z=ziel={src:src,alt:alt,da:0},n=new Image();
+  n.onload=function(){if(ziel!==z)return;z.da=1;legAuf(src,d);var los=function(){if(ziel===z)fahre(.1,1,900,fertig)};if(nimg.decode)nimg.decode().then(los,los);else los()};
+  n.onerror=function(){if(ziel===z){z.da=1;fertig()}};n.src=src}
 var zug=null;
 bild.addEventListener('pointerdown',function(e){if(e.button)return;lupe.classList.remove('an');fertig();zug={x:e.clientX,d:0,p:0}});
 addEventListener('pointermove',function(e){if(!zug)return;var dx=e.clientX-zug.x,d=dx<0?1:-1,B=T[ti].b;if(!zug.d&&Math.abs(dx)<8)return;
-  if(zug.d!==d){zug.d=d;legAuf('img/w'+B[(bi+d+B.length)%B.length]+'-880.webp',d);try{bild.setPointerCapture(e.pointerId)}catch(x){}}
+  if(zug.d!==d){var nb=B[(bi+d+B.length)%B.length];hol(nb);if(!(geholt[nb].complete&&geholt[nb].naturalWidth)){zug.w=dx;if(zug.d){zug.d=zug.p=0;neu.classList.remove('an')}return}zug.w=0;zug.d=d;legAuf('img/w'+B[(bi+d+B.length)%B.length]+'-880.webp',d);try{bild.setPointerCapture(e.pointerId)}catch(x){}}
   zug.p=Math.min(1,Math.abs(dx)/bild.clientWidth*1.15);kante(zug.p)},{passive:true});
-function los(ab){if(!zug)return;var z=zug;zug=null;if(!z.d)return;var B=T[ti].b,j=(bi+z.d+B.length)%B.length;
+function los(ab){if(!zug)return;var z=zug;zug=null;if(!z.d){if(!ab&&Math.abs(z.w||0)>40)schritt(z.w<0?1:-1);return}var B=T[ti].b,j=(bi+z.d+B.length)%B.length;
   if(!ab&&z.p*bild.clientWidth/1.15>40){richt=z.d;bi=j;ziel={src:'img/w'+B[j]+'-880.webp',alt:T[ti].n+', Bild '+(j+1)};fahre(z.p,1,260+600*(1-z.p),fertig);zeig()}
   else fahre(z.p,0,320,function(){if(!ziel&&!zug)neu.classList.remove('an')})}
 addEventListener('pointerup',function(){los(0)});addEventListener('pointercancel',function(){los(1)});
