@@ -207,6 +207,12 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
 /* Finger: wer die Reibe selbst anfasst, fuehrt sie in jede Richtung; daneben rollt die Seite wie bisher */
 @media (any-pointer:coarse){#rb{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}#rb::before{content:"";position:absolute;inset:-14px}#rb img{-webkit-user-drag:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+/* Erster Bildschirm fuellt das Fenster, der Platz geht an den Teller */
+@media (min-width:1181px){.held{max-height:1000px}.tisch{--d:min(max(546px,min(100svh - 240px,43.5vw,650px)),100svh - 160px)}}
+@media (min-width:1500px){.tisch{--d:min(max(620px,min(100svh - 240px,650px)),100svh - 160px)}}
+@media (max-width:599px){.held{min-height:min(100svh,1000px)}.held .w{margin:0 auto;align-content:space-between}.tisch{--d:max(min(316px,100vw - 60px),min(100svh - 485px,100vw - 40px))}}
+/* 4 Bellavista, вид 1 */
+@media(max-width:900px){.held .kn .knopf{text-align:center!important;padding:6px 10px!important}}
 .v12{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;gap:2px;padding:3px;border-radius:99px;background:#FBF6EC;box-shadow:0 4px 16px rgba(20,12,50,.4)}
 .v12 a{display:grid;place-items:center;width:42px;height:38px;border-radius:99px;font:600 16px/1 "Instrument Sans",sans-serif;color:#2B2350;text-decoration:none}.v12 a[aria-current]{background:#2B2350;color:#FBF6EC}
 @media print{.v12{display:none}}
