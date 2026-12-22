@@ -494,6 +494,42 @@ html[data-v="2"] .fuss :is(button,a):hover{color:#3f6a48}
 @media(max-width:1023px){.autos .auto.lei{flex-grow:1}.fuell{flex:1.4 0 280px}}
 @media(max-width:600px){.brief{padding:16px 18px 18px}.brief p{font-size:16.5px}.brief .mess{left:18px;right:18px}}
 </style>
+<style>/* Ansicht 2: Schlüsselanhänger */
+.tafel,.zurn{display:none}
+.b2 .autos,.b2 .seiten{display:none}
+.b2 .tafel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;padding:16px 0 10px;background:radial-gradient(circle,rgba(86,73,60,.2) 1.5px,transparent 2px) 50% 0/16px 16px}
+.an-h{position:relative}.an-h.fern button:not([aria-pressed=true]){background:#cfc2b2;color:#5a4e42;box-shadow:inset 0 2px 7px rgba(61,50,39,.28)}.fern small{opacity:1}
+.an-h::before{content:"";position:absolute;z-index:3;top:-13px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8eee9,#8e9b90 60%,#5d685f);box-shadow:0 2px 3px rgba(61,50,39,.5)}
+.an-h button{position:relative;display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;min-height:78px;padding:20px 16px 12px;border-radius:12px 12px 10px 10px;text-align:left;box-shadow:0 0 0 1px rgba(104,84,70,.1),0 9px 15px -7px rgba(61,50,39,.5),0 2px 4px rgba(61,50,39,.16);transform-origin:50% -8px;transition:box-shadow .2s,background-color .25s,color .25s}
+.an-h button[aria-pressed=true]{transform:translateY(5px) rotate(-1.2deg);box-shadow:0 0 0 2.5px #3f6a48,0 16px 22px -8px rgba(61,50,39,.6)}
+.a1 button{background:#fff;color:#1b201b}.a2 button{background:#e0d4c6;color:#1b201b}.a3 button{background:#29472f;color:#fff}
+.a3 button[aria-pressed=true]{box-shadow:0 0 0 2.5px #e0d4c6,0 0 0 4px #29472f,0 16px 22px -8px rgba(61,50,39,.6)}
+.an-h b{font:640 17px/1.22 var(--kopf);font-stretch:108%;letter-spacing:-.01em;text-wrap:balance}
+.an-h small{font-size:14.5px;line-height:1.35;margin-top:3px;opacity:.84}
+.ri{position:absolute;z-index:2;top:-11px;left:50%;width:15px;height:25px;margin-left:-7.5px;border:2.5px solid #9aa59c;border-radius:50%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));pointer-events:none}
+.ok{position:absolute;top:-8px;right:-6px;width:26px;height:26px;border-radius:50%;background:#3f6a48;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #f0e8dd;opacity:0;transition:opacity .2s}.ok .ic{width:15px;height:15px;stroke-width:2.6}
+[aria-pressed=true]>.ok{opacity:1}
+@media(hover:hover){.an-h button:not([aria-pressed=true]):hover{box-shadow:0 0 0 3px rgba(41,71,48,.28),0 11px 17px -7px rgba(61,50,39,.55)}}
+.b2 .autos-huelle{position:relative}.b2 .zurn{display:block;position:absolute;right:0;top:0;z-index:5}
+.zurn a{display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:10px;background:#f0e8dd;color:#1d3322;font-weight:650;font-size:16px;text-decoration:none;box-shadow:0 0 0 1.5px #29472f,0 8px 16px -6px rgba(61,50,39,.5)}.zurn a[hidden]{display:none}
+#nachricht{scroll-margin-top:42vh}
+@media(max-width:600px){
+.b2 .filter{background:none;box-shadow:none;padding:0;margin:0 -20px 8px}.b2 .filter .gr>span,.b2 .filter .f-wa,.b2 .e-k{display:none}
+.b2 .filter .ch{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:7px;padding:0 20px}.b2 .filter .ch::-webkit-scrollbar{display:none}
+.b2 .filter .ch button{flex:none;min-height:44px;font-size:16px;background:#fff}.b2 .filter .ch button[aria-pressed=true]{background:var(--blau)}
+.b2 .tafel{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 12px;padding:13px 0 0}
+.an-h::before{top:-10px;width:9px;height:9px;margin-left:-4.500px}.ri{top:-8px;width:12px;height:18px;margin-left:-6px;border-width:2px}
+.an-h button{min-height:41px;padding:12px 11px 9px;border-radius:9px}.an-h b{font-size:16px;line-height:20px;font-stretch:100%;letter-spacing:-.02em}.an-h small{display:none}
+.b2 #leistungen .zeile{margin-bottom:6px}.b2 .zurn{top:auto;bottom:0;width:calc(50% - 6px)}.zurn a{width:100%;height:44px;justify-content:center;padding:0 8px}
+}
+/* Umschalter, nur zur Ansicht */
+.v12{position:fixed;left:12px;bottom:12px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--tief);box-shadow:0 0 0 1px rgba(234,224,213,.45),0 6px 16px rgba(0,0,0,.4)}
+.v12 button{width:40px;height:38px;border-radius:9px;display:grid;place-items:center;font-weight:600;font-size:16px;line-height:1;color:#f7f2ed;background:none}
+.v12 button[aria-pressed=true]{background:#eae0d5;color:#241a16}
+.v12 button:focus-visible{outline:2px solid #f2e8dd;outline-offset:3px}
+@media(max-width:1300px){.v12{left:0;right:0;bottom:0;border-radius:0;justify-content:center;gap:10px;padding:3px 0 calc(3px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 rgba(234,224,213,.4)}.v12 button{width:84px}html body .fuss{padding-bottom:58px}}
+@media print{.v12{display:none}}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add("js")</script>
@@ -530,6 +566,8 @@ html[data-v="2"] .fuss :is(button,a):hover{color:#3f6a48}
     <div class="autos-huelle" style="min-width:0">
       <div class="e-k"><p id="zahl" aria-live="polite"></p></div>
       <div class="autos" id="autos"></div>
+      <div class="tafel" id="tafel"></div>
+      <div class="zurn"><a href="#nachricht" id="zurn" hidden>Zur Nachricht</a></div>
       <div class="seiten"><span>Anfrage per WhatsApp, Antippen genügt</span><div id="seiten"></div></div>
     </div>
   </div>
@@ -551,7 +589,7 @@ html[data-v="2"] .fuss :is(button,a):hover{color:#3f6a48}
     <div class="rechner"><label class="s">Was soll gemacht werden?<select id="rwas"></select></label>
       <label class="s">Ihr Auto<input type="text" id="rauto" placeholder="Marke und Modell" autocomplete="off" maxlength="40"></label>
       <div><span class="f-z">Kilometerstand <b id="rw"></b></span><input type="range" id="rkm" min="0" max="300000" step="5000" value="0" autocomplete="off" aria-label="Kilometerstand"></div>
-      <div class="brief"><small>Ihre Nachricht</small><p id="rtext"></p></div><a class="k k1" id="rwa" aria-describedby="rtext" href="https://wa.me/41798185848?text=Gr%C3%BCezi%2C%20gerne%20m%C3%B6chte%20ich%20einen%20Termin%20vereinbaren." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.800zM9 8.600c-.6 2.600 3.800 7 6.400 6.400l.5-1.700-2-1-1 .9c-1-.5-1.600-1.100-2.100-2.100l.9-1-1-2z"/></svg> Anfrage senden</a></div></div>
+      <div class="brief" id="nachricht"><small>Ihre Nachricht</small><p id="rtext"></p></div><a class="k k1" id="rwa" aria-describedby="rtext" href="https://wa.me/41798185848?text=Gr%C3%BCezi%2C%20gerne%20m%C3%B6chte%20ich%20einen%20Termin%20vereinbaren." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.800zM9 8.600c-.6 2.600 3.800 7 6.400 6.400l.5-1.700-2-1-1 .9c-1-.5-1.600-1.100-2.100-2.100l.9-1-1-2z"/></svg> Anfrage senden</a></div></div>
   <div class="ein-b rv"><img src="img/hero_smart_h.webp" alt="Blauer Smart auf dem Lift" loading="lazy"></div>
 </div></section>
 
@@ -658,7 +696,7 @@ $("#zahl").innerHTML="<b>"+T.length+"</b> von "+L.length+" Leistungen";$("#gz").
 $("#seiten").innerHTML=S>1?Array.apply(0,Array(S)).map(function(_,i){return '<button type="button" aria-label="Seite '+(i+1)+'" aria-current="'+(i===seite)+'">'+(i+1)+'</button>'}).join(""):"";
 $$("button",fb).forEach(function(b){b.setAttribute("aria-pressed",b.dataset.w===F)});
 $("#fwa").href=wa(F&&F!=="Extras"?"gerne möchte ich einen Termin vereinbaren. Es geht um: "+F+".":"gerne möchte ich einen Termin vereinbaren.");
-malen();if(!hoch.ok&&T.length)hoch()}
+malen();if(TB)tafelSchatten();if(!hoch.ok&&T.length)hoch()}
 $("#seiten").onclick=function(e){var b=e.target.closest("button");if(b){neu($$("button",this).indexOf(b));merk=seite;var x=$("[aria-current=true]",this);if(x)x.focus({preventScroll:true})}};
 /* Höhe der Liste bleibt gleich, egal wie viele Karten passen */
 function hoch(){box.style.minHeight="";box.style.removeProperty("--zh");K.forEach(function(x){x.style.minHeight=""});var v=K.filter(function(x){return x.hidden});v.forEach(function(x){x.hidden=false});var h=0;K.forEach(function(x){h=Math.max(h,x.offsetHeight)});v.forEach(function(x){x.hidden=true});if(!h)return;hoch.ok=1;K.forEach(function(x){x.style.minHeight=h+"px"});box.style.setProperty("--zh",h+"px");if(gross.matches){var sp=getComputedStyle(box).gridTemplateColumns.split(" ").length,n=Math.ceil((breit.matches?6:4)/sp);h=h*n+18*(n-1)}box.style.minHeight=h+"px"}
@@ -683,7 +721,18 @@ function schreib(T){brief.textContent="";T.forEach(function(x){if(!x[1])return;v
 var mess=document.createElement("p");mess.className="mess";mess.setAttribute("aria-hidden","true");brief.parentNode.appendChild(mess);
 function platz(){var m=0;L.forEach(function(a){mess.textContent="Grüezi, gerne möchte ich einen Termin vereinbaren. Es geht um: "+a.n+". Mein Auto: Mercedes-Benz Sprinter 319 CDI 4x4 Kaste, rund 300’000 km.";m=Math.max(m,mess.offsetHeight)});mess.textContent="";brief.style.minHeight=m+"px"}
 rs.onchange=ra.oninput=rechne;rk.oninput=function(){km=+rk.value>0;rechne()};rk.value=0;rs.value="";rechne();platz();if(document.fonts)document.fonts.ready.then(platz);addEventListener("resize",platz);
+/* Nach «zurück» füllt der Browser Felder wieder aus, die Nachricht zieht nach */
+addEventListener("pageshow",function(){km=+rk.value>0;rechne();tafelStand();});
 $$("input[type=range]").forEach(function(s){var v=s.value,kv=km;s.addEventListener("pointerdown",function(){v=s.value;kv=km},true);s.addEventListener("pointercancel",function(){var w=v,kw=kv;requestAnimationFrame(function(){s.value=w;km=kw;rechne()})})});
+
+/* Schlüsselanhänger: antippen nimmt vom Haken und wählt die Leistung im Formular */
+var tafel=$("#tafel"),FA=["a1","a2","a3","a2","a3","a1","a3","a1","a2"];
+tafel.innerHTML=[0,6,4,11,9,1,2,3,5,7,8,10,12,13,14].map(function(i,n){var a=L[i];return '<div class="an-h '+FA[n%9]+'"><button type="button" data-i="'+i+'" aria-pressed="false"><i class="ri" aria-hidden="true"></i><b>'+a.t+'</b>'+(a.p?'<small>'+a.p+'</small>':'')+'<i class="ok" aria-hidden="true">'+ic("M6 12.500l4 4 8-9")+'</i></button></div>'}).join("");
+var TB=$$("button",tafel);
+function tafelStand(){TB.forEach(function(b){var ab=b.dataset.i===rs.value,war=b.getAttribute("aria-pressed")==="true";b.setAttribute("aria-pressed",ab);if(ab!==war&&!ruhig&&b.animate)b.animate(ab?[{transform:"none"},{transform:"translateY(-7px)",offset:.25},{transform:"translateY(7px) rotate(-4deg)",offset:.6},{transform:"translateY(5px) rotate(1.5deg)",offset:.82},{transform:"translateY(5px) rotate(-1.2deg)"}]:[{transform:"translateY(5px) rotate(-1.2deg)"},{transform:"translateY(-6px)",offset:.55},{transform:"none"}],{duration:400,easing:"ease-out"})});$("#zurn").hidden=rs.value===""}
+function tafelSchatten(){TB.forEach(function(b){b.parentNode.classList.toggle("fern",!!F&&L[+b.dataset.i].b!==F)})}
+tafel.onclick=function(ev){var b=ev.target.closest("button");if(!b)return;rs.value=rs.value===b.dataset.i?"":b.dataset.i;rechne();tafelStand()};
+rs.addEventListener("change",tafelStand);tafelStand();tafelSchatten();
 
 /* Karussell: ein Schritt pro Klick */
 $$(".kar").forEach(function(k){var s=$(".spur,.haken",k),wort=s.classList.contains("haken")?"Bewertung":"Foto",l=$(".pf.l",k),r=$(".pf.r",k),d=$(".dots",k),n=0;function w(){return s.children[1].offsetLeft-s.children[0].offsetLeft}function idx(){return Math.round(s.scrollLeft/w())}
@@ -872,5 +921,11 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<div class="v12" role="group" aria-label="Ansicht der Leistungen"><button type="button" data-b="1" aria-label="Ansicht 1">1</button><button type="button" data-b="2" aria-label="Ansicht 2">2</button></div>
+<script>(function(){var d=document.documentElement,w=document.querySelector(".v12"),b=[].slice.call(w.querySelectorAll("button"));
+function zeig(v,klick){var a=document.getElementById("leistungen"),y=a.getBoundingClientRect().top;d.classList.toggle("b2",v==="2");b.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.b===v)});dispatchEvent(new Event("resize"));
+if(klick){if(y<0&&a.getBoundingClientRect().bottom<0)scrollBy({top:a.getBoundingClientRect().top-y,behavior:"instant"});try{var u=new URL(location.href);u.searchParams.set("ansicht",v);history.replaceState(null,"",u)}catch(_){}}}
+w.onclick=function(e){var x=e.target.closest("button");if(x)zeig(x.dataset.b,true)};
+zeig(/[?&]ansicht=2/.test(location.search)?"2":"1")})()</script>
 </body>
 </html>
