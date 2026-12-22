@@ -121,7 +121,7 @@ footer .recht{display:flex;gap:22px}footer button{padding:8px 0;color:var(--text
 dialog.recht .blatt{background:var(--flaeche);border-radius:6px;padding:30px 32px;width:min(90vw,520px);max-height:84vh;overflow:auto}dialog.recht h2{font-size:42px;margin-bottom:14px}dialog.recht p{text-align:left;padding:0 0 12px}dialog.recht a{color:var(--lila)}
 @media(max-width:1080px){.kopf{gap:20px}.kopf nav{gap:18px}.insta span{display:none}
  .stechen{grid-template-columns:1fr 1fr}.schmuck{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start}.schmuck .bild{width:180px;flex:none;order:-1}.schmuck .bild i{aspect-ratio:4/5}
- .stimmen{grid-template-columns:1fr 1fr}.kontakt{grid-template-columns:1fr 1fr}.studio{grid-column:1/-1;min-height:300px}.stile{grid-template-columns:1fr}.worte{flex-direction:row;flex-wrap:wrap;gap:2px 28px;justify-content:flex-start}.preise{flex-wrap:wrap;gap:14px 30px}}
+ .stimmen{grid-template-columns:1fr 1fr}.kontakt{grid-template-columns:1fr 1fr}.studio{grid-column:1/-1;min-height:clamp(440px,54vw,540px)}.studio img{object-position:50% 4%}.stimmenkopf{gap:4px 20px}.stimmenkopf h2{margin-bottom:10px}.stimmenkopf p{margin-bottom:20px}.stile{grid-template-columns:1fr}.worte{flex-direction:row;flex-wrap:wrap;gap:2px 28px;justify-content:flex-start}.preise{flex-wrap:wrap;gap:14px 30px}}
 @media(max-width:760px){body{font-size:16px}
  .kopf{height:56px;gap:16px}.kopf nav{display:none}.marke{font-size:23px}.marke img{width:36px;height:40px}.insta span{display:inline}
  .held{padding-top:56px;grid-template-columns:1fr;grid-template-rows:minmax(240px,1fr) auto;height:auto;min-height:100vh;min-height:100svh;max-height:none}
@@ -336,7 +336,7 @@ $("[data-schmuck]").onclick=function(){gross([["schmuck","Gezeigt am Ohrmodell",
 
 /* Die Nadel: aus dem Stencil wird das fertige Tattoo */
 (function(){var H=$("#haut"),C=$("canvas",H),N=$(".nadel",H),K=$("[data-fertig]",H),T=$("[data-hinweis]",H),IW=1512,IH=1536,MW=189,MH=192,FY=770;
-var ziel=new Float32Array(MW*MH),ist=new Float32Array(MW*MH),bytes=new Uint8Array(MW*MH),motiv=null,motivN=0,gl,prog,U={},laeuft=false,fertig=false,welle=null,auto=null,nx=720,ny=255,sx=720,sy=255,da=false,letzt=null,ruht=0,sichtbar=true,sch={};
+var ziel=new Float32Array(MW*MH),ist=new Float32Array(MW*MH),bytes=new Uint8Array(MW*MH),motiv=null,motivN=0,gl,prog,U={},laeuft=false,fertig=false,welle=null,auto=null,nx=720,ny=255,sx=720,sy=255,da=false,letzt=null,rest=0,ruht=0,sichtbar=true,sch={};
 function text(f){T.textContent=f?"Coverup von Onkel Nasty":"Fahren Sie mit der Nadel über die Linien";K.textContent=f?"Noch einmal":"Fertig zeigen"}
 function einfach(){K.onclick=function(){fertig=!fertig;H.classList.toggle("fertig",fertig);text(fertig)};H.style.cursor="default";T.textContent="Stencil";var t=text;text=function(f){t(f);if(!f)T.textContent="Stencil"}}
 function lade(src,cb,n){n=n||0;var i=new Image();i.onload=function(){var f=0;function ok(){if(!f){f=1;cb(i)}}if(i.decode){i.decode().then(ok,ok);setTimeout(ok,2500)}else ok()};i.onerror=function(){if(n<3)setTimeout(function(){lade(src,cb,n+1)},[1500,4000,10000][n])};i.src=src+(n?"?r="+n:"")}
@@ -353,7 +353,7 @@ function mass(){var b=H.getBoundingClientRect(),w=b.width,h=b.height-$(".unter",
  $$("img",H).forEach(function(i){i.style.height=h+"px";i.style.objectPosition="50% "+(IH-bh>1?sch.y/(IH-bh)*100:50)+"%"})}
 function male(){gl.viewport(0,0,C.width,C.height);gl.uniform4f(U.a,sch.x/IW,sch.y/IH,sch.w/IW,sch.h/IH);gl.activeTexture(gl.TEXTURE2);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,MW,MH,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,bytes);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 function stich(x,y,k){var R=Math.max(74,34/sch.f)*MW/IW,cx=x*MW/IW,cy=y*MH/IH;for(var j=Math.max(0,Math.floor(cy-R));j<=Math.min(MH-1,cy+R);j++)for(var i=Math.max(0,Math.floor(cx-R));i<=Math.min(MW-1,cx+R);i++){var q=1-((i-cx)*(i-cx)+(j-cy)*(j-cy))/(R*R);if(q>0){var n=j*MW+i;ziel[n]=Math.min(1,ziel[n]+k*q)}}}
-function strich(x,y){if(!letzt){letzt=[x,y];stich(x,y,.3)}var dx=x-letzt[0],dy=y-letzt[1],l=Math.hypot(dx,dy),n=Math.floor(l/20);for(var i=1;i<=n;i++)stich(letzt[0]+dx*i/n,letzt[1]+dy*i/n,.13);if(n)letzt=[x,y];nx=x;ny=y;ruht=0;los()}
+function strich(x,y){if(!letzt){letzt=[x,y];rest=0;stich(x,y,.3)}var dx=x-letzt[0],dy=y-letzt[1],l=Math.hypot(dx,dy),s=20-rest;for(;s<=l;s+=20)stich(letzt[0]+dx*s/l,letzt[1]+dy*s/l,.13);rest=l-s+20;letzt=[x,y];nx=x;ny=y;ruht=0;los()}
 function anteil(){if(!motiv||!motivN)return 0;var s=0;for(var i=0;i<motiv.length;i++)if(motiv[i]&&ziel[i]>.5)s++;return s/motivN}
 function ende(){if(fertig)return;fertig=true;welle={x:nx,y:ny,t:performance.now()};auto=null;text(true);los()}
 function neu(){fertig=false;welle=null;ziel.fill(0);letzt=null;text(false);H.classList.remove("satt");los()}
