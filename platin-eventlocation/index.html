@@ -470,7 +470,7 @@ $$('.form button').forEach(e=>e.onclick=()=>{form=e.dataset.f;$$('.form button')
 /* Abend, Galerie, Zeiten, Fenster */
 const ai=$$('.ab img'),ak=$$('.al button');let teil=0;ak.forEach((b,i)=>b.onclick=()=>{teil=i;ak.forEach((x,j)=>x.setAttribute('aria-pressed',i==j));ai.forEach((x,j)=>x.classList.toggle('an',i==j))});
 $('.zeigen').addEventListener('click',()=>szene(teil));
-/* Heute nach Koelner Zeit; an Feiertagen (NRW) keine Markierung; 24. und 31.12. uebliche Zeiten; 25., 26.12., 1. und 2.1. Zeiten auf Anfrage */
+/* Heute nach Koelner Zeit; an Feiertagen (NRW) keine Markierung; 24. und 31.12. uebliche Zeiten; 25., 26.12. und 1.1. Zeiten auf Anfrage */
 /* auch bei offener Seite: nach Mitternacht (Koeln) neu setzen */
 {const zr=$$('.zeit tr'),zt=zr.map(r=>r.lastElementChild.textContent);let stand='';
 const heute=()=>{const tag=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());if(tag===stand)return;stand=tag;
@@ -478,7 +478,7 @@ const heute=()=>{const tag=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Ber
  const [j,m,t]=tag.split('-').map(Number),h=Date.UTC(j,m-1,t),
  a=j%19,b=j/100|0,c=j%100,d=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,e=(32+2*(b%4)+2*(c>>2)-d-c%4)%7,f=(a+11*d+22*e)/451|0,o=Date.UTC(j,((d+e-7*f+114)/31|0)-1,(d+e-7*f+114)%31+1);
  if(![-2,1,39,50,60].includes((h-o)/864e5)&&!['1-1','5-1','10-3','11-1','12-25','12-26'].includes(m+'-'+t))$(`.zeit tr[data-t="${new Date(h).getUTCDay()}"]`).classList.add('heute');
- for(let i=0;i<7;i++){const x=new Date(h+i*864e5);if(['11-25','11-26','0-1','0-2'].includes(x.getUTCMonth()+'-'+x.getUTCDate()))$(`.zeit tr[data-t="${x.getUTCDay()}"]`).lastElementChild.textContent='Zeiten auf Anfrage'}};
+ for(let i=0;i<7;i++){const x=new Date(h+i*864e5);if(['11-25','11-26','0-1'].includes(x.getUTCMonth()+'-'+x.getUTCDate()))$(`.zeit tr[data-t="${x.getUTCDay()}"]`).lastElementChild.textContent='Zeiten auf Anfrage'}};
 heute();setInterval(heute,30000);document.addEventListener('visibilitychange',heute)}
 /* Liste am Telefon: Platz fuer den laengsten Text, damit die Seite beim Umschalten nicht springt */
 {const l=$('.al'),fest=()=>{l.style.minHeight='';l.style.alignContent='';if(innerWidth>760)return;let x=0;ak.forEach((b,i)=>{ak.forEach((y,k)=>y.setAttribute('aria-pressed',k==i));x=Math.max(x,l.getBoundingClientRect().height)});ak.forEach((y,k)=>y.setAttribute('aria-pressed',k==teil));l.style.minHeight=Math.ceil(x)+'px';l.style.alignContent='start'};fest();addEventListener('resize',fest);document.fonts&&document.fonts.ready.then(fest)}
