@@ -372,8 +372,8 @@ function druck(box,b){box.querySelectorAll('button').forEach(function(x){x.setAt
 function satz(){var s=tag?TN[tag.getUTCDay()]+', '+tag.getUTCDate()+'. '+MN[tag.getUTCMonth()]+(ze?', '+uhr(ze)+'\u00a0Uhr':'')+', '+(pe===1?'1\u00a0Person':pe+'\u00a0Personen'):'';
  $('satz').textContent=s;$('pers').textContent=pe===1?'1 Person':pe+' Personen';
  $('mail').href='mailto:bellavistaspiez@gmail.com?subject='+encodeURIComponent('Reservation '+s)+'&body='+encodeURIComponent('Guten Tag\n\nIch möchte gerne einen Tisch reservieren:\n'+s+'\n\nName:\nTelefon:\n\nFreundliche Grüsse')}
-function zeiten(){var b=$('zeit'),n=jetzt(),h=+tag===+n.d;b.innerHTML='';zeitVon=0;var erst=null;
- W[tag.getUTCDay()].forEach(function(x){for(var m=x[0];m<=x[1]-60;m+=30){if(h&&m<n.m+60)continue;zeitVon=zeitVon||m;(function(m){var k=document.createElement('button');k.type='button';k.textContent=uhr(m);k.onclick=function(){ze=m;druck(b,k);satz()};b.appendChild(k);if(m===ze||(!erst&&m>=1110))erst=k})(m)}});
+function zeiten(){var b=$('zeit'),n=jetzt(),h=+tag===+n.d;b.innerHTML='';zeitVon=0;var erst=null,nah=1e9;
+ W[tag.getUTCDay()].forEach(function(x){for(var m=x[0];m<=x[1]-60;m+=30){if(h&&m<n.m+60)continue;zeitVon=zeitVon||m;(function(m){var k=document.createElement('button');k.type='button';k.textContent=uhr(m);k.onclick=function(){ze=m;druck(b,k);satz()};b.appendChild(k);var a=Math.abs(m-ze);if(ze?a<nah:!erst&&m>=1110){erst=k;nah=a}})(m)}});
  erst=erst||b.lastChild;if(erst)erst.click()}
 var tageVon,zeitVon;function tageBauen(){var n=jetzt(),b=$('tage'),c=0,erst,alt=tag;b.innerHTML='';tageVon=+n.d;for(var i=0;c<6&&i<40;i++){var d=new Date(+n.d+i*864e5);if(fest(d)||!W[d.getUTCDay()].length||(i===0&&n.m>1200))continue;c++;
  (function(d){var k=document.createElement('button');k.type='button';k.textContent=TK[d.getUTCDay()]+' '+d.getUTCDate()+'.'+(d.getUTCMonth()+1)+'.';k.onclick=function(){tag=d;druck(b,k);zeiten();satz()};b.appendChild(k);if(!erst||+d===+alt)erst=k})(d)}erst.click()}tageBauen();
