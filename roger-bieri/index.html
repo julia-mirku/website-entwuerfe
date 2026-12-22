@@ -1068,7 +1068,7 @@ function satz(){
   if(M.ton){zu('Als Farbton gefällt mir');zu(M.ton,1);end('.')}
   if(M.bei!==EGAL){zu('Am liebsten bei');zu(M.bei,1);end('.')}else if(M.was.length||M.ton||M.wer){zu('Bei wem, ist mir');zu('egal',1);end('.')}
   var neuSatz=t.map(function(x){return x[0]+(x[2]||'')}),ab=0;while(ab<neuSatz.length&&neuSatz[ab]===satzAlt[ab])ab++;
-  p.textContent='';t.forEach(function(x,i){var e=document.createElement(x[1]?'b':'span');e.textContent=x[0]+(x[2]||'');if(satzAlt.length&&i>=ab&&!ruhe){e.className='kommt';e.style.animationDelay=Math.min((i-ab)*55,900)+'ms'}p.appendChild(e);p.appendChild(document.createTextNode(' '))});
+  p.textContent='';t.forEach(function(x,i){var e=document.createElement(x[1]?'b':'span');e.textContent=x[0]+(x[2]||'');if(satzAlt.length&&i>=ab&&!ruhe){e.className='kommt';e.style.animationDelay=Math.min((i-ab)*55,900)+'ms'}p.appendChild(e);p.appendChild(document.createTextNode(i>t.length-4&&i<t.length-1?'\u00a0':' '))});
   satzAlt=neuSatz}
 var EGAL='Egal';if(M.bei==='Egal, wer')M.bei=EGAL;
 /* Papierstreifen auf dem Telefon */
