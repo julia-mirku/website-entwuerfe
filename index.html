@@ -17,9 +17,13 @@ body{background:var(--bg);color:var(--fg);font:15px/1.35 system-ui,-apple-system
 .bar .solo button{border-style:dashed}
 .bar .solo button[aria-pressed="true"]{border-style:solid}
 .bar .grenze{flex:none;display:flex;align-items:center;margin:-8px 8px;padding:0 14px;border-left:10px solid #d6322b;background:rgba(214,50,43,.14);font-weight:700;white-space:nowrap}
+.bar .grenze.leer{padding:0;background:none}
 iframe{flex:1 1 auto;width:100%;min-height:0;border:0;background:#fff}
 </style>
 <nav class="bar" aria-label="Сайты">
+  <button type="button" data-k="rj" data-src="https://julia-mirku.github.io/website-entwuerfe/vorschau-weihnachten/">Webstudio Mirku</button>
+  <!-- 22.12 Julia: Webstudio Mirku immer zuerst, danach eigener Strich -->
+  <div class="grenze leer" role="separator"></div>
   <button type="button" data-k="andrea" data-src="andrea/index.html">Andrea Mirku</button>
   <button type="button" data-k="laser" data-src="https://julia-mirku.github.io/laser-kosmetik-muster/">Olivera · Laser Kosmetik</button>
   <button type="button" data-k="burger" data-src="https://julia-mirku.github.io/burger-house-muster/">Burger House</button>
@@ -51,9 +55,9 @@ iframe{flex:1 1 auto;width:100%;min-height:0;border:0;background:#fff}
   <!-- 21.12 Julia: ausgeblendet, nicht geloescht. <button type="button" data-k="mj" data-src="https://julia-mirku.github.io/website-entwuerfe/vorschau-english/live.html">Julia Mirku</button> -->
   <button type="button" data-k="gardina" data-src="https://julia-mirku.github.io/deko-gardina-muster/">Deko Gardina</button>
   <button type="button" data-k="vibond" data-src="https://julia-mirku.github.io/vi-bond-style-muster/">Vi Bond Style</button>
+  <button type="button" data-k="mtauto" data-src="https://julia-mirku.github.io/website-entwuerfe/mt-autowerkstatt/">MT Autowerkstatt</button>
   <!-- 22.12 Julia: links pruefbereit, rechts noch in Arbeit -->
   <div class="grenze" role="separator" aria-label="ещё делается"><span>ещё делается</span></div>
-  <button type="button" data-k="rj" data-src="https://julia-mirku.github.io/website-entwuerfe/vorschau-weihnachten/">Webstudio Mirku</button>
   <button type="button" data-k="moon" data-src="https://julia-mirku.github.io/moon-nails-muster/">Moon Nails</button>
   <button type="button" data-k="eleganz" data-src="https://julia-mirku.github.io/eleganz-barbershop-muster/">Eleganz Barbershop</button>
   <button type="button" data-k="skullink" data-src="https://julia-mirku.github.io/website-entwuerfe/skull-ink/">SKULL INK</button>
@@ -63,7 +67,6 @@ iframe{flex:1 1 auto;width:100%;min-height:0;border:0;background:#fff}
   <button type="button" data-k="washgo" data-src="https://julia-mirku.github.io/website-entwuerfe/wash-and-go/">Wash &amp; Go Interlaken</button>
   <button type="button" data-k="koenig" data-src="https://julia-mirku.github.io/website-entwuerfe/coiffeur-koenig/">Coiffeur König</button>
   <button type="button" data-k="rogerbieri" data-src="https://julia-mirku.github.io/website-entwuerfe/roger-bieri/">Roger Bieri Hairstyling</button>
-  <button type="button" data-k="mtauto" data-src="https://julia-mirku.github.io/website-entwuerfe/mt-autowerkstatt/">MT Autowerkstatt</button>
   <button type="button" data-k="baden" data-src="https://julia-mirku.github.io/website-entwuerfe/baden-hairlounge/">Baden Hairlounge</button>
   <button type="button" data-k="salaar" data-src="https://julia-mirku.github.io/website-entwuerfe/salaar-kebab/">Salaar Kebab</button>
   <!-- 13.12 Julia: Custom Nails vorerst ausgeblendet, nicht geloescht. Zum Einblenden diesen Kommentar oeffnen:
