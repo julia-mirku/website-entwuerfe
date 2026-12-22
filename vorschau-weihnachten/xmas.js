@@ -17,7 +17,7 @@ var NB = ' ';
 /* ---------- Texte ---------- */
 var T = {
 de: {
-  star_l: 'Kleine Überraschung', star_h: 'Eine Sternschnuppe für Sie', star_p: NY ? 'Alles Gute im neuen Jahr<br>Julia & Robin' : 'Frohe Weihnachten und alles Gute im neuen Jahr<br>Julia & Robin',
+  star_l: 'Kleine Überraschung', star_h: 'Eine Sternschnuppe für Sie', star_p: NY ? 'Alles Gute im neuen Jahr<br>Julia & Robin' : 'Frohe Weihnachten <br class="xt-br">und alles Gute im neuen Jahr<br>Julia & Robin',
   tree_hint: 'Klicken Sie auf eine Kugel',
   g_h: 'Ein Geschenk für Ihren Betrieb', g_l: 'Namen eintragen und ein Päckchen öffnen',
   g_f: 'Für welchen Betrieb?', g_ph: 'Name des Betriebs', g_err: 'Bitte zuerst den Namen Ihres Betriebs eintragen.', g_box: 'Päckchen öffnen',
@@ -65,7 +65,7 @@ de: {
   ]
 },
 en: {
-  star_l: 'A little surprise', star_h: 'A shooting star, just for you', star_p: NY ? 'All the best for the new year<br>Julia & Robin' : 'Merry Christmas and all the best for the new year<br>Julia & Robin',
+  star_l: 'A little surprise', star_h: 'A shooting star, just for you', star_p: NY ? 'All the best for the new year<br>Julia & Robin' : 'Merry Christmas <br class="xt-br">and all the best for the new year<br>Julia & Robin',
   tree_hint: 'Click on a bauble',
   g_h: 'A gift for your business', g_l: 'Enter your business name and open a present',
   g_f: 'Which business is it for?', g_ph: 'Name of your business', g_err: 'Please enter the name of your business first.', g_box: 'Open the present',
@@ -113,7 +113,7 @@ en: {
   ]
 },
 fr: {
-  star_l: 'Petite surprise', star_h: 'Une étoile filante pour vous', star_p: NY ? 'Tous nos vœux pour la nouvelle année<br>Julia & Robin' : 'Joyeux Noël et tous nos vœux pour la nouvelle année<br>Julia & Robin',
+  star_l: 'Petite surprise', star_h: 'Une étoile filante pour vous', star_p: NY ? 'Tous nos vœux pour la nouvelle année<br>Julia & Robin' : 'Joyeux Noël<br>et tous nos vœux pour la nouvelle année<br>Julia & Robin',
   tree_hint: 'Cliquez sur une boule',
   g_h: 'Un cadeau pour votre entreprise', g_l: 'Indiquez le nom et ouvrez un paquet',
   g_f: 'Pour quelle entreprise ?', g_ph: 'Nom de l’entreprise', g_err: 'Veuillez d’abord indiquer le nom de votre entreprise.', g_box: 'Ouvrir le paquet',

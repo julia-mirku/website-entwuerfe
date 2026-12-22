@@ -52,6 +52,8 @@ html.xmas header.top{overflow:visible}
 .xtoast{position:fixed;z-index:901;left:50%;top:96px;transform:translateX(-50%);width:min(92vw,420px);background:var(--xg);color:#FFF6DA;border:2px solid var(--xi);border-radius:18px;box-shadow:0 6px 0 var(--xi);padding:16px 20px;text-align:center;font:500 16px/1.45 'Albert Sans',system-ui,sans-serif;transition:opacity .45s}
 .xtoast b{display:block;font:800 19px/1.25 Sora,'Albert Sans',sans-serif;color:var(--xy);margin-bottom:4px}
 .xtoast.out{opacity:0}
+.xtoast span{display:block;text-wrap:balance}
+@media (min-width:481px){.xtoast .xt-br{display:none}}
 
 /* ---------- Erster Bildschirm ---------- */
 html.xmas section.hero{background:var(--xg);overflow:hidden}
