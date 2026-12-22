@@ -253,7 +253,7 @@ dialog.pop a{text-decoration-color:var(--lime);text-underline-offset:3px}
 .lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1.5px solid var(--lime);border-radius:999px;background:var(--card)}
 .lang button{min-width:42px;min-height:36px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:700 14px/1 "Raleway",sans-serif;letter-spacing:.04em;transition:background-color .2s,color .2s}
 @media (hover:hover){.lang button:hover{background:color-mix(in srgb,var(--lime) 28%,transparent)}}
-.lang button[aria-pressed="true"]{background:var(--leaf);color:#fff}
+.lang button[aria-pressed="true"]{background:var(--leaf);color:var(--leaf-ink)}
 .hright{margin-left:auto}
 @media (max-width:600px){.nav{gap:10px}.brand{gap:8px}.brand img{width:38px;height:38px}.brand b{font-size:19px}.brand small{font-size:14px}.hright{gap:6px}.lang{padding:2px}.lang button{min-width:34px;min-height:34px;padding:0 6px;font-size:13px}}
 /* Partner */
@@ -567,14 +567,14 @@ dialog.drawer.in::backdrop{opacity:1}
 /* Rhythmus als Schema mit Nummern */
 .rhythm{gap:0;align-items:stretch}
 .rhythm span{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px}
-.rhythm span i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--leaf);color:#fff;font:800 14px/1 "Raleway",sans-serif;font-style:normal}
+.rhythm span i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--leaf);color:var(--leaf-ink);font:800 14px/1 "Raleway",sans-serif;font-style:normal}
 .rhythm span+span::before{content:"";margin:0}
 .rhythm span+span{margin-left:28px;position:relative}
 .rhythm span+span::after{content:"→";position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--apri);font-weight:700}
 @media (max-width:600px){.rhythm{flex-direction:column;gap:22px}.rhythm span+span{margin-left:0}.rhythm span+span::after{content:"↓";left:22px;top:-20px;transform:none}}
 /* Schublade: Zurück gut sichtbar */
-.dback{min-height:48px;padding:0 22px;font-size:17px;background:var(--leaf);color:#fff;border-color:var(--leaf)}
-@media (hover:hover){.dback:hover{background:var(--dt);border-color:var(--dt);color:#fff}}
+.dback{min-height:48px;padding:0 22px;font-size:17px;background:var(--leaf);color:var(--leaf-ink);border-color:var(--leaf)}
+@media (hover:hover){.dback:hover{background:var(--dt);border-color:var(--dt);color:var(--leaf-ink)}}
 .dclose{width:48px;height:48px}
 /* Menü auf dem Handy: zeigen, dass es weitergeht */
 @media (max-width:1100px){
@@ -1288,9 +1288,8 @@ main p,main li,.foot p{text-wrap:pretty}
     document.title=(l!=='de'&&d&&d.title)||title0;if(md)md.content=(l!=='de'&&d&&d.desc)||desc0;
     document.documentElement.lang=l;
     bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});
-    try{localStorage.setItem('am-lang',l)}catch(e){}
   }
-  LANGS.forEach(function(x){var b=document.createElement('button');b.type='button';b.dataset.l=x[0];b.textContent=x[1];b.lang=x[0];b.addEventListener('click',function(){set(x[0])});box.appendChild(b);bs.push(b)});
+  LANGS.forEach(function(x){var b=document.createElement('button');b.type='button';b.dataset.l=x[0];b.textContent=x[1];b.lang=x[0];b.addEventListener('click',function(){set(x[0]);try{localStorage.setItem('am-lang',x[0])}catch(e){}});box.appendChild(b);bs.push(b)});
   var saved='de';try{saved=localStorage.getItem('am-lang')||'de'}catch(e){}
   var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];if(q)saved=q;
   set(LANGS.some(function(x){return x[0]===saved})?saved:'de');
@@ -1373,8 +1372,9 @@ main p,main li,.foot p{text-wrap:pretty}
 (function(){
   var T={de:{s:['Mo','Di','Mi','Do','Fr','Sa','So'],l:['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],h:'07:00–20:00 Uhr',x:'keine Telefonzeit',t:'Heute',lab:'Telefonisch:',g:'Telefonische Erreichbarkeit'},
          en:{s:['Mo','Tu','We','Th','Fr','Sa','Su'],l:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],h:'07:00–20:00',x:'no phone hours',t:'Today',lab:'By phone:',g:'Phone hours'}};
-  var today=0;try{var wd=new Intl.DateTimeFormat('en-GB',{weekday:'short',timeZone:'Europe/Berlin'}).format(new Date());today=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(wd)}catch(e){today=(new Date().getDay()+6)%7}
-  if(today<0)today=0;
+  function heute(){var n=0;try{var wd=new Intl.DateTimeFormat('en-GB',{weekday:'short',timeZone:'Europe/Berlin'}).format(new Date());n=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(wd)}catch(e){n=(new Date().getDay()+6)%7}
+  return n<0?0:n}
+  var today=heute();
   var sel=today,hero=document.querySelector('[data-wk="hero"]'),box=document.querySelector('[data-wk="box"]');
   function L(){return T[document.documentElement.lang]||T.de}
   function off(d){return d>4}
@@ -1400,6 +1400,9 @@ main p,main li,.foot p{text-wrap:pretty}
         r.setAttribute('aria-pressed',d===sel?'true':'false')})}
   }
   draw();
+  /* 22.12 offener Tab nach Mitternacht: „Heute“ wandert mit, ein selbst gewaehlter Tag bleibt */
+  function tag(){var n=heute();if(n===today)return;if(sel===today)sel=n;today=n;draw()}
+  setInterval(tag,30000);document.addEventListener('visibilitychange',tag);addEventListener('pageshow',tag);
   new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
@@ -1411,7 +1414,10 @@ main p,main li,.foot p{text-wrap:pretty}
  t.addEventListener('click',go);if(matchMedia('(hover:hover)').matches)t.addEventListener('mouseenter',go)})();
 /* IDEE 7 Rückruf */
 (function(){var f=document.getElementById('cform');if(!f||!f.elements.rueckruf)return;var c=f.elements.rueckruf,box=f.querySelector('.cbf'),tel=f.elements.tel;
- c.addEventListener('change',function(){box.hidden=!c.checked;if(c.checked){tel.setAttribute('required','');tel.focus()}else{tel.removeAttribute('required');tel.style.borderColor=''}})})();
+ function zeig(){box.hidden=!c.checked;if(c.checked)tel.setAttribute('required','');else{tel.removeAttribute('required');tel.style.borderColor=''}}
+ c.addEventListener('change',function(){zeig();if(c.checked)tel.focus()});
+ /* 22.12 Haken vom Browser wiederhergestellt (Neuladen, Zurueck): Telefonfeld trotzdem zeigen und verlangen */
+ zeig();addEventListener('pageshow',zeig);f.addEventListener('submit',zeig,true)})();
 /* IDEE 8 Pusteblume */
 window.amSeed=function(btn){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var f=document.getElementById('cform');var a=btn.getBoundingClientRect(),r=f.getBoundingClientRect();
  var d=document.createElement('span');d.className='amseed';d.setAttribute('aria-hidden','true');
