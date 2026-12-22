@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--blau);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
 h2{font-size:38px}
 .knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--blau);color:#FBF6EC;text-decoration:none;font-weight:600;transition:background .25s,transform .25s,box-shadow .25s}
-.knopf:hover{background:#3C3270;transform:translateY(-1px);box-shadow:0 8px 18px -8px rgba(43,35,80,.6)}
+.knopf:hover{background:#3C3270;box-shadow:0 8px 18px -8px rgba(43,35,80,.6)}
 .knopf.hell{background:rgba(255,252,245,.75);color:var(--blau);box-shadow:inset 0 0 0 1.5px rgba(43,35,80,.35)}
 .knopf.hell:hover{background:#fff;box-shadow:inset 0 0 0 1.5px var(--blau)}
 
@@ -276,7 +276,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
 </main>
 <footer class="fuss"><div class="w"><span>Bellavista Spiez GmbH</span><span><button type="button" data-d="impressum">Impressum</button><button type="button" data-d="datenschutz">Datenschutz</button></span><span>Website von Julia &amp; Robin Mirku · nur zur Ansicht</span></div></footer>
 <dialog id="impressum"><h2>Impressum</h2><p>Bellavista Spiez GmbH<br>Oberlandstrasse 37, 3700 Spiez<br>UID CHE-413.377.338</p><p>031 991 99 99<br>bellavistaspiez@gmail.com</p><button class="knopf" type="button">Schliessen</button></dialog>
-<dialog id="datenschutz"><h2>Datenschutz</h2><p>Diese Seite setzt keine Cookies und sammelt keine Besucherdaten. Ihre Angaben zur Reservation bleiben in Ihrem Browser, bis Sie die E-Mail selbst senden.</p><button class="knopf" type="button">Schliessen</button></dialog>
+<dialog id="datenschutz"><h2>Datenschutz</h2><p>Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies. Ihre Angaben zur Reservation bleiben in Ihrem Browser, bis Sie die E-Mail selbst senden.</p><button class="knopf" type="button">Schliessen</button></dialog>
 <script>
 (function(){"use strict";
 var $=function(i){return document.getElementById(i)},ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
