@@ -568,6 +568,11 @@ legen();addEventListener('resize',legen)})();
 </script>
 <style id="handy-16-12">
 @media(max-width:760px){.f>span,.zeile,.kn{white-space:normal}.tisch{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.seg{height:auto;min-height:46px}.seg button{min-width:0;min-height:38px;overflow-wrap:anywhere}.kopf .kn{white-space:nowrap}}
+
+/* Fusszeile schmaler, 22.12.2026 */
+@media(max-width:900px){footer{padding-top:12px;padding-bottom:4px}footer .in{row-gap:0}footer .von{padding-top:4px}footer nav a,footer nav button{display:inline-flex;align-items:center;min-height:40px}}
+@media(min-width:561px) and (max-width:900px){footer{padding-top:4px;padding-bottom:12px}footer b{flex:0 1 auto}footer nav{margin-left:auto}footer .von{order:3;padding-top:0}}
+@media(min-width:400px) and (max-width:560px){footer{padding-top:4px;padding-bottom:12px}footer .in{column-gap:12px}footer b{flex:0 0 auto;font-size:20px}footer nav{margin-left:auto;gap:12px;font-size:14px}footer .von{order:3;padding-top:0}}
 </style>
 <script>/* Handy mit grosser Systemschrift: Titel, Kopf und Umschalter passen sich der Breite an */
 (()=>{const $=s=>document.querySelector(s),h=$('.wort h1'),t=$('.kopf .kn'),m=$('.men'),sg=[...document.querySelectorAll('.seg button')];let alt='';
