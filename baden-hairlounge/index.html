@@ -121,11 +121,11 @@ dialog button:hover{background:#1a4c4f}
 .ad{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
 .ad address{font-style:normal}.ad address b{font-weight:650}
 .ad .kon{min-height:38px}.ad p{color:var(--leise);font-size:16px}
-footer{position:relative;margin-top:14px;background:#0b2022;padding:20px var(--rand);color:var(--leise);font-size:15px}
+footer{position:relative;margin-top:14px;background:#0b2022;padding:14px var(--rand);color:var(--leise);font-size:15px}
 footer::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#8d6a37,#e9cb92 22%,#b98f50 45%,#f0d7a4 68%,#8d6a37)}
 .re{display:flex;gap:22px}.re button{font:inherit;color:inherit;background:none;border:0;padding:4px 0;cursor:pointer;transition:color .2s}.re button:hover{color:var(--licht)}
 dialog.tx div{background:#0f2c2e;box-shadow:inset 0 0 0 1.5px #a98a5c;padding:30px 34px;width:min(480px,92vw)}dialog.tx{color:var(--text)}dialog.tx h2{padding-right:44px;font-size:34px}dialog.tx p{margin-top:14px}dialog.tx a:hover{color:var(--licht)}
-footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+footer .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;justify-content:space-between}
 .nurklein{display:none}
 @media(max-width:1180px){nav{display:none}.tm{grid-template-columns:1fr}.tr .sp{flex:none}.tr .sp>span{aspect-ratio:1/1;height:auto}.tr .sp img{height:100%;min-height:0;object-position:50% 12%}
 .pg{gap:0 24px}.th{gap:0 18px;padding:14px}
@@ -153,9 +153,11 @@ section{padding:36px 18px}.auf{padding:62px 18px 0}.auf .sl{margin:0;width:44px;
 .ko{grid-template-columns:1fr}.ko .f{grid-column:1}.ko .f .sp>span{height:250px;min-height:0}.ko .f img{min-height:0}
 .ad .k{width:100%}.nurklein{display:inline}}
 @media(max-width:385px){.inf{font-size:14.5px}.inf .st{font-size:12.5px}}
+@media(max-width:980px){footer{padding-top:9px;padding-bottom:9px;font-size:14px}footer .in{gap:0 12px}.re{gap:14px}.re button{padding:10px 0}}
 @media(min-width:1181px){section{scroll-margin-top:28px}}
 @media(max-height:660px) and (min-width:981px){section{padding-top:34px;padding-bottom:34px;scroll-margin-top:44px}.pg,.tm,.sa,.ko{margin-top:16px}.li label{min-height:41px}.th{min-height:166px;padding:12px 18px}.pk button{min-height:60px}.auf p{margin:14px 0 20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:620px){.ko{grid-template-columns:minmax(0,1fr)!important}.ho div{flex-wrap:wrap!important;gap:0 8px!important}}
 @media(max-width:620px){.grossnur{display:none}}
 </style></head><body>
 <header><div class="in"><a href="#top" aria-label="Baden Hairlounge, nach oben"><img src="logo.webp" alt="Baden Hairlounge" width="269" height="193"></a>
