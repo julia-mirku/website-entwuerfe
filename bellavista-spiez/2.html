@@ -456,7 +456,7 @@ function hol(b,u,n){b.onerror=function(){if(n<3)setTimeout(function(){hol(b,u,n+
 sp.onload=function(){toene();setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700)};schat=new Image();hol(schat,'img/spaene_schatten.webp',0);hol(sp,'img/spaene.webp',0);
 /* ---------- Der gedeckte Tisch: so viele Gaeste, so viele Teller ---------- */
 var TE=['carbonara','caprese','risotto','amatriciana','totani','gamberi','pesto','cinghiale'],PL=[],gedeckt=false,peA=0;
-function runde(){if(!gedeckt||pe===peA)return;peA=pe;var ro=$('runde'),aus=pe<=8?pe:Math.min(13,Math.ceil(pe*.66)),inn=pe-aus,g=[0,34,30,30,29,28,27,25,22.5][pe]||(pe<14?18:14.5),r1=42.5-g/2,r2=r1-g-1;
+function runde(){if(!gedeckt||pe===peA)return;peA=pe;var ro=$('runde'),aus=pe<=8?pe:Math.min(13,Math.ceil(pe*.66)),inn=pe-aus,g=[0,34,28,26,26,26,25.5,25,22.5][pe]||(pe<14?18:14.5),r1=42.5-g/2,r2=r1-g-1;
  ro.querySelector('.brand').style.opacity=inn>0||pe===1?0:.9;
  function platz(e,r,a,s){e.style.transform='translate('+(r*Math.cos(a)/34*100).toFixed(2)+'%,'+(r*Math.sin(a)/34*100).toFixed(2)+'%) scale('+(s/34).toFixed(4)+')'}
  function winkel(i){return (i<aus?-90+(pe===2?-90:pe===4?45:0)+i*360/aus:-70+(i-aus)*360/inn)*Math.PI/180}
