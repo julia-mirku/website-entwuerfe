@@ -682,7 +682,7 @@ function schreib(T){brief.textContent="";T.forEach(function(x){if(!x[1])return;v
 /* Platz für die längste Leistung samt Auto und Kilometern, damit der Knopf beim Ausfüllen stehen bleibt */
 var mess=document.createElement("p");mess.className="mess";mess.setAttribute("aria-hidden","true");brief.parentNode.appendChild(mess);
 function platz(){var m=0;L.forEach(function(a){mess.textContent="Grüezi, gerne möchte ich einen Termin vereinbaren. Es geht um: "+a.n+". Mein Auto: Mercedes-Benz Sprinter 319 CDI 4x4 Kaste, rund 300’000 km.";m=Math.max(m,mess.offsetHeight)});mess.textContent="";brief.style.minHeight=m+"px"}
-rs.onchange=ra.oninput=rechne;rk.oninput=function(){km=true;rechne()};rk.value=0;rs.value="";rechne();platz();if(document.fonts)document.fonts.ready.then(platz);addEventListener("resize",platz);
+rs.onchange=ra.oninput=rechne;rk.oninput=function(){km=+rk.value>0;rechne()};rk.value=0;rs.value="";rechne();platz();if(document.fonts)document.fonts.ready.then(platz);addEventListener("resize",platz);
 $$("input[type=range]").forEach(function(s){var v=s.value,kv=km;s.addEventListener("pointerdown",function(){v=s.value;kv=km},true);s.addEventListener("pointercancel",function(){var w=v,kw=kv;requestAnimationFrame(function(){s.value=w;km=kw;rechne()})})});
 
 /* Karussell: ein Schritt pro Klick */
@@ -706,11 +706,13 @@ return [-2,1,39,50].some(function(k){var e=new Date(o);e.setDate(e.getDate()+k);
 function plus(k){var x=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"}));x.setHours(12,0,0,0);x.setDate(x.getDate()+k);return x}
 function zeit(k){var x=plus(k);return feier(x)?[]:Z[x.getDay()]}
 function status(){var n=jetzt(),d=n[0],m=n[1],t=feier(plus(0))?"Heute Zeiten auf Anfrage":"",o=false;zeit(0).some(function(x){if(m>=x[0]&&m<x[1]){o=true;t="Geöffnet bis "+hm(x[1]);return true}if(m<x[0]){t="Geschlossen, öffnet um "+hm(x[0]);return true}});if(!t){var k=1;while(!zeit(k).length&&!feier(plus(k)))k++;t="Geschlossen, "+(k===1?"morgen":TG[(d+k)%7])+(feier(plus(k))?" auf Anfrage":" ab "+hm(Z[(d+k)%7][0][0]))}$$(".stat").forEach(function(e){e.classList.toggle("offen",o);$(".stx",e).textContent=t})}
-status();setInterval(status,60000);
+status();
 var tg=$("#tage"),hd=jetzt()[0];tg.innerHTML=[1,2,3,4,5,6,0].map(function(d){return '<button type="button" role="tab" data-d="'+d+'" aria-label="'+TG[d]+'"'+(d===hd?' class="heute"':'')+'>'+TG[d].slice(0,2)+'</button>'}).join("");
 function vorbei(){var n=jetzt(),l=zeit(0).slice(-1)[0];return !l||n[1]>=l[1]}
-function tag(d){var v=(d-jetzt()[0]+7)%7;$$("button",tg).forEach(function(b){b.setAttribute("aria-selected",+b.dataset.d===d)});$("#zeit").innerHTML="<b>"+TG[d]+(d===hd?", heute":"")+"</b>"+(zeit(v).length?zeit(v).map(function(x){return "<span>"+hm(x[0])+" bis "+hm(x[1])+"</span>"}).join(""):"<span>"+(feier(plus(v))?"Zeiten auf Anfrage":"geschlossen")+"</span>");var s=v;if(!v&&vorbei()&&zeit(0).length)s=7;while(!zeit(s).length)s++;var x=plus(s),nw=s>(7-jetzt()[0])%7,am="am "+TG[x.getDay()]+(nw?", "+("0"+x.getDate()).slice(-2)+"."+("0"+(x.getMonth()+1)).slice(-2)+".":"");$("#tagt").textContent="Termin "+am;$("#tagwa").href=wa("gerne möchte ich "+am+(nw?",":"")+" mit meinem Auto vorbeikommen. Welche Uhrzeit passt Ihnen?")}
-tg.onclick=function(e){var b=e.target.closest("button");if(b)tag(+b.dataset.d)};(function(){var k=vorbei()&&!feier(plus(0))?1:0;while(!zeit(k).length&&!feier(plus(k)))k++;tag(plus(k).getDay())})();
+var gew;function tag(d){gew=d;var v=(d-jetzt()[0]+7)%7;$$("button",tg).forEach(function(b){b.setAttribute("aria-selected",+b.dataset.d===d)});$("#zeit").innerHTML="<b>"+TG[d]+(d===hd?", heute":"")+"</b>"+(zeit(v).length?zeit(v).map(function(x){return "<span>"+hm(x[0])+" bis "+hm(x[1])+"</span>"}).join(""):"<span>"+(feier(plus(v))?"Zeiten auf Anfrage":"geschlossen")+"</span>");var s=v;if(!v&&vorbei()&&zeit(0).length)s=7;while(!zeit(s).length)s++;var x=plus(s),nw=s>(7-jetzt()[0])%7,am="am "+TG[x.getDay()]+(nw?", "+("0"+x.getDate()).slice(-2)+"."+("0"+(x.getMonth()+1)).slice(-2)+".":"");$("#tagt").textContent="Termin "+am;$("#tagwa").href=wa("gerne möchte ich "+am+(nw?",":"")+" mit meinem Auto vorbeikommen. Welche Uhrzeit passt Ihnen?")}
+tg.onclick=function(e){var b=e.target.closest("button");if(b)tag(+b.dataset.d)};function wahl(){var k=vorbei()&&!feier(plus(0))?1:0;while(!zeit(k).length&&!feier(plus(k)))k++;tag(plus(k).getDay())}wahl();
+/* Bleibt die Seite über Mitternacht offen, rücken Tag und Vorschlag nach */
+var spaet=vorbei();function takt(){status();var h=jetzt()[0],v=vorbei();if(h!==hd){hd=h;spaet=v;$$("button",tg).forEach(function(b){b.classList.toggle("heute",+b.dataset.d===h)});wahl()}else if(v!==spaet){spaet=v;tag(gew)}}setInterval(takt,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)takt()});
 
 /* Anfahrt */
 $("#navi svg").addEventListener("click",function(e){if(!e.target.closest("g[role=button]"))window.open($("#nroute").href,"_blank","noopener")});
