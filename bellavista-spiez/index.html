@@ -269,7 +269,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
   <p class="klein">Ihre Reservation gilt, sobald wir sie bestätigt haben.</p>
  </div>
  <div><h2>Öffnungszeiten</h2>
-  <table class="zeiten"><tr><th>Dienstag bis Freitag</th><td>11:30 bis 14:30<br>17:30 bis 22:00</td></tr><tr><th>Samstag</th><td>12:00 bis 15:00<br>17:30 bis 22:00</td></tr><tr><th>Sonntag und Montag</th><td>geschlossen</td></tr><tr><th>24., 25., 26., 31. Dezember<br>1. und 2. Januar</th><td>Zeiten auf Anfrage</td></tr></table>
+  <table class="zeiten"><tr><th>Dienstag bis Freitag</th><td>11:30 bis 14:30<br>17:30 bis 22:00</td></tr><tr><th>Samstag</th><td>12:00 bis 15:00<br>17:30 bis 22:00</td></tr><tr><th>Sonntag und Montag</th><td>geschlossen</td></tr><tr><th>25. und 26. Dezember<br>1. und 2. Januar</th><td>Zeiten auf Anfrage</td></tr></table>
   <address class="adr"><b>Bellavista</b><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Bellavista+Restaurant+Pizzeria+Oberlandstrasse+37+3700+Spiez" target="_blank" rel="noopener">Oberlandstrasse 37, 3700 Spiez</a><br><a href="mailto:bellavistaspiez@gmail.com">bellavistaspiez@gmail.com</a><br>Speisen vor Ort oder zum Mitnehmen</address>
  </div>
 </div></section>
@@ -356,7 +356,7 @@ new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();se
 /* ---------- Zeiten, immer Zuercher Uhr ---------- */
 var MI=[690,870],AB=[1050,1320],SA=[720,900],W=[[],[],[MI,AB],[MI,AB],[MI,AB],[MI,AB],[SA,AB]],TN=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],TK=['So','Mo','Di','Mi','Do','Fr','Sa'],MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 function jetzt(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(window.__jetzt||new Date()).forEach(function(x){p[x.type]=+x.value});return{d:new Date(Date.UTC(p.year,p.month-1,p.day)),m:p.hour*60+p.minute}}
-function fest(d){return [1224,1225,1226,1231,101,102].indexOf((d.getUTCMonth()+1)*100+d.getUTCDate())>=0}
+function fest(d){return [1225,1226,101,102].indexOf((d.getUTCMonth()+1)*100+d.getUTCDate())>=0}
 function uhr(m){return ('0'+(m/60|0)).slice(-2)+':'+('0'+m%60).slice(-2)}
 function status(){var n=jetzt(),z=W[n.d.getUTCDay()],el=$('heute'),auf=false,t;
  if(fest(n.d))t='Heute: Zeiten auf Anfrage';
@@ -371,11 +371,13 @@ function druck(box,b){box.querySelectorAll('button').forEach(function(x){x.setAt
 function satz(){var s=tag?TN[tag.getUTCDay()]+', '+tag.getUTCDate()+'. '+MN[tag.getUTCMonth()]+(ze?', '+uhr(ze)+'\u00a0Uhr':'')+', '+(pe===1?'1\u00a0Person':pe+'\u00a0Personen'):'';
  $('satz').textContent=s;$('pers').textContent=pe===1?'1 Person':pe+' Personen';
  $('mail').href='mailto:bellavistaspiez@gmail.com?subject='+encodeURIComponent('Reservation '+s)+'&body='+encodeURIComponent('Guten Tag\n\nIch möchte gerne einen Tisch reservieren:\n'+s+'\n\nName:\nTelefon:\n\nFreundliche Grüsse')}
-function zeiten(){var b=$('zeit'),n=jetzt(),h=+tag===+n.d;b.innerHTML='';var erst=null;
- W[tag.getUTCDay()].forEach(function(x){for(var m=x[0];m<=x[1]-60;m+=30){if(h&&m<n.m+60)continue;(function(m){var k=document.createElement('button');k.type='button';k.textContent=uhr(m);k.onclick=function(){ze=m;druck(b,k);satz()};b.appendChild(k);if(m===ze||(!erst&&m>=1110))erst=k})(m)}});
+function zeiten(){var b=$('zeit'),n=jetzt(),h=+tag===+n.d;b.innerHTML='';zeitVon=0;var erst=null;
+ W[tag.getUTCDay()].forEach(function(x){for(var m=x[0];m<=x[1]-60;m+=30){if(h&&m<n.m+60)continue;zeitVon=zeitVon||m;(function(m){var k=document.createElement('button');k.type='button';k.textContent=uhr(m);k.onclick=function(){ze=m;druck(b,k);satz()};b.appendChild(k);if(m===ze||(!erst&&m>=1110))erst=k})(m)}});
  erst=erst||b.lastChild;if(erst)erst.click()}
-(function(){var n=jetzt(),b=$('tage'),c=0,erst;for(var i=0;c<6&&i<40;i++){var d=new Date(+n.d+i*864e5);if(fest(d)||!W[d.getUTCDay()].length||(i===0&&n.m>1200))continue;c++;
- (function(d){var k=document.createElement('button');k.type='button';k.textContent=TK[d.getUTCDay()]+' '+d.getUTCDate()+'.'+(d.getUTCMonth()+1)+'.';k.onclick=function(){tag=d;druck(b,k);zeiten();satz()};b.appendChild(k);erst=erst||k})(d)}erst.click()})();
+var tageVon,zeitVon;function tageBauen(){var n=jetzt(),b=$('tage'),c=0,erst,alt=tag;b.innerHTML='';tageVon=+n.d;for(var i=0;c<6&&i<40;i++){var d=new Date(+n.d+i*864e5);if(fest(d)||!W[d.getUTCDay()].length||(i===0&&n.m>1200))continue;c++;
+ (function(d){var k=document.createElement('button');k.type='button';k.textContent=TK[d.getUTCDay()]+' '+d.getUTCDate()+'.'+(d.getUTCMonth()+1)+'.';k.onclick=function(){tag=d;druck(b,k);zeiten();satz()};b.appendChild(k);if(!erst||+d===+alt)erst=k})(d)}erst.click()}tageBauen();
+function frischeZeit(){if(document.hidden)return;status();var n=jetzt(),h=+tag===+n.d;if(+n.d!==tageVon||(h&&n.m>1200))tageBauen();else if(h&&zeitVon<n.m+60)zeiten()}
+document.addEventListener('visibilitychange',frischeZeit);addEventListener('pageshow',frischeZeit);setInterval(frischeZeit,60000);
 $('min').onclick=function(){if(pe>1){pe--;satz()}};$('plu').onclick=function(){if(pe<20){pe++;satz()}};
 
 /* ---------- Bewertungen ---------- */
@@ -411,7 +413,7 @@ function wurf(){/* ein Span unter dem Kaesestueck; fast alles faellt auf die Pas
  for(var t=0;t<4;t++){var g=(x/D*30|0)+'_'+(y/D*30|0);if((gitter[g]||0)<2)break;x+=(Math.random()-.5)*D*.09;y+=(Math.random()-.5)*D*.09}
  var r=Math.hypot(x-D/2,y-D/2)/(D/2);if(r>.955||luft.length>130||(gitter[g]||0)>2)return;gitter[g]=(gitter[g]||0)+1;
  luft.push({x:x,y:y,n:Math.random()*40|0,w:Math.random()*6.283,dw:(Math.random()-.5)*2.6,s:S*(.5+Math.random()*.52),t:0,d:290+Math.random()*170,dx:(Math.random()-.5)*D*.03,dy:-D*.045,w1:r<.42})}
-function mal(c,b,q,x,y,w,s,al){c.globalAlpha=al;c.setTransform(dpr*s*Math.cos(w),dpr*s*Math.sin(w),-dpr*s*Math.sin(w),dpr*s*Math.cos(w),dpr*x,dpr*y);c.drawImage(b,q%10*ZE,(q/10|0)*ZE,ZE,ZE,-ZE/2,-ZE/2,ZE,ZE)}
+function mal(c,b,q,x,y,w,s,al){if(!b||b.naturalWidth===0||b.complete===false)return;c.globalAlpha=al;c.setTransform(dpr*s*Math.cos(w),dpr*s*Math.sin(w),-dpr*s*Math.sin(w),dpr*s*Math.cos(w),dpr*x,dpr*y);c.drawImage(b,q%10*ZE,(q/10|0)*ZE,ZE,ZE,-ZE/2,-ZE/2,ZE,ZE)}
 function lege(k){mal(bc,schat,k.n,k.x+D*.002,k.y+D*.004,k.w+k.dw,k.s,.24);mal(bc,k.w1?warm:sp,k.n,k.x,k.y,k.w+k.dw,k.s,1);zahl++;
  if(zahl===60){$('neu').classList.add('da')}if(zahl===200)$('tipp').textContent='Buon appetito!'}
 function reibe(weg){if(!warm)return;var r=Math.hypot(P.x-D/2,P.y-D/2);if(r>D*.56)return;rest+=weg/(D*.016);var n=Math.min(5,rest|0);rest-=n;if(rest>5)rest=0;while(n--)wurf()}
@@ -424,7 +426,7 @@ function bild(t){var dt=Math.min(50,t-letzt||16);letzt=t;
   var g=1-p*p,x=k.x+k.dx*(1-p),y=k.y+k.dy*g,s=k.s*(1+.55*g);mal(fc,schat,k.n,k.x+D*(.003+.02*g),k.y+D*(.005+.03*g),k.w+k.dw*p,s,.4-.2*g);mal(fc,k.w1?warm:sp,k.n,x,y,k.w+k.dw*p,s,1)}
  if(sicht&&!document.hidden&&(luft.length||fuehrung||Math.hypot(Z.x-P.x,Z.y-P.y)>.3||Math.abs(P.a+16)>.1)){requestAnimationFrame(bild)}else{luft.forEach(lege);luft=[];fc.setTransform(1,0,0,1,0,0);fc.clearRect(0,0,fl.width,fl.height);lauf=false}}
 function los(){if(!lauf){lauf=true;letzt=0;requestAnimationFrame(function(t){letzt=t-16;bild(t)})}}
-function zug(n,d){if(ruhig){P.x=D/2;P.y=D/2;for(var i=0;i<26*n;i++)wurf();luft.forEach(lege);luft=[];P.x=ruhe.x;P.y=ruhe.y;stelle();return}
+function zug(n,d){if(!warm)return;if(ruhig){P.x=D/2;P.y=D/2;for(var i=0;i<26*n;i++)wurf();luft.forEach(lege);luft=[];P.x=ruhe.x;P.y=ruhe.y;stelle();return}
  fuehrung={t:0,d:d||650*n,n:n*2,x:D*.5,y:D*.47,w:D*.2,h:D*.24};los()}
 function ort(e){var r=te.getBoundingClientRect();Z.x=e.clientX-r.left;Z.y=e.clientY-r.top-(e.pointerType==='mouse'?0:44);var m=Math.hypot(Z.x-D/2,Z.y-D/2),g=D*.53;if(m>g){Z.x=D/2+(Z.x-D/2)*g/m;Z.y=D/2+(Z.y-D/2)*g/m}}
 function weg(){halten=false;Z.x=ruhe.x;Z.y=ruhe.y;los()}
@@ -439,7 +441,8 @@ function frisch(){bak.style.opacity=0;luft=[];setTimeout(function(){bc.setTransf
 $('neu').onclick=frisch;
 masse();new ResizeObserver(masse).observe(te);
 new IntersectionObserver(function(e){sicht=e[0].isIntersecting;if(sicht&&(luft.length||fuehrung))los()}).observe(te);
-sp.onload=function(){toene();setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700)};schat=new Image();schat.src='img/spaene_schatten.webp';sp.src='img/spaene.webp';
+function hol(b,u,n){b.onerror=function(){if(n<3)setTimeout(function(){hol(b,u,n+1)},[1500,4000,10000][n])};b.src=u+(n?'?r='+n:'')}
+sp.onload=function(){toene();setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700)};schat=new Image();hol(schat,'img/spaene_schatten.webp',0);hol(sp,'img/spaene.webp',0);
 window.__reibe=function(){return{zahl:zahl,luft:luft.length,lauf:lauf,x:P.x/D,y:P.y/D}};
 })();
 </script>
