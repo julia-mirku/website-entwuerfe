@@ -547,6 +547,57 @@ section{padding-bottom:28px}
 }
 @media (max-width:380px){.zettel .ruf{flex-basis:100%}.gruppe .chips[data-feld=bei]{gap:5px}.chips[data-feld=bei] .chip{padding:0 5px;gap:5px;font-size:14.5px;letter-spacing:-.03em}}
 @media (max-width:860px){.gruppe{margin-top:8px}.gruppe h3{margin-bottom:4px}.gruppe .chip{min-height:40px}.farbe{height:45px}}
+/* Runde 6: Nachtpruefung 22.12. */
+[hidden]{display:none!important}
+.haar{left:-15.800%;right:-15.800%}
+@media (prefers-reduced-motion:no-preference){.haar img{animation:schwung 2.2s cubic-bezier(.4,0,.3,1) calc(.15s + var(--n,0)*.09s) backwards}}
+@keyframes schwung{0%{transform:rotate(1.300deg)}34%{transform:rotate(-.900deg)}66%{transform:rotate(.350deg)}100%{transform:none}}
+.tag.frage .spur i{opacity:0}.tag.frage .zeit{font-weight:600}
+.tag b[data-d]::after{content:" " attr(data-d);font-weight:600;color:var(--tinte2);font-size:15px}
+.tag.ist b[data-d]::after{content:" heute";color:var(--rot);font-size:inherit}
+.wozu{display:none;margin-top:16px;font-size:20px;line-height:1.45;color:var(--tinte2);text-wrap:pretty}
+.zettel.nichts .wozu{display:block;flex:1}.zettel.nichts dl{display:none}
+.satz{display:none;margin:16px 0 0;font-size:20px;line-height:1.5;flex:1;hyphens:manual}
+.satz b{font-weight:700}
+.zettel.mit .satz{margin-right:124px}
+.zettel.lang .satz{font-size:16.5px;line-height:1.42;margin-top:12px}
+.satz .kommt{animation:kommt .45s ease-out backwards}
+@keyframes kommt{from{opacity:0}}
+html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"] .zettel .wozu{display:none}
+.z-status{margin-top:12px;font-size:15px;line-height:1.35;color:var(--tinte2);text-wrap:balance}
+.zettel .unten{margin-top:10px}
+#zettel{scroll-margin-top:56px}
+.dazu .ok a,.zum{color:var(--rot);font-weight:600;text-underline-offset:3px}
+.zum{display:inline-block;margin-top:6px;padding:4px 0;font-size:15px}
+.karten{touch-action:pan-y}
+.dinge{gap:0}.dinge li{padding:9px 0;border-left:0;border-top:1px solid var(--linie)}
+.wege.drei{grid-template-columns:1fr 1.050fr 1.250fr}
+.v12{position:fixed;left:14px;bottom:14px;z-index:30;display:flex;gap:2px;padding:3px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(74,44,14,.4),0 6px 14px -4px rgba(38,20,4,.6)}
+.v12 button{width:32px;height:36px;padding:0;border:0;border-radius:4px;background:none;font-weight:700;font-size:16px;color:var(--tinte)}
+.v12 button[aria-pressed=true]{background:var(--rot);color:#fff}
+@media (max-width:1460px){.zwei{position:relative}.v12{position:absolute;left:auto;right:18px;bottom:auto;top:16px}}
+@media (max-width:1240px){.wege.drei{grid-template-columns:1fr 1fr}}
+@media (min-width:861px) and (max-width:1460px){.v12{right:auto;left:calc(100% - 560px);top:18px}}
+@media (max-width:860px){
+  .haar{left:-15.800%;right:-15.800%}
+  .heute small{display:none}
+  .wege.drei{grid-template-columns:minmax(0,1fr)}
+  .zettel.mit .satz{margin-right:98px}
+  .satz,.wozu{font-size:19px}
+  #zettel{scroll-margin-top:24px}
+  .v12{position:static;order:2;justify-self:end;width:max-content;margin-top:18px}.zwei .zettel{margin-top:14px}
+}
+@media (min-width:561px) and (max-width:860px){.wege.drei{grid-template-columns:1fr 1fr}}
+@media print{.v12{display:none}}
+.chips[data-feld=was] .chip::before{border-radius:4px}
+.stand{justify-content:flex-start}
+@media (min-width:861px){.erst .raster{min-height:min(760px,calc(100svh - 72px))}}
+.laut{display:none}
+.leiste{transition:transform .3s,visibility .3s}.leiste.ruht{transform:translateY(110%);visibility:hidden}
+@media (max-width:860px){.laut{display:block;margin-top:12px;font-size:15px;line-height:1.4;color:var(--tinte2)}}
+@media (min-width:861px){.reihe{padding:0 26px}}
+@media (max-width:860px){.reihe{padding:0 14px}}
+@media (max-width:380px){.kachel h3{font-size:15px;letter-spacing:-.05em}}
 </style>
 </head>
 <body>
@@ -583,14 +634,14 @@ section{padding-bottom:28px}
     </div>
     <div class="wandteil fachwand">
       <div class="reihe" id="vorhang">
-        <a class="fach" href="#farbe" data-ton="asch" style="--n:0" aria-label="Asch: langes Haar in Silberblond, weitere Arbeiten ansehen"><span>Asch <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/d_vorhang-asch-m.webp"><img src="img/d_vorhang-asch.webp" width="400" height="960" alt=""></picture></div></a>
-        <a class="fach" href="#farbe" data-ton="balayage" style="--n:1" aria-label="Balayage: kühles Braun mit hellen Wellen, weitere Arbeiten ansehen"><span>Balayage <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/d_vorhang-balayage-m.webp"><img src="img/d_vorhang-balayage.webp" width="400" height="960" alt=""></picture></div></a>
-        <a class="fach" href="#farbe" data-ton="kupfer" style="--n:2" aria-label="Kupfer: glattes, langes Haar, weitere Arbeiten ansehen"><span>Kupfer <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/d_vorhang-kupfer-m.webp"><img src="img/d_vorhang-kupfer.webp" width="400" height="960" alt=""></picture></div></a>
-        <a class="fach" href="#farbe" data-ton="cherry" style="--n:3" aria-label="Cherry: gewelltes Haar in Kirschrot, weitere Arbeiten ansehen"><span>Cherry <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/d_vorhang-cherry-m.webp"><img src="img/d_vorhang-cherry.webp" width="400" height="960" alt=""></picture></div></a>
-        <a class="fach" href="#farbe" data-ton="dunkel" style="--n:4" aria-label="Dunkel: gewelltes Haar in Schwarz, weitere Arbeiten ansehen"><span>Dunkel <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/d_vorhang-dunkel-m.webp"><img src="img/d_vorhang-dunkel.webp" width="400" height="960" alt=""></picture></div></a>
+        <a class="fach" href="#farbe" data-ton="asch" style="--n:0" aria-label="Asch: langes Haar in Silberblond, weitere Arbeiten ansehen"><span>Asch <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/f_vorhang-asch-m.webp"><img src="img/f_vorhang-asch.webp" width="400" height="960" alt=""></picture></div></a>
+        <a class="fach" href="#farbe" data-ton="balayage" style="--n:1" aria-label="Balayage: kühles Braun mit hellen Wellen, weitere Arbeiten ansehen"><span>Balayage <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/f_vorhang-balayage-m.webp"><img src="img/f_vorhang-balayage.webp" width="400" height="960" alt=""></picture></div></a>
+        <a class="fach" href="#farbe" data-ton="kupfer" style="--n:2" aria-label="Kupfer: glattes, langes Haar, weitere Arbeiten ansehen"><span>Kupfer <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/f_vorhang-kupfer-m.webp"><img src="img/f_vorhang-kupfer.webp" width="400" height="960" alt=""></picture></div></a>
+        <a class="fach" href="#farbe" data-ton="cherry" style="--n:3" aria-label="Cherry: gewelltes Haar in Kirschrot, weitere Arbeiten ansehen"><span>Cherry <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/f_vorhang-cherry-m.webp"><img src="img/f_vorhang-cherry.webp" width="400" height="960" alt=""></picture></div></a>
+        <a class="fach" href="#farbe" data-ton="dunkel" style="--n:4" aria-label="Dunkel: gewelltes Haar in Schwarz, weitere Arbeiten ansehen"><span>Dunkel <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/f_vorhang-dunkel-m.webp"><img src="img/f_vorhang-dunkel.webp" width="400" height="960" alt=""></picture></div></a>
         <div class="schiene" aria-hidden="true"></div>
       </div>
-      <p class="wink">Antippen zeigt weitere Arbeiten dieser&nbsp;Farbe</p>
+      <p class="wink">Farbe wählen und weitere Arbeiten&nbsp;ansehen</p>
     </div>
   </div>
 </section>
@@ -601,7 +652,7 @@ section{padding-bottom:28px}
       <div class="links">
         <div class="kopft">
           <h2 id="h-farbe">Welcher <span class="rot">Farbton</span><br> darf es sein?</h2>
-          <p class="unter">Acht Farbrichtungen. Der gewählte Farbton erscheint auf Ihrem Merkzettel für den Anruf.</p>
+          <p class="unter">Sieben Farbrichtungen und kurze Schnitte. Der gewählte Farbton erscheint auf Ihrem Merkzettel.</p>
         </div>
         <div class="toene" role="group" aria-label="Farbton wählen" id="toene"></div>
         <div class="dazu" aria-live="polite">
@@ -657,7 +708,7 @@ section{padding-bottom:28px}
         <div class="gruppe">
           <h3>Bei wem</h3>
           <div class="chips" data-feld="bei" data-einzel>
-            <button class="chip" type="button" aria-pressed="false">Egal, wer</button>
+            <button class="chip" type="button" aria-pressed="false">Egal</button>
             <button class="chip" type="button" aria-pressed="false">Roger</button>
             <button class="chip" type="button" aria-pressed="false">Selina</button>
           </div>
@@ -665,19 +716,24 @@ section{padding-bottom:28px}
         <div class="preise"><p class="preis">Die Preise nennen wir Ihnen gern am Telefon.</p>
         <p class="stimme-klein">«Superservice schon seit vielen Jahren! Wir gehen fast mit der ganzen Familie. Die Preise sind absolut in Ordnung.» <b>Andreas Sommer, Google-Rezension</b></p></div>
       </div>
-      <aside class="zettel" aria-labelledby="h-zettel">
+      <div class="v12" role="group" aria-label="Merkzettel, Variante"><button type="button" data-v="1" aria-pressed="true" aria-label="Variante 1">1</button><button type="button" data-v="2" aria-pressed="false" aria-label="Variante 2">2</button></div>
+      <aside class="zettel" id="zettel" aria-labelledby="h-zettel">
         <div class="probe" id="probe" aria-hidden="true"><i></i><b></b></div>
         <h3 id="h-zettel">Ihr Merkzettel zum Vorlesen</h3>
+        <p class="wozu">Hier sammeln wir Ihre Wünsche, damit am Telefon nichts vergessen geht.</p>
+        <p class="satz" id="satz" aria-live="polite"></p>
         <dl>
           <dt>Für</dt><dd data-merk="wer" class="leer">noch offen</dd>
           <dt>Wunsch</dt><dd data-merk="was" class="leer">noch offen</dd>
           <dt>Farbton</dt><dd data-merk="ton" class="leer">noch offen</dd>
           <dt>Bei</dt><dd data-merk="bei" class="leer">noch offen</dd>
         </dl>
+        <p class="z-status" id="z-status">Am Telefon erreichen Sie uns von Dienstag bis Samstag.</p>
         <div class="unten">
           <a class="kn ruf" href="tel:+41719115566"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>071 911 55 66 anrufen</a>
           <button class="leeren" type="button" data-leeren>Leeren</button>
         </div>
+        <p class="laut">Mit eingeschaltetem Lautsprecher können Sie dabei vom Bildschirm ablesen.</p>
       </aside>
     </div>
   </div>
@@ -718,7 +774,7 @@ section{padding-bottom:28px}
         <figure class="karte mittel an"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«In meinen Augen der beste Coiffeur in Wil SG. Jedes Mal ein Erlebnis &amp; ein toller Haarschnitt! Besonders der Geschäftsführer Roger: Er&nbsp;ist ein&nbsp;feiner&nbsp;Kerl.»</blockquote><footer>Eric Kaufmann <span>Google-Rezension</span></footer></figure>
         <figure class="karte"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«Ich bin mega zufrieden mit dem Ergebnis! 🤩 Selina hat meine Haare wunderschön geschnitten und blondiert. Ich habe mich während des ganzen Termins sehr wohl und bestens beraten gefühlt. Danke, Selina, für die tolle Arbeit und die liebevolle Betreuung! 🤍 Ich komme sehr gerne wieder und kann sie von Herzen weiterempfehlen!»</blockquote><footer>Eliane Morscher <span>Google-Rezension</span></footer></figure>
         <figure class="karte mittel"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«Vielen lieben Dank an Selina für deine tolle Arbeit. Der Service ist Top! Ich kann Selina nur bestens weiter empfehlen :)»</blockquote><footer>Vanessa Maier <span>Google-Rezension</span></footer></figure>
-        <figure class="karte mittel"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«Super zufrieden! Wirklich freundliche Bedienung. Konnte spontan vorbei kommen und sehr schnell einen Termin kriegen. Vielen Dank! Gruss Philip»</blockquote><footer>Jane <span>Google-Rezension</span></footer></figure>
+        <figure class="karte mittel"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«Schon seit vielen Jahren der Coiffeur meines Vertrauens. Roger und sein Team machen stets super Arbeit.»</blockquote><footer>Christian Städler <span>Google-Rezension</span></footer></figure>
         <figure class="karte kurz"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«Excellenter Coiffeur, top Haarschnitt. Freundliche und tolle Mitarbeiter.»</blockquote><footer>Martin Zwinggi <span>Google-Rezension</span></footer></figure>
         <figure class="karte kurz"><i class="sterne" style="background:#E2A400" aria-label="5 von 5 Sternen"></i><blockquote>«freundliches, aufgestelltes Personal und sehr gut geschnitten»</blockquote><footer>Mel Sch <span>Google-Rezension</span></footer></figure>
       </div>
@@ -735,7 +791,6 @@ section{padding-bottom:28px}
       <div class="txt">
         <h2 id="h-salon">Im Fokus<br> <span class="rot">stehen Sie</span></h2>
         <p class="unter">In unserem Salon kümmern wir uns mit Hingabe um Ihr Haar. Wir setzen alles daran, Ihre Wünsche zu verstehen und sie mit Sorgfalt umzusetzen.</p>
-        <p class="unter">Bei uns steht nicht nur das Haar im Fokus, sondern vor&nbsp;allem&nbsp;Sie.</p>
         <ul class="dinge">
           <li>Produkte von Wella, Schwarzkopf und Sebastian Professional</li>
           <li>Rollstuhlgerechter Eingang, kinderfreundlich</li>
@@ -746,11 +801,11 @@ section{padding-bottom:28px}
     <div class="team">
       <article class="mensch">
         <img src="img/roger.webp" width="640" height="800" loading="lazy" alt="Roger Bieri">
-        <div><h3>Roger Bieri</h3><p class="rolle">Geschäftsinhaber</p><button class="kn hell" type="button" data-bei="Roger">+ Termin bei Roger</button></div>
+        <div><h3>Roger Bieri</h3><p class="rolle">Geschäftsinhaber</p><button class="kn hell" type="button" data-bei="Roger">Roger vormerken</button><a class="zum" href="#zettel" hidden>Zum Merkzettel</a></div>
       </article>
       <article class="mensch">
         <img src="img/selina.webp" width="640" height="800" loading="lazy" alt="Selina Braunwalder">
-        <div><h3>Selina Braunwalder</h3><p class="rolle">Coiffeuse</p><button class="kn hell" type="button" data-bei="Selina">+ Termin bei Selina</button></div>
+        <div><h3>Selina Braunwalder</h3><p class="rolle">Coiffeuse</p><button class="kn hell" type="button" data-bei="Selina">Selina vormerken</button><a class="zum" href="#zettel" hidden>Zum Merkzettel</a></div>
       </article>
     </div>
     </div>
@@ -773,10 +828,10 @@ section{padding-bottom:28px}
     <div class="fachwand">
     <h2 id="h-kon">Wir freuen uns <span class="rot">auf Sie</span></h2>
     <p class="unter" id="k-status">Am Telefon erreichen Sie uns von Dienstag bis Samstag.</p>
-    <div class="wege">
+    <div class="wege drei">
         <a class="weg" href="tel:+41719115566"><span class="rund"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg></span><span><small>Telefon und Termine</small><b>071 911 55 66</b></span></a>
         <a class="weg" href="mailto:info@rogerbieri.ch"><span class="rund"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><span><small>E-Mail</small><b>info@rogerbieri.ch</b></span></a>
-        <a class="weg" href="#leistungen" id="k-zettel"><span class="rund"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span><small>Ihr Merkzettel für den Anruf</small><b data-merk="kurz">noch leer</b></span></a>
+        <a class="weg" href="#zettel" id="k-zettel" hidden><span class="rund"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span><small>Ihr Merkzettel für den Anruf</small><b data-merk="kurz"></b></span></a>
         <a class="ort" href="https://www.google.com/maps/dir/?api=1&amp;destination=Roger+Bieri+Hairstyling+Obere+Bahnhofstrasse+11+9500+Wil" target="_blank" rel="noopener">
         <span class="rund"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.5s7-6.4 7-12a7 7 0 10-14 0c0 5.600 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.400"/></svg></span><span><small>Adresse</small><b>Obere Bahnhofstrasse 11</b><span>9500 Wil SG</span><br><em>Route planen →</em></span></a>
     </div>
@@ -864,10 +919,10 @@ function zeig(){
   var t=T[ti],src='img/w'+t.b[bi]+'-880.webp';
   $('#b-name').textContent=t.n;$('#b-text').textContent=t.t;$('#b-zahl').textContent='Bild '+(bi+1)+' von '+t.b.length;
   var gem=M.ton===t.n;
-  $('#b-ok').textContent=gem?'Steht auf Ihrem Merkzettel. Das Foto lässt sich beim Termin zeigen.':'';
-  $('#b-merk').textContent=gem?'Gemerkt':'Diesen Farbton merken';
+  $('#b-ok').innerHTML=gem?'Steht auf Ihrem Merkzettel. <a href="#zettel">Zum Merkzettel</a>':'';
+  $('#b-merk').hidden=t.k==='kurz';$('#b-merk').textContent=gem?'Gemerkt':'Diesen Farbton merken';
   wechsel(src,t.n+', Bild '+(bi+1),richt);if(geholt[T[0].b[0]])nachbarn();
-  var dm=$('#daumen');if(dm.getAttribute('data-k')!==t.k){dm.setAttribute('data-k',t.k);dm.innerHTML='';t.b.forEach(function(id,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',t.n+', Bild '+(j+1));b.innerHTML='<img src="img/w'+id+'-440.webp" width="54" height="68" alt="" loading="lazy">';b.addEventListener('click',function(){bi=j;zeig()});dm.appendChild(b)})}
+  var dm=$('#daumen');if(dm.getAttribute('data-k')!==t.k){dm.setAttribute('data-k',t.k);dm.innerHTML='';t.b.forEach(function(id,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',t.n+', Bild '+(j+1));b.innerHTML='<img src="img/w'+id+'-440.webp" width="54" height="68" alt="" loading="lazy">';b.addEventListener('click',function(){richt=j>bi?1:-1;bi=j;zeig()});dm.appendChild(b)})}
   $$('button',dm).forEach(function(b,j){b.setAttribute('aria-pressed',j===bi)});
   [bi+1,bi-1].forEach(function(j){var p=new Image();p.src='img/w'+t.b[(j+t.b.length)%t.b.length]+'-880.webp'});
 }
@@ -879,21 +934,33 @@ $$('.fach').forEach(function(a){a.addEventListener('click',function(){var k=a.ge
 /* Merkzettel: bleibt nur im Browser */
 var M={wer:'',was:[],ton:'',bei:''};
 try{var g=JSON.parse(localStorage.getItem('rb-merk')||'null');if(g&&typeof g==='object'){M.wer=String(g.wer||'');M.was=Array.isArray(g.was)?g.was.map(String):[];M.ton=String(g.ton||'');M.bei=String(g.bei||'')}}catch(e){}
-T.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='farbe';b.style.setProperty('--f','url(img/c_straehne-'+t.k+'.webp)');b.innerHTML='<i></i>'+t.n.replace('&','&amp;');b.addEventListener('click',function(){M.ton=M.ton===t.n?'':t.n;mal()});$('#farben').appendChild(b)});
-var EGAL='Egal, wer';
+T.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='farbe';b.style.setProperty('--f','url(img/c_straehne-'+t.k+'.webp)');b.innerHTML='<i></i>'+t.n.replace('&','&amp;');b.addEventListener('click',function(){M.ton=M.ton===t.n?'':t.n;mal()});if(t.k!=='kurz')$('#farben').appendChild(b)});
+if(M.ton==='Kurz & Herren')M.ton='';
+var warte=null;function wennDa(el,f){if(warte)warte.disconnect();if(!('IntersectionObserver' in window))return f();warte=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){warte.disconnect();warte=null;f()}},{threshold:.4});warte.observe(el)}
+var DING={'Haare schneiden':'Haareschneiden','Frisurenberatung':'eine Frisurenberatung','Kopfmassage':'eine Kopfmassage','Hochsteckfrisur':'eine Hochsteckfrisur','Hochzeitsfrisur':'eine Hochzeitsfrisur'},WER={Damen:'für eine Dame',Herren:'für einen Herrn',Kinder:'für ein Kind'},satzAlt=[];
+function satz(){
+  var t=[],zu=function(x,fett){x.split(' ').forEach(function(w){if(w)t.push([w,fett])})},end=function(z){t[t.length-1][2]=z},p=$('#satz');
+  zu('Guten Tag, ich möchte gern einen Termin');if(WER[M.wer])zu(WER[M.wer],1);end('.');
+  if(M.was.length){zu('Es geht um');M.was.forEach(function(x,i){if(i&&i===M.was.length-1)zu('und');zu(DING[x]||x,1);if(i<M.was.length-2)end(',')});end('.')}
+  if(M.ton){zu('Als Farbton gefällt mir');zu(M.ton,1);end('.')}
+  if(M.bei!==EGAL){zu('Am liebsten bei');zu(M.bei,1);end('.')}else if(M.was.length||M.ton||M.wer){zu('Bei wem, ist mir');zu('egal',1);end('.')}
+  var neuSatz=t.map(function(x){return x[0]+(x[2]||'')}),ab=0;while(ab<neuSatz.length&&neuSatz[ab]===satzAlt[ab])ab++;
+  p.textContent='';t.forEach(function(x,i){var e=document.createElement(x[1]?'b':'span');e.textContent=x[0]+(x[2]||'');if(satzAlt.length&&i>=ab&&!ruhe){e.className='kommt';e.style.animationDelay=Math.min((i-ab)*55,900)+'ms'}p.appendChild(e);p.appendChild(document.createTextNode(' '))});
+  satzAlt=neuSatz}
+var EGAL='Egal';if(M.bei==='Egal, wer')M.bei=EGAL;
 function mal(){
   if(!M.bei)M.bei=EGAL;var wahl=M.bei!==EGAL;$('.zettel').classList.toggle('lang',M.was.length>3);
   var w={wer:M.wer,was:M.was.join(', '),ton:M.ton,bei:M.bei};
-  Object.keys(w).forEach(function(k){$$('[data-merk="'+k+'"]').forEach(function(d){d.textContent=w[k]||'noch offen';d.classList.toggle('leer',!w[k])})});
+  Object.keys(w).forEach(function(k){$$('[data-merk="'+k+'"]').forEach(function(d){d.textContent=w[k]||'noch offen';d.classList.toggle('leer',!w[k]);if(d.tagName==='DD')d.hidden=d.previousElementSibling.hidden=!w[k]})});
   var kurz=[M.wer,M.was.join(', '),M.ton,wahl?'bei '+M.bei:''].filter(Boolean).join(' · ');
-  $$('[data-merk="kurz"]').forEach(function(d){d.textContent=kurz||'noch leer'});
+  $$('[data-merk="kurz"]').forEach(function(d){d.textContent=kurz});$('.zettel').classList.toggle('nichts',!kurz);$('#k-zettel').hidden=!kurz;$('.wege').classList.toggle('drei',!kurz);satz();
   $$('.chips').forEach(function(c){var f=c.getAttribute('data-feld');$$('.chip',c).forEach(function(b){var v=b.textContent;b.setAttribute('aria-pressed',f==='wer'?M.wer===v:f==='bei'?M.bei===v:M.was.indexOf(v)>-1)})});
-  $$('[data-bei]').forEach(function(b){var n=b.getAttribute('data-bei');b.textContent=(M.bei===n?'✓ ':'+ ')+'Termin bei '+n;b.setAttribute('aria-pressed',M.bei===n);b.setAttribute('aria-label',M.bei===n?'Termin bei '+n+' ist vorgemerkt':'Termin bei '+n+' vormerken')});
+  $$('[data-bei]').forEach(function(b){var n=b.getAttribute('data-bei');b.textContent=M.bei===n?'✓ '+n+' vorgemerkt':n+' vormerken';var za=b.nextElementSibling;if(za)za.hidden=M.bei!==n;b.setAttribute('aria-pressed',M.bei===n);b.setAttribute('aria-label',M.bei===n?n+' ist vorgemerkt':n+' vormerken')});
   try{localStorage.setItem('rb-merk',JSON.stringify(M))}catch(e){}
   $$('.farbe').forEach(function(b,j){b.setAttribute('aria-pressed',T[j].n===M.ton)});$('.zettel').classList.toggle('mit',!!M.ton);if(M.ton)$('#probe b').textContent=M.ton;
   var ps=$('#probe i'),kt='';T.forEach(function(t){if(t.n===M.ton)kt=t.k});
   if(ps.getAttribute('data-k')!==kt){var erst=!ps.hasAttribute('data-k');ps.setAttribute('data-k',kt);ps.classList.toggle('voll',!!kt);if(kt)ps.style.setProperty('--f','url(img/c_straehne-'+kt+'.webp)');
-    if(kt&&!erst&&!ruhe&&ps.animate)ps.animate([{transform:'rotate(7deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(2deg)'},{transform:'rotate(0)'}],{duration:1700,easing:'ease-in-out'})}
+    if(kt&&!erst&&!ruhe&&ps.animate)wennDa($('#probe'),function(){ps.animate([{transform:'rotate(7deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(2deg)'},{transform:'rotate(0)'}],{duration:1700,easing:'ease-in-out'})})}
   zeig();
 }
 $$('.chips').forEach(function(c){var f=c.getAttribute('data-feld');$$('.chip',c).forEach(function(b){b.addEventListener('click',function(){var v=b.textContent;if(f==='wer')M.wer=M.wer===v?'':v;else if(f==='bei')M.bei=M.bei===v?'':v;else{var i=M.was.indexOf(v);if(i>-1)M.was.splice(i,1);else M.was.push(v)}mal()})})});
@@ -906,15 +973,20 @@ mal();
 var N=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],Z={};
 function uhr(h){var m=Math.round((h%1)*60);return ('0'+Math.floor(h)).slice(-2)+'.'+('0'+m).slice(-2)}
 $$('.tag').forEach(function(li){var t=+li.getAttribute('data-t'),v=li.getAttribute('data-von');if(v){var a=+v,b=+li.getAttribute('data-bis'),i=$('.spur i',li);i.style.left=((a-8)/12*100)+'%';i.style.width=((b-a)/12*100)+'%';Z[t]=[a,b]}});
+/* Variante 2: aus der Wahl entsteht ein ganzer Satz zum Vorlesen, neue Woerter erscheinen nacheinander */
+var FEST=['24.12','25.12','26.12','31.12','01.01','02.01'];
 function jetzt(){
-  var p={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value})}catch(e){return}
+  var p={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value})}catch(e){return}
   var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),h=(+p.hour%24)+(+p.minute)/60,z=Z[d],s,k;
-  function naechst(){for(var i=1;i<8;i++){var n=(d+i)%7;if(Z[n])return (i===1?'morgen':'am '+N[n])+' ab '+uhr(Z[n][0])+' Uhr'}}
-  if(z&&h<z[0]){s='Heute ab '+uhr(z[0])+' Uhr geöffnet';k='Heute sind wir ab '+uhr(z[0])+' Uhr am Telefon erreichbar.'}
+  function fest(i){var t=new Date(Date.UTC(2000+(+p.month<2?1:0),+p.month-1,+p.day+i));return FEST.indexOf(('0'+t.getUTCDate()).slice(-2)+'.'+('0'+(t.getUTCMonth()+1)).slice(-2))>-1}
+  var f=z&&fest(0),KF='Über die Feiertage gelten die Zeiten auf Anfrage.';
+  function naechst(){for(var i=1;i<8;i++){var n=(d+i)%7;if(Z[n]&&fest(i))return (i===1?'morgen':'am '+N[n])+' Zeiten auf Anfrage';if(Z[n])return (i===1?'morgen':'am '+N[n])+' ab '+uhr(Z[n][0])+' Uhr'}}
+  if(f){s='Heute Zeiten auf Anfrage';k=KF}
+  else if(z&&h<z[0]){s='Heute ab '+uhr(z[0])+' Uhr geöffnet';k='Heute sind wir ab '+uhr(z[0])+' Uhr am Telefon erreichbar.'}
   else if(z&&h<z[1]){s='Jetzt geöffnet, heute bis '+uhr(z[1])+' Uhr';k='Wir sind jetzt am Telefon erreichbar, heute bis '+uhr(z[1])+' Uhr.'}
-  else{s=(z?'Für heute geschlossen':'Heute geschlossen')+', wieder '+naechst();k='Wir sind '+naechst()+' wieder am Telefon erreichbar.'}
-  $('#heute').firstChild.nodeValue=s;$('#k-status').textContent=k;
-  $$('.tag').forEach(function(li){var ist=+li.getAttribute('data-t')===d;li.classList.toggle('ist',ist);var u=$('.spur u',li);if(u)u.remove();if(ist&&z&&h>=8&&h<=20){u=document.createElement('u');u.style.left=((h-8)/12*100)+'%';u.title='Jetzt';$('.spur',li).appendChild(u)}});
+  else{var nx=naechst(),af=/Anfrage/.test(nx);s=(z?'Für heute geschlossen':'Heute geschlossen')+(af?', ':', wieder ')+nx;k=af?KF:'Wir sind '+nx+' wieder am Telefon erreichbar.'}
+  $('#heute').firstChild.nodeValue=s;k=k.replace(/ Uhr/g,'\u00a0Uhr');$('#k-status').textContent=k;$('#z-status').textContent=k;
+  $$('.tag').forEach(function(li){var ist=+li.getAttribute('data-t')===d;li.classList.toggle('ist',ist);var zt=$('.zeit',li);if(!zt.hasAttribute('data-n'))zt.setAttribute('data-n',zt.textContent);var i=(+li.getAttribute('data-t')-d+7)%7,ff=!!Z[(d+i)%7]&&fest(i);zt.textContent=ff?'auf Anfrage':zt.getAttribute('data-n');li.classList.toggle('frage',ff);if(ff){var q=new Date(Date.UTC(2000+(+p.month<2?1:0),+p.month-1,+p.day+i));$('b',li).setAttribute('data-d',q.getUTCDate()+'.'+(q.getUTCMonth()+1)+'.')}else $('b',li).removeAttribute('data-d');var u=$('.spur u',li);if(u)u.remove();if(ist&&z&&!f&&h>=8&&h<=20){u=document.createElement('u');u.style.left=((h-8)/12*100)+'%';u.title='Jetzt';$('.spur',li).appendChild(u)}});
 }
 jetzt();setInterval(jetzt,60000);
 
@@ -923,11 +995,19 @@ var K=$$('.karte'),ki=0;
 function stimme(d){K[ki].classList.remove('an');ki=(ki+d+K.length)%K.length;K[ki].classList.add('an');$('#s-zahl').textContent=(ki+1)+' von '+K.length}
 $('#s-zur').addEventListener('click',function(){stimme(-1)});$('#s-vor').addEventListener('click',function(){stimme(1)});
 
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('.leiste').classList.toggle('ruht',e[0].isIntersecting)},{rootMargin:'0px 0px -70px'}).observe($('.zettel .ruf'));
+(function(){var k=$('#karten'),x0=null,y0=0;k.addEventListener('pointerdown',function(e){x0=e.button?null:e.clientX;y0=e.clientY});
+addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4&&String(getSelection())==='')stimme(dx<0?1:-1)});addEventListener('pointercancel',function(){x0=null})})();
+
 /* Impressum und Datenschutz */
 $$('[data-auf]').forEach(function(b){b.addEventListener('click',function(){var d=$('#'+b.getAttribute('data-auf'));if(d.showModal)d.showModal();else d.setAttribute('open','')})});
 $$('dialog').forEach(function(d){$('.kn',d).addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()})});
 })();
 </script>
+<script id="schalter-js">(function(){var d=document.documentElement,b=[].slice.call(document.querySelectorAll('.v12 button'));
+function zeig(v){d.setAttribute('data-v',v);b.forEach(function(k){k.setAttribute('aria-pressed',k.dataset.v===v)})}
+zeig(/[?&]v=2(&|$)/.test(location.search)?'2':'1');
+b.forEach(function(k){k.addEventListener('click',function(){zeig(k.dataset.v);try{var u=new URL(location.href);u.searchParams.set('v',k.dataset.v);history.replaceState(null,'',u)}catch(x){}})})})();</script>
 <script id="bild-nachladen-js">
 /* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
    wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
