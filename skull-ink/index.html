@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>SKULL INK Tattoo &amp; Piercing, Aarau</title>
+<meta name="description" content="Tattoo und Piercing bei SKULL INK in Aarau. Jedes Piercing 70 CHF, ohne Termin.">
+<meta name="theme-color" content="#2b0f16"><link rel="icon" href="img/logo.webp">
+<link rel="preload" href="fonts/GrenzeGotisch_400-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Grenze;src:url(fonts/GrenzeGotisch_400-800.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Familjen;src:url(fonts/FamiljenGrotesk_400-700.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@property --p{syntax:"<length>";inherits:false;initial-value:9px}
+:root{--grund:#2b0f16;--tief:#1c090e;--flaeche:#3a1720;--text:#f3e4da;--leise:#d3b6ab;--lila:#b7a0f5;--kontur:#dccfff;--haut:#eeb298;--rand:clamp(20px,4.4vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{background:var(--grund) url(img/korn.webp) 0 0/240px;color:var(--text);font:400 17px/1.5 Familjen,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--lila);outline-offset:3px;border-radius:4px}
+h1,h2,.wort{font-family:Grenze,serif;font-weight:560;line-height:.95;letter-spacing:.002em}
+h2{font-size:clamp(44px,4.6vw,66px);margin-bottom:clamp(20px,2.4vw,32px)}
+section{padding:clamp(36px,3.5vw,54px) var(--rand);max-width:1560px;margin:auto;position:relative}
+.kopf{position:fixed;inset:0 0 auto;z-index:20;height:64px;display:flex;align-items:center;gap:30px;padding:0 var(--rand);background:var(--tief);transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.kopf.weg{transform:translateY(-102%)}
+.marke{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 25px/1 Grenze,serif;margin-right:auto;white-space:nowrap}
+.marke img{width:42px;height:46px}
+.kopf nav{display:flex;gap:28px}
+.kopf nav a,.insta{text-decoration:none;font-weight:500;padding:8px 0;transition:color .25s}
+.kopf nav a:hover,.insta:hover{color:var(--lila)}
+.insta{display:flex;gap:8px;align-items:center}.insta svg{width:21px;height:21px}
+/* erster Schirm */
+.held{max-width:none;margin:0;padding:64px 0 0;display:grid;grid-template-columns:1fr min(47vw,1000px);height:100vh;height:100svh;min-height:560px;max-height:1100px}
+.wortteil{padding:0 clamp(24px,3vw,56px) 0 max(var(--rand),calc((100vw - 1560px)/2 + var(--rand)));display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(46px,min(7vw,14.5vh),128px);line-height:.88;margin-bottom:clamp(18px,3.6vh,36px)}
+h1 span{display:block}
+.linie{color:var(--grund);-webkit-text-stroke:3.6px var(--kontur);paint-order:stroke fill}
+.preise{display:flex;gap:clamp(24px,3vw,48px);margin-bottom:clamp(18px,3.8vh,36px)}
+.preise b{display:block;font-weight:600;font-size:clamp(27px,2.5vw,38px);line-height:1.1;color:var(--haut)}
+.preise span{color:var(--leise)}.preise em{font-style:normal;display:block;font-weight:600}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:6px;font-weight:600;text-decoration:none;background:var(--lila);color:var(--tief);transition:background .25s,color .25s,box-shadow .25s}
+.knopf svg{width:20px;height:20px;flex:none}
+.knopf:hover{background:#cdbcfb}
+.knopf.zwei{background:none;color:var(--text);box-shadow:inset 0 0 0 1.5px #8d5f68}
+.knopf.zwei:hover{box-shadow:inset 0 0 0 1.5px var(--lila);color:var(--lila)}
+.status{margin-top:clamp(16px,3vh,28px);display:flex;flex-wrap:wrap;gap:6px 26px;color:var(--leise)}
+.status b{color:var(--text);font-weight:600}
+.offen::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#8d5f68;margin-right:9px}
+.offen.ja::before{background:var(--haut)}
+.haut{position:relative;overflow:hidden;background:var(--tief);touch-action:pan-y;cursor:none;user-select:none;-webkit-user-select:none}
+.haut img,.haut canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.haut canvas{opacity:0}.haut.gl canvas{opacity:1}
+.haut .fertigbild{opacity:0;transition:opacity .7s}.haut.fertig .fertigbild{opacity:1}
+.nadel{position:absolute;left:0;top:0;width:100px;height:350px;pointer-events:none;transform-origin:50px 346px;opacity:0;transition:opacity .4s;will-change:transform}
+.nadel.da{opacity:1}
+.unter{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;background:var(--tief);cursor:default;font-size:16px}
+.unter button{font-weight:600;color:var(--lila);padding:8px 0;white-space:nowrap}
+.unter button:hover{text-decoration:underline;text-underline-offset:4px}
+/* Stile */
+.stile{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:clamp(28px,4vw,64px);align-items:stretch}
+.worte{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.wort{font-size:clamp(38px,3.5vw,52px);color:var(--grund);-webkit-text-stroke:3.2px var(--kontur);paint-order:stroke fill;padding:2px 0;text-align:left;white-space:nowrap;transition:color .35s,-webkit-text-stroke-color .35s}
+.wort:hover{color:#5b3f67}
+.wort[aria-pressed=true]{color:var(--text);-webkit-text-stroke-color:transparent}
+.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bild{display:block;text-align:left;padding:0;width:100%}
+.bild i{display:block;overflow:hidden;aspect-ratio:4/5;border-radius:4px;background:var(--tief)}
+.bild img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.bild:hover img{transform:scale(1.035)}
+.bild span{display:block;margin-top:9px;color:var(--leise);transition:color .25s}.bild:hover span{color:var(--lila)}
+.punkte{-webkit-mask-image:radial-gradient(circle,#000 calc(var(--p) - .6px),transparent var(--p));mask-image:radial-gradient(circle,#000 calc(var(--p) - .6px),transparent var(--p));-webkit-mask-size:9px 9px;mask-size:9px 9px;animation:punkte .75s ease-out both}
+@keyframes punkte{from{--p:0px}to{--p:7.2px}}
+.neben{margin-top:24px;color:var(--leise)}.neben a{color:var(--lila);text-underline-offset:4px}
+/* Piercing */
+.stechen{display:grid;grid-template-columns:minmax(290px,29%) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:stretch}
+.stechen .links{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.gross{font-weight:600;font-size:clamp(66px,6.2vw,92px);line-height:.9;letter-spacing:-.03em;color:var(--haut)}
+.gross small{font-size:.42em;letter-spacing:0;margin-left:.18em}
+.links p{font-size:20px}
+.stechen .links{position:relative}.koerper{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.ohren{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ohren button{padding:9px 15px;border-radius:6px;background:var(--flaeche);transition:background .25s,color .25s}
+.ohren button:hover{color:var(--lila)}.ohren button[aria-pressed=true]{background:var(--lila);color:var(--tief)}
+.schmuck{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.stechen>.bild i{aspect-ratio:8/9}.schmuck .bild i{aspect-ratio:8/7}.schmuck h3,.danach h3{font-weight:600;font-size:22px;line-height:1.2;margin-bottom:6px}
+.schmuck p,.danach p{color:var(--leise)}
+/* danach */
+.danach .reihe{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.danach a.karte{display:block;text-decoration:none;background:var(--flaeche);border-radius:6px;padding:24px 26px;transition:background .3s}
+.danach a.karte:hover{background:#4a1f2a}
+.karte b{display:inline-block;margin-top:12px;color:var(--lila);font-weight:600}
+/* Stimmen */
+.stimmenkopf{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.stimmenkopf p b{color:var(--haut);font-size:22px}
+.stimmen{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.4vw,36px)}
+.stimmen figure{display:flex;flex-direction:column;gap:12px}.stimmen figcaption{transition:color .25s}.stimmen figure:hover figcaption{color:var(--lila)}
+.stimmen blockquote{font-size:16px;line-height:1.5}
+.stimmen figcaption{font-weight:600;color:var(--haut);order:-1}.stimmen figcaption span{display:block;letter-spacing:.12em;font-size:14px}
+/* Kontakt */
+.kontakt{display:grid;grid-template-columns:1.05fr 1fr minmax(0,330px);gap:clamp(28px,4vw,64px);align-items:stretch}
+.kontakt h2{grid-column:1/-1;margin-bottom:-6px}
+table{border-collapse:collapse;width:100%}td{padding:7px 10px 7px 0}td:last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
+tr{transition:color .2s}tr:hover{color:var(--lila)}tr.heute td{color:var(--haut);font-weight:600}
+.fest{margin-top:16px;padding:16px 20px;background:var(--flaeche);border-radius:6px}.fest h3{font-size:17px;font-weight:600;margin-bottom:4px}.fest td{padding:3px 0}
+.adresse{display:flex;flex-direction:column;gap:14px;align-items:flex-start;justify-content:space-between}
+.adresse address{font-style:normal;font-size:22px;line-height:1.4}
+.adresse .liste{display:grid;gap:4px}.adresse .liste a{text-decoration:none;padding:5px 0;transition:color .25s}.adresse .liste a:hover{color:var(--lila)}
+.adresse .knoepfe{width:100%}.adresse .knopf{flex:1 1 180px}
+.studio{overflow:hidden;border-radius:4px;min-height:340px;position:relative;display:block}.studio img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}.studio:hover img{transform:scale(1.035)}
+main{position:relative;z-index:0}
+footer{background:var(--tief);margin-top:14px;padding:24px max(var(--rand),calc((100vw - 1560px)/2 + var(--rand))) 26px;align-items:center;display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;color:var(--leise);font-size:15px}
+dialog{margin:auto;border:0;padding:0;background:none;color:var(--text);max-width:min(94vw,1100px);max-height:94vh;max-height:94svh;overflow:visible}
+dialog::backdrop{background:rgba(20,7,11,.93)}
+dialog .rahmen{display:grid;grid-template-columns:56px auto 56px;align-items:center;justify-items:center;gap:8px}
+dialog img{max-height:82vh;max-height:82svh;max-width:min(76vw,900px);border-radius:4px}
+dialog p{text-align:center;padding-top:12px}
+dialog button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--flaeche)}dialog button:hover{background:var(--lila);color:var(--tief)}dialog button svg{width:22px}
+dialog .zu{position:fixed;top:14px;right:14px}
+.reihen{position:relative;min-width:0}.pfeile[hidden]{display:none}
+.pfeile button{position:absolute;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--flaeche);color:var(--text);transition:background .25s,color .25s,opacity .25s}
+.pfeile button:hover{background:var(--lila);color:var(--tief)}.pfeile button:disabled{opacity:0;pointer-events:none}.pfeile svg{width:20px}
+.pfeile button:first-child{left:0}.pfeile button:last-child{right:0}.aufbild button{top:calc(50% - 40px)}.amnamen button{top:-1px}.amnamen button:disabled{opacity:.35}
+footer .recht{display:flex;gap:22px}footer button{padding:8px 0;color:var(--text);transition:color .25s}footer button:hover{color:var(--lila)}
+dialog.recht .blatt{background:var(--flaeche);border-radius:6px;padding:30px 32px;width:min(90vw,520px);max-height:84vh;overflow:auto}dialog.recht h2{font-size:42px;margin-bottom:14px}dialog.recht p{text-align:left;padding:0 0 12px}dialog.recht a{color:var(--lila)}
+@media(max-width:1080px){.kopf{gap:20px}.kopf nav{gap:18px}.insta span{display:none}
+ .stechen{grid-template-columns:1fr 1fr}.schmuck{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start}.schmuck .bild{width:180px;flex:none;order:-1}.schmuck .bild i{aspect-ratio:4/5}
+ .stimmen{grid-template-columns:1fr 1fr}.kontakt{grid-template-columns:1fr 1fr}.studio{grid-column:1/-1;min-height:300px}.stile{grid-template-columns:1fr}.worte{flex-direction:row;flex-wrap:wrap;gap:2px 28px;justify-content:flex-start}.preise{flex-wrap:wrap;gap:14px 30px}}
+@media(max-width:760px){body{font-size:16px}
+ .kopf{height:56px;gap:16px}.kopf nav{display:none}.marke{font-size:23px}.marke img{width:36px;height:40px}.insta span{display:inline}
+ .held{padding-top:56px;grid-template-columns:1fr;grid-template-rows:minmax(240px,1fr) auto;height:auto;min-height:100vh;min-height:100svh;max-height:none}
+ .haut{order:-1}.wortteil{padding:16px 20px 18px}
+ h1{font-size:clamp(40px,11.6vw,54px);margin-bottom:12px}.linie{-webkit-text-stroke-width:3px}
+ .preise{margin-bottom:14px;flex-wrap:nowrap;gap:24px}.preise b{font-size:24px}.preise em{white-space:nowrap}
+ .knoepfe{gap:10px}.held .knopf{flex:1 1 40%;padding:0 12px;white-space:nowrap}.status{margin-top:12px;font-size:15px;gap:2px 20px}
+ .unter{padding:6px 20px;font-size:15px}.nadel{width:72px;height:252px;transform-origin:36px 249px}
+ .drei,.stimmen{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--rand));padding:0 var(--rand);scroll-padding:0 var(--rand);gap:14px;scrollbar-width:none;overscroll-behavior-x:contain}
+ .drei::-webkit-scrollbar,.stimmen::-webkit-scrollbar{display:none}.drei .bild{flex:0 0 68vw;scroll-snap-align:start}.stimmen figure{flex:0 0 100%;scroll-snap-align:start}.stimmen{gap:28px}.stimmen figcaption{text-align:center;min-height:44px}
+ .wort{font-size:36px;min-height:44px}.stechen,.danach .reihe,.kontakt{grid-template-columns:1fr}.stechen{gap:22px}.stechen>.bild i{aspect-ratio:1/1}.danach .reihe{gap:12px}.danach a.karte{padding:18px 20px}
+ .stimmenkopf{gap:0}.stimmenkopf h2{margin-bottom:8px}.stimmenkopf p{margin-bottom:18px}.studio{min-height:0;aspect-ratio:5/4}.studio img{object-position:50% 12%}.kontakt{gap:26px}
+ dialog .rahmen{grid-template-columns:1fr 1fr;gap:12px}dialog img{grid-column:1/-1;grid-row:1;max-width:92vw;max-height:74svh}dialog .vor{justify-self:start}dialog .rueck{justify-self:end}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="kopf"><a class="marke" href="#oben"><img src="img/logo.webp" alt="" width="42" height="46">Skull Ink</a>
+<nav aria-label="Hauptmenü"><a href="#tattoo">Tattoo</a><a href="#piercing">Piercing</a><a href="#stimmen">Bewertungen</a><a href="#kontakt">Zeiten und Kontakt</a></nav>
+<a class="insta" href="https://www.instagram.com/skullink_aarau/" target="_blank" rel="noopener" aria-label="Instagram @skullink_aarau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg><span>Instagram</span></a></header>
+<main id="oben">
+<section class="held"><div class="wortteil"><h1><span class="linie">Erst die Linie,</span><span>dann die Tinte</span></h1>
+<div class="preise"><p><em>Jedes Piercing</em><b>70 CHF</b><span>ohne Termin</span></p><p><em>Tattoo</em><b>ab 120 CHF</b><span>mit Termin</span></p></div>
+<div class="knoepfe"><a class="knopf" href="https://wa.me/message/NGLULPR2LYLQG1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.300-4A8.200 8.200 0 1 1 8.300 18.900z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.700-2-1-1 .9a5 5 0 0 1-2.400-2.400l.9-1-1-2z" fill="currentColor" stroke="none"/></svg>WhatsApp</a><a class="knopf zwei" href="tel:+41791775000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l1.600 4.400-2.200 1.500a12 12 0 0 0 5.700 5.700l1.500-2.200L20 15v4a1.500 1.500 0 0 1-1.600 1.500C10.600 20 4 13.400 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></svg>079 177 50 00</a></div>
+<div class="status"><span class="offen" data-status></span><span><b>4,9</b> bei 185 Google-Bewertungen</span></div></div>
+<div class="haut" id="haut"><img src="img/held_stencil.webp" srcset="img/held_stencil_m.webp 900w, img/held_stencil.webp 1512w" sizes="(max-width:760px) 100vw, 47vw" alt="Stencil eines Tattoos auf dem Nacken eines Kunden, darauf ein Auge in gotischem Rahmen" width="1512" height="1536"><img class="fertigbild" src="img/held_tattoo.webp" srcset="img/held_tattoo_m.webp 900w, img/held_tattoo.webp 1512w" sizes="(max-width:760px) 100vw, 47vw" alt="" width="1512" height="1536"><canvas aria-hidden="true"></canvas>
+<svg class="nadel" viewBox="0 0 100 350" aria-hidden="true"><defs>
+<linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#0b0608"/><stop offset=".22" stop-color="#6d6267"/><stop offset=".4" stop-color="#2a2226"/><stop offset=".8" stop-color="#120b0e"/><stop offset="1" stop-color="#4a4045"/></linearGradient>
+<linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#7f8088"/><stop offset=".3" stop-color="#fff"/><stop offset=".55" stop-color="#a7a8b0"/><stop offset="1" stop-color="#5a5b63"/></linearGradient>
+<linearGradient id="c" x1="0" x2="1"><stop offset="0" stop-color="#6d51c9" stop-opacity=".85"/><stop offset=".3" stop-color="#e6dcff" stop-opacity=".95"/><stop offset=".6" stop-color="#9a80ec" stop-opacity=".8"/><stop offset="1" stop-color="#4b339c" stop-opacity=".9"/></linearGradient>
+<linearGradient id="d" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff"/></linearGradient><mask id="e"><rect width="100" height="350" fill="url(#d)"/></mask>
+<pattern id="f" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0l5 5M5 0L0 5" stroke="#000" stroke-opacity=".55" stroke-width="1"/></pattern></defs>
+<g mask="url(#e)"><path d="M26 0h48v96q0 6-4 9H30q-4-3-4-9z" fill="url(#a)"/><rect x="28" y="103" width="44" height="7" rx="2" fill="url(#b)"/><path d="M30 110h40l2 14v72l-4 16H32l-4-16v-72z" fill="url(#a)"/><path d="M28.500 126h43v68h-43z" fill="url(#f)"/><rect x="33" y="211" width="34" height="8" rx="2" fill="url(#b)"/></g>
+<path d="M36 219h28l-1 32-8 47q-1 6-3 9h-4q-2-3-3-9l-8-47z" fill="url(#c)"/><path d="M48.600 240h2.800v74h-2.800z" fill="#2b2140" opacity=".55"/><path d="M48.700 306h2.600L50.300 346h-.6z" fill="url(#b)"/></svg>
+<div class="unter"><span data-hinweis>Fahren Sie mit der Nadel über die Linien</span><button type="button" data-fertig>Fertig zeigen</button></div></div></section>
+<section id="tattoo"><h2>Tattoos nach Stil</h2><div class="stile"><div class="worte" data-stile></div><div class="reihen"><div class="drei" data-drei></div><div class="pfeile aufbild" data-pfeile=".drei" hidden><button type="button" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
+<p class="neben">Coverup? Ein Beispiel sehen Sie <a href="#oben">ganz oben</a>. Permanent Make-up und Bodymodification machen wir auf Anfrage.</p></section>
+<section id="piercing"><h2>Piercing</h2><div class="stechen"><div class="links"><div><div class="gross">70<small>CHF</small></div><p style="margin-top:14px">Jedes Piercing, ohne Termin</p></div><div class="koerper" data-koerper></div><div class="ohren" data-ohren><span>Am Ohr</span></div></div>
+<button class="bild" type="button" data-gross><i><img src="img/ohr.webp" alt="Industrial und Daith am Ohr" width="960" height="1200" loading="lazy"></i><span>Industrial und Daith</span></button>
+<div class="schmuck"><div><h3>Schmuck</h3><p>Vom Grundschmuck zum Wunschschmuck: Im Studio beraten wir Sie bei der Auswahl.</p></div><button class="bild" type="button" data-schmuck><i><img src="img/schmuck.webp" alt="Ohrschmuck mit grünen Steinen, gezeigt an einem Ohrmodell" width="960" height="1200" loading="lazy"></i><span>Gezeigt am Ohrmodell</span></button></div></div></section>
+<section class="danach"><h2>Nach dem Stechen</h2><div class="reihe">
+<a class="karte" href="https://wa.me/message/NGLULPR2LYLQG1" target="_blank" rel="noopener"><h3>Fragen beim Abheilen</h3><p>Schreiben Sie uns auf WhatsApp oder rufen Sie im Studio an.</p><b>WhatsApp öffnen</b></a>
+<a class="karte" href="#kontakt"><h3>Schmuck wechseln</h3><p>Kommen Sie während der Öffnungszeiten vorbei und lassen Sie sich beraten.</p><b>Zeiten ansehen</b></a>
+<a class="karte" href="https://www.instagram.com/missbonnie.piercing/" target="_blank" rel="noopener"><h3>Ohrläppchen rekonstruieren</h3><p>Ausgerissen oder ausgedehnt? Miss Bonnie macht das Ohrläppchen wieder ganz.</p><b>Miss Bonnie auf Instagram</b></a></div></section>
+<section id="stimmen"><div class="stimmenkopf"><h2>Das sagen Kundinnen und Kunden</h2><p><b>4,9</b> bei 185 Google-Bewertungen</p></div><div class="reihen"><div class="stimmen">
+<figure><blockquote>Der beste Ort für Tattoos und Piercings! Es wird immer ultra sauber und genau gearbeitet, alle sind mega freundlich und die Ergebnisse immer perfekt. Ich bin seit vielen Jahren Kundin und würde mich nie wieder an einem anderen Ort piercen oder tättowieren lassen.</blockquote><figcaption>Mara S.<span>★★★★★</span></figcaption></figure>
+<figure><blockquote>Bestes Studio! Sehr einladend, schönes Studio, die Mädels sind klasse. Sehr ausführliche und kompetente Beratung. So herzlich und willkommen hab ich mich selten gefühlt und vorallem sicher. Euch kann man nur empfehlen. Vielen dank für alles &amp; bis bald ❤️</blockquote><figcaption>Mol Ly<span>★★★★★</span></figcaption></figure>
+<figure><blockquote>War heute im Skullink bei @onkel_nasty_tattoo. Mega angenehm, mega professionell und respektvoll. Immer auf mein Befinden geachtet, flexibel bei Anpassungswünschen. Hab mich komplett wohl gefühlt und bin sehr zufrieden. Immer wieder gerne 🌺</blockquote><figcaption>Jasmine Colucci<span>★★★★★</span></figcaption></figure>
+<figure><blockquote>Ich habe mir hier schon mehrere Piercings stechen lassen und bin jedes Mal aufs Neue begeistert! Super herzlich, sympathisch und professionell. Man fühlt sich einfach rundum wohl und bestens aufgehoben. Auch bei Fragen hat man jederzeit ein offenes Ohr und fühlt sich super betreut. Ich komme immer wieder gerne und kann es von Herzen weiterempfehlen!</blockquote><figcaption>Michelle L<span>★★★★★</span></figcaption></figure></div><div class="pfeile amnamen" data-pfeile=".stimmen" hidden><button type="button" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div></div></section>
+<section id="kontakt" class="kontakt"><h2>Zeiten und Kontakt</h2>
+<div><p class="offen" data-status style="margin-bottom:10px;font-weight:600"></p><table data-woche><tr><td>Montag bis Freitag</td><td>13:00 bis 19:00</td></tr><tr><td>Samstag</td><td>11:00 bis 16:00</td></tr><tr><td>Sonntag</td><td>geschlossen</td></tr></table>
+<div class="fest" data-fest hidden><h3>Über die Festtage</h3><table></table></div></div>
+<div class="adresse"><address>SKULL INK Tattoo &amp; Piercing<br>Obere Vorstadt 19<br>5000 Aarau</address>
+<div class="liste"><a href="tel:+41791775000">079 177 50 00</a><a href="mailto:aarau@skullink.com">aarau@skullink.com</a><a href="https://www.instagram.com/skullink_aarau/" target="_blank" rel="noopener">Instagram @skullink_aarau</a><a href="https://www.instagram.com/missbonnie.piercing/" target="_blank" rel="noopener">Instagram @missbonnie.piercing</a></div>
+<div class="knoepfe"><a class="knopf" href="https://wa.me/message/NGLULPR2LYLQG1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.300-4A8.200 8.200 0 1 1 8.300 18.900z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.700-2-1-1 .9a5 5 0 0 1-2.400-2.400l.9-1-1-2z" fill="currentColor" stroke="none"/></svg>WhatsApp</a><a class="knopf zwei" href="https://www.google.com/maps/dir/?api=1&amp;destination=SKULL+INK+Tattoo+%26+Piercing+Aarau" target="_blank" rel="noopener">Route</a></div></div>
+<a class="studio" href="https://www.google.com/maps/search/?api=1&amp;query=SKULL+INK+Tattoo+%26+Piercing+Aarau" target="_blank" rel="noopener" aria-label="Studio auf Google Maps ansehen"><img src="img/arbeit.webp" alt="Im Studio: Miss Bonnie setzt ein Piercing am Rücken" width="700" height="780" loading="lazy"></a></section>
+</main>
+<footer><span>SKULL INK Tattoo &amp; Piercing GmbH</span><span class="recht"><button type="button" data-recht="impressum">Impressum</button><button type="button" data-recht="datenschutz">Datenschutz</button></span><span>Website von Julia &amp; Robin Mirku · nur zur Ansicht</span></footer>
+<dialog aria-label="Foto gross"><div class="rahmen"><button class="vor" type="button" aria-label="Vorheriges Foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><img alt=""><button class="rueck" type="button" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div><p></p><button class="zu" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
+<dialog class="recht" id="impressum" aria-label="Impressum"><div class="blatt"><h2>Impressum</h2><p>SKULL INK Tattoo &amp; Piercing GmbH<br>Obere Vorstadt 19<br>5000 Aarau</p><p>Telefon <a href="tel:+41791775000">079 177 50 00</a><br>E-Mail <a href="mailto:aarau@skullink.com">aarau@skullink.com</a></p><p>UID CHE-384.039.239</p></div><button class="zu" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
+<dialog class="recht" id="datenschutz" aria-label="Datenschutz"><div class="blatt"><h2>Datenschutz</h2><p>Diese Website setzt keine Cookies und hat kein Formular. Schriften und Bilder liegen auf demselben Server wie die Seite.</p><p>Beim Aufruf verarbeitet der Betreiber des Servers technische Daten wie Ihre IP-Adresse, damit die Seite angezeigt werden kann.</p><p>Öffnen Sie WhatsApp, Instagram oder Google Maps, gelten die Bestimmungen dieser Anbieter.</p><p>Fragen zum Datenschutz beantworten wir unter <a href="mailto:aarau@skullink.com">aarau@skullink.com</a>.</p></div><button class="zu" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
+<script id="bild-nachladen-js">/* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
+   wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
+   Sucht alles selbst: alle <img> (auch lazy und spaeter eingefuegte) und alle url(...) in den Stilen der Seite.
+   Aendert nichts am Aussehen. Fasst keine data:-Bilder, keine #-Verweise und keine <img> ohne src an. */
+(function(){
+"use strict";
+if(window.__bildNachladen)return;window.__bildNachladen=1;
+var WARTE=[1500,4000,10000],MAX=WARTE.length,doc=document;
+
+function mitR(u,n){/* ?r=N setzen, vorhandene Parameter und #Anker bleiben */
+  try{var x=new URL(u,doc.baseURI);if(x.protocol!=="http:"&&x.protocol!=="https:")return u;x.searchParams.set("r",n);return x.href}catch(e){return u}}
+function ohneR(u){try{var x=new URL(u,doc.baseURI);x.searchParams.delete("r");return x.href}catch(e){return u}}
+function brauchbar(u){return !!u&&!/^\s*(data:|blob:|#|about:)/i.test(u)}
+function wennOnline(f){if(navigator.onLine!==false)return f();addEventListener("online",function g(){removeEventListener("online",g);f()})}
+function srcsetMitR(s,n){return s.split(",").map(function(t){t=t.trim();var i=t.search(/\s/),u=i<0?t:t.slice(0,i),r=i<0?"":t.slice(i);return brauchbar(u)?mitR(u,n)+r:t}).join(", ")}
+
+/* ---------- Fotos <img> ---------- */
+var kaputtImg=[];
+function imgNeu(img,n){
+  var p=img.parentNode;
+  if(p&&p.tagName==="PICTURE")[].forEach.call(p.querySelectorAll("source[srcset]"),function(s){s.srcset=srcsetMitR(s.getAttribute("srcset"),n)});
+  if(img.getAttribute("srcset"))img.srcset=srcsetMitR(img.getAttribute("srcset"),n);
+  img.src=mitR(img.getAttribute("src"),n)}
+function imgFehler(img){
+  var s=img.getAttribute("src");if(!brauchbar(s))return;
+  /* v3: nur ein echter, abgeschlossener Fehler zaehlt. Ein Versuch wartet schon: nichts tun.
+     Laedt das Bild gerade neu (z. B. abgebrochener Abruf nach srcset+src): nicht fertig, nichts tun. */
+  if(img.__nlWartet||!img.complete||img.naturalWidth>0)return;
+  var n=+(img.getAttribute("data-nachladen")||0);
+  if(kaputtImg.indexOf(img)<0)kaputtImg.push(img);
+  if(n>=MAX)return;/* aufgeben, nur "online" versucht es noch einmal */
+  img.setAttribute("data-nachladen",n+1);img.__nlWartet=1;
+  setTimeout(function(){wennOnline(function(){img.__nlWartet=0;imgNeu(img,n+1)})},WARTE[n])}
+function imgOk(img){var i=kaputtImg.indexOf(img);if(i>=0)kaputtImg.splice(i,1)}
+doc.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgFehler(t)},true);
+doc.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgOk(t)},true);
+function imgPruefen(){[].forEach.call(doc.images,function(img){
+  /* schon vor diesem Skript kaputt: fertig, aber ohne Breite (SVG ohne Groesse auslassen) */
+  if(img.complete&&img.naturalWidth===0&&brauchbar(img.getAttribute("src"))&&!/\.svg(\?|#|$)/i.test(img.getAttribute("src"))&&!img.hasAttribute("data-nachladen"))imgFehler(img)})}
+
+/* ---------- Hintergruende aus CSS ---------- */
+var URLRE=/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,karte={},stand={},fremd={},maske={},bild={};/* karte: absolute Adresse -> [[Stil, Basisadresse]] */
+/* v3: Kurzschreibweisen mit var() zerlegt der Browser nicht, die Einzelwerte sind dann leer: diese auch lesen */
+var KURZ=["background","background-image","mask","-webkit-mask","mask-image","-webkit-mask-image","border-image","list-style","content","cursor"];
+function namen(st){var n=[].slice.call(st);KURZ.forEach(function(k){if(n.indexOf(k)<0&&st.getPropertyValue(k))n.push(k)});return n}
+function sammle(st,basis){if(!st)return;var N=namen(st);for(var i=0;i<N.length;i++){var v=st.getPropertyValue(N[i]);if(v.indexOf("url(")<0)continue;
+  v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;var a;try{a=ohneR(new URL(u,basis).href)}catch(e){return m}
+    var l=karte[a]=karte[a]||[];if(!l.some(function(x){return x[0]===st}))l.push([st,basis]);if(/mask/i.test(N[i]))maske[a]=1;else bild[a]=1;return m})}}
+function regeln(rs,basis){if(!rs)return;for(var i=0;i<rs.length;i++){var r=rs[i];
+  if(r.type===5)continue;/* @font-face: Schriften nicht */
+  if(r.style)sammle(r.style,basis);
+  if(r.cssRules)regeln(r.cssRules,basis)}}
+function scanne(){karte={};
+  [].forEach.call(doc.styleSheets,function(sh){var rs;try{rs=sh.cssRules}catch(e){return}regeln(rs,sh.href||doc.baseURI)});
+  [].forEach.call(doc.querySelectorAll("[style*='url(']"),function(el){sammle(el.style,doc.baseURI)})}
+function ersetze(a,n){var neu=mitR(a,n);(karte[a]||[]).forEach(function(x){var st=x[0],basis=x[1],N=namen(st);
+  /* erst die Einzelwerte; was danach noch die alte Adresse hat (Kurzschreibweise mit var()), dort ersetzen */
+  for(var i=0;i<N.length;i++){var p=N[i],v=st.getPropertyValue(p);if(v.indexOf("url(")<0)continue;
+    var w=v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;try{return ohneR(new URL(u,basis).href)===a?'url("'+neu+'")':m}catch(e){return m}});
+    if(w!==v)st.setProperty(p,w,st.getPropertyPriority(p))}})}
+function bgVersuch(a){var s=stand[a];if(s.ok||s.n>=MAX)return;var n=++s.n;
+  setTimeout(function(){wennOnline(function(){var im=new Image();if(maske[a]&&!bild[a])im.crossOrigin="anonymous";
+    im.onload=function(){s.ok=1;ersetze(a,n)};
+    im.onerror=function(){bgVersuch(a)};
+    im.src=mitR(a,n)})},WARTE[n-1])}
+function bgFehler(a){if(!karte[a])return;var s=stand[a]=stand[a]||{n:0,ok:0};if(s.ok||s.lauf)return;s.lauf=1;bgVersuch(a)}
+function bgPruefen(a,status){
+  if(!karte[a]&&!fremd[a]){scanne();if(!karte[a])fremd[a]=1}if(!karte[a]||stand[a])return;
+  if(status>=400){bgFehler(a);return}
+  if(status>=200)return;/* Browser meldet Erfolg */
+  /* Kein Status (Safari, Netzfehler): mit einem Probebild im Speicher nachsehen.
+     v2: Masken laedt der Browser im CORS-Modus, deshalb das Probebild fuer Masken auch so (crossOrigin),
+     sonst findet Safari sie nicht im Speicher und holt sie neu (Fehler v1: Logo doppelt, Eleganz).
+     Nicht sofort im Speicher: nie sofort als kaputt werten. Kaputt nur, wenn das Probebild nicht laedt,
+     oder wenn es laedt, aber dafuer neu aus dem Netz geholt wurde (der erste Abruf kam also nicht an). */
+  var im=new Image(),vor=abrufe(a);if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.src=a;if(im.complete&&im.naturalWidth>0)return;
+  im.onerror=function(){bgFehler(a)};
+  im.onload=function(){setTimeout(function(){if(abrufe(a)>vor)bgFehler(a)},60)}}
+function abrufe(a){try{return performance.getEntriesByName(a).length}catch(e){return 0}}
+function eintrag(e){if(/^(img|image)$/.test(e.initiatorType))return;/* <img> laeuft ueber error */
+  var a=ohneR(e.name);if(!/^https?:/.test(a))return;
+  if(!karte[a]&&!/\.(webp|png|jpe?g|gif|avif|svg)(\?|#|$)/i.test(a))return;
+  bgPruefen(a,typeof e.responseStatus==="number"?e.responseStatus:0)}
+
+function start(){scanne();imgPruefen();
+  if(window.PerformanceObserver){try{new PerformanceObserver(function(l){l.getEntries().forEach(eintrag)}).observe({type:"resource",buffered:true})}catch(e){performance.getEntriesByType("resource").forEach(eintrag)}}}
+addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einmal */
+  kaputtImg.slice().forEach(function(img){imgNeu(img,"o"+Date.now()%1e4)});
+  Object.keys(stand).forEach(function(a){var s=stand[a];if(s.ok)return;var im=new Image(),k="o"+Date.now()%1e4;if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.onload=function(){s.ok=1;ersetze(a,k)};im.src=mitR(a,k)})});
+if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script><script>(function(){"use strict";
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var RUHIG=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* Kopf: runter weg, rauf wieder da */
+(function(){var k=$(".kopf"),y=scrollY;addEventListener("scroll",function(){var n=Math.max(0,scrollY);if(Math.abs(n-y)<5)return;k.classList.toggle("weg",n>y&&n>90);y=n},{passive:true});k.addEventListener("focusin",function(){k.classList.remove("weg")})})();
+/* Zeiten */
+(function(){var N={1:[13,19],2:[13,19],3:[13,19],4:[13,19],5:[13,19],6:[11,16],0:null},T=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+var F={"2026-12-24":[11,16],"2026-12-25":null,"2026-12-26":null,"2026-12-27":null,"2026-12-31":[11,16],"2027-01-01":null,"2027-01-02":null,"2027-01-03":null};
+var OFFEN_FRAGE={"12-24":1,"12-25":1,"12-26":1,"12-31":1,"01-01":1,"01-02":1};
+function z(d){var o={};new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).forEach(function(p){o[p.type]=p.value});return{tag:o.year+"-"+o.month+"-"+o.day,min:+o.hour*60+ +o.minute,wt:new Date(o.year+"-"+o.month+"-"+o.day+"T12:00:00Z").getUTCDay()}}
+function plan(tag,wt){if(tag in F)return F[tag];if(OFFEN_FRAGE[tag.slice(5)])return"frage";return N[wt]}
+function weiter(tag,n){var d=new Date(tag+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return{tag:d.toISOString().slice(0,10),wt:d.getUTCDay()}}
+function zeige(){var j=z(window.__JETZT?new Date(window.__JETZT):new Date()),p=plan(j.tag,j.wt),t,ja=false;
+ if(p==="frage")t="Heute: Zeiten auf Anfrage";
+ else if(p&&j.min>=p[0]*60&&j.min<p[1]*60){t="Jetzt offen bis "+p[1]+":00";ja=true}
+ else if(p&&j.min<p[0]*60)t="Heute offen ab "+p[0]+":00";
+ else for(var i=1;i<12;i++){var w=weiter(j.tag,i),q=plan(w.tag,w.wt);if(q==="frage"){t="Jetzt geschlossen, nächste Zeiten auf Anfrage";break}if(q){t="Jetzt geschlossen, "+(i===1?"morgen":"am "+T[w.wt])+" ab "+q[0]+":00 offen";break}}
+ $$("[data-status]").forEach(function(e){e.textContent=t;e.classList.toggle("ja",ja)});
+ var fest=j.tag>="2026-12-01"&&j.tag<="2027-01-03",sonder=(j.tag in F)||OFFEN_FRAGE[j.tag.slice(5)];
+ $$("[data-woche] tr").forEach(function(r,i){r.className=!sonder&&i===(j.wt===0?2:j.wt===6?1:0)?"heute":""});
+ var B=$("[data-fest]");B.hidden=!fest;if(fest)$("table",B).innerHTML=[["24.12.","11:00 bis 16:00","2026-12-24","2026-12-24"],["25.12. bis 27.12.","geschlossen","2026-12-25","2026-12-27"],["28.12. bis 30.12.","13:00 bis 19:00","2026-12-28","2026-12-30"],["31.12.","11:00 bis 16:00","2026-12-31","2026-12-31"],["01.01. bis 03.01.","geschlossen","2027-01-01","2027-01-03"]].map(function(r){return"<tr"+(j.tag>=r[2]&&j.tag<=r[3]?' class="heute"':"")+"><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>"}).join("")}
+zeige();setInterval(zeige,30000)})();
+/* Grosses Foto */
+var D=$("dialog"),dl=[],di=0;
+function dz(i){di=(i+dl.length)%dl.length;var b=$("img",D);b.src="img/"+dl[di][0]+"_g.webp";b.alt=dl[di][2];$("p",D).textContent=dl[di][1]}
+function gross(l,i){dl=l;$$(".vor,.rueck",D).forEach(function(b){b.style.visibility=l.length>1?"":"hidden"});dz(i);if(D.showModal)D.showModal()}
+$(".vor",D).onclick=function(){dz(di-1)};$(".rueck",D).onclick=function(){dz(di+1)};$(".zu",D).onclick=function(){D.close()};
+D.addEventListener("click",function(e){if(e.target===D||e.target.className==="rahmen")D.close()});D.addEventListener("keydown",function(e){if(dl.length>1&&e.key==="ArrowLeft")dz(di-1);if(dl.length>1&&e.key==="ArrowRight")dz(di+1)});
+function punkte(i){if(RUHIG)return;i.classList.remove("punkte");void i.offsetWidth;i.classList.add("punkte");i.onanimationend=function(e){if(e.animationName==="punkte")i.classList.remove("punkte")}}
+/* Bild erst zeigen, wenn es da ist */
+function wechsel(img,name,alt,nach){var n=0;(function lade(){var v=new Image();v.onload=function(){if(img._soll!==name)return;img.src=v.src;img.alt=alt;punkte(img.parentNode);nach&&nach()};v.onerror=function(){if(n<3&&img._soll===name)setTimeout(lade,[1500,4000,10000][n++])};img._soll=name;v.src="img/"+name+".webp"+(n?"?r="+n:"")})()}
+/* Tattoo nach Stil */
+var S=[["Fineline",[["lilie","Eugen","Lilie über den ganzen Rücken"],["falter","Lori Black","Drei Schmetterlinge auf dem Unterarm"],["bluete","Eugen","Lilien auf dem Unterarm"]]],
+["Lettering",[["ruecken","OCE ONE","Schriftzüge über den ganzen Rücken"],["rippen","OCE ONE","Schriftzug auf den Rippen"],["intensa","OCE ONE","Schriftzug Intensa auf dem Schulterblatt"]]],
+["Neo und Abstract",[["auge","Eugen","Gesicht mit abstrakten Flächen auf dem Unterarm"],["error","Eugen","Gesicht mit Schriftzug Error"],["gesicht","Eugen","Gesicht mit Schmetterlingen auf dem Unterarm"]]],
+["Color",[["clown","Koki","Farbiger Clown auf dem Oberarm"],["hello","Koki","Gesicht mit rotem Schriftzug auf dem Oberarm"],["pop","Koki","Porträt in Schwarz, Gelb und Rot"]]],
+["Bigwork",[["zylinder","Jan Noris","Totenkopf mit Zylinder und Spielkarte"],["chicano","Onkel Nasty","Chicano-Motiv auf dem Unterarm"],["mandala","Eugen","Gesicht mit Mandala"]]],
+["Small Stuff",[["elf","SKULL INK","Kleiner Elf mit Pilzhut"],["divine","OCE ONE","Kleiner Schriftzug Divine"],["eis","SKULL INK","Glace im Cornet"]]]];
+var drei=$("[data-drei]"),aktiv=0;
+drei.innerHTML=[0,1,2].map(function(i){var b=S[0][1][i];return'<button class="bild" type="button"><i><img src="img/'+b[0]+'.webp" alt="'+b[2]+'" width="720" height="900" loading="lazy"></i><span>'+b[1]+"</span></button>"}).join("");
+$$(".bild",drei).forEach(function(b,i){b.onclick=function(){gross(S[aktiv][1],i)}});
+var W=$("[data-stile]");W.innerHTML=S.map(function(s,i){return'<button class="wort" type="button" aria-pressed="'+(!i)+'">'+s[0]+"</button>"}).join("");
+$$(".wort",W).forEach(function(k,i){function an(){if(aktiv===i)return;aktiv=i;$$(".wort",W).forEach(function(x,j){x.setAttribute("aria-pressed",j===i)});drei.scrollLeft=0;$$(".bild",drei).forEach(function(b,n){var d=S[i][1][n];wechsel($("img",b),d[0],d[2],function(){$("span",b).textContent=d[1]})})}
+ k.onclick=an;var t;k.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")t=setTimeout(an,140)});k.addEventListener("pointerleave",function(){clearTimeout(t)})});
+/* Pfeile links und rechts, nur wenn die Reihe wirklich scrollt */
+$$("[data-pfeile]").forEach(function(b){var r=$(b.getAttribute("data-pfeile")),k=$$("button",b);
+ function s(){var m=r.scrollWidth-r.clientWidth;b.hidden=m<8;k[0].disabled=r.scrollLeft<8;k[1].disabled=r.scrollLeft>m-8}
+ k.forEach(function(x,i){x.onclick=function(){var c=r.children;r.scrollBy({left:(i?1:-1)*(c[1].offsetLeft-c[0].offsetLeft),behavior:RUHIG?"auto":"smooth"})}});
+ r.addEventListener("scroll",s,{passive:true});new ResizeObserver(s).observe(r);s()});
+/* Impressum und Datenschutz */
+$$("[data-recht]").forEach(function(k){k.onclick=function(){var d=$("#"+k.getAttribute("data-recht"));if(d.showModal)d.showModal();else d.setAttribute("open","")}});
+$$("dialog.recht").forEach(function(d){$("button",d).onclick=function(){d.close()};d.addEventListener("click",function(e){if(e.target===d)d.close()})});
+/* Piercing */
+var P={ohr:["ohr","Industrial und Daith","Industrial und Daith am Ohr"],nase:["nase","Nase und Lippe","Goldschmuck an Nase und Lippe"],bauch:["bauch","Bauchnabel","Piercing am Bauchnabel"],braue:["braue","Augenbraue","Zwei Piercings an der Augenbraue"],zunge:["zunge","Zunge","Zungenpiercing"],daith:["daith","Daith","Daith-Piercing in Gold"],rook:["rook","Rook","Rook-Piercing in Gold"],snug:["snug","Double Snug","Zwei Snug-Piercings in Gold"]};
+var G=$("[data-gross]"),pa="ohr",reihe=["ohr","daith","rook","snug","nase","bauch","braue","zunge"];
+$("[data-koerper]").innerHTML=[["ohr","Ohr"],["nase","Nase"],["bauch","Bauchnabel"],["braue","Augenbraue"],["zunge","Zunge"]].map(function(x){return'<button class="wort" type="button" data-p="'+x[0]+'">'+x[1]+"</button>"}).join("");
+$("[data-ohren]").insertAdjacentHTML("beforeend",[["ohr","Industrial"],["daith","Daith"],["rook","Rook"],["snug","Snug"]].map(function(x){return'<button type="button" data-p="'+x[0]+'">'+x[1]+"</button>"}).join(""));
+var pk=$$("[data-p]");function pm(){pk.forEach(function(k){var o=k.dataset.p;k.setAttribute("aria-pressed",o===pa||(o==="ohr"&&k.classList.contains("wort")&&/^(daith|rook|snug)$/.test(pa)))})}pm();
+pk.forEach(function(k){function an(){if(pa===k.dataset.p)return;pa=k.dataset.p;pm();var d=P[pa];wechsel($("img",G),d[0],d[2],function(){$("span",G).textContent=d[1]})}k.onclick=an;var t;k.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")t=setTimeout(an,140)});k.addEventListener("pointerleave",function(){clearTimeout(t)})});
+G.onclick=function(){gross(reihe.map(function(r){return P[r]}),reihe.indexOf(pa))};
+$("[data-schmuck]").onclick=function(){gross([["schmuck","Gezeigt am Ohrmodell","Ohrschmuck mit grünen Steinen an einem Ohrmodell"]],0)};
+
+/* Die Nadel: aus dem Stencil wird das fertige Tattoo */
+(function(){var H=$("#haut"),C=$("canvas",H),N=$(".nadel",H),K=$("[data-fertig]",H),T=$("[data-hinweis]",H),IW=1512,IH=1536,MW=189,MH=192,FY=770;
+var ziel=new Float32Array(MW*MH),ist=new Float32Array(MW*MH),bytes=new Uint8Array(MW*MH),motiv=null,motivN=0,gl,prog,U={},laeuft=false,fertig=false,welle=null,auto=null,nx=720,ny=255,sx=720,sy=255,da=false,letzt=null,ruht=0,sichtbar=true,sch={};
+function text(f){T.textContent=f?"Coverup von Onkel Nasty":"Fahren Sie mit der Nadel über die Linien";K.textContent=f?"Noch einmal":"Fertig zeigen"}
+function einfach(){K.onclick=function(){fertig=!fertig;H.classList.toggle("fertig",fertig);text(fertig)};H.style.cursor="default";T.textContent="Stencil";var t=text;text=function(f){t(f);if(!f)T.textContent="Stencil"}}
+function lade(src,cb,n){n=n||0;var i=new Image();i.onload=function(){cb(i)};i.onerror=function(){if(n<3)setTimeout(function(){lade(src,cb,n+1)},[1500,4000,10000][n])};i.src=src+(n?"?r="+n:"")}
+try{gl=C.getContext("webgl",{alpha:false,antialias:false,preserveDrawingBuffer:false})}catch(e){}
+if(!gl||RUHIG){einfach();return}
+var VS="attribute vec2 p;uniform vec4 a;varying vec2 u;void main(){vec2 q=p*.5+.5;u=a.xy+vec2(q.x,1.-q.y)*a.zw;gl_Position=vec4(p,0.,1.);}";
+var FS="precision highp float;varying vec2 u;uniform sampler2D S,T,M,F;float r(vec2 c){return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}float z(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(r(i),r(i+vec2(1.,0.)),f.x),mix(r(i+vec2(0.,1.)),r(i+vec2(1.,1.)),f.x),f.y);}float w9(sampler2D t,vec2 d){return (texture2D(t,u).r*2.+texture2D(t,u+vec2(d.x,0.)).r+texture2D(t,u-vec2(d.x,0.)).r+texture2D(t,u+vec2(0.,d.y)).r+texture2D(t,u-vec2(0.,d.y)).r+texture2D(t,u+d).r*.5+texture2D(t,u-d).r*.5+texture2D(t,u+vec2(d.x,-d.y)).r*.5+texture2D(t,u+vec2(-d.x,d.y)).r*.5)/8.;}void main(){vec3 s=texture2D(S,u).rgb,t=texture2D(T,u).rgb;float m=w9(M,vec2(.0045)),w=w9(F,vec2(.0026));float n=z(u*vec2(504.,512.))*.6+z(u*vec2(190.,193.))*.4-.5;float g=smoothstep(w-.08,w+.32,m+n*.07*step(.004,m));gl_FragColor=vec4(mix(s,t,smoothstep(.04,.96,g)),1.);}";
+function bau(){function s(t,q){var x=gl.createShader(t);gl.shaderSource(x,q);gl.compileShader(x);return x}prog=gl.createProgram();gl.attachShader(prog,s(gl.VERTEX_SHADER,VS));gl.attachShader(prog,s(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return false;gl.useProgram(prog);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);var p=gl.getAttribLocation(prog,"p");gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
+ ["a","S","T","M","F"].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)});gl.uniform1i(U.S,0);gl.uniform1i(U.T,1);gl.uniform1i(U.M,2);gl.uniform1i(U.F,3);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);return true}
+function tex(n,q){gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(x){gl.texParameteri(gl.TEXTURE_2D,x[0],x[1])});if(q)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,q)}
+function mass(){var b=H.getBoundingClientRect(),w=b.width,h=b.height-$(".unter",H).offsetHeight,d=Math.min(devicePixelRatio||1,2),f=Math.max(w/IW,h/IH);C.style.height=h+"px";C.width=Math.round(w*d);C.height=Math.round(h*d);
+ var bw=w/f,bh=h/f;sch={f:f,x:(IW-bw)/2-(IW/2-720)*Math.min(1,(IW-bw)/300),y:Math.max(0,Math.min(IH-bh,FY-bh/2)),w:bw,h:bh,pw:w,ph:h};
+ $$("img",H).forEach(function(i){i.style.height=h+"px";i.style.objectPosition="50% "+(IH-bh>1?sch.y/(IH-bh)*100:50)+"%"})}
+function male(){gl.viewport(0,0,C.width,C.height);gl.uniform4f(U.a,sch.x/IW,sch.y/IH,sch.w/IW,sch.h/IH);gl.activeTexture(gl.TEXTURE2);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,MW,MH,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,bytes);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+function stich(x,y,k){var R=Math.max(74,34/sch.f)*MW/IW,cx=x*MW/IW,cy=y*MH/IH;for(var j=Math.max(0,Math.floor(cy-R));j<=Math.min(MH-1,cy+R);j++)for(var i=Math.max(0,Math.floor(cx-R));i<=Math.min(MW-1,cx+R);i++){var q=1-((i-cx)*(i-cx)+(j-cy)*(j-cy))/(R*R);if(q>0){var n=j*MW+i;ziel[n]=Math.min(1,ziel[n]+k*q)}}}
+function strich(x,y){if(!letzt){letzt=[x,y];stich(x,y,.3)}var dx=x-letzt[0],dy=y-letzt[1],l=Math.hypot(dx,dy),n=Math.floor(l/20);for(var i=1;i<=n;i++)stich(letzt[0]+dx*i/n,letzt[1]+dy*i/n,.13);if(n)letzt=[x,y];nx=x;ny=y;ruht=0;los()}
+function anteil(){if(!motiv)return 0;var s=0;for(var i=0;i<motiv.length;i++)if(motiv[i]&&ziel[i]>.5)s++;return s/motivN}
+function ende(){if(fertig)return;fertig=true;welle={x:nx,y:ny,t:performance.now()};auto=null;text(true);los()}
+function neu(){fertig=false;welle=null;ziel.fill(0);letzt=null;text(false);H.classList.remove("satt");los()}
+K.onclick=function(){auto=null;fertig?neu():ende()};
+var WEG=[[565,355],[600,318],[720,255],[850,335],[880,375]];
+function start(){auto={t:performance.now()+500};nx=sx=WEG[0][0];ny=sy=WEG[0][1];los()}
+var zz=0;
+function bild(t){laeuft=false;if(!sichtbar)return;var weiter=false;
+ if(auto){var q=(t-auto.t)/1900;if(q>=0){da=true;q=Math.min(1,q);var e=q*q*(3-2*q)*(WEG.length-1),i=Math.min(WEG.length-2,Math.floor(e)),r=e-i;strich(WEG[i][0]+(WEG[i+1][0]-WEG[i][0])*r,WEG[i][1]+(WEG[i+1][1]-WEG[i][1])*r);if(q>=1){auto=null;letzt=null}}weiter=true}
+ if(welle){var R=(t-welle.t)*1.15,alles=true;for(var j=0;j<MH;j++)for(var k=0;k<MW;k++){var n=j*MW+k;if(ziel[n]<1){var a=Math.hypot(k*8-welle.x,j*8-welle.y);if(a<R)ziel[n]=Math.min(1,ziel[n]+.07);if(ziel[n]<1)alles=false}}if(alles)welle=null;weiter=true}
+ if(da&&!auto&&!fertig&&ruht<40&&letzt){ruht++;stich(nx,ny,.012);weiter=true}
+ for(var m=0,z=ist.length;m<z;m++){var u=ziel[m]-ist[m];if(u>.003||u<-.003){ist[m]+=u*(u<0?.16:.13);weiter=true;bytes[m]=ist[m]*255}}
+ sx+=(nx-sx)*.5;sy+=(ny-sy)*.5;if(Math.abs(nx-sx)+Math.abs(ny-sy)>.5)weiter=true;
+ var zit=weiter&&!fertig&&da?((zz=!zz)?.7:-.7):0,px=(sx-sch.x)*sch.f,py=(sy-sch.y)*sch.f,nw=N.clientWidth||100,nh=N.clientHeight||350;
+ N.style.transform="translate3d("+(px-nw/2)+"px,"+(py-nh*346/350+zit)+"px,0) rotate("+(24+Math.max(-7,Math.min(7,(nx-sx)*.06)))+"deg)";N.classList.toggle("da",da&&!fertig);
+ male();if(!fertig&&motiv&&(zz||!weiter)&&anteil()>.7)ende();
+ if(weiter)los()}
+function los(){if(!laeuft&&sichtbar){laeuft=true;requestAnimationFrame(bild)}}
+function ort(e){var b=H.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;return y>sch.ph?null:[sch.x+x/sch.f,sch.y+y/sch.f]}
+function zeig(e){if(fertig)return;var o=ort(e);if(!o){letzt=null;return}if(auto){auto=null;letzt=null}if(!da){sx=o[0];sy=o[1]}da=true;strich(o[0],o[1])}
+function an(){H.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;letzt=null;zeig(e)});
+ H.addEventListener("pointermove",function(e){if(e.target.closest("button"))return;(e.getCoalescedEvents?e.getCoalescedEvents():[]).concat([e]).slice(-8).forEach(zeig)});
+ ["pointerleave","pointercancel","pointerup"].forEach(function(n){H.addEventListener(n,function(){letzt=null})})}
+var w=innerWidth*Math.min(devicePixelRatio||1,2)*(innerWidth>760?.47:1)>900?"":"_m",A,B,Z,offen=3;
+function bereit(){if(--offen)return;if(!bau()){gl=null;einfach();return}tex(0,A);tex(1,B);tex(2);tex(3,Z);mass();
+ var c=document.createElement("canvas");c.width=MW;c.height=MH;var x=c.getContext("2d",{willReadFrequently:true});function px(i){x.drawImage(i,0,0,MW,MH);return x.getImageData(0,0,MW,MH).data}var a=px(A).slice(),b=px(B);motiv=new Uint8Array(MW*MH);for(var i=0;i<motiv.length;i++){var d=(a[i*4]+a[i*4+1]+a[i*4+2]-b[i*4]-b[i*4+1]-b[i*4+2])/3;if(d>32){motiv[i]=1;motivN++}}
+ male();H.classList.add("gl");an();
+ new IntersectionObserver(function(l){sichtbar=l[0].isIntersecting;if(sichtbar)los()}).observe(H);
+ new ResizeObserver(function(){mass();male();los()}).observe(H);
+ C.addEventListener("webglcontextlost",function(e){e.preventDefault();H.classList.remove("gl");H.classList.toggle("fertig",fertig);N.classList.remove("da");sichtbar=false;einfach()});start()}
+lade("img/held_stencil"+w+".webp",function(i){A=i;bereit()});lade("img/held_tattoo"+w+".webp",function(i){B=i;bereit()});
+lade("img/held_folge.webp",function(i){Z=i;bereit()});
+window.__nadel={anteil:anteil,fertig:function(){return fertig}}})();
+})();
+</script></body></html>
