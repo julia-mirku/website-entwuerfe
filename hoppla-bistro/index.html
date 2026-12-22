@@ -114,11 +114,12 @@ button.g:hover .n::after,button.g.an .n::after{opacity:1;color:var(--rot)}
 .besuch .li2 .tel{font:400 32px/1 Bebas,Impact,sans-serif;letter-spacing:.05em;min-height:60px;padding:3px 28px 0;margin:18px 0 6px}.tel svg{width:22px;height:22px;margin-top:-4px}.besuch .li2 .rt{margin-top:4px}
 .besuch .li2 p{margin-top:12px}.besuch .li2 a:not(.kn):not(.tel){text-underline-offset:4px;text-decoration-color:rgba(158,27,34,.5)}.besuch .li2 a:not(.kn):hover{color:var(--rot)}
 .besuch .li2 a.kn:hover{color:#fff}
-.fuss{margin-top:16px;padding:12px 0;font-size:14px}.fuss .w{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap}.fuss img{width:80px;height:46px}.fuss a{text-underline-offset:4px}.fuss a:hover{color:#F0A3A7}
+.fuss{margin-top:16px;padding:12px 0;font-size:14px}.fuss .w{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap}.fuss img{width:80px;height:46px}.fuss a{text-underline-offset:4px}.fuss a:hover,.fuss button:hover{color:#F0A3A7}.fuss nav{display:flex;gap:24px}.fuss button{padding:12px 0;text-decoration:underline;text-underline-offset:4px;transition:color .2s}
+.recht{margin:auto;border:0;border-radius:var(--r);padding:28px 32px 30px;width:min(540px,100% - 32px);max-height:86vh;overflow:auto;overscroll-behavior:contain;background:#FFFDF8;color:var(--t);box-shadow:0 30px 80px rgba(20,10,5,.5)}.recht::backdrop{background:rgba(28,26,24,.62)}.recht h2{font-size:36px;margin-bottom:12px}.recht p{margin-bottom:12px;overflow-wrap:anywhere}.recht .kn{margin-top:6px}
 @media(max-width:1240px){.speis{grid-template-columns:270px 1fr 1fr;gap:0 28px}.set{padding:34px 36px 24px}.wein{grid-template-columns:240px 1fr}.karte{padding:24px 32px 20px}.wk{gap:0 28px}.besuch{grid-template-columns:320px 1fr 1fr;gap:32px}.stimmen{gap:24px}.re{width:min(410px,62svh)}.start{gap:28px}}
 @media(max-width:1020px){
 .w{width:calc(100% - 48px)}.kopf nav{display:none}
-.start{height:auto;max-height:none;min-height:0;grid-template-columns:1fr;gap:26px;padding-top:4px}.glas{width:108%;max-width:none;margin:-3% 0 -2.5% -4%}.re{width:100%}.re .foto{aspect-ratio:1.25}
+.start{height:auto;max-height:none;min-height:0;grid-template-columns:1fr;gap:26px;padding-top:4px}.glas{width:108%;max-width:none;margin:-3% 0 -2.5% -6%}.re{width:100%}.re .foto{aspect-ratio:1.25}
 .speis{grid-template-columns:1fr 1fr}.speis figure.gf{grid-column:1/-1;margin-bottom:18px}.speis .foto{height:360px}
 .kuchen{grid-template-columns:1fr 1fr 1fr}.kuchen .kt{grid-column:1/-1}.kuchen p{max-width:none}.kuchen .kf{height:230px}
 .wein{grid-template-columns:1fr}.wein .foto{min-height:0;height:300px}.wein .foto img{object-position:50% 38%}
@@ -233,7 +234,9 @@ button.g{grid-template-columns:78px 1fr auto;grid-template-rows:auto 1fr}button.
 <p><a href="mailto:hopplabistro@gmail.com">hopplabistro@gmail.com</a></p></div>
 </div></section>
 </main>
-<footer class="fuss"><div class="w"><img src="img/logo.svg" alt="" width="80" height="46"><a href="https://www.instagram.com/hopplabistro/" target="_blank" rel="noopener">Instagram @hopplabistro</a><span>Impressum: HOPPLA’ BISTRO KLG, CHE-234.133.456</span><span>Website von Julia &amp; Robin Mirku · nur zur Ansicht</span></div></footer>
+<footer class="fuss"><div class="w"><img src="img/logo.svg" alt="" width="80" height="46"><a href="https://www.instagram.com/hopplabistro/" target="_blank" rel="noopener">Instagram @hopplabistro</a><nav aria-label="Rechtliches"><button type="button" data-auf="imp" aria-haspopup="dialog">Impressum</button><button type="button" data-auf="dat" aria-haspopup="dialog">Datenschutz</button></nav><span>Website von Julia &amp; Robin Mirku · nur zur Ansicht</span></div></footer>
+<dialog class="recht" id="imp" aria-labelledby="impt"><h2 id="impt">Impressum</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku, info@webstudio-mirku.ch, und nicht die offizielle Website des Betriebs.</p><p>Gezeigter Betrieb: HOPPLA’ BISTRO KLG, Jungfraustrasse 74, 3800 Interlaken. Telefon 079 616 86 95, E-Mail hopplabistro@gmail.com. UID CHE-234.133.456.</p><p>Fotos und Speisekarten: öffentliches Google-Profil und Instagram des Betriebs. Preise für Speisen und Weine Stand Dezember 2025, für Getränke Mai 2025. Kundenstimmen: Google-Bewertungen.</p><button class="kn" type="button">Schliessen</button></dialog>
+<dialog class="recht" id="dat" aria-labelledby="datt"><h2 id="datt">Datenschutz</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies und lädt nichts von anderen Servern.</p><p>Ein Klick auf Telefon, E-Mail, Route oder Instagram öffnet Ihre Telefon-App, Ihr Mailprogramm, Google Maps oder Instagram.</p><button class="kn" type="button">Schliessen</button></dialog>
 <script>
 /* HOPPLA! aus Glas, darin Wein. WebGL2, ohne Bibliothek. */
 function Glas(cv,o){
@@ -415,6 +418,9 @@ ge.forEach(function(b){b.addEventListener('mouseenter',function(){zeig(b)});b.ad
   b.addEventListener('click',function(){if(!schmal.matches)return zeig(b);var x=b.nextElementSibling,auf=!x.classList.contains('an');$$('.gross.an').forEach(function(o){if(o!==x){o.classList.remove('an');o.previousElementSibling.setAttribute('aria-expanded','false')}});var im=$('img',x);if(!im.getAttribute('src'))im.src='img/'+b.dataset.b+'-1100.webp';x.classList.toggle('an',auf);b.setAttribute('aria-expanded',auf)})});
 function start(){if(schmal.matches)ge.forEach(function(b){b.removeAttribute('aria-pressed');b.setAttribute('aria-expanded',b.nextElementSibling.classList.contains('an'))});else{ge.forEach(function(b){b.removeAttribute('aria-expanded')});zeig($('button.g.an')||$('button.g[data-b=wels]'))}}
 start();schmal.addEventListener('change',start);
+/* Impressum und Datenschutz */
+$$('[data-auf]').forEach(function(b){b.addEventListener('click',function(){$('#'+b.dataset.auf).showModal()})});
+$$('.recht').forEach(function(d){$('button',d).addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()})});
 /* Weinfarbe am Telefon */
 var wt=$$('.wt button');wt.forEach(function(b){b.addEventListener('click',function(){wt.forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('.wg').forEach(function(x){x.classList.toggle('an',x.dataset.w===b.dataset.w)})})});
 /* Bewertungen am Telefon: eine nach der andern */
