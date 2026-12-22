@@ -588,9 +588,35 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
-<nav class="wahl" aria-label="Variante"><span>Variante</span><a href="1.html" aria-current="page" aria-label="Variante 1">1</a><a href="./" aria-label="Variante 2">2</a></nav>
+<nav class="wahl" aria-label="Variante"><span>Variante</span><a href="./" aria-current="page" aria-label="Variante 1">1</a><a href="2.html" aria-label="Variante 2">2</a></nav>
 <script>(function(){var k=document.querySelector('.wahl'),f=document.querySelector('footer'),q=matchMedia('(max-width:760px),(max-height:500px)'),h=matchMedia('(max-width:760px)');
 function s(){k.style.top=k.style.left=k.style.transform='';if(q.matches){var t=document.querySelector(h.matches?'.motive':'.tun').getBoundingClientRect(),u=document.getElementById('heute').getBoundingClientRect();if(h.matches)k.style.top=t.top+scrollY-52+'px';else{k.style.top=t.top+scrollY+2+'px';k.style.left=u.right+18+'px'}}else k.style.transform='translateY('+-Math.max(0,innerHeight-f.getBoundingClientRect().top)+'px)'}
 s();addEventListener('scroll',s,{passive:true});addEventListener('resize',s);addEventListener('load',s);if(document.fonts)document.fonts.ready.then(s)})()</script>
+<script id="menue-zu-22-12">
+/* Tipp daneben 22.12.2026: Safari auf dem iPhone meldet beim Tippen auf Fotos und Flaechen keinen Klick, deshalb blieb das Menue offen.
+   Kommt nach einem kurzen Tipp kein Klick, wird genau einer nachgereicht. Wischen, Links, Knoepfe und Felder bleiben unberuehrt, die Maus auch. */
+(function(){
+  if(window.__menueZu||!window.PointerEvent||!('ontouchstart' in window))return;window.__menueZu=1;
+  var T=null,klick=0,uhr=0,gerollt=0,nach=null;
+  var AKTIV='a,button,input,select,textarea,label,summary,option,video,audio,iframe,[role=button],[role=tab],[role=slider],[onclick],[contenteditable]';
+  addEventListener('scroll',function(){gerollt=Date.now()},{passive:true,capture:true});
+  addEventListener('click',function(e){
+    if(!e.isTrusted)return;klick=Date.now();clearTimeout(uhr);
+    /* echter Klick kommt doch noch: nicht zweimal zaehlen */
+    if(nach&&nach.z===e.target&&klick-nach.t<700)e.stopImmediatePropagation();
+    nach=null},true);
+  addEventListener('touchstart',function(e){
+    clearTimeout(uhr);var t=e.touches[0],z=e.target;z=z&&z.nodeType===3?z.parentElement:z;
+    T=e.touches.length>1||!z||!z.closest||z.closest(AKTIV)||Date.now()-gerollt<150?null:{x:t.clientX,y:t.clientY,s:scrollY,t:Date.now(),z:z}},{passive:true,capture:true});
+  addEventListener('touchmove',function(e){var t=e.touches[0];if(T&&(e.touches.length>1||Math.abs(t.clientX-T.x)>10||Math.abs(t.clientY-T.y)>10))T=null},{passive:true,capture:true});
+  addEventListener('touchcancel',function(){T=null},{passive:true,capture:true});
+  addEventListener('touchend',function(e){
+    var a=T;T=null;if(!a||e.touches.length||Date.now()-a.t>500)return;
+    uhr=setTimeout(function(){
+      if(e.defaultPrevented||klick>=a.t||Math.abs(scrollY-a.s)>4||!a.z.isConnected)return;
+      nach={z:a.z,t:Date.now()};
+      a.z.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,composed:true,view:window,detail:1,clientX:a.x,clientY:a.y}))},150)},{passive:true,capture:true});
+})();
+</script>
 </body>
 </html>
