@@ -264,7 +264,7 @@ dialog h2{font-size:30px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
   function fest(d){return [1225,1226,101,102].indexOf((d.getUTCMonth()+1)*100+d.getUTCDate())>=0}
   function uhr(m){return ('0'+(m/60|0)).slice(-2)+'.'+('0'+m%60).slice(-2)}
   // Tabelle: der naechste Tag mit diesem Wochentag ist ein Festtag; die Zeile darueber steht vom 18.12. bis 02.01.
-  window.fylloFest=function(t){var n=jetzt(),d=new Date(Date.UTC(n.j,n.m-1,n.t));return fest(new Date(+d+(t-d.getUTCDay()+7)%7*864e5))};
+  window.fylloFest=function(t){var n=jetzt(),d=new Date(Date.UTC(n.j,n.m-1,n.t));d=new Date(+d+(t-d.getUTCDay()+7)%7*864e5);return fest(d)?d.getUTCDate()+'.'+(d.getUTCMonth()+1)+'.':''};
   window.fylloZeile=function(){var n=jetzt();return n.m===12&&n.t>=18||n.m===1&&n.t<=2};
   window.fylloStatus=function(){
     var n=jetzt(),d=new Date(Date.UTC(n.j,n.m-1,n.t)),w=d.getUTCDay();
@@ -281,7 +281,7 @@ dialog h2{font-size:30px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
 (function(){
   var s=fylloStatus(),j=document.getElementById('jetzt'),f=document.getElementById('festz');
   function setz(){s=fylloStatus();j.textContent=s.text;j.classList.toggle('auf',s.offen===true);f.hidden=!fylloZeile();
-    document.querySelectorAll('.zeit tr').forEach(function(r){r.classList.toggle('heute',+r.dataset.t===s.tag);var c=r.cells[1];if(!r.z)r.z=c.textContent;c.textContent=fylloFest(+r.dataset.t)?'auf Anfrage':r.z})}
+    document.querySelectorAll('.zeit tr').forEach(function(r){r.classList.toggle('heute',+r.dataset.t===s.tag);var a=r.cells[0],c=r.cells[1],f=fylloFest(+r.dataset.t);if(!r.z){r.z=c.textContent;r.n=a.textContent}a.textContent=f?r.n+', '+f:r.n;c.textContent=f?'auf Anfrage':r.z})}
   setz();setInterval(setz,30000);
   var k=document.querySelector('.kopf'),a=scrollY,w=false;
   addEventListener('scroll',function(){if(w)return;w=true;requestAnimationFrame(function(){w=false;var y=scrollY;if(Math.abs(y-a)<7)return;k.classList.toggle('weg',y>a&&y>140);a=y})},{passive:true});
