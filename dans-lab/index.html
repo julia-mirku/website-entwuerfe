@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH">
+<html lang="de-CH" class="v2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -112,11 +112,6 @@ h3{font-family:Titel,sans-serif;font-weight:800;font-size:33px;line-height:1}
 .v2 .stimmen .malerei{margin-left:0;overflow:hidden;align-self:stretch}
 .v2 .stimmen .malerei img{height:100%;min-height:440px;max-height:none;object-fit:cover}
 .v2 .malerei.an img{transform:scale(1.05)}
-.wahl{position:fixed;left:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;background:var(--kobalt);color:#fff;font-size:16px;font-weight:600;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.wahl.da{opacity:1;visibility:visible}
-.wahl button{all:unset;cursor:pointer;width:40px;height:40px;text-align:center;line-height:40px}
-.wahl button[aria-pressed=true]{background:var(--gelb);color:var(--kobalt)}
-.wahl button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 .stimmen .malerei{margin-left:calc(var(--rand)*-.55)}
 .zitate{display:grid;grid-template-columns:1fr 1fr;gap:30px clamp(28px,3.4vw,52px)}
 .zitate .kopfzeile{grid-column:1/-1;margin:0}
@@ -193,7 +188,6 @@ dialog .knopf{margin-top:8px}
  .stimmen .malerei{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0}
  .stimmen .malerei img{width:auto;height:64vw}
  .v2 .stimmen .malerei{display:block}.v2 .stimmen .malerei img{width:100%;height:calc((100vw - 40px)*1.05)}
- .wahl{left:10px;bottom:10px}
  .zitate{grid-template-columns:minmax(0,1fr);gap:28px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -214,7 +208,7 @@ dialog .knopf{margin-top:8px}
 <section class="guss" aria-label="Latte Art giessen">
   <div class="links">
     <h1 id="titel" aria-live="polite"><span id="t1">Erst der Espresso</span><span class="tier" id="t2">Dann der Schwan</span></h1>
-    <p class="unter">Specialty Coffee bei Dan<span id="selbst"><br>Ihr Motiv giessen Sie selbst</span></p>
+    <p class="unter">Specialty Coffee bei Dan<span id="selbst"><br>Spielen Sie Barista am Bildschirm</span></p>
     <div class="motive" id="motive" role="group" aria-label="Motiv wählen">
       <button type="button" data-m="schwan" aria-pressed="true">Schwan</button><button type="button" data-m="drache" aria-pressed="false">Drache</button><button type="button" data-m="seepferd" aria-pressed="false">Seepferd</button><button type="button" data-m="einhorn" aria-pressed="false">Einhorn</button>
     </div>
@@ -264,7 +258,7 @@ dialog .knopf{margin-top:8px}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="st" viewBox="0 0 20 20" width="20" height="20"><path d="M10 .8l2.8 6 6.5.8-4.8 4.5 1.3 6.5L10 15.4l-5.8 3.2 1.3-6.5L.7 7.6l6.5-.8z"/></symbol></svg>
 <section class="stimmen" id="stimmen">
-  <div class="malerei"><img class="t1" src="img/wand-gesicht.webp" width="1008" height="1229" alt="Wandzeichnung im Café: Gesicht in schwarzen Linien" loading="lazy"><img class="t2" src="img/tasse-tisch.webp" width="900" height="1100" alt="Gesprenkelte Tasse mit Latte Art auf einem Holztablett" loading="lazy"></div>
+  <div class="malerei"><img class="t2" src="img/tasse-tisch.webp" width="900" height="1100" alt="Gesprenkelte Tasse mit Latte Art auf einem Holztablett" loading="lazy"></div>
   <div class="zitate">
     <div class="kopfzeile"><h2>Was Gäste sagen</h2><p class="note">Google 4,9 bei 295 Bewertungen</p></div>
     <blockquote class="haupt"><svg class="sterne" viewBox="0 0 112 20" role="img" aria-label="5 von 5 Sternen"><use href="#st" x="0"/><use href="#st" x="23"/><use href="#st" x="46"/><use href="#st" x="69"/><use href="#st" x="92"/></svg><p class="gross">«Man kommt für den Kaffee und bleibt wegen allem anderen.»</p><cite>Chris Mang</cite></blockquote>
@@ -285,7 +279,6 @@ dialog .knopf{margin-top:8px}
 </section>
 </main>
 <footer><span>Dan’s LAB GmbH</span><span class="recht"><button type="button" data-auf="impressum">Impressum</button><button type="button" data-auf="datenschutz">Datenschutz</button></span><span>Website von Julia &amp; Robin Mirku · nur zur Ansicht</span></footer>
-<div class="wahl" role="group" aria-label="Variante">Variante <button type="button" value="1">1</button><button type="button" value="2">2</button></div>
 <dialog id="impressum" aria-labelledby="i1"><h2 id="i1">Impressum</h2>
   <p>Dan’s LAB GmbH<br>Totentanz 10<br>4051 Basel</p><p>Telefon <a href="tel:+41768228223">076 822 82 23</a><br>UID CHE-311.423.725</p>
   <form method="dialog"><button class="knopf">Schliessen</button></form></dialog>
@@ -328,13 +321,6 @@ dialog .knopf{margin-top:8px}
   document.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;clearTimeout(uhr);setz(ziel(e));uhr=setTimeout(function(){setz(null)},1100)},{passive:true});
 })();
 
-/* Variante 1 oder 2: Wandzeichnung oder Tassen */
-(function(){var h=document.documentElement,b=[].slice.call(document.querySelectorAll('.wahl button')),k=document.querySelector('.wahl');
-  function los(v){h.classList.toggle('v2',v==='2');b.forEach(function(x){x.setAttribute('aria-pressed',x.value===v)})}
-  var q=/[?&]v=([12])/.exec(location.search),m;try{m=sessionStorage.getItem('danslab-v')}catch(e){}
-  los(q?q[1]:m||'1');b.forEach(function(x){x.onclick=function(){los(x.value);try{sessionStorage.setItem('danslab-v',x.value)}catch(e){}}});
-  var fu=document.querySelector('footer');function sicht(){k.classList.toggle('da',scrollY>innerHeight*.6);k.style.transform='translateY('+-Math.max(0,innerHeight-fu.getBoundingClientRect().top)+'px)'}sicht();addEventListener('scroll',sicht,{passive:true});addEventListener('resize',sicht);
-})();
 
 /* Impressum und Datenschutz */
 document.querySelectorAll('[data-auf]').forEach(function(b){var d=document.getElementById(b.dataset.auf);b.onclick=function(){d.showModal()};d.addEventListener('click',function(e){if(e.target===d)d.close()})});
