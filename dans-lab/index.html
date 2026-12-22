@@ -217,6 +217,7 @@ dialog .knopf{margin-top:8px}
 @media(max-width:375px){.motive button{font-size:24px}h1{margin-top:38px}.brote b{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(max-width:900px){h1 span{white-space:normal!important}.trinken li{white-space:normal!important;padding-right:0!important;margin-right:-12px!important}}
+.guss:has(.nochmal.da) .motive.frei::before{clip-path:var(--schnitt,none)}
 .wahl{position:fixed;left:16px;bottom:16px;z-index:15;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;background:#212A68;color:#fff;font-size:16px;font-weight:600;box-shadow:0 0 0 2px #ffffffb3}
 .wahl a{width:40px;height:40px;text-align:center;line-height:40px;color:#fff;text-decoration:none}
 .wahl a[aria-current]{background:#F2C6D6;color:#212A68}
@@ -620,6 +621,9 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<script>(function(){var n=document.getElementById('nochmal'),m=document.getElementById('motive'),q=matchMedia('(max-width:760px)');
+function s(){var a=n.getBoundingClientRect(),b=m.getBoundingClientRect(),l=a.left-b.left,r=a.right-b.left,u=a.bottom-b.top;if(!q.matches||u<-24||u>0)return m.style.removeProperty('--schnitt');m.style.setProperty('--schnitt','polygon(-40px -40px,'+l+'px -40px,'+l+'px '+u+'px,'+r+'px '+u+'px,'+r+'px -40px,calc(100% + 40px) -40px,calc(100% + 40px) calc(100% + 40px),-40px calc(100% + 40px))')}
+s();addEventListener('resize',s);addEventListener('load',s);if(document.fonts)document.fonts.ready.then(s);new MutationObserver(s).observe(n,{attributes:true,attributeFilter:['class']})})()</script>
 <nav class="wahl" aria-label="Variante"><span>Variante</span><a href="1.html" aria-label="Variante 1">1</a><a href="./" aria-current="page" aria-label="Variante 2">2</a></nav>
 <script>(function(){var k=document.querySelector('.wahl'),f=document.querySelector('footer'),q=matchMedia('(max-width:760px),(max-height:500px)'),h=matchMedia('(max-width:760px)');
 function s(){k.style.top=k.style.left=k.style.transform='';if(q.matches){var t=document.querySelector(h.matches?'.motive':'.tun').getBoundingClientRect(),u=document.getElementById('heute').getBoundingClientRect();if(h.matches)k.style.top=t.top+scrollY-52+'px';else{k.style.top=t.top+scrollY+2+'px';k.style.left=u.right+18+'px'}}else k.style.transform='translateY('+-Math.max(0,innerHeight-f.getBoundingClientRect().top)+'px)'}
