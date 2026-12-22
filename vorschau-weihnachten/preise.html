@@ -238,7 +238,7 @@ h2{font-size:clamp(32px,3.6vw,50px);max-width:20ch}
 .ask .btn{min-height:44px;font-size:16px;padding:0 18px;background:var(--white);box-shadow:0 3px 0 var(--ink);transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease, color .15s ease}
 .ask .btn:hover,.ask .btn:focus-visible,.ask .btn:active{background:var(--ink);color:var(--white);box-shadow:0 3px 0 var(--sun)}
 .ask .btn:hover svg{color:var(--sun)}
-@media (max-width:900px){.faq-list{grid-template-columns:1fr}}
+@media (max-width:900px){.faq-list{grid-template-columns:minmax(0,1fr)}}
 details{background:var(--white);border:1px solid var(--line);border-radius:18px}
 summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;min-height:64px;font-weight:700;font-size:19px;border-radius:18px}
 summary::-webkit-details-marker{display:none}
@@ -5027,7 +5027,7 @@ document.querySelectorAll('.wcard.__aus').forEach(function(c){var sp=c.querySele
     lab(); c.appendChild(p);
     function go(e){ e.preventDefault(); e.stopPropagation();
       var done=function(){ p.classList.add('ok'); lab(); setTimeout(function(){ p.classList.remove('ok'); lab(); },1600); };
-      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(x[1]).then(done,done); } else { var t=document.createElement('textarea'); t.value=x[1]; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(_){} t.remove(); done(); } }
+      window.jrKopie(p,x[1],done); }
     p.addEventListener('click',go); p.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ') go(e); });
     new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); });
   /* 4. Tab-Titel: erst nach 3 s weg, sofort zurück */
@@ -5830,8 +5830,7 @@ function lang(){var l=(document.documentElement.lang||'de').slice(0,2);return l;
 [].forEach.call(document.querySelectorAll('.j134cp'),function(b){b.addEventListener('click',function(){
  var a=b.getAttribute('data-mail'),sp=b.querySelector('span'),L=window.__LD||{},l=lang();
  var done=function(){var ok={de:'Kopiert',en:'Copied',fr:'Copié'}[l]||'Kopiert';var d=L[l]&&L[l].j134_ok;sp.textContent=d||ok;b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(function(){var D=window.__LD&&window.__LD[lang()];sp.innerHTML=(D&&D.j134_cp)||{de:'Adresse kopieren',en:'Copy address',fr:'Copier l’adresse'}[lang()];b.classList.remove('ok');},1800);};
- var fb=function(){var x=document.createElement('textarea');x.value=a;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(x);done();};
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(done,fb);}else fb();
+ window.jrKopie(b,a,done);
 });});
 })();
 </script>
@@ -5899,7 +5898,9 @@ html body #ki-assistent.cut04kx :is(li span,li b,.kx-lead,.kx-h3):not(#zz){text-
  /* kein einzelnes Wort in der letzten Zeile: letztes Leerzeichen wird geschützt (nur wenn es passt) */
  var SEL='main h2[data-t],main h3[data-t],main h4[data-t],main p[data-t],main li[data-t],main summary [data-t],main b[data-t],main span[data-t],main .card h3,main .card p,#ueber p[data-t],#ueber h3[data-t]';
  function blockOf(e){while(e&&getComputedStyle(e).display==='inline')e=e.parentElement;return e;}
+ var GEKL=[];
  function orph(){
+  GEKL.forEach(function(g){ if(g[0].isConnected&&g[0].data===g[2]) g[0].data=g[1]; }); GEKL=[];
   [].forEach.call(document.querySelectorAll(SEL),function(e){
    if(e.closest('.hero h1,.tphone,.swirl .pwrap,.mbox,.gf-g label,.svgrid,.cut04kx')) return;
    var tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,last=null; while(n=tw.nextNode()){ if(/\S/.test(n.data)) last=n; }
@@ -5911,9 +5912,13 @@ html body #ki-assistent.cut04kx :is(li span,li b,.kx-lead,.kx-h3):not(#zz){text-
    var old=last.data; last.data=old.slice(0,i)+' '+old.slice(i+1);
    var br=b.getBoundingClientRect(), cs=getComputedStyle(b), lim=br.right-parseFloat(cs.paddingRight)-parseFloat(cs.borderRightWidth)+1;
    var rg=document.createRange(); rg.selectNodeContents(last); var bad=[].some.call(rg.getClientRects(),function(r){return r.width&&r.right>lim;});
-   if(bad||b.scrollWidth>Math.max(before,b.clientWidth)+1) last.data=old;
+   if(bad||b.scrollWidth>Math.max(before,b.clientWidth)+1) last.data=old; else GEKL.push([last,old,last.data]);
   });
  }
+ window.jrMark=function(b,a){var p=b.parentElement,n=null,w,i,r,s;while(p&&p!==document.body&&!n){w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);while(n=w.nextNode()){if(n.data.indexOf(a)>-1&&n.parentElement.getClientRects().length)break;}p=p.parentElement;}
+  if(!n) return; i=n.data.indexOf(a);r=document.createRange();r.setStart(n,i);r.setEnd(n,i+a.length);s=getSelection();s.removeAllRanges();s.addRange(r);};
+ window.jrKopie=function(b,a,ok){function fb(){var t=document.createElement('textarea'),g=false;t.value=a;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(t);t.select();try{g=document.execCommand('copy');}catch(_){}t.remove();if(g)ok();else window.jrMark(b,a);}
+  try{navigator.clipboard.writeText(a).then(ok,fb);}catch(_){fb();}};
  function lbl(){[].forEach.call(document.querySelectorAll('#kontakt .cut04ct label>span>i'),function(i){var p=i.previousSibling; if(p&&p.nodeType===3) p.data=p.data.replace(/\s+$/,'\u00a0');});}
  function all(){lbl();orph();faq();}
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',all); else all();
@@ -5931,8 +5936,7 @@ html body #ki-assistent.cut04kx :is(li span,li b,.kx-lead,.kx-h3):not(#zz){text-
    e.preventDefault(); e.stopPropagation();
    var a=b.getAttribute('data-mail'), sp=b.querySelector('span');
    var done=function(){sp.textContent=T[l()][1]; b.classList.add('ok'); clearTimeout(b._t); b._t=setTimeout(function(){sp.textContent=T[l()][0]; b.classList.remove('ok');},1800);};
-   var fb=function(){try{var t=document.createElement('textarea');t.value=a;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}catch(_){} done();};
-   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(a).then(done,fb); else fb();
+   window.jrKopie(b,a,done);
   });
  });
 })();
