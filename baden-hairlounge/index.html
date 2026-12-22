@@ -153,7 +153,8 @@ section{padding:36px 18px}.auf{padding:62px 18px 0}.auf .sl{margin:0;width:44px;
 .ko{grid-template-columns:1fr}.ko .f{grid-column:1}.ko .f .sp>span{height:250px;min-height:0}.ko .f img{min-height:0}
 .ad .k{width:100%}.nurklein{display:inline}}
 @media(max-width:385px){.inf{font-size:14.5px}.inf .st{font-size:12.5px}}
-@media(max-height:660px) and (min-width:981px){section{padding-top:34px;padding-bottom:34px}.pg,.tm,.sa,.ko{margin-top:16px}.li label{min-height:41px}.th{min-height:166px;padding:12px 18px}.pk button{min-height:60px}.auf p{margin:14px 0 20px}}
+@media(min-width:1181px){section{scroll-margin-top:28px}}
+@media(max-height:660px) and (min-width:981px){section{padding-top:34px;padding-bottom:34px;scroll-margin-top:44px}.pg,.tm,.sa,.ko{margin-top:16px}.li label{min-height:41px}.th{min-height:166px;padding:12px 18px}.pk button{min-height:60px}.auf p{margin:14px 0 20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:620px){.grossnur{display:none}}
 </style></head><body>
@@ -250,7 +251,6 @@ function mitte(s,k){var r=s.reihen[k];return r.getBoundingClientRect().top-s.f.q
 function naechste(s,y){var b=0,m=1e9;s.reihen.forEach(function(r,k){var d=Math.abs(mitte(s,k)-y);if(d<m){m=d;b=k}});return b}
 function stelle(g,sofort){var s=S[g];if(!s.f.offsetHeight)return;var k=s.reihen.findIndex(function(r){return $('input',r).value===W[g]});s.nach(mitte(s,k),sofort)}
 function setze(g,w,zug){W[g]=w;
-  if(g==='bart'&&w==='kont')W.haar='';if(g==='haar'&&w&&W.bart==='kont')W.bart='';
   zeige();G.forEach(function(x){if(!(zug&&x===g))stelle(x)})}
 function zeige(){
   G.forEach(function(g){S[g].reihen.forEach(function(r){var i=$('input',r),a=i.value===W[g];i.checked=a;r.classList.toggle('an',a)});S[g].licht(W[g]?1:.4)});
@@ -262,7 +262,7 @@ function zeige(){
   else{n=t.map(function(x){return x[0]}).join(' + ');z='Einzelpreise zusammen'}
   if(W.haar==='fade'&&W.bart==='pflege'&&W.extra==='braue')z='Mit Haarwäsche als Komplettpaket 59';
   $('#sn').textContent=n;$('#sz').textContent=ab+'CHF '+su;$('#sd').textContent=z;
-  $$('.pk button').forEach(function(b){var a=b.dataset.p===pk;b.classList.toggle('an',a);b.setAttribute('aria-pressed',a)})}
+  $$('.pk button').forEach(function(b){var a=b.dataset.p===pk;b.classList.toggle('an',a);b.setAttribute('aria-pressed',a)});G.forEach(function(g){S[g].mass()})}
 $$('.pk button').forEach(function(b){b.addEventListener('click',function(){var p=PK[b.dataset.p];W={haar:p[0],bart:p[1],extra:p[2]};zeige();G.forEach(function(g){stelle(g)})})});
 $$('.reiter button').forEach(function(b,k){b.addEventListener('click',function(){pg.dataset.r=k;$$('.reiter button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});G.forEach(function(g){S[g].mass();stelle(g,true)})})});
 function mass(){heldY();G.forEach(function(g){S[g].mass();stelle(g,true)})}
