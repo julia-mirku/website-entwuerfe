@@ -161,7 +161,7 @@ dialog .knopf{margin-top:8px}
  .besuch{grid-template-columns:1fr 1fr}.besuch .bild{grid-column:1/-1;grid-row:2;min-height:0;height:calc((100vw - 48px)*.62)}
  .paar{grid-template-columns:1fr}
 }
-@media(max-width:1000px){.guss{max-height:500px}}
+@media(max-width:1000px),(min-width:761px) and (max-aspect-ratio:1/1){.guss{max-height:max(500px,50vw)}}
 @media(max-width:760px){
  :root{--rand:20px;--kopf:58px}
  body{font-size:18px}
@@ -364,7 +364,7 @@ document.querySelectorAll('[data-auf]').forEach(function(b){var d=document.getEl
       i.onload=function(){(i.decode?i.decode():Promise.resolve()).then(function(){ok(i)},function(){ok(i)})};
       i.onerror=function(){if(n<3)setTimeout(los,pause[n++]);else{delete lager[src];nein(src)}};i.src='img/'+src+(n?'?r='+n:'')})()});
   }
-  function text(m){if(t2.textContent===m.t[1])return;h1.classList.add('um');setTimeout(function(){t1.textContent=m.t[0];t2.textContent=m.t[1];h1.classList.remove('um')},ruhig?0:220)}
+  var tu=0;function text(m){clearTimeout(tu);h1.classList.remove('um');if(t2.textContent===m.t[1])return;h1.classList.add('um');tu=setTimeout(function(){t1.textContent=m.t[0];t2.textContent=m.t[1];h1.classList.remove('um')},ruhig?0:220)}
   function knoepfe(n){kn.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===n)})}
 
   if(!ruhig)try{gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'})}catch(e){}
