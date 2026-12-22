@@ -29,7 +29,7 @@ section{padding-block:clamp(40px,4.6vw,68px)}[id]{scroll-margin-top:12px}
 .kopf nav{margin-left:auto;display:flex;gap:30px;font-weight:550}.kopf nav a{text-decoration:none;padding:8px 0;background:linear-gradient(var(--sand),var(--sand)) 0 100%/0 2px no-repeat;transition:background-size .3s}
 @media(hover:hover){.kopf nav a:hover{background-size:100% 2px}}.kopf .btn{min-height:44px;padding:0 18px}
 /* Held */
-.held{padding-block:0 26px}.held .w{display:grid;grid-template-columns:minmax(0,31fr) minmax(0,69fr);gap:0 26px;height:clamp(540px,min(calc(100svh - 112px),50vw),660px)}
+.held{padding-block:0 26px}.held .w{display:grid;grid-template-columns:minmax(0,31fr) minmax(0,69fr);gap:0 26px;height:clamp(520px,min(calc(100svh - 112px),42vw),600px)}
 .links{display:flex;flex-direction:column;justify-content:center;gap:18px;position:relative;z-index:3;padding-bottom:12px}
 h1{font-size:clamp(42px,min(4.1vw,8.6svh),61px)}.links>p{color:var(--leise);max-width:25em}
 .saucen{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:390px}
@@ -43,7 +43,7 @@ h1{font-size:clamp(42px,min(4.1vw,8.6svh),61px)}.links>p{color:var(--leise);max-
 .teller img{pointer-events:none;filter:drop-shadow(0 20px 18px rgba(0,0,0,.34));position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .55s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
 .teller img.aus{opacity:0;transform:translate(7%,-4%) scale(.95)}.teller img.vor{opacity:0;transform:translate(-9%,7%) scale(.97)}
 .teller canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.info{position:absolute;right:0;bottom:2%;width:31%;display:grid;gap:12px;z-index:2}
+.info{position:absolute;right:0;bottom:2%;width:max(31%,246px);display:grid;gap:12px;z-index:2}
 .info h2{font-size:clamp(25px,2.1vw,32px)}.info p{font-size:15.5px;line-height:1.42;color:var(--leise)}
 .wahl{display:flex;align-items:center;gap:16px}.schalt{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#1a392c;border-radius:12px;padding:4px}
 .schalt button{position:relative;z-index:1;min-height:40px;padding:0 16px;font-weight:650;transition:color .3s}.schalt i{position:absolute;inset:4px 50% 4px 4px;border-radius:9px;background:var(--sauce);transition:transform .4s cubic-bezier(.3,1.25,.5,1),background .5s}
@@ -109,7 +109,7 @@ dialog[open]{animation:rein .4s cubic-bezier(.2,.8,.2,1)}@keyframes rein{from{tr
 @media(max-width:960px){
  .held .w{height:auto;grid-template-columns:1fr;gap:16px}.links{display:contents}h1{order:1;font-size:clamp(39px,10.4vw,64px)}.links>p{order:6}.buehne{order:3;display:grid;gap:12px}.saucen{order:2;max-width:none;grid-template-columns:repeat(4,1fr)}.cta{order:7}.gut{order:8}
  .saucen button{flex-direction:column;gap:4px;padding:8px 2px;font-size:15px;text-align:center}.saucen svg{width:34px;height:34px}
- .platz{position:relative;aspect-ratio:1.42;margin-inline:calc(var(--rand)*-.7)}.teller{width:104%;left:-2%;top:-1%}
+ .platz{position:relative;aspect-ratio:1.42;margin-inline:calc(var(--rand)*-.7)}.teller{width:100%;left:0;top:-1%}
  .info{position:static;width:auto;gap:10px}.wahl{gap:14px}.info .nimm{width:100%}
  .karte{grid-template-columns:1fr}.bild{display:none}.zeile.an{background:none}.zeile>img{display:block;width:92px;height:74px;object-fit:contain;transform:scale(1.12);grid-row:1/3;grid-column:1}.zeile.mitb{grid-template-columns:92px minmax(0,1fr) auto}.mitb h3,.mitb p{grid-column:2}.mitb .daz{grid-column:3}
  .truck{grid-template-columns:1fr}.truck figure{margin-right:calc(var(--rand)*-1);-webkit-mask:linear-gradient(transparent,#000 14%,#000 78%,transparent);mask:linear-gradient(transparent,#000 14%,#000 78%,transparent)}
