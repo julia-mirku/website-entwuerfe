@@ -391,8 +391,8 @@ html.xny .xadv-g>.xglobe-col{margin-top:0;padding-top:0}
 .xsk .xsk-h,.xsk .xsk-v{left:-4.35%;top:-4.35%;width:108.7%;height:108.7%}
 .xsk-g text{font:800 29px Sora,'Albert Sans',sans-serif;fill:#FFD873;letter-spacing:.5px}
 .xglobe-wrap{transform-origin:50% 96%}
-.xsk-l{transition:opacity .55s ease}
-.xsk-l.aus{opacity:0;transition:opacity .28s ease .22s}
+.xsk-l{transition:opacity 1.3s ease}
+.xsk-l.aus{opacity:0;transition:opacity 1.2s ease .25s}
 .xsk-nebel{position:absolute;left:-15%;top:-5%;width:130%;height:115%;opacity:0;pointer-events:none;background:radial-gradient(ellipse 34% 24% at 28% 66%,rgba(255,255,255,.95),rgba(255,255,255,0)),radial-gradient(ellipse 36% 26% at 70% 60%,rgba(255,255,255,.95),rgba(255,255,255,0)),radial-gradient(ellipse 30% 20% at 50% 48%,rgba(255,255,255,.75),rgba(255,255,255,0)),radial-gradient(ellipse 62% 34% at 50% 84%,rgba(255,255,255,1),rgba(255,255,255,0)),radial-gradient(ellipse 60% 56% at 50% 62%,rgba(244,249,252,.62),rgba(244,249,252,0))}
 .xsk-l1{clip-path:polygon(10% 40%,27.6% 40%,29.4% 63%,29.4% 77%,10% 77%)}
 .xsk-l2{clip-path:polygon(26% 47%,42.2% 47%,42.2% 75.5%,29.4% 75.5%,29.4% 63%,26% 55%)}
