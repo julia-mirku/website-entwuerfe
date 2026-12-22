@@ -398,7 +398,7 @@ if(t.getMonth()==11&&t.getDate()>17||t.getMonth()==0&&t.getDate()<2)$('.dt tbody
 const g=$('#gross'),b=$$('#hg button');let i=0;const z=n=>{i=(n+b.length)%b.length;const e=$('em',b[i]).textContent;$('img',g).src=`hand_${i+1}.webp`;$('img',g).alt=e;$('p',g).textContent=e};
 b.forEach((x,n)=>x.onclick=()=>{z(n);g.showModal()});$$('.pf',g).forEach(x=>x.onclick=()=>z(i+ +x.dataset.d));g.addEventListener('keydown',e=>{if(e.key=='ArrowRight')z(i+1);if(e.key=='ArrowLeft')z(i-1)});{const gi=$('img',g);let sx=null;gi.draggable=false;gi.style.touchAction='pan-y';gi.addEventListener('pointerdown',e=>{sx=e.clientX;try{gi.setPointerCapture(e.pointerId)}catch{}});gi.addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40)z(i+(e.clientX<sx?1:-1));sx=null});gi.addEventListener('pointercancel',()=>sx=null)}
 $$('[data-auf]').forEach(x=>x.onclick=()=>$('#'+x.dataset.auf).showModal());let auf=0;document.addEventListener('click',e=>{if(!e.target.closest('dialog'))auf=performance.now()},true);
-$$('dialog').forEach(x=>x.addEventListener('click',e=>{if(performance.now()-auf<450&&!e.target.closest('.mn a'))return;if(e.target==x||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
+$$('dialog').forEach(x=>x.addEventListener('click',e=>{if(performance.now()-auf<450&&!e.target.closest('.mn a'))return;const r=x.getBoundingClientRect(),aus=e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;if(e.target==x&&(aus||!x.matches('.blatt'))||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
 })();
 </script>
 <script>/* Gold aus dem ersten Bildschirm gilt auch fuer die Ringe im Tablett */
@@ -542,13 +542,13 @@ const einmal=new IntersectionObserver(es=>{if(!es[0].isIntersecting||gezeigt)ret
 const marke=document.createElement('i');marke.style.cssText='position:absolute;left:0;width:1px;height:60px;pointer-events:none';L.append(marke);
 function neu(){griff=weich=null;bauen();const k=K[0];K.forEach((q,n)=>setTimeout(()=>{if(K[n]==q&&!q.c.width){q.da=true;malen(q)}},500+n*180));
  if(!gezeigt){k.heim=k.p.map(q=>[q.x,q.y]);const i=k.si+1,q=k.p[i];for(let j=0;j<8;j++){const a=q.x,b=q.y;q.x+=4;q.y+=6;if(!ordnen(k,i,a,b))break}}
- marke.style.top=k.p[k.si].y-30+'px'}
+ marke.style.top=k.p[k.si].y-30+'px';if(!gezeigt){einmal.unobserve(marke);einmal.observe(marke)}}
 const farbe=()=>{const m=+(document.querySelector('.met [aria-pressed=true]')||{dataset:{m:0}}).dataset.m;bild(m).then(()=>{if(m!=+(document.querySelector('.met [aria-pressed=true]')||{dataset:{m:0}}).dataset.m)return;met=m;K.forEach(malen)})};
 document.querySelectorAll('.met button').forEach(b=>b.addEventListener('click',()=>setTimeout(farbe)));
 ['#n1','#n2','#dt'].forEach(s=>document.querySelector(s).addEventListener('input',()=>K.forEach(malen)));
 /* neu auslegen, nur wenn sich die Seite wirklich umbaut */
 let mass='',tm=0;new ResizeObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>{const r=L.getBoundingClientRect(),m=Math.round(r.width)+'x'+Math.round(r.height);if(m!=mass){mass=m;neu()}},mass?160:0)}).observe(L);
-farbe();document.fonts.ready.then(()=>K.forEach(malen));einmal.observe(marke);
+farbe();document.fonts.ready.then(()=>K.forEach(malen));
 window.__kette=()=>K;
 })();
 </script>
