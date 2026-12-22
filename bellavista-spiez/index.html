@@ -191,7 +191,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
  .tafel{columns:1;display:none}.tafel.an{display:block}
  .g{min-height:44px;padding:8px 10px}
  .kueche,.gaeste,.res{grid-template-columns:1fr;gap:22px}
- .portrait{height:350px}.portrait img{object-position:50% 30%}
+ .portrait{height:calc((100vw - 40px)*1.119)}.portrait img{object-position:50% 100%}
  .kueche p{font-size:16.5px}
  .paar{gap:12px}.paar div{height:165px}figcaption{font-size:15px}
  .gaeste .raum{height:250px}
@@ -200,7 +200,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
  .fuss .w{flex-direction:column}
 }
 @media (max-width:389px){.unter{column-gap:6px}.unter b,.unter i{font-size:14.5px}.unter i{margin-left:6px}.unter button{padding:8px 11px;font-size:14px}}
-@media (min-width:640px) and (max-width:900px){.bild{height:340px}.tafel.an{columns:2}.tisch{--d:420px;width:100%}.portrait{height:480px}.paar div{height:260px}.gaeste .raum{height:380px}}
+@media (min-width:640px) and (max-width:900px){.bild{height:340px}.tafel.an{columns:2}.tisch{--d:420px;width:100%}.portrait{width:430px;height:481px}.paar div{height:260px}.gaeste .raum{height:380px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
 </style>
 </head>
