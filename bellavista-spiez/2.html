@@ -120,7 +120,8 @@ cite{display:block;font-style:normal;font-weight:600;margin-top:8px;color:var(--
 .satz{font-weight:600;font-size:20px;line-height:1.3;margin-top:20px;min-height:26px;text-wrap:balance}.klein{font-size:15px;color:var(--leise);margin-top:12px}.res .kn{margin-top:14px}
 .zeiten{border-collapse:collapse;margin-top:28px;font-size:15.5px;line-height:1.45}.zeiten th,.zeiten td{padding:4px 0;text-align:left;vertical-align:top;font-weight:400;font-variant-numeric:tabular-nums}.zeiten th{font-weight:600;padding-right:28px}.zeiten td{color:var(--leise)}.zeiten td i{display:inline-block;width:22px}
 
-.fuss{padding:20px 0 72px;font-size:15px;color:var(--leise)}.fuss .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 28px}.fuss a,.fuss button{text-decoration:underline;text-decoration-color:var(--honig);text-underline-offset:4px;padding:0}.fuss button{margin-right:16px}
+.fuss{padding:15px 0;font-size:15px;color:var(--leise)}.fuss .w,.fuss .w div{display:flex;flex-wrap:wrap;gap:4px 28px}.fuss .w div:last-child{flex:1 1 auto;justify-content:space-between}.fuss a,.fuss button{text-decoration:underline;text-decoration-color:var(--honig);text-underline-offset:4px;padding:0}.fuss button+button{margin-left:20px}
+@media(max-width:639px){.fuss{padding:8px 0}.fuss .w,.fuss .w div{gap:0 20px}.fuss .w div{align-items:center}.fuss span{text-wrap:balance}.fuss a,.fuss .w div:first-child span{min-height:32px;display:inline-flex;align-items:center}.fuss button{min-height:44px}.fuss .links+span{padding:4px 0 5px}.fuss a[href^=mail]{order:-1}.fuss .w div:first-child span:first-child{order:-2}.fuss .links{order:9;width:100%}}
 dialog{margin:auto;border:0;border-radius:var(--r);padding:30px;max-width:min(520px,calc(100vw - 32px));background:#FBF7EF;color:#2A211B;box-shadow:0 30px 80px rgba(6,3,24,.7)}
 dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2{font-size:26px;margin-bottom:12px;color:#2B2350}dialog p{margin-bottom:12px}
 
@@ -169,7 +170,6 @@ dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2{font-size:26px;margin-bo
  #kontakt{padding:36px 0 30px}.res{display:block}.runde{width:min(452px,112vw);margin:18px 0 26px;left:50%;transform:translateX(-50%)}
  .wahl{grid-template-columns:repeat(3,1fr)}
  .zeiten td i{display:block;height:0}.zeiten th,.zeiten td{padding-top:5px;padding-bottom:5px}.zeiten th{padding-right:22px}
- .fuss .w{flex-direction:column}.fuss{padding-bottom:70px}
 }
 @media (min-width:600px) and (max-width:900px){
  .held{--t:430px}.text p.lang{display:block;margin-top:10px;font-size:17px;max-width:none}.reihe{margin:10px 0 0;overflow:visible}
@@ -197,6 +197,7 @@ dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2{font-size:26px;margin-bo
 .v12{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;gap:2px;padding:3px;border-radius:99px;background:#FBF6EC;box-shadow:0 4px 16px rgba(20,12,50,.4)}
 .v12 a{display:grid;place-items:center;width:42px;height:38px;border-radius:99px;font:600 16px/1 "Instrument Sans",sans-serif;color:#2B2350;text-decoration:none}.v12 a[aria-current]{background:#2B2350;color:#FBF6EC}
 @media print{.v12{display:none}}
+@media(min-width:640px){.fuss .w{box-sizing:border-box;padding-right:max(0px,112px - (100vw - min(1280px,100vw - 40px))/2)}}
 </style>
 </head>
 <body>
@@ -262,7 +263,7 @@ dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2{font-size:26px;margin-bo
   <table class="zeiten"><tr><th>Dienstag bis Freitag</th><td>11:30 bis 14:30<i></i>17:30 bis 22:00</td></tr><tr><th>Samstag</th><td>12:00 bis 15:00<i></i>17:30 bis 22:00</td></tr><tr><th>Sonntag und Montag</th><td>geschlossen</td></tr><tr><th>25. und 26. Dezember<br>1. und 2. Januar</th><td>Zeiten auf Anfrage</td></tr></table></div>
 </div></section>
 </main>
-<footer class="fuss"><div class="w"><span>Bellavista Spiez GmbH</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Bellavista+Restaurant+Pizzeria+Oberlandstrasse+37+3700+Spiez" target="_blank" rel="noopener">Oberlandstrasse 37, 3700 Spiez</a><a href="mailto:bellavistaspiez@gmail.com">bellavistaspiez@gmail.com</a><span>Speisen vor Ort oder zum Mitnehmen</span><span><button type="button" data-d="impressum">Impressum</button><button type="button" data-d="datenschutz">Datenschutz</button></span><span>Website von Julia &amp; Robin Mirku · nur zur Ansicht</span></div></footer>
+<footer class="fuss"><div class="w"><div><span>Bellavista Spiez GmbH</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Bellavista+Restaurant+Pizzeria+Oberlandstrasse+37+3700+Spiez" target="_blank" rel="noopener">Oberlandstrasse 37, 3700 Spiez</a><a href="mailto:bellavistaspiez@gmail.com">bellavistaspiez@gmail.com</a><span>Speisen vor Ort oder zum Mitnehmen</span></div><div><span class="links"><button type="button" data-d="impressum">Impressum</button><button type="button" data-d="datenschutz">Datenschutz</button></span><span>Website von Julia &amp; Robin&nbsp;Mirku · nur zur Ansicht</span></div></div></footer>
 <dialog id="impressum"><h2>Impressum</h2><p>Bellavista Spiez GmbH<br>Oberlandstrasse 37, 3700 Spiez<br>UID CHE-413.377.338</p><p>031 991 99 99<br>bellavistaspiez@gmail.com</p><button class="knopf" type="button">Schliessen</button></dialog>
 <dialog id="datenschutz"><h2>Datenschutz</h2><p>Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies. Ihre Angaben zur Reservation bleiben in Ihrem Browser, bis Sie die E-Mail selbst senden.</p><button class="knopf" type="button">Schliessen</button></dialog>
 <div class="v12" role="group" aria-label="Ansicht wählen"><a href="index.html" aria-label="Variante 1">1</a><a href="2.html" aria-label="Variante 2" aria-current="page">2</a></div>

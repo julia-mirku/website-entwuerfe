@@ -148,9 +148,10 @@ figcaption b{color:var(--tinte);font-weight:600}
 .adr{font-style:normal;margin-top:18px;line-height:1.7}
 .adr a{text-decoration-color:var(--gold);text-underline-offset:4px}.adr a:hover{color:var(--tomate)}
 
-.fuss{margin-top:14px;padding:22px 0 24px;font-size:15px;background:var(--blau);color:#EFE8DA}.fuss :focus-visible{outline-color:#FBF6EC}
-.fuss .w{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
-.fuss button{padding:0;margin-right:16px;text-decoration:underline;text-underline-offset:3px}
+.fuss{margin-top:14px;padding:15px 0;font-size:15px;background:var(--blau);color:#EFE8DA}.fuss :focus-visible{outline-color:#FBF6EC}
+.fuss .w{display:flex;gap:4px 24px;flex-wrap:wrap}.fuss .w>:first-child{margin-right:auto}.fuss span{text-wrap:balance}
+.fuss button{padding:0;text-decoration:underline;text-underline-offset:3px}.fuss button+button{margin-left:20px}
+@media(max-width:639px){.fuss{padding:12px 0 8px}.fuss .w{gap:2px 20px}.fuss .links{order:9;width:100%}.fuss button{min-height:44px}}
 dialog{margin:auto;border:0;border-radius:var(--r);padding:30px;max-width:min(520px,calc(100vw - 32px));background:#FBF7EF;color:var(--tinte);box-shadow:0 30px 80px rgba(40,24,8,.45)}
 dialog::backdrop{background:rgba(42,33,27,.5)}
 dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
@@ -197,7 +198,6 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
  .gaeste .raum{height:250px}
  .stimmen{margin:16px -6px 0;gap:8px}.stapel p{font-size:17px}
  .wahl button{padding:6px 12px}
- .fuss .w{flex-direction:column}
 }
 @media (max-width:389px){.unter{column-gap:6px}.unter b,.unter i{font-size:14.5px}.unter i{margin-left:6px}.unter button{padding:8px 11px;font-size:14px}}
 @media (min-width:640px) and (max-width:900px){.bild{height:340px}.tafel.an{columns:2}.tisch{--d:420px;width:100%}.portrait{width:430px;height:481px}.paar div{height:260px}.gaeste .raum{height:380px}}
@@ -210,7 +210,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
 .v12{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;gap:2px;padding:3px;border-radius:99px;background:#FBF6EC;box-shadow:0 4px 16px rgba(20,12,50,.4)}
 .v12 a{display:grid;place-items:center;width:42px;height:38px;border-radius:99px;font:600 16px/1 "Instrument Sans",sans-serif;color:#2B2350;text-decoration:none}.v12 a[aria-current]{background:#2B2350;color:#FBF6EC}
 @media print{.v12{display:none}}
-.fuss{padding-bottom:70px}
+@media(min-width:640px){.fuss .w{box-sizing:border-box;padding-right:max(0px,112px - (100vw - min(1280px,100vw - 40px))/2)}}
 </style>
 </head>
 <body>
@@ -283,7 +283,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
  </div>
 </div></section>
 </main>
-<footer class="fuss"><div class="w"><span>Bellavista Spiez GmbH</span><span><button type="button" data-d="impressum">Impressum</button><button type="button" data-d="datenschutz">Datenschutz</button></span><span>Website von Julia &amp; Robin Mirku · nur zur Ansicht</span></div></footer>
+<footer class="fuss"><div class="w"><span>Bellavista Spiez GmbH</span><span class="links"><button type="button" data-d="impressum">Impressum</button><button type="button" data-d="datenschutz">Datenschutz</button></span><span>Website von Julia &amp; Robin&nbsp;Mirku · nur zur Ansicht</span></div></footer>
 <dialog id="impressum"><h2>Impressum</h2><p>Bellavista Spiez GmbH<br>Oberlandstrasse 37, 3700 Spiez<br>UID CHE-413.377.338</p><p>031 991 99 99<br>bellavistaspiez@gmail.com</p><button class="knopf" type="button">Schliessen</button></dialog>
 <dialog id="datenschutz"><h2>Datenschutz</h2><p>Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies. Ihre Angaben zur Reservation bleiben in Ihrem Browser, bis Sie die E-Mail selbst senden.</p><button class="knopf" type="button">Schliessen</button></dialog>
 <div class="v12" role="group" aria-label="Ansicht wählen"><a href="index.html" aria-label="Variante 1" aria-current="page">1</a><a href="2.html" aria-label="Variante 2">2</a></div>
