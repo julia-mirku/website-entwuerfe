@@ -81,6 +81,7 @@ dialog{border:0;padding:0;margin:auto;color:var(--tinte);background:none;max-wid
 }
 @media(max-width:480px){.kopf .ig{display:none}}
 @media(max-width:360px){.kopf .men{width:40px;height:40px}.tun{flex-direction:column}.tun .kn{flex:none}.dt{font-size:16px}.dt td:first-child{width:86px}.schild{flex-wrap:wrap}.schild div{flex:1 1 100%}.zeile{font-size:16px}footer nav{gap:16px}}
+@media(max-width:380px){.schild{flex-wrap:wrap}.schild div{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <style id="ideen-auto">
@@ -326,7 +327,8 @@ gr.addEventListener('keydown',e=>{const s={ArrowLeft:-.05,ArrowRight:.05}[e.key]
 new ResizeObserver(()=>{if(bu.clientWidth<200)return;mass();if(!lauf&&bereit)u=gz(u);stell()}).observe(halle);
 /* Sternenhimmel */
 (()=>{
-const c=$('#h'),x=c.getContext('2d'),zu=$('#zu');let W=1,H=1,n=420,fa=0,s=11,A=[],sn=null,lauf=0,v0=0;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const c=$('#h'),x=c.getContext('2d'),zu=$('#zu');
+if(!x.roundRect)x.roundRect=(X,Y,b,h,r)=>{r=Math.min(r,b/2,h/2);x.moveTo(X+r,Y);x.arcTo(X+b,Y,X+b,Y+h,r);x.arcTo(X+b,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+b,Y,r);x.closePath()};let W=1,H=1,n=420,fa=0,s=11,A=[],sn=null,lauf=0,v0=0;const rnd=()=>(s=s*16807%2147483647)/2147483647;
 for(let i=0;i<900;i++){let a=rnd(),b=rnd();if(i%3==0){/* Milchstrasse */b=.30+a*.34+(rnd()+rnd()+rnd()-1.5)*.17}A.push([a,b,Math.pow(rnd(),5)*1.500+.55,.35+rnd()*.65,rnd()])}
 const C=[['255,255,255','255,236,205'],['190,228,255','120,190,255'],['214,180,255','255,130,220']];
 /* Blick vom Ruecksitz: Dachhimmel, Frontscheibe, Saeulen, Spiegel, Armaturen, Lenkrad */
@@ -411,7 +413,8 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){schuss(W*.22,H*.10);o.d
 (()=>{const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const g=$('#gross'),b=$$('#hg button');let i=0;const z=n=>{i=(n+b.length)%b.length;const e=$('em',b[i]).textContent;$('img',g).src=$('img',b[i]).dataset.g||$('img',b[i]).getAttribute('src');$('img',g).alt=e;$('p',g).textContent=e};
 b.forEach((x,n)=>x.onclick=()=>{z(n);g.showModal()});$$('.pf',g).forEach(x=>x.onclick=()=>z(i+ +x.dataset.d));g.addEventListener('keydown',e=>{if(e.key=='ArrowRight')z(i+1);if(e.key=='ArrowLeft')z(i-1)});{const gi=$('img',g);let sx=null;gi.draggable=false;gi.style.touchAction='pan-y';gi.addEventListener('pointerdown',e=>{sx=e.clientX;try{gi.setPointerCapture(e.pointerId)}catch{}});gi.addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40)z(i+(e.clientX<sx?1:-1));sx=null});gi.addEventListener('pointercancel',()=>sx=null)}
-$$('[data-auf]').forEach(x=>x.onclick=()=>{const d=$('#'+x.dataset.auf);d.showModal();d.scrollTop=0});$$('dialog').forEach(x=>{x.tabIndex=-1;x.autofocus=true});$$('dialog').forEach(x=>x.addEventListener('click',e=>{const r=x.getBoundingClientRect(),drin=x.matches('.blatt')&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;if(e.target==x&&!drin||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
+$$('[data-auf]').forEach(x=>x.onclick=()=>{const d=$('#'+x.dataset.auf);d.showModal();d.scrollTop=0});$$('dialog').forEach(x=>{x.tabIndex=-1;x.autofocus=true});let auf=0;document.addEventListener('click',e=>{if(!e.target.closest('dialog'))auf=performance.now()},true);
+$$('dialog').forEach(x=>x.addEventListener('click',e=>{if(performance.now()-auf<450&&!e.target.closest('.mn a'))return;const r=x.getBoundingClientRect(),drin=x.matches('.blatt')&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;if(e.target==x&&!drin||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
 })();
 </script>
 <script id="ideen-auto-js">
