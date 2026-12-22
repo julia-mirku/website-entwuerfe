@@ -36,7 +36,7 @@ de: {
   sg_h: 'Schneekugel', sg_l: 'Schneekugel: drücken oder ziehen', sg_hint: 'Drücken oder ziehen, dann schneit es',
   w_k: 'Wunschzettel', w_h: 'Was wünschen Sie sich für Ihr Geschäft?', w1: 'Website', w2: 'Google-Profil', w3: 'Social Media',
   w_ref: 'Empfohlen von <i>(freiwillig)</i>',
-  wm_i: 'Grüezi, hier ist mein Wunschzettel.', wm_w: 'Ich wünsche mir', wm_s: 'Wunschzettel', wm_b: 'Betrieb', wm_o: 'Ort', wm_l: 'Link', wm_t: 'Telefon oder WhatsApp', wm_r: 'Empfohlen von',
+  wm_i: 'Grüezi, hier ist mein Wunschzettel. Ich möchte einen Gratis-Entwurf.', wm_w: 'Ich wünsche mir', wm_s: 'Wunschzettel', wm_b: 'Betrieb', wm_o: 'Ort', wm_l: 'Link', wm_t: 'Telefon oder WhatsApp', wm_r: 'Empfohlen von',
   tips: [
     'Tragen Sie Ihre Öffnungszeiten über die Feiertage jetzt bei Google ein. Dann steht niemand vor verschlossener Tür.',
     'Ein neues Foto pro Woche hält Ihr Google-Profil lebendig.',
@@ -84,7 +84,7 @@ en: {
   sg_h: 'Snow globe', sg_l: 'Snow globe: press or drag', sg_hint: 'Press or drag to make it snow',
   w_k: 'Wish list', w_h: 'What would you like for your business?', w1: 'Website', w2: 'Google profile', w3: 'Social media',
   w_ref: 'Recommended by <i>(optional)</i>',
-  wm_i: 'Hello, here is my wish list.', wm_w: 'I would like', wm_s: 'Wish list', wm_b: 'Business', wm_o: 'Town', wm_l: 'Link', wm_t: 'Phone or WhatsApp', wm_r: 'Recommended by',
+  wm_i: 'Hello, here is my wish list. I would like a free draft.', wm_w: 'I would like', wm_s: 'Wish list', wm_b: 'Business', wm_o: 'Town', wm_l: 'Link', wm_t: 'Phone or WhatsApp', wm_r: 'Recommended by',
   tips: [
     'Add your holiday opening hours to Google now. Then nobody turns up to a closed door.',
     'One new photo a week keeps your Google profile alive.',
@@ -132,7 +132,7 @@ fr: {
   sg_h: 'Boule à neige', sg_l: 'Boule à neige : appuyer ou glisser', sg_hint: 'Appuyez ou glissez pour faire neiger',
   w_k: 'Liste de souhaits', w_h: 'Que souhaitez-vous pour votre entreprise ?', w1: 'Site web', w2: 'Profil Google', w3: 'Réseaux sociaux',
   w_ref: 'Recommandé par <i>(facultatif)</i>',
-  wm_i: 'Bonjour, voici ma liste de souhaits.', wm_w: 'Je souhaite', wm_s: 'Liste de souhaits', wm_b: 'Entreprise', wm_o: 'Localité', wm_l: 'Lien', wm_t: 'Téléphone ou WhatsApp', wm_r: 'Recommandé par',
+  wm_i: 'Bonjour, voici ma liste de souhaits. Je souhaite une maquette gratuite.', wm_w: 'Je souhaite', wm_s: 'Liste de souhaits', wm_b: 'Entreprise', wm_o: 'Localité', wm_l: 'Lien', wm_t: 'Téléphone ou WhatsApp', wm_r: 'Recommandé par',
   tips: [
     'Indiquez dès maintenant vos horaires des fêtes sur Google. Ainsi, personne ne trouve porte close.',
     'Une nouvelle photo par semaine garde votre profil Google bien vivant.',
