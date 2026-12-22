@@ -172,17 +172,21 @@ dialog{margin:auto;border:0;padding:30px 34px;width:min(560px,calc(100% - 36px))
 <script>
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // Stempel: Öffnungszeit in Zürich
-const z=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'})),plan={2:[540,1140],3:[540,1140],4:[540,1140],5:[540,1140],6:[510,1080]},tag=['SO','MO','DI','MI','DO','FR','SA'];
-const uhr=m=>String(m/60|0).padStart(2,0)+':'+String(m%60).padStart(2,0),jetzt=z.getHours()*60+z.getMinutes();let d=z.getDay(),p=plan[d];
-const TAG={2:'Dienstag',3:'Mittwoch',4:'Donnerstag',5:'Freitag',6:'Samstag'},heute=d;
-// Feiertage ohne Angabe des Betriebs: Zeiten auf Anfrage, im Stempel und in der Wochenliste gleich
-const FEI=['25.12','26.12','1.1','2.1'],fei=n=>{const x=new Date(z);x.setDate(x.getDate()+n);return FEI.includes(x.getDate()+'.'+(x.getMonth()+1))};
-for(let n=0;n<7;n++){const w=(heute+n)%7;if(plan[w]&&fei(n)){const l=$('#tage [data-t="'+w+'"]'),s=l.querySelectorAll(':scope>span');s[0].textContent='auf';s[1].textContent='Anfrage'}}
-if(p&&fei(0)&&jetzt<p[1]){$('#st1').textContent='ZEITEN AUF';$('#st1').style.fontSize='14.5px';$('#st2').textContent='ANFRAGE';$('#st3').textContent='Heute Zeiten auf Anfrage'}
-else if(p&&!fei(0)&&jetzt>=p[1]&&plan[(d+1)%7]&&fei(1)){$('#st1').textContent='MORGEN AUF';$('#st1').style.fontSize='14.5px';$('#st2').textContent='ANFRAGE';$('#st3').textContent='Morgen Zeiten auf Anfrage'}
-else if(p&&jetzt>=p[0]&&jetzt<p[1]){$('#st1').textContent='OFFEN BIS';$('#st2').textContent=uhr(p[1]);$('#st3').textContent='Heute offen bis '+uhr(p[1]);$('#st3').classList.add('ja')}
-else{const h=p&&jetzt<p[0];let n=0;if(!h)do{n++;d=(d+1)%7}while(!plan[d]||fei(n));$('#st1').textContent='OFFEN AB';$('#st2').textContent=(h?'':tag[d]+' ')+uhr(plan[d][0]);$('#st3').textContent=h?'Heute offen ab '+uhr(plan[d][0]):'Wieder offen ab '+TAG[d]+' '+uhr(plan[d][0])}
-const li=$('#tage [data-t="'+heute+'"]');li.classList.add('heute');li.setAttribute('aria-current','date');
+const plan={2:[540,1140],3:[540,1140],4:[540,1140],5:[540,1140],6:[510,1080]},tag=['SO','MO','DI','MI','DO','FR','SA'],TAG={2:'Dienstag',3:'Mittwoch',4:'Donnerstag',5:'Freitag',6:'Samstag'};
+const uhr=m=>String(m/60|0).padStart(2,0)+':'+String(m%60).padStart(2,0);
+// Feiertage ohne Angabe des Betriebs: Zeiten auf Anfrage, im Stempel und in der Wochenliste gleich. Läuft auch in einem lange offenen Tab mit
+const FEI=['25.12','26.12','1.1','2.1'];
+const zeiten=()=>{const z=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'})),jetzt=z.getHours()*60+z.getMinutes(),heute=z.getDay(),p=plan[heute];
+const fei=n=>{const x=new Date(z.getFullYear(),z.getMonth(),z.getDate()+n,12);return FEI.includes(x.getDate()+'.'+(x.getMonth()+1))};
+const sag=(a,b,c,offen)=>{$('#st1').textContent=a;$('#st1').style.fontSize=b=='ANFRAGE'?'14.5px':'18px';$('#st2').textContent=b;$('#st3').textContent=c;$('#st3').classList.toggle('ja',!!offen)};
+for(let n=0;n<7;n++){const w=(heute+n)%7,l=$('#tage [data-t="'+w+'"]');l.classList.toggle('heute',!n);if(n)l.removeAttribute('aria-current');else l.setAttribute('aria-current','date');
+if(plan[w]){const s=l.querySelectorAll(':scope>span'),f=fei(n);s[0].textContent=f?'auf':uhr(plan[w][0]);s[1].textContent=f?'Anfrage':'bis '+uhr(plan[w][1])}}
+if(p&&fei(0)&&jetzt<p[1])sag('ZEITEN AUF','ANFRAGE','Heute Zeiten auf Anfrage');
+else if(p&&jetzt>=p[1]&&!fei(0)&&plan[(heute+1)%7]&&fei(1))sag('MORGEN AUF','ANFRAGE','Morgen Zeiten auf Anfrage');
+else if(p&&jetzt>=p[0]&&jetzt<p[1])sag('OFFEN BIS',uhr(p[1]),'Heute offen bis '+uhr(p[1]),1);
+else if(p&&jetzt<p[0])sag('OFFEN AB',uhr(p[0]),'Heute offen ab '+uhr(p[0]));
+else{let n=1;while(!plan[(heute+n)%7]||fei(n))n++;const d=(heute+n)%7;sag('OFFEN AB',tag[d]+' '+uhr(plan[d][0]),'Wieder offen ab '+TAG[d]+' '+uhr(plan[d][0]))}};
+zeiten();setInterval(zeiten,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)zeiten()});
 // Der König im Spiegel: Leistung in der Liste wählen oder ihn direkt antippen (Haar, Bart, Augenbrauen).
 // Der Kamm fährt einmal durch das Spiegelglas und zeigt das Ergebnis, danach folgt er der Maus oder dem Finger: links nachher, rechts vorher.
 // Alle Lagen in Prozent der Zeichnung (7:5), auch wenn das Telefon die Ränder abschneidet. Das Glas reicht von GL bis GR und bis GU.
