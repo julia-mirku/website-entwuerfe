@@ -494,7 +494,11 @@ $$('[data-auf]').forEach(b=>b.onclick=()=>{const d=$('#'+b.dataset.auf);d._t=per
 los();new ResizeObserver(los).observe(document.body);
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.parentNode.classList.remove('dunkel');o.unobserve(e.target)}}),{rootMargin:'0px 0px -22% 0px'});w.forEach(e=>{e.parentNode.classList.add('dunkel');o.observe(e)})}})();
 </script>
-<style id="anstossen-css">.platz{cursor:pointer}</style>
+<style id="anstossen-css">.platz{cursor:pointer}
+/* Fusszeile schmaler, 22.12.2026 */
+@media(max-width:860px){footer{padding-top:4px;padding-bottom:10px}footer .in{row-gap:0}footer nav a,footer nav button{min-height:40px}}
+@media(min-width:400px) and (max-width:460px){footer .in{column-gap:12px}footer .logo{width:84px}footer nav{width:auto;margin-left:auto;gap:14px}}
+</style>
 <script id="anstossen-js">
 /* Ein Tisch stoesst an, der Saal macht mit */
 (()=>{const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,pl=$('#p');
