@@ -13,13 +13,15 @@
 <meta property="og:url" content="https://julia-mirku.github.io/website-entwuerfe/mt-autowerkstatt/">
 <meta property="og:image" content="https://julia-mirku.github.io/website-entwuerfe/mt-autowerkstatt/img/og.jpg">
 <link rel="icon" href="img/icon_gruen.png">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "MT Autowerkstatt", "telephone": "+41798185848", "address": {"@type": "PostalAddress", "streetAddress": "Brauerstrasse 40", "postalCode": "9016", "addressLocality": "St. Gallen", "addressCountry": "CH"}, "openingHours": ["Mo,Tu,Th,Fr 08:00-12:00", "Mo,Tu,Th,Fr 13:30-18:00", "We 08:00-12:00", "We 13:00-18:00"]}</script>
 <style>
-@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:300 700;font-stretch:100% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:300 700;font-stretch:100% 125%;font-display:block}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Figtree Ersatz";src:local("Arial"),local("ArialMT");font-weight:400 599;size-adjust:101%;ascent-override:94%;descent-override:24.8%;line-gap-override:0%}
+@font-face{font-family:"Figtree Ersatz";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 900;size-adjust:95.5%;ascent-override:99.5%;descent-override:26.2%;line-gap-override:0%}
 :root{--blau:#29472f;--tief:#1d3322;--blau2:#213926;--blau3:#3d5c43;--creme:#e6d9cb;--creme2:#e2d4c7;--grund:#f1f4f2;--linie:#d9e0da;--text:#1b201b;--leise:#4d6150;--hell:#eef4ef;--hell2:#b4c9b8;
---kopf:Archivo,"Arial",sans-serif;--lauf:Figtree,system-ui,sans-serif;--r:14px;--kopfh:68px}
+--kopf:Archivo,"Arial",sans-serif;--lauf:Figtree,"Figtree Ersatz",system-ui,sans-serif;--r:14px;--kopfh:68px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:24px}
 body{font:400 17px/1.55 var(--lauf);color:var(--text);background:var(--grund);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -665,7 +667,7 @@ var H=[["bmw", "BMW in der Werkstatt", "60%"], ["smart", "Smart auf dem Lift", "
 $("#tupf").innerHTML=H.map(function(h,i){return '<button type="button" aria-label="Foto '+(i+1)+' von '+H.length+'"'+(i?"":' aria-current="true"')+'><i></i></button>'}).join("");
 var him=[$("img",bu_)];
 function hbild(i){if(!him[i]){var m=new Image;m.alt=H[i][1];m.decoding="async";m.sizes="(max-width:820px) 100vw, 60vw";m.srcset="img/hero_"+H[i][0]+"_m.webp 1000w, img/hero_"+H[i][0]+"_h.webp 1500w, img/hero_"+H[i][0]+".webp 2000w";m.src="img/hero_"+H[i][0]+".webp";m.style.setProperty("--y",H[i][2]);bu_.insertBefore(m,$(".pf",bu_));him[i]=m}return him[i]}
-function hz(i){i=(i+H.length)%H.length;var m=hbild(i);hi=i;function los(){if(hi!==i)return;him.forEach(function(x,k){if(x)x.classList.toggle("an",k===i)})}if(m.complete&&m.naturalWidth)requestAnimationFrame(los);else m.onload=los;
+function hz(i){i=(i+H.length)%H.length;var m=hbild(i);hi=i;function los(){if(hi!==i)return;him.forEach(function(x,k){if(x)x.classList.toggle("an",k===i)})}function da(){if(m.decode)m.decode().then(los,los);else requestAnimationFrame(los)}if(m.complete&&m.naturalWidth)da();else m.onload=da;
 $("b",hl).textContent=H[i][1];$$("#tupf button").forEach(function(b,k){b.setAttribute("aria-current",k===i)})}
 $(".pf.l",bu_).onclick=function(){hz(hi-1)};$(".pf.r",bu_).onclick=function(){hz(hi+1)};$("#tupf").onclick=function(e){var b=e.target.closest("button");if(b)hz($$("button",this).indexOf(b))};
 function leiste(){var m=0,b=$("b",hl),alt=b.textContent;hl.style.minHeight="";H.forEach(function(x){b.textContent=x[1];m=Math.max(m,hl.offsetHeight)});b.textContent=alt;hl.style.minHeight=m+"px"}leiste();if(document.fonts)document.fonts.ready.then(leiste);addEventListener("resize",leiste);
@@ -682,7 +684,7 @@ var K=$$(".auto",box);
 var FO={"":["werk_getriebe_unten","Blick von unten auf das Getriebe"],Service:["hero_porsche_h","Porsche in der Werkstatt"],Reparatur:["werk_motor","Zerlegter Zylinderkopf mit Nockenwelle und Ventilen"],Reifen:["werk_bremse","Bremsscheibe und Bremssattel"],MFK:["hero_volvo_h","Volvo auf der Hebebühne"],Pflege:["werk_smart","Blauer Smart auf dem Lift"],Extras:["werk_bmw","BMW mit offener Motorhaube in der Werkstatt"]},FZ=["hero_volvo_h","Volvo auf der Hebebühne"];
 var fu=[0,1].map(function(){var d=document.createElement("div");d.className="fuell";d.hidden=true;d.appendChild(new Image);box.appendChild(d);return d});
 function fuellen(k){var g=!gross.matches?(k===1&&innerWidth>600?["auto"]:[]):breit.matches?[[],["1/2/3/4","2/1/3/2"],["1/2/3/4"],["2/1/3/4"],["1/3/3/4"],["2/3/3/4"]][k]||[]:[[],["1/2/3/3","2/1/3/2"],["2/1/3/3"],["2/2/3/3"]][k]||[];
-fu.forEach(function(d,i){var f=i?FZ:FO[F],m=d.firstChild;d.hidden=!g[i];if(!g[i])return;d.style.gridArea=g[i];var u="img/"+f[0]+".webp";if(m.getAttribute("src")!==u){m.alt=f[1];m.src=u}})}
+fu.forEach(function(d,i){var f=i?FZ:FO[F],m=d.firstChild;d.hidden=!g[i];if(!g[i])return;d.style.gridArea=g[i];var u="img/"+f[0]+".webp";if(m.getAttribute("src")!==u){var neu1=!m.getAttribute("src");m.alt=f[1];m.src=u;if(!neu1&&m.decode){m.style.opacity=0;var zeigt=function(){if(m.getAttribute("src").indexOf(u)===0)m.style.opacity=""};m.decode().then(zeigt,function(){if(m.complete)zeigt();else m.addEventListener("load",zeigt,{once:true})})}}})}
 /* Regler: Halbkreis mit sieben Rasten, links «Alle» */
 var CX=150,CY=140,RA=118;function pol(k,r){var t=Math.PI*(1-k/N);return [CX+r*Math.cos(t),CY-r*Math.sin(t)]}
 function bogen(k){var p=pol(k,RA);return "M"+(CX-RA)+" "+CY+" A"+RA+" "+RA+" 0 0 1 "+p[0].toFixed(1)+" "+p[1].toFixed(1)}
@@ -979,6 +981,15 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
       nach={z:a.z,t:Date.now()};
       a.z.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,composed:true,view:window,detail:1,clientX:a.x,clientY:a.y}))},150)},{passive:true,capture:true});
 })();
+</script>
+<script id="fotos-vor-22-12">
+/* Nur am Computer: Fotos weiter unten einzeln und in Ruhe vorbereiten, damit beim ersten Scrollen kein Bild hängen bleibt */
+(function(){if(matchMedia("(max-width:820px),(hover:none)").matches)return;
+var L=[].slice.call(document.querySelectorAll('#top img[loading=lazy]')),ruhe=window.requestIdleCallback||function(f){setTimeout(f,120)};
+function next(){var m=L.shift();if(!m)return;m.loading="eager";function d(){(m.decode?m.decode():Promise.resolve()).catch(function(){}).then(function(){ruhe(next,{timeout:600})})}
+if(m.complete)d();else{m.addEventListener("load",d,{once:true});m.addEventListener("error",function(){ruhe(next)},{once:true})}}
+function los(){setTimeout(function(){ruhe(next,{timeout:1500})},600)}
+if(document.readyState==="complete")los();else addEventListener("load",los)})();
 </script>
 </body>
 </html>
