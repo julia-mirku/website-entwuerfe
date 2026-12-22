@@ -1250,7 +1250,8 @@ html.neu .chili{display:inline-flex}
   cp.addEventListener('click',function(){
     var txt="Salaar Kebab, Haselstrasse 19B, 5400 Baden";
     function ok(){var s=cp.querySelector('span');s.innerHTML=dual(T.de.copied,T.en.copied);setTimeout(function(){s.innerHTML=dual(T.de.copy,T.en.copy)},1800)}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,ok)}else{ok()}
+    function alt(){var f=document.createElement('textarea'),g=false;f.value=txt;f.readOnly=true;f.style.cssText='position:fixed;left:0;top:0;opacity:0;font-size:16px';document.body.appendChild(f);f.select();f.setSelectionRange(0,txt.length);try{g=document.execCommand('copy')}catch(e){}f.remove();cp.focus({preventScroll:true});if(g)ok()}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,alt)}else{alt()}
   });
 
   setInterval(setStatus,60000);
