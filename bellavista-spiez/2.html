@@ -183,6 +183,8 @@ dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2{font-size:26px;margin-bo
  .held{--t:min(236px,31vw);min-height:calc(var(--t)*1.488 + 84px);padding-bottom:16px}.text,.unter{width:calc(100vw - var(--t)*1.488 - 34px)}
  h1{font-size:min(30px,3.9vw)}.text p.lang{display:none}.buehne{position:absolute;right:0;top:66px;margin:0;width:calc(var(--t)*1.4)}
 }
+/* Finger: wer die Reibe selbst anfasst, fuehrt sie in jede Richtung; daneben rollt die Seite wie bisher */
+@media (any-pointer:coarse){#rb{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}#rb::before{content:"";position:absolute;inset:-14px}#rb img{-webkit-user-drag:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
 .v12{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;gap:2px;padding:3px;border-radius:99px;background:#FBF6EC;box-shadow:0 4px 16px rgba(20,12,50,.4)}
 .v12 a{display:grid;place-items:center;width:42px;height:38px;border-radius:99px;font:600 16px/1 "Instrument Sans",sans-serif;color:#2B2350;text-decoration:none}.v12 a[aria-current]{background:#2B2350;color:#FBF6EC}
@@ -210,7 +212,7 @@ dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2{font-size:26px;margin-bo
    <img src="img/teller.webp" srcset="img/teller_m.webp 720w, img/teller.webp 1120w" sizes="(max-width:900px) 340px, 560px" alt="Chitarra alla carbonara im dunklen Teller mit goldenem Rand" fetchpriority="high">
    <canvas id="bak"></canvas><canvas id="flug"></canvas>
    <div class="rb s" id="rbs"><img src="img/reibe_schatten.webp" width="420" height="158" alt=""></div>
-   <div class="rb" id="rb"><img src="img/reibe.webp" width="960" height="261" alt=""><img id="kaese" src="img/kaese.webp" width="360" height="360" alt=""></div>
+   <div class="rb" id="rb"><img draggable="false" src="img/reibe.webp" width="960" height="261" alt=""><img id="kaese" draggable="false" src="img/kaese.webp" width="360" height="360" alt=""></div>
   </div></div>
 </div>
 
