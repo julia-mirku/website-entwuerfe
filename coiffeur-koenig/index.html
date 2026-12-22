@@ -212,7 +212,7 @@ const zeig=()=>{const o=grund(neu),u=grund(alt),schnitt=x<GR?'inset(0 '+(100-x)+
  // Augenbrauen als eigene Lage: Bild 0 passt zum langen Haar, Bild 1 zum geschnittenen
  [[brauO,neu],[brauU,alt]].forEach(([d,s])=>[...d.children].forEach((i,n)=>i.style.visibility=s.e&&n==(s.h?1:0)?'visible':'hidden'));
  brauO.style.clipPath=schnitt;brauU.style.zIndex=o==u?2:1;
- kamm.style.left=(x-GL)/(GR-GL)*100+'%';sp.classList.toggle('nah',gew=='brauen');sp.classList.toggle('faehrt',!!gew&&x>GL&&x<GR)};
+ const f=!!gew&&x>GL&&x<GR;if(f)kamm.style.left=(x-GL)/(GR-GL)*100+'%';sp.classList.toggle('nah',gew=='brauen');sp.classList.toggle('faehrt',f)};
 const fahr=(ziel,ms,ende)=>{cancelAnimationFrame(rf);
  if(ruhig){x=ziel;zeig();if(ende)ende();return}
  const von=x,t0=performance.now(),z=t=>{const q=Math.min(1,Math.max(0,(t-t0)/ms)),e=q<.5?2*q*q:1-(2-2*q)**2/2;
