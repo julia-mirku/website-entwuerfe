@@ -317,8 +317,8 @@ var G={
  vegan:{f:"#E2E3B4",n:"Urban Vegan",s:"vegane Sauce",t:"Handgemachter Erbsenburger mit veganer Sauce und eingelegten Zwiebeln",p:[14,24],b:["vegan_pita","vegan_teller"]}};
 var jetztS="urban",art=1,cv=$("#sauce"),S=null,tel=$(".teller"),geladen={};
 function vor(n){if(!geladen[n]){geladen[n]=new Image();geladen[n].src="img/"+n+".webp"}return geladen[n]}
-function teller(n){var alt=$$("img:not(.aus)",tel);if(alt.length&&alt[alt.length-1].dataset.n===n)return;var i=new Image();i.alt=G[jetztS].n;i.dataset.n=n;i.className="vor";i.src="img/"+n+".webp";
-  function los(){tel.appendChild(i);i.getBoundingClientRect();i.classList.remove("vor");alt.forEach(function(a){a.classList.add("aus");setTimeout(function(){a.remove()},800)})}
+function teller(n){var nr=teller.nr=(teller.nr||0)+1,alt=$$("img:not(.aus)",tel);if(alt.length&&alt[alt.length-1].dataset.n===n)return;var i=new Image();i.alt=G[jetztS].n;i.dataset.n=n;i.className="vor";i.src="img/"+n+".webp";
+  function los(){if(teller.nr!==nr)return;alt=$$("img:not(.aus)",tel);tel.appendChild(i);i.getBoundingClientRect();i.classList.remove("vor");alt.forEach(function(a){a.classList.add("aus");setTimeout(function(){a.remove()},800)})}
   if(i.complete)los();else i.onload=los}
 function zeig(){var g=G[jetztS],r=document.documentElement.style;r.setProperty("--sauce",g.f);$("#g-n").textContent=g.n;$("#g-t").textContent=g.t+(!art&&jetztS==="joghurt"?" (Bild: Teller)":"");$("#g-p").textContent=g.p[art];
   $(".schalt").dataset.w=art;$$(".schalt button").forEach(function(b,i){b.setAttribute("aria-pressed",i===art)});$$(".schalt,.nimm").forEach(function(e){e.classList.toggle("dunkel",!!g.d)});
@@ -333,7 +333,7 @@ var O={
  vegan_teller:{z:[0.401,0.382,0.525,0.577,0.066,-0.020,8],r:[[0.291,0.406],[0.377,0.343],[0.650,0.242],[0.728,0.257],[0.861,0.390],[0.853,0.437],[0.494,0.640],[0.416,0.647]]},
  vegan_pita:{z:[.32,.63,.46,.42,.04,.07,5],r:[[.07,.58],[.3,.42],[.55,.28],[.75,.36],[.89,.5],[.86,.58],[.42,.92],[.3,.92]]}};
 function giess(){var g=G[jetztS],n=g.b[art];if(!S)return;var i=vor(n);function f(){if(S&&G[jetztS].b[art]===n)S.foto(i,n==="gyros_teller"?.022:0,n==="gyros_teller"?.22:n==="schwein_teller"||n==="pita"?.45:1)}if(i.complete&&i.naturalWidth)f();else i.addEventListener("load",f);S.sauce(g.f,g.fl,ruhig,O[n].z,n==="gyros_teller"?1.22:n==="schwein_teller"?1.35:1)}
-function ersatz(){cv.hidden=true}
+function ersatz(){cv.hidden=true;cv.style.display="none";$(".tipp").style.display="none";$(".links .breit").textContent=" Jede gehört zu einem Gericht."}
 $$(".saucen button").forEach(function(b){b.addEventListener("click",function(){jetztS=b.dataset.s;zeig();giess()});
   b.addEventListener("pointerenter",function(){G[b.dataset.s].b.forEach(vor)})});
 $$(".schalt button").forEach(function(b,i){b.addEventListener("click",function(){if(art===i)return;art=i;zeig();if(jetztS!=="joghurt")giess()})});
