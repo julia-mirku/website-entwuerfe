@@ -1013,7 +1013,8 @@ html body .hero .cta a.btn[href$="#books"]{background:#2B4272!important;border-c
 @media (hover:hover){
  .hbtn:hover::after,.how-item:hover::after,.book:hover::after,.btn:hover::after,.btn2:hover::after,.cbtn:hover::after,.why-card:hover::after,.msg:hover>:last-child::after{content:"";position:absolute;inset:-2px -2px -11px;z-index:-1;display:block;width:auto;height:auto;background:none}
  .res-card:hover::after{content:"";position:absolute;inset:-14px;z-index:-1;display:block!important;width:auto;height:auto;background:none;transform:none}
- #services .acc-item:hover{transform:none}
+ #services .acc-item:hover{overflow:visible}
+ #services .acc-item:hover::after{content:"";position:absolute;inset:-2px -2px -14px;z-index:-1;display:block;width:auto;height:auto;background:none}
 }
 /* 22.12: hidden parts of the 3D covers are drawn only while a book opens (smoother scrolling in Safari) */
 .book:not(.opening) .b3d :is(.bk-flap,.bk-page,.bk-back,.bk-edge){display:none}
