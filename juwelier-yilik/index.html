@@ -228,8 +228,8 @@ footer b,footer .von{white-space:nowrap}@media(max-width:900px){footer .in{flex-
   <p>Trauringe entstehen im Gespräch.<br>Ein erster Entwurf darf schon hier anfangen, die Gravur schreibt sich beim Tippen mit.</p>
   <div class="st"><span><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei 3.257 Google-Bewertungen</span><span>Marienstraße 12, 70178 Stuttgart</span></div></div>
  <div class="tisch">
-  <label class="f"><span>Gravur im ersten Ring</span><input type="text" id="n1" maxlength="18" value="Elif" autocomplete="off" spellcheck="false"></label>
-  <label class="f"><span>Gravur im zweiten Ring</span><input type="text" id="n2" maxlength="18" value="Daniel" autocomplete="off" spellcheck="false"></label>
+  <label class="f"><span>Gravur im ersten Ring</span><input type="text" id="n1" maxlength="24" value="Elif" autocomplete="off" spellcheck="false"></label>
+  <label class="f"><span>Gravur im zweiten Ring</span><input type="text" id="n2" maxlength="24" value="Daniel" autocomplete="off" spellcheck="false"></label>
   <label class="f"><span>Ihr Datum</span><input type="text" class="z" id="dt" maxlength="10" value="12.06.2027" inputmode="numeric" autocomplete="off"></label>
   <div class="f"><span id="mn">Gelbgold</span><div class="met" role="group" aria-label="Gold"><button data-m="0" aria-label="Gelbgold" aria-pressed="true" style="--a:#e9bd55;--b:#fff0bd;--c:#a9741d"></button><button data-m="1" aria-label="Weißgold" aria-pressed="false" style="--a:#d4d4d6;--b:#fff;--c:#8e8e95"></button><button data-m="2" aria-label="Roségold" aria-pressed="false" style="--a:#e6a98c;--b:#ffe6d8;--c:#a9624a"></button></div></div>
   <div class="f"><span>Oberfläche</span><div class="seg" role="group" aria-label="Oberfläche"><button data-o="0" aria-pressed="true">Poliert</button><button data-o="1" aria-pressed="false">Matt</button><button data-o="2" aria-pressed="false">Gehämmert</button></div></div>
@@ -283,9 +283,14 @@ new IntersectionObserver((a,o)=>{if(a[0].isIntersecting){o.disconnect();leg()}},
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cv=$('#c'),gl=cv.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:true});
 cv.addEventListener('webglcontextlost',()=>{const n=cv.cloneNode();n.style.background='url(ringe_start.webp) 62% 50%/cover';cv.replaceWith(n)});
-if(!gl){cv.style.background='url(ringe_start.webp) 62% 50%/cover';$('#wa').href='https://wa.me/4915204755555';return}
+/* ohne WebGL: siehe unten */
 const M=[[1.0,.70,.29],[.90,.89,.885],[1.0,.655,.50]],MN=['Gelbgold','Weißgold','Roségold'],ON=['poliert','matt','gehämmert'];
 let met=[...M[0]],metZ=0,ober=0,obA=[1,0,0];
+if(!gl){cv.style.background='url(ringe_start.webp) 62% 50%/cover';
+ for(const id of['#n1','#n2','#dt'])$(id).addEventListener('input',()=>{$(id).eigen=true;text()});
+ $$('.met button').forEach(b=>b.onclick=()=>{metZ=+b.dataset.m;$$('.met button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('#mn').textContent=MN[metZ];text()});
+ $$('.seg button').forEach(b=>b.onclick=()=>{ober=+b.dataset.o;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x==b));text()});
+ text();return}
 /* Ringe: Profil bombiert aussen, leicht gewoelbt innen */
 const R=1,HB=.335,DI=.105,N=240,P=[];
 {const k=26;for(let i=0;i<=k;i++){const a=-Math.PI/2+Math.PI*i/k;P.push([R+DI*.42+DI*.58*Math.pow(Math.max(0,Math.cos(a)),.62),HB*Math.sin(a)*.985,0])}
@@ -383,14 +388,17 @@ Promise.all([document.fonts.load('40px "Petit Formal Script"'),document.fonts.lo
 <script>
 (()=>{const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 /* Oeffnungszeit nach der Uhr in Stuttgart */
-const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'})),m=t.getHours()*60+t.getMinutes();
+let t,m;const uhr=()=>{t=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'}));m=t.getHours()*60+t.getMinutes()};uhr();
 const tag=n=>new Date(t.getFullYear(),t.getMonth(),t.getDate()+n),ostern=j=>{const a=j%19,b=j/100|0,c=j%100,h=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c/4|0)-h-c%4)%7,q=(a+11*h+22*l)/451|0,s=h+l-7*q+114;return new Date(j,(s/31|0)-1,s%31+1)};
 const frei=x=>{if(!x.getDay())return true;const k=x.getDate()+'.'+(x.getMonth()+1);if(['1.1','6.1','1.5','3.10','1.11','25.12','26.12'].includes(k))return true;const o=ostern(x.getFullYear()),n=Math.round((x-o)/864e5);return[-2,1,39,50,60].includes(n)};
-{const zu=frei(tag(0));let n=1;while(frei(tag(n)))n++;const w=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][tag(n).getDay()];
-const M=t.getMonth(),T=t.getDate(),hl=M==11&&T==24;$('#offen').textContent=!zu&&(hl&&m<840||M==11&&T==23&&m>=1140)?'Heiligabend ab 14 Uhr geschlossen':M==11&&!zu&&(T==31&&m<1140||T==30&&m>=1140)?'Silvesterzeiten gern telefonisch':!hl&&!zu&&m>=570&&m<1140?'Heute bis 19 Uhr geöffnet':!hl&&!zu&&m<570?'Heute ab 9.30 Uhr geöffnet':(fe=>fe?fe+(n==1?'morgen':w)+' ab 9.30 Uhr wieder geöffnet':(n==1&&t.getDay()?'Morgen':w)+' ab 9.30 Uhr wieder geöffnet')((k=>!k.length?'':k[0]==0?'Heute Feiertag, ':k.length>1?'Über die Feiertage geschlossen, ':k[0]==1?'Morgen Feiertag, ':'Montag Feiertag, ')([...Array(n).keys()].filter(i=>tag(i).getDay()&&frei(tag(i)))))}
+const stand=()=>{uhr();const zu=frei(tag(0));let n=1;while(frei(tag(n)))n++;const w=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][tag(n).getDay()];
+$('#offen').textContent=!zu&&m>=570&&m<1140?'Heute bis 19 Uhr geöffnet':!zu&&m<570?'Heute ab 9.30 Uhr geöffnet':(fe=>fe?fe+(n==1?'morgen':w)+' ab 9.30 Uhr wieder geöffnet':(n==1&&t.getDay()?'Morgen':w)+' ab 9.30 Uhr wieder geöffnet')((k=>!k.length?'':k[0]==0?'Heute Feiertag, ':k.length>1?'Über die Feiertage geschlossen, ':k[0]==1?'Morgen Feiertag, ':'Montag Feiertag, ')([...Array(n).keys()].filter(i=>tag(i).getDay()&&frei(tag(i)))))};
+stand();setInterval(()=>document.hidden||stand(),6e4);document.addEventListener('visibilitychange',()=>document.hidden||stand());
+if(t.getMonth()==11&&t.getDate()>17||t.getMonth()==0&&t.getDate()<2)$('.dt tbody').insertAdjacentHTML('afterbegin','<tr><td>25., 26.12. und&nbsp;1.1.</td><td>geschlossen</td></tr>');
 const g=$('#gross'),b=$$('#hg button');let i=0;const z=n=>{i=(n+b.length)%b.length;const e=$('em',b[i]).textContent;$('img',g).src=`hand_${i+1}.webp`;$('img',g).alt=e;$('p',g).textContent=e};
 b.forEach((x,n)=>x.onclick=()=>{z(n);g.showModal()});$$('.pf',g).forEach(x=>x.onclick=()=>z(i+ +x.dataset.d));g.addEventListener('keydown',e=>{if(e.key=='ArrowRight')z(i+1);if(e.key=='ArrowLeft')z(i-1)});{const gi=$('img',g);let sx=null;gi.draggable=false;gi.style.touchAction='pan-y';gi.addEventListener('pointerdown',e=>{sx=e.clientX;try{gi.setPointerCapture(e.pointerId)}catch{}});gi.addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40)z(i+(e.clientX<sx?1:-1));sx=null});gi.addEventListener('pointercancel',()=>sx=null)}
-$$('[data-auf]').forEach(x=>x.onclick=()=>$('#'+x.dataset.auf).showModal());$$('dialog').forEach(x=>x.addEventListener('click',e=>{if(e.target==x||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
+$$('[data-auf]').forEach(x=>x.onclick=()=>$('#'+x.dataset.auf).showModal());let auf=0;document.addEventListener('click',e=>{if(!e.target.closest('dialog'))auf=performance.now()},true);
+$$('dialog').forEach(x=>x.addEventListener('click',e=>{if(performance.now()-auf<450&&!e.target.closest('.mn a'))return;if(e.target==x||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
 })();
 </script>
 <script>/* Gold aus dem ersten Bildschirm gilt auch fuer die Ringe im Tablett */
@@ -535,7 +543,7 @@ const marke=document.createElement('i');marke.style.cssText='position:absolute;l
 function neu(){griff=weich=null;bauen();const k=K[0];K.forEach((q,n)=>setTimeout(()=>{if(K[n]==q&&!q.c.width){q.da=true;malen(q)}},500+n*180));
  if(!gezeigt){k.heim=k.p.map(q=>[q.x,q.y]);const i=k.si+1,q=k.p[i];for(let j=0;j<8;j++){const a=q.x,b=q.y;q.x+=4;q.y+=6;if(!ordnen(k,i,a,b))break}}
  marke.style.top=k.p[k.si].y-30+'px'}
-const farbe=()=>{const m=+(document.querySelector('.met [aria-pressed=true]')||{dataset:{m:0}}).dataset.m;bild(m).then(()=>{met=m;K.forEach(malen)})};
+const farbe=()=>{const m=+(document.querySelector('.met [aria-pressed=true]')||{dataset:{m:0}}).dataset.m;bild(m).then(()=>{if(m!=+(document.querySelector('.met [aria-pressed=true]')||{dataset:{m:0}}).dataset.m)return;met=m;K.forEach(malen)})};
 document.querySelectorAll('.met button').forEach(b=>b.addEventListener('click',()=>setTimeout(farbe)));
 ['#n1','#n2','#dt'].forEach(s=>document.querySelector(s).addEventListener('input',()=>K.forEach(malen)));
 /* neu auslegen, nur wenn sich die Seite wirklich umbaut */
