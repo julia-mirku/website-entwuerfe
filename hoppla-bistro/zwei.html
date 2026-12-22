@@ -228,6 +228,9 @@ main:not(:has(#kueche)) :is(.frage,.sorten,.tun,.fakt,figcaption){visibility:hid
 @media(max-width:1020px){.fuss a{padding:10px 0}.fuss .w>span{flex:1 0 100%;padding-bottom:8px;text-align:center}}
 @media(max-width:640px){.fuss{padding:4px 0}.fuss .w{flex-direction:row;justify-content:center;gap:0 20px}.fuss nav{flex:1 0 100%;justify-content:center;gap:28px}}
 @media(max-width:400px){.fuss .w>span{font-size:13.5px;text-wrap:balance}}
+/* Grosse Schrift: Spaltentitel der Weine bleiben getrennt */
+.karte h3 span{grid-template-columns:50px minmax(62px,max-content)}.karte h3 span em:last-child{padding-left:8px}
+@media(max-width:640px){.karte h3 span{grid-template-columns:40px minmax(56px,max-content)}.v,.v:hover{grid-template-columns:minmax(0,1fr) minmax(40px,max-content) minmax(56px,max-content)}}
 </style>
 <style>.wahl{position:absolute;left:150px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:4px;font-size:14px;color:#CFC5B7}.wahl span{margin-right:6px}.wahl a{display:grid;place-items:center;width:42px;height:42px;border-radius:6px;text-decoration:none;font-weight:600}.wahl a:hover{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}.wahl a[aria-current]{background:#F4EEE4;color:#1A1B1E}
 @media(max-width:640px){.wahl{left:92px;gap:2px}.wahl span{display:none}}@media(max-width:400px){.wahl{left:90px}.kopf .kn svg{display:none}.kopf .kn{padding:0 14px}}@media(max-width:350px){.wahl{left:74px;gap:0}.kopf .logo img{width:70px;height:40px}.kopf .kn{padding:0 9px;font-size:14px}.wahl a{width:40px}}</style>
@@ -502,22 +505,22 @@ $$('.recht').forEach(function(d){$('button',d).addEventListener('click',function
 /* Weinfarbe am Telefon */
 var wt=$$('.wt button');wt.forEach(function(b){b.addEventListener('click',function(){wt.forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('.wg').forEach(function(x){x.classList.toggle('an',x.dataset.w===b.dataset.w)})})});
 /* Weinkarte: Zeile oder Farbe gewaehlt, das Glas giesst sie ein */
-(function(){var k=$('#kelch'),w=$('#kwein'),o=$('#kflaeche'),VOLL=70,LEER=146,y=VOLL,farbe='rot',lauf=0,warten,voll=true;
+(function(){var k=$('#kelch'),w=$('#kwein'),o=$('#kflaeche'),VOLL=70,LEER=146,y=VOLL,farbe='rot',soll='rot',lauf=0,warten,voll=true;
 function mal(y,t){var l=(y-t).toFixed(1),r=(y+t).toFixed(1),h=Math.max(0,Math.min(7,(LEER-y)/6)),u=(y+h).toFixed(1);
   w.setAttribute('d','M0 '+l+'Q60 '+u+' 120 '+r+'V150H0z');o.setAttribute('d','M0 '+l+'Q60 '+u+' 120 '+r+'Q60 '+(y-h).toFixed(1)+' 0 '+l+'z')}
 function ton(f){farbe=f;k.classList.toggle('weiss',f==='weiss');k.classList.toggle('rose',f==='rose')}
-function giess(f){if(ruhig){ton(f);return}
+function giess(f){soll=f;if(ruhig){ton(f);return}
   var von=y,neu=f!==farbe,tief=neu?LEER:Math.min(LEER,Math.max(von,VOLL+26)),ab=neu?.24:.2,s=0,n=++lauf;voll=false;
   requestAnimationFrame(function bild(jetzt){if(n!==lauf)return;s=s||jetzt;var t=(jetzt-s)/1000,q;
     if(t<ab){q=t/ab;y=von+(tief-von)*q*q}else{if(farbe!==f)ton(f);q=Math.min(1,(t-ab)/(.9-ab));y=tief+(VOLL-tief)*(1-Math.pow(1-q,2.2))}
     if(t>.95)voll=true;if(t>2.1){y=VOLL;mal(y,0);return}
     mal(y,t<ab?0:5.5*Math.sin((t-ab)*11)*Math.exp(-(t-ab)*2.6)*Math.min(1,(t-ab)*6));requestAnimationFrame(bild)})}
 mal(y,0);
-var z=$$('.wk .v');function nimm(v,tipp){var f=v.parentNode.dataset.w;if(v.classList.contains('da')&&farbe===f&&!(tipp&&voll))return;z.forEach(function(x){x.classList.toggle('da',x===v);x.setAttribute('aria-pressed',x===v)});giess(f)}
+var z=$$('.wk .v');function nimm(v,tipp){var f=v.parentNode.dataset.w;if(v.classList.contains('da')&&soll===f&&!(tipp&&voll))return;z.forEach(function(x){x.classList.toggle('da',x===v);x.setAttribute('aria-pressed',x===v)});giess(f)}
 z.forEach(function(v){v.setAttribute('role','button');v.tabIndex=0;var a=$('b',v).textContent==='Ruppert Cabernet Franc';v.classList.toggle('da',a);v.setAttribute('aria-pressed',a);
   v.addEventListener('click',function(){nimm(v,true)});v.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nimm(v,true)}});
   v.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;clearTimeout(warten);warten=setTimeout(function(){nimm(v)},90)});v.addEventListener('pointerleave',function(){clearTimeout(warten)})});
-$$('.wt button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.w!==farbe)giess(b.dataset.w)})})})();
+$$('.wt button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.w!==soll)giess(b.dataset.w)})})})();
 /* Bewertungen am Telefon: eine nach der andern */
 var st=$('#stimmen'),pf=$$('.pf');function pfeile(){var i=Math.round(st.scrollLeft/(st.clientWidth||1));pf[0].disabled=i<=0;pf[1].disabled=i>=st.children.length-1}
 pf.forEach(function(b){b.addEventListener('click',function(){st.scrollTo({left:(Math.round(st.scrollLeft/st.clientWidth)+ +b.dataset.r)*st.clientWidth,behavior:ruhig?'auto':'smooth'})})});st.addEventListener('scroll',pfeile,{passive:true});
