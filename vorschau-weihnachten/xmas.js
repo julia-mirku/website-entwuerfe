@@ -276,10 +276,12 @@ function starEgg() {
   var b = el('<button type="button" class="xstar" data-xl="star_l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.8 6.1 6.6.7-5 4.4 1.5 6.6L12 16.8l-5.9 3.4 1.5-6.6-5-4.4 6.6-.7z"/></svg></button>');
   applyT(b.parentNode || (function () { var d = document.createElement('div'); d.appendChild(b); return d; })());
   h.appendChild(b);
+  /* eigener Behälter: der Gruss löst keine Neuberechnung der ganzen Seite aus */
+  var kiste = document.createElement('div'); kiste.style.display = 'contents'; document.body.appendChild(kiste);
   function pos() { var hr = h.getBoundingClientRect(), r = mk.getBoundingClientRect(); b.style.left = (r.right - hr.left - 13) + 'px'; b.style.top = (r.top - hr.top - 10) + 'px'; }
   pos(); addEventListener('resize', pos); addEventListener('load', pos);
   var weg = false;
-  addEventListener('pageshow', function (e) { if (!e.persisted) return; var t = document.querySelector('.xtoast'); if (t) t.remove(); H.classList.remove('xgr-an'); weg = false; b.style.visibility = ''; pos(); });
+  addEventListener('pageshow', function (e) { if (!e.persisted) return; [].forEach.call(document.querySelectorAll('.xtoast,.xblur'), function (x) { x.remove(); }); H.classList.remove('xgr-an', 'xgr-ruhe'); dispatchEvent(new Event('xgr-ende')); weg = false; b.style.visibility = ''; pos(); });
   b.addEventListener('click', function () {
     /* 22.12.2026 (Julia): nach dem Klick weg bis zum nächsten Laden der Seite */
     if (weg) return; weg = true;
@@ -289,13 +291,23 @@ function starEgg() {
       var dx = Math.min(innerWidth * 0.72, 760), dy = Math.min(innerHeight * 0.6, 460);
       s.style.left = r.left + 'px'; s.style.top = r.top + 'px';
       s.style.setProperty('--a', (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1) + 'deg');
-      document.body.appendChild(s);
+      kiste.appendChild(s);
       requestAnimationFrame(function () { requestAnimationFrame(function () { s.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(200deg)'; s.style.opacity = '0'; }); });
       setTimeout(function () { s.remove(); }, 1500);
     }
-    var m = el('<div class="xtoast" role="status"><b data-xt="star_h"></b><span data-xh="star_p"></span></div>');
-    var wr = document.createElement('div'); wr.appendChild(m); applyT(wr); document.body.appendChild(m); grussKette(m); H.classList.add('xgr-an');
-    setTimeout(function () { m.classList.add('out'); H.classList.remove('xgr-an'); setTimeout(function () { m.remove(); }, RM ? 60 : 1950); }, RM ? 5500 : 6000);
+    var m = el('<div class="xtoast" role="status"><b data-xt="star_h"></b><span data-xh="star_p"></span></div>'), bl = el('<div class="xblur" aria-hidden="true"></div>');
+    var wr = document.createElement('div'); wr.appendChild(m); applyT(wr); kiste.appendChild(bl); kiste.appendChild(m); grussKette(m); H.classList.add('xgr-an', 'xgr-ruhe');
+    /* geht nach der Lesezeit von selbst, unabhängig von der Maus; Berühren oder Esc schliesst früher; einmal begonnen, läuft es zu Ende */
+    var geht = false, seit = performance.now(), uhr = setTimeout(gehen, RM ? 5500 : 6500);
+    function gehen() {
+      if (geht) return;
+      var rest = RM ? 0 : 1000 - (performance.now() - seit); if (rest > 0) { clearTimeout(uhr); uhr = setTimeout(gehen, rest); return; }
+      geht = true; clearTimeout(uhr); removeEventListener('keydown', taste); m.removeEventListener('click', gehen);
+      m.classList.add('out'); bl.classList.add('out'); H.classList.remove('xgr-an');
+      setTimeout(function () { m.remove(); bl.remove(); H.classList.remove('xgr-ruhe'); dispatchEvent(new Event('xgr-ende')); }, RM ? 60 : 1950);
+    }
+    function taste(e) { if (e.key === 'Escape') gehen(); }
+    addEventListener('keydown', taste); m.addEventListener('click', gehen);
   });
 }
 
@@ -314,7 +326,7 @@ function heroSnow() {
     while (F.length < n) F.push(mk(true)); F.length = n;
   }
   function tick(ts) {
-    raf = 0; if (!vis || document.hidden) return;
+    raf = 0; if (!vis || document.hidden || H.classList.contains('xgr-ruhe')) return;
     var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016; last = ts;
     x.clearRect(0, 0, W, Hh); x.fillStyle = '#fff';
     for (var i = 0; i < F.length; i++) {
@@ -328,7 +340,7 @@ function heroSnow() {
   size();
   if (window.ResizeObserver) new ResizeObserver(function () { size(); }).observe(s); else addEventListener('resize', size);
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; start(); }).observe(s);
-  document.addEventListener('visibilitychange', start); start();
+  document.addEventListener('visibilitychange', start); addEventListener('xgr-ende', start); start();
 }
 
 /* ---------- 4. Schnee auf den Buchstaben der Überschrift ---------- */
@@ -418,7 +430,7 @@ function snowCaps() {
 /* ---------- 5. Muster als Weihnachtsbaum + Geschenke ---------- */
 function treeSvg() {
   /* 21.12.2026: echte Tanne in Schichten (baum/). Alte gezeichnete Tanne: xmas_alte_elka.js */
-  function im(n, w, h, c) { return '<img class="' + c + '" src="baum/' + n + '.webp" width="' + w + '" height="' + h + '" alt="" decoding="async" draggable="false">'; }
+  function im(n, w, h, c) { return '<img class="' + c + '" src="baum/' + n + '.webp" width="' + w + '" height="' + h + '" alt="" decoding="async" fetchpriority="low" draggable="false">'; }
   return '<div class="xt-w" aria-hidden="true"><i class="xt-boden"></i>' + im('tanne_bunt', 960, 1200, 'xt-i') +
     [1, 2, 3, 4].map(function (n) { return im('licht' + n + '_bunt', 960, 1200, 'xt-i xt-l xt-l' + n); }).join('') +
     im('paket_gruen', 260, 243, 'xt-p xt-p1') + im('paket_gelb', 260, 243, 'xt-p xt-p2') + im('paket_weiss', 260, 243, 'xt-p xt-p3') +
@@ -436,13 +448,13 @@ function crop(src) {
 var XKUGEL = ' kalvaro uferlicht kiku lindengarten linea9 vernis chaesi_karte aurin velin bunstube bubblecut kardelen narhof sonnenberg kumo ';
 function kugel(src) {
   var m = /([\w-]+)\.jpg/.exec(src || '');
-  if (m && XKUGEL.indexOf(' ' + m[1] + ' ') > -1) return '<img class="xb-b" src="kugeln/' + m[1] + '.webp" width="248" height="312" alt="" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:100%">';
+  if (m && XKUGEL.indexOf(' ' + m[1] + ' ') > -1) return '<img class="xb-b" src="kugeln/' + m[1] + '.webp" width="248" height="312" alt="" decoding="async" fetchpriority="low" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:100%">';
   return '<span class="xb-g" style="background-image:url(\'' + src + '\');' + crop(src) + '"></span><span class="xb-c"></span>';
 }
 /* ---------- Päckchen mit Deckel, Licht und Funken (21.12.2026) ---------- */
 function paket(n) {
   var f = ['gruen', 'gelb', 'weiss'][n - 1];
-  function im(t, c) { return '<img class="' + c + '" src="baum/' + f + '_' + t + '.webp" width="420" height="420" alt="" decoding="async" draggable="false">'; }
+  function im(t, c) { return '<img class="' + c + '" src="baum/' + f + '_' + t + '.webp" width="420" height="420" alt="" decoding="async" fetchpriority="low" draggable="false">'; }
   return '<span class="xk" aria-hidden="true"><i class="xk-boden"></i>' + im('box', 'xk-b') + '<i class="xk-kante"></i><i class="xk-in"></i><i class="xk-strahl"></i>' + im('deckel', 'xk-d') + '</span>';
 }
 function paketMagie(wrap, bx, boxes) {
@@ -593,7 +605,7 @@ function treeAndGifts() {
   wa.addEventListener('click', function () {
     if (!cur) return;
     if (!pz.classList.contains('claimed')) {
-      claim(); track('xmas-gift-claim', { prize: PRIZE_DE[cur.prize], betrieb: cur.name.slice(0, 80), code: cur.code });
+      claim(); track('xmas-gift-claim', { prize: PRIZE_DE[cur.prize], betrieb: cur.name.slice(0, 80), code: cur.code, ref: ref.value.trim().slice(0, 80) });
       return;
     }
     var s2 = wa.querySelector('.xp-s2'), done = function () { s2.textContent = t('c_copied'); wa.classList.add('copied'); setTimeout(function () { s2.textContent = t('c_copy'); wa.classList.remove('copied'); }, 1800); };
@@ -604,7 +616,7 @@ function treeAndGifts() {
       try { ok = document.execCommand('copy'); } catch (e) {}
       if (ok) { s.removeAllRanges(); done(); }
     };
-    try { navigator.clipboard.writeText(cur.code).then(done, selbst); } catch (e) { selbst(); }
+    try { navigator.clipboard.writeText(cur.code + (ref.value.trim() ? '\n' + t('m_ref') + ': ' + ref.value.trim() : '')).then(done, selbst); } catch (e) { selbst(); }
     track('xmas-gift-copy', { code: cur.code });
   });
   /* bereits aktivierter Code: beim nächsten Besuch gleich anzeigen */
@@ -650,7 +662,10 @@ function treeAndGifts() {
 function todayDay() {
   var q = null; try { q = new URLSearchParams(location.search).get('xmasday'); } catch (e) {}
   if (q && /^\d{1,2}$/.test(q)) return +q;
-  var d = new Date(); return d.getMonth() === 11 ? d.getDate() : (d.getMonth() === 0 ? 99 : 0);
+  /* Zürcher Datum, wie bei xmas-mode */
+  var d = new Date(), m = d.getMonth() + 1, g = d.getDate();
+  try { var c = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d).split('-'); if (c.length === 3) { m = +c[1]; g = +c[2]; } } catch (e) {}
+  return m === 12 ? g : (m === 1 ? 99 : 0);
 }
 function advent() {
   var before = document.getElementById('preise'); if (!before || !document.getElementById('muster')) return;
@@ -678,11 +693,21 @@ function advent() {
     if (out.querySelector('.xtbr')) { var lh = parseFloat(getComputedStyle(out).lineHeight) || 26, b0 = out.querySelector('b');
       if (out.clientHeight - b0.offsetHeight - 30 > lh * 1.5) out.classList.add('split'); }
   }
+  /* Seite über Mitternacht offen: Türchen nachstellen */
+  function tagNeu() {
+    var h = todayDay(); if (h === today || NY) return; today = h;
+    [].forEach.call(s.querySelectorAll('.xdoor'), function (b) {
+      var n = +b.getAttribute('data-d'); b.className = 'xdoor ' + (n === today ? 'today' : n < today ? 'past' : 'future');
+      b.querySelector('.xd-f').innerHTML = n + (n === today ? '<small data-xt="a_today"></small>' : ''); applyT(b);
+    });
+    render();
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) tagNeu(); }); addEventListener('pageshow', tagNeu); addEventListener('focus', tagNeu);
   [].forEach.call(s.querySelectorAll('.xdoor'), function (b) {
     var n = +b.getAttribute('data-d');
     b.setAttribute('aria-label', t('a_door') + ' ' + n);
     b.addEventListener('click', function () {
-      if (n === today) b.classList.add('open');
+      tagNeu(); if (n === today) b.classList.add('open');
       shown = n; out.hidden = false; render();
     });
   });
