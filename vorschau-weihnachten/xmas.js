@@ -17,7 +17,7 @@ var NB = ' ';
 /* ---------- Texte ---------- */
 var T = {
 de: {
-  star_l: 'Kleine Überraschung', star_h: 'Eine Sternschnuppe für Sie', star_p: NY ? 'Alles Gute im neuen Jahr<br>Julia & Robin' : 'Frohe Weihnachten <br class="xt-br">und alles Gute im neuen Jahr<br>Julia & Robin',
+  star_l: 'Kleine Überraschung', star_h: 'Eine Sternschnuppe für Sie', star_p: NY ? 'Alles Gute im neuen Jahr!<strong>Julia & Robin</strong>' : 'Frohe Weihnachten <br class="xt-br">und alles Gute im neuen Jahr!<strong>Julia & Robin</strong>',
   tree_hint: 'Klicken Sie auf eine Kugel',
   g_h: 'Ein Geschenk für Ihren Betrieb', g_l: 'Namen eintragen und ein Päckchen öffnen',
   g_f: 'Für welchen Betrieb?', g_ph: 'Name des Betriebs', g_err: 'Bitte zuerst den Namen Ihres Betriebs eintragen.', g_box: 'Päckchen öffnen',
@@ -65,7 +65,7 @@ de: {
   ]
 },
 en: {
-  star_l: 'A little surprise', star_h: 'A shooting star, just for you', star_p: NY ? 'All the best for the new year<br>Julia & Robin' : 'Merry Christmas <br class="xt-br">and all the best for the new year<br>Julia & Robin',
+  star_l: 'A little surprise', star_h: 'A shooting star, just for you', star_p: NY ? 'All the best for the new year!<strong>Julia & Robin</strong>' : 'Merry Christmas <br class="xt-br">and all the best for the new year!<strong>Julia & Robin</strong>',
   tree_hint: 'Click on a bauble',
   g_h: 'A gift for your business', g_l: 'Enter your business name and open a present',
   g_f: 'Which business is it for?', g_ph: 'Name of your business', g_err: 'Please enter the name of your business first.', g_box: 'Open the present',
@@ -113,7 +113,7 @@ en: {
   ]
 },
 fr: {
-  star_l: 'Petite surprise', star_h: 'Une étoile filante pour vous', star_p: NY ? 'Tous nos vœux pour la nouvelle&nbsp;année<br>Julia & Robin' : 'Joyeux Noël<br>et tous nos vœux pour la nouvelle&nbsp;année<br>Julia & Robin',
+  star_l: 'Petite surprise', star_h: 'Une étoile filante pour vous', star_p: NY ? 'Tous nos vœux pour la nouvelle&nbsp;année&nbsp;!<strong>Julia & Robin</strong>' : 'Joyeux Noël<br>et tous nos vœux pour la nouvelle&nbsp;année&nbsp;!<strong>Julia & Robin</strong>',
   tree_hint: 'Cliquez sur une boule',
   g_h: 'Un cadeau pour votre entreprise', g_l: 'Indiquez le nom et ouvrez un paquet',
   g_f: 'Pour quelle entreprise ?', g_ph: 'Nom de l’entreprise', g_err: 'Veuillez d’abord indiquer le nom de votre entreprise.', g_box: 'Ouvrir le paquet',
@@ -249,7 +249,26 @@ function headerGarland() {
   draw(); var tm; addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(draw, 120); });
 }
 
-/* ---------- 2. Stern in der Kopfzeile (einmal) ---------- */
+/* ---------- 2. Stern in der Kopfzeile: einmal pro Seitenaufruf ---------- */
+/* Lichterkette rund um den Gruss: bunte Lämpchen, Kabel in kleinen Bögen */
+function grussKette(m) {
+  var w = m.offsetWidth, h = m.offsetHeight, r = 26, F = ['#D9362B', '#1E9350', '#2C6BD8', '#F07C1B', '#FFC81A'];
+  var L = 2 * (w + h - 4 * r) + 2 * Math.PI * r, n = Math.round(L / 34 / 5) * 5, st = L / n, d = '', s = '';
+  function pt(t) { /* Punkt auf dem Rand mit Richtung nach aussen */
+    var a = w - 2 * r, b = h - 2 * r, q = Math.PI * r / 2, k = [a, q, b, q, a, q, b, q], i = 0, u; t = ((t % L) + L) % L;
+    while (t > k[i] && i < 7) t -= k[i++];
+    if (i === 0) return [r + t, 0, -90]; if (i === 2) return [w, r + t, 0]; if (i === 4) return [w - r - t, h, 90]; if (i === 6) return [0, h - r - t, 180];
+    u = (i - 1) / 2 * 90 - 90 + t / q * 90; var c = [[w - r, r], [w - r, h - r], [r, h - r], [r, r]][(i - 1) / 2];
+    return [c[0] + Math.cos(u * Math.PI / 180) * r, c[1] + Math.sin(u * Math.PI / 180) * r, u];
+  }
+  for (var j = 0; j <= n * 8; j++) { var p = pt(j * st / 8), o = 2 + Math.abs(Math.sin(j * Math.PI / 8)) * 4, a = p[2] * Math.PI / 180; d += (j ? 'L' : 'M') + (p[0] + 22 + Math.cos(a) * o).toFixed(1) + ' ' + (p[1] + 22 + Math.sin(a) * o).toFixed(1); }
+  for (var i = 0; i < n; i++) {
+    var e = pt((i + .5) * st), f = F[i % 5], b = e[2] * Math.PI / 180;
+    s += '<g transform="translate(' + (e[0] + 22 + Math.cos(b) * 5).toFixed(1) + ' ' + (e[1] + 22 + Math.sin(b) * 5).toFixed(1) + ') rotate(' + (e[2] - 90).toFixed(1) + ')"><g class="xgr-l" style="--d:-' + ((i * 1.13) % 2.8).toFixed(2) + 's"><circle class="xgr-h" cy="8" r="9.5" fill="' + f + '"/><rect x="-2.3" y="-1" width="4.6" height="4.4" rx="1" fill="#0F3523"/><ellipse cy="8.4" rx="4.4" ry="6" fill="' + f + '"/><ellipse cx="-1.4" cy="6.8" rx="1" ry="2" fill="#fff" opacity=".65"/></g></g>';
+  }
+  m.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" width="' + (w + 44) + '" height="' + (h + 44) + '"><path d="' + d + 'Z" fill="none" stroke="#0F3523" stroke-width="1.8" stroke-linejoin="round"/>' + s + '</svg>');
+}
+
 function starEgg() {
   var h = document.querySelector('header.top'), mk = h && h.querySelector('.brand-mark'); if (!mk) return;
   var b = el('<button type="button" class="xstar" data-xl="star_l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.8 6.1 6.6.7-5 4.4 1.5 6.6L12 16.8l-5.9 3.4 1.5-6.6-5-4.4 6.6-.7z"/></svg></button>');
@@ -257,8 +276,11 @@ function starEgg() {
   h.appendChild(b);
   function pos() { var hr = h.getBoundingClientRect(), r = mk.getBoundingClientRect(); b.style.left = (r.right - hr.left - 13) + 'px'; b.style.top = (r.top - hr.top - 10) + 'px'; }
   pos(); addEventListener('resize', pos); addEventListener('load', pos);
+  var weg = false;
+  addEventListener('pageshow', function (e) { if (!e.persisted) return; var t = document.querySelector('.xtoast'); if (t) t.remove(); weg = false; b.style.visibility = ''; pos(); });
   b.addEventListener('click', function () {
-    /* 22.12.2026: der Stern kommt nach dem Gruss wieder, früher nur einmal pro Browser */
+    /* 22.12.2026 (Julia): nach dem Klick weg bis zum nächsten Laden der Seite */
+    if (weg) return; weg = true;
     var r = b.getBoundingClientRect(); b.style.visibility = 'hidden';
     if (!RM) {
       var s = el('<div class="xshoot" aria-hidden="true"><i></i></div>');
@@ -270,8 +292,8 @@ function starEgg() {
       setTimeout(function () { s.remove(); }, 1500);
     }
     var m = el('<div class="xtoast" role="status"><b data-xt="star_h"></b><span data-xh="star_p"></span></div>');
-    var wr = document.createElement('div'); wr.appendChild(m); applyT(wr); document.body.appendChild(m);
-    setTimeout(function () { m.classList.add('out'); setTimeout(function () { m.remove(); b.style.visibility = ''; pos(); }, 500); }, RM ? 5000 : 4600);
+    var wr = document.createElement('div'); wr.appendChild(m); applyT(wr); document.body.appendChild(m); grussKette(m);
+    setTimeout(function () { m.classList.add('out'); setTimeout(function () { m.remove(); }, RM ? 60 : 1950); }, RM ? 5500 : 6000);
   });
 }
 
