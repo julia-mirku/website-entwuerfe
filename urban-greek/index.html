@@ -181,6 +181,9 @@ dialog.recht{margin:auto;width:min(560px,calc(100vw - 32px));height:fit-content;
 
 /* Kleine Gerichte auf Kraftpapier (Karte, Telefon und Tablet) */
 @media(max-width:960px){.zeile:not([data-foto])>img{width:84px;min-width:84px;max-width:none;height:84px;padding:4px;margin-left:0;object-fit:contain;transform:none;background:url(img/kraft.webp) 50%/84px no-repeat}}
+/* Fusszeile schmal: am Computer eine Zeile, am Telefon ohne Leerraum */
+footer{padding:14px 0}footer .w{align-items:center;gap:0 30px}footer .w>span{text-wrap:balance}
+@media(max-width:640px){footer{padding:10px 0 12px}footer button{padding:11px 0}footer .recht-links{gap:26px}footer .w>span:not(.recht-links){flex:1 0 100%}}
 </style>
 </head>
 <body id="top">
@@ -531,5 +534,5 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
-<style>.vwahl{position:fixed;z-index:19;left:12px;bottom:12px;display:flex;gap:2px;padding:3px;border-radius:11px;background:#FAF6EC;box-shadow:0 2px 12px rgba(40,30,10,.28);font:650 15px/1 Fig,system-ui,sans-serif;transition:transform .4s}.vwahl a{min-width:38px;height:34px;display:grid;place-items:center;border-radius:8px;color:#24301F;text-decoration:none}.vwahl a[aria-current]{background:#4C5B2A;color:#fff}@media(max-width:960px){.vwahl{position:absolute;left:auto;bottom:auto;top:80px;right:clamp(12px,4.4vw,56px)}.vwahl a{min-width:33px;height:32px}}@media(min-width:780px) and (max-width:960px){.vwahl{right:auto;left:168px;top:22px}}@media(min-width:961px) and (max-width:1240px){.voller:not(.weg) .vwahl{transform:translateY(-74px)}}@media(max-width:380px){.vwahl{right:12px;top:130px}.vwahl a{min-width:28px}}</style><div class="vwahl" role="group" aria-label="Variante"><a href="index.html" aria-current="page">1</a><a href="variante-2.html">2</a></div>
+<style>.vwahl{position:fixed;z-index:19;left:12px;bottom:12px;display:flex;gap:2px;padding:3px;border-radius:11px;background:#FAF6EC;box-shadow:0 2px 12px rgba(40,30,10,.28);font:650 15px/1 Fig,system-ui,sans-serif;transition:transform .4s}.vwahl a{min-width:38px;height:34px;display:grid;place-items:center;border-radius:8px;color:#24301F;text-decoration:none}.vwahl a[aria-current]{background:#4C5B2A;color:#fff}@media(max-width:960px){.vwahl{position:absolute;left:auto;bottom:auto;top:80px;right:clamp(12px,4.4vw,56px)}.vwahl a{min-width:33px;height:32px}}@media(min-width:780px) and (max-width:960px){.vwahl{right:auto;left:168px;top:22px}}@media(min-width:961px) and (max-width:1240px){.voller:not(.weg) .vwahl{transform:translateY(-74px)}}@media(max-width:380px){.vwahl{right:12px;top:130px}.vwahl a{min-width:28px}}@media(min-width:961px) and (max-width:1560px){footer .w{padding-left:112px}}</style><div class="vwahl" role="group" aria-label="Variante"><a href="index.html" aria-current="page">1</a><a href="variante-2.html">2</a></div>
 </body></html>
