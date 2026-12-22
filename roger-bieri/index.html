@@ -513,6 +513,31 @@ section{padding-bottom:28px}
 .saalbox,.mensch{background-repeat:no-repeat,repeat-x,no-repeat}
 .fuss .hinweis{display:flex;flex-wrap:wrap;gap:2px 26px;justify-content:space-between}
 .fuss .hinweis a{padding:0}
+.fuss{padding-bottom:26px;font-size:14px}
+.fuss .fachwand{padding:15px var(--innen) 10px;gap:0 26px}
+.fuss .hinweis{margin:0;gap:0 26px}
+.fuss .nb{white-space:nowrap}
+@media (min-width:1340px){
+  .fuss{font-size:13.5px}
+  .fuss .fachwand{flex-wrap:nowrap;padding:15px 22px 10px;gap:20px}
+  .fuss .fachwand span{white-space:nowrap}
+  .fuss .links{gap:12px;flex-wrap:nowrap}
+  .fuss .hinweis{display:contents}
+  .fuss .hinweis span{color:var(--tinte2)}
+}
+@media (max-width:860px){
+  .fuss{font-size:13.5px}
+  .fuss .hinweis{font-size:13.5px}
+  .fuss .fachwand{gap:0 16px}
+  .fuss .links{gap:0 12px}
+}
+@media (max-width:759px){
+  .fuss .fachwand{padding-top:19px}
+  .fuss .links{flex-basis:100%;gap:0 10px}
+  .fuss .links a,.fuss .links button{padding:11px 0}
+  .fuss .hinweis a{padding:8px 0}
+}
+@media (max-width:430px){.fuss .nb{display:block}.fuss .pkt{display:none}}
 @media (max-width:1240px){
   .gruppe{grid-template-columns:minmax(0,1fr);margin-top:12px}.gruppe h3{line-height:1.5;margin-bottom:6px}
   .farben{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -926,7 +951,7 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 
 <footer class="fuss">
   <div class="wrap"><div class="fachwand">
-    <span>Roger Bieri Hairstyling · Obere Bahnhofstrasse 11 · 9500 Wil SG</span>
+    <span><span class="nb">Roger Bieri Hairstyling</span><span class="pkt"> · </span><span class="nb">Obere Bahnhofstrasse 11 · 9500 Wil SG</span></span>
     <span class="links">
       <a href="https://www.instagram.com/rogerbierihairstyling/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/rogerbierihairstyling/" target="_blank" rel="noopener">Facebook</a>
