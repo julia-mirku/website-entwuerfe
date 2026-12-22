@@ -355,14 +355,22 @@ function male(){gl.viewport(0,0,C.width,C.height);gl.uniform4f(U.a,sch.x/IW,sch.
 function stich(x,y,k){var R=Math.max(74,34/sch.f)*MW/IW,cx=x*MW/IW,cy=y*MH/IH;for(var j=Math.max(0,Math.floor(cy-R));j<=Math.min(MH-1,cy+R);j++)for(var i=Math.max(0,Math.floor(cx-R));i<=Math.min(MW-1,cx+R);i++){var q=1-((i-cx)*(i-cx)+(j-cy)*(j-cy))/(R*R);if(q>0){var n=j*MW+i;ziel[n]=Math.min(1,ziel[n]+k*q)}}}
 function strich(x,y){if(!letzt){letzt=[x,y];rest=0;stich(x,y,.3)}var dx=x-letzt[0],dy=y-letzt[1],l=Math.hypot(dx,dy),s=20-rest;for(;s<=l;s+=20)stich(letzt[0]+dx*s/l,letzt[1]+dy*s/l,.13);rest=l-s+20;letzt=[x,y];nx=x;ny=y;ruht=0;los()}
 function anteil(){if(!motiv||!motivN)return 0;var s=0;for(var i=0;i<motiv.length;i++)if(motiv[i]&&ziel[i]>.5)s++;return s/motivN}
-function ende(){if(fertig)return;fertig=true;welle={x:nx,y:ny,t:performance.now()};auto=null;text(true);los()}
+function ende(){if(fertig)return;fertig=true;selb=null;welle={x:nx,y:ny,t:performance.now()};auto=null;text(true);los()}
 function neu(){fertig=false;welle=null;ziel.fill(0);letzt=null;text(false);H.classList.remove("satt");los()}
-K.onclick=function(){auto=null;fertig?neu():ende()};
+K.onclick=function(){auto=null;selb=null;fertig?neu():ende()};
 var WEG=[[565,355],[600,318],[720,255],[850,335],[880,375]];
 function start(){auto={t:performance.now()+500};nx=sx=WEG[0][0];ny=sy=WEG[0][1];los()}
-var zz=0,tot=false;
+var zz=0,tot=false,selb=null;
+/* Finger weg oder vom Scrollen uebernommen: die Nadel fuehrt selbst weiter, Reihe fuer Reihe, bis das Tattoo fertig ist */
+function reihe(y){var j0=Math.max(0,Math.round(y/8)-5),j1=Math.min(MH-1,j0+10),a=MW,b=-1,n=0,v=0;for(var j=j0;j<=j1;j++)for(var i=0;i<MW;i++){var k=j*MW+i;if(motiv[k]){n++;if(ziel[k]>.5)v++;if(i<a)a=i;if(i>b)b=i}}return n?{m:(a+b)*4,h:Math.max(30,(b-a)*4),voll:v/n>.86}:null}
+function selbst(){if(tot||fertig||selb||!motivN)return;auto=null;var o=0,u=MH-1;while(o<MH&&!reihe(o*8))o++;while(u>0&&!reihe(u*8))u--;var y=Math.max(o*8,Math.min(u*8,ny));selb={y:y,o:o*8,u:u*8,d:y-o*8<u*8-y?-1:1,w:0,ph:0,ax:0,ay:ny-y,t:0,l:reihe(y)};if(selb.l)selb.ax=nx-selb.l.m;da=true;los()}
+function fuehre(t){var s=selb,dt=s.t?Math.min(70,t-s.t)/1000:.016;s.t=t;var z=reihe(s.y)||s.l;s.l={m:s.l.m+(z.m-s.l.m)*Math.min(1,dt*9),h:s.l.h+(z.h-s.l.h)*Math.min(1,dt*9)};
+ if(z.voll)s.y+=s.d*1500*dt;else{var q=dt*2350/Math.max(120,s.l.h);s.ph+=q;s.y+=s.d*q*33}
+ if(s.y>=s.u||s.y<=s.o){s.y=Math.max(s.o,Math.min(s.u,s.y));s.d*=-1;if(++s.w>2){ende();return}}
+ var f=Math.exp(-dt*7);s.ax*=f;s.ay*=f;strich(s.l.m+s.l.h*Math.sin(s.ph)+s.ax,s.y+s.ay)}
 function bild(t){laeuft=false;if(!sichtbar)return;var weiter=false;
  if(auto){var q=(t-auto.t)/1900;if(q>=0){da=true;q=Math.min(1,q);var e=q*q*(3-2*q)*(WEG.length-1),i=Math.min(WEG.length-2,Math.floor(e)),r=e-i;strich(WEG[i][0]+(WEG[i+1][0]-WEG[i][0])*r,WEG[i][1]+(WEG[i+1][1]-WEG[i][1])*r);if(q>=1){auto=null;letzt=null}}weiter=true}
+ if(selb&&!fertig){fuehre(t);weiter=true}
  if(welle){var R=(t-welle.t)*1.15,alles=true;for(var j=0;j<MH;j++)for(var k=0;k<MW;k++){var n=j*MW+k;if(ziel[n]<1){var a=Math.hypot(k*8-welle.x,j*8-welle.y);if(a<R)ziel[n]=Math.min(1,ziel[n]+.07);if(ziel[n]<1)alles=false}}if(alles)welle=null;weiter=true}
  if(da&&!auto&&!fertig&&ruht<40&&letzt){ruht++;stich(nx,ny,.012);weiter=true}
  for(var m=0,z=ist.length;m<z;m++){var u=ziel[m]-ist[m];if(u>.003||u<-.003){ist[m]+=u*(u<0?.16:.13);weiter=true;bytes[m]=ist[m]*255}}
@@ -373,10 +381,10 @@ function bild(t){laeuft=false;if(!sichtbar)return;var weiter=false;
  if(weiter)los()}
 function los(){if(!tot&&!laeuft&&sichtbar){laeuft=true;requestAnimationFrame(bild)}}
 function ort(e){var b=H.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;return y>sch.ph?null:[sch.x+x/sch.f,sch.y+y/sch.f]}
-function zeig(e){if(tot||fertig)return;var o=ort(e);if(!o){letzt=null;return}if(auto){auto=null;letzt=null}if(!da){sx=o[0];sy=o[1]}da=true;strich(o[0],o[1])}
+function zeig(e){if(tot||fertig)return;var o=ort(e);if(!o){letzt=null;return}if(auto||selb){auto=selb=null;letzt=null}if(!da){sx=o[0];sy=o[1]}da=true;strich(o[0],o[1])}
 function an(){H.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;letzt=null;zeig(e)});
  H.addEventListener("pointermove",function(e){if(e.target.closest("button"))return;(e.getCoalescedEvents?e.getCoalescedEvents():[]).concat([e]).slice(-8).forEach(zeig)});
- ["pointerleave","pointercancel","pointerup"].forEach(function(n){H.addEventListener(n,function(){letzt=null})})}
+ ["pointerleave","pointercancel","pointerup"].forEach(function(n){H.addEventListener(n,function(e){letzt=null;if(e.pointerType!=="mouse"&&e.isPrimary&&!e.target.closest("button"))selbst()})})}
 var w=innerWidth*Math.min(devicePixelRatio||1,2)*(innerWidth>760?.47:1)>900?"":"_m",A,B,Z,offen=3;
 function bereit(){if(--offen)return;if(!bau()){gl=null;einfach();return}tex(0,A);tex(1,B);tex(2);tex(3,Z);mass();
  var c=document.createElement("canvas");c.width=MW;c.height=MH;var x=c.getContext("2d",{willReadFrequently:true});function px(i){x.drawImage(i,0,0,MW,MH);return x.getImageData(0,0,MW,MH).data}function zaehle(v){var a=px(A).slice(),b=px(B);motiv=new Uint8Array(MW*MH);motivN=0;for(var i=0;i<motiv.length;i++){var d=(a[i*4]+a[i*4+1]+a[i*4+2]-b[i*4]-b[i*4+1]-b[i*4+2])/3;if(d>32){motiv[i]=1;motivN++}}if(!motivN&&v<6)setTimeout(function(){zaehle(v+1)},400)}zaehle(0);
