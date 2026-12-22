@@ -161,6 +161,10 @@ dialog.recht .blatt{background:var(--hell);color:var(--tinte);padding:30px 32px;
 @media(min-width:601px) and (max-width:900px){.adresse address{flex:0 0 calc(50% - 16px)}}
 @media(min-width:601px) and (max-height:560px){.unter button{padding:3px 0}.spiegel .gold{height:calc(100svh - 86px)}}
 @media(min-width:601px) and (max-height:380px){.kopf{height:38px}h1{font-size:min(15vh,8vw);margin-bottom:5px}.preise{margin-bottom:6px}.preise b{font-size:22px}.status{margin-top:5px;font-size:14px}.wortteil{padding:0}}
+
+/* Fusszeile schmal */
+footer{padding-top:7px;padding-bottom:7px;gap:0 30px;line-height:1.4}
+@media(max-width:760px){footer{padding-top:12px;padding-bottom:12px;flex-direction:column;align-items:flex-start}footer .recht{gap:26px}footer button{padding:10px 0}}
 </style></head><body>
 <main id="oben">
 <section class="held"><div class="links"><header class="kopf"><a class="marke" href="#oben"><img src="../img/logo.webp" alt="" width="54" height="59">Skull Ink</a>
@@ -419,6 +423,6 @@ window.__nadel={anteil:anteil,fertig:function(){return fertig}}})();
 })();
 </script><style>.wahl{position:fixed;z-index:30;left:20px;bottom:16px;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:4px;background:#f6f1e7;color:#17131a;font-weight:600;font-size:15px;box-shadow:0 2px 10px rgba(20,10,6,.35)}
 .wahl a,.wahl b{display:grid;place-items:center;width:36px;height:36px;border-radius:3px;text-decoration:none;color:inherit;font-weight:700}.wahl span{margin-right:6px}.wahl b{background:#8c0f2e;color:#f6f1e7}
-@media(max-width:900px){.wahl{left:0;right:0;bottom:0;border-radius:0;justify-content:center;height:44px;padding:0;box-shadow:0 -1px 8px rgba(20,10,6,.25)}.wahl a,.wahl b{width:48px}body{padding-bottom:44px}}</style>
+@media(max-width:900px){.wahl{left:0;right:0;bottom:0;border-radius:0;justify-content:center;height:44px;padding:0;box-shadow:0 -1px 8px rgba(20,10,6,.25)}.wahl a,.wahl b{width:48px}body{padding-bottom:44px}}@media(min-width:901px) and (min-height:561px){.wahl{bottom:4px}footer{padding-left:max(205px,var(--bahn))}}</style>
 <nav class="wahl" aria-label="Variante wählen"><span>Variante</span><a href="../">1</a><b aria-current="true">2</b></nav>
 </body></html>
