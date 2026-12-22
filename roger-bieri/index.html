@@ -600,6 +600,7 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 @media (max-width:380px){.kachel h3{font-size:15px;letter-spacing:-.05em}}
 @media (min-width:861px) and (max-width:1240px){.zwei .zettel{align-self:start;min-height:540px}}
 @media (max-width:380px){.gruppe .chips[data-feld=wer]{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.gruppe .chips[data-feld=was]{grid-template-columns:repeat(2,minmax(0,1fr))}.gruppe .chip{padding:0 6px;gap:7px;font-size:14.5px;letter-spacing:-.03em}}
+@media (min-width:861px){#salon .txt .dinge{margin-top:20px;flex:1;display:flex;flex-direction:column}#salon .txt .dinge li{flex:1;display:flex;align-items:center}}
 </style>
 </head>
 <body>
@@ -654,7 +655,7 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
       <div class="links">
         <div class="kopft">
           <h2 id="h-farbe">Welcher <span class="rot">Farbton</span><br> darf es sein?</h2>
-          <p class="unter">Sieben Farbrichtungen und kurze Schnitte. Der gewählte Farbton erscheint auf Ihrem Merkzettel.</p>
+          <p class="unter">Sieben Farbrichtungen und kurze Schnitte. Ihr Farbton kommt mit einem Klick auf den Merkzettel.</p>
         </div>
         <div class="toene" role="group" aria-label="Farbton wählen" id="toene"></div>
         <div class="dazu" aria-live="polite">
@@ -981,12 +982,12 @@ function jetzt(){
   var p={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value})}catch(e){return}
   var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),h=(+p.hour%24)+(+p.minute)/60,z=Z[d],s,k;
   function fest(i){var t=new Date(Date.UTC(2000+(+p.month<2?1:0),+p.month-1,+p.day+i));return FEST.indexOf(('0'+t.getUTCDate()).slice(-2)+'.'+('0'+(t.getUTCMonth()+1)).slice(-2))>-1}
-  var f=z&&fest(0),KF='Über die Feiertage gelten die Zeiten auf Anfrage.';
+  var f=z&&fest(0),KF='Unsere Zeiten über die Feiertage nennen wir Ihnen gern auf Anfrage.';
   function naechst(){for(var i=1;i<8;i++){var n=(d+i)%7;if(Z[n]&&fest(i))return (i===1?'morgen':'am '+N[n])+' Zeiten auf Anfrage';if(Z[n])return (i===1?'morgen':'am '+N[n])+' ab '+uhr(Z[n][0])+' Uhr'}}
   if(f){s='Heute Zeiten auf Anfrage';k=KF}
   else if(z&&h<z[0]){s='Heute ab '+uhr(z[0])+' Uhr geöffnet';k='Heute sind wir ab '+uhr(z[0])+' Uhr am Telefon erreichbar.'}
   else if(z&&h<z[1]){s='Jetzt geöffnet, heute bis '+uhr(z[1])+' Uhr';k='Wir sind jetzt am Telefon erreichbar, heute bis '+uhr(z[1])+' Uhr.'}
-  else{var nx=naechst(),af=/Anfrage/.test(nx);s=(z?'Für heute geschlossen':'Heute geschlossen')+(af?', ':', wieder ')+nx;k=af?KF:'Wir sind '+nx+' wieder am Telefon erreichbar.'}
+  else{var nx=naechst(),af=/Anfrage/.test(nx);s=(z?'Für heute geschlossen':'Heute geschlossen')+', '+nx+(af?'':' wieder geöffnet');k=af?KF:'Wir sind '+nx+' wieder am Telefon erreichbar.'}
   $('#heute').firstChild.nodeValue=s;k=k.replace(/ Uhr/g,'\u00a0Uhr');$('#k-status').textContent=k;$('#z-status').textContent=k;
   $$('.tag').forEach(function(li){var ist=+li.getAttribute('data-t')===d;li.classList.toggle('ist',ist);var zt=$('.zeit',li);if(!zt.hasAttribute('data-n'))zt.setAttribute('data-n',zt.textContent);var i=(+li.getAttribute('data-t')-d+7)%7,ff=!!Z[(d+i)%7]&&fest(i);zt.textContent=ff?'auf Anfrage':zt.getAttribute('data-n');li.classList.toggle('frage',ff);if(ff){var q=new Date(Date.UTC(2000+(+p.month<2?1:0),+p.month-1,+p.day+i));$('b',li).setAttribute('data-d',q.getUTCDate()+'.'+(q.getUTCMonth()+1)+'.')}else $('b',li).removeAttribute('data-d');var u=$('.spur u',li);if(u)u.remove();if(ist&&z&&!f&&h>=8&&h<=20){u=document.createElement('u');u.style.left=((h-8)/12*100)+'%';u.title='Jetzt';$('.spur',li).appendChild(u)}});
 }
