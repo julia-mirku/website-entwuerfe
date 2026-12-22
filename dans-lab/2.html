@@ -230,6 +230,7 @@ dialog .knopf{margin-top:8px}
 .wahl a[aria-current]{background:#F2C6D6;color:#212A68}
 .wahl a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 @media(max-width:760px),(max-height:500px){.wahl{position:absolute;left:10px;bottom:auto;padding:2px;gap:0;box-shadow:none}.wahl span{display:none}}
+/* 22.12 Zeilenenden, Fusszeile */li b,li small,p,.stimmen blockquote{text-wrap:balance}footer>span:last-child{text-wrap:balance}footer>span:last-child a{color:inherit;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}footer>span:last-child a:hover{text-decoration-thickness:2px}
 </style>
 </head>
 <body>
@@ -270,7 +271,7 @@ dialog .knopf{margin-top:8px}
     <ul class="brote">
       <li><b>Demeter Dinkel Baguette</b><span class="preis"><i>CHF</i> 8.50</span><small>Brie mit hausgemachtem Mandelpesto, Honig und Salz</small></li>
       <li><b>Demeter Focaccia</b><span class="preis"><i>CHF</i> 9.50</span><small>Burrata, Tomaten, Mandelpesto, Zucchini, Zitronenöl</small></li>
-      <li><b>Bio Dinkel Fougasse, vegetarisch</b><span class="preis"><i>CHF</i> 9.50</span><small>Aubergine, Zucchini, Süsskartoffel, Hummus, Mandelpesto, Salat</small></li>
+      <li><b>Bio Dinkel Fougasse,&nbsp;vegetarisch</b><span class="preis"><i>CHF</i> 9.50</span><small>Aubergine, Zucchini, Süsskartoffel, Hummus, Mandelpesto, Salat</small></li>
       <li><b>Bio Dinkel Fougasse mit Fleisch</b><span class="preis"><i>CHF</i> 10.50</span><small>Wie die vegetarische, dazu Rohschinken oder Mortadella</small></li>
     </ul>
   </div>
@@ -324,7 +325,7 @@ dialog .knopf{margin-top:8px}
 </section>
 </main>
 <div class="auslauf" aria-hidden="true"></div>
-<footer><span>Dan’s LAB GmbH</span><span class="recht"><button type="button" data-auf="impressum">Impressum</button><button type="button" data-auf="datenschutz">Datenschutz</button></span><span>Website von Julia &amp; Robin Mirku · nur zur Ansicht</span></footer>
+<footer><span>Dan’s LAB GmbH</span><span class="recht"><button type="button" data-auf="impressum">Impressum</button><button type="button" data-auf="datenschutz">Datenschutz</button></span><span>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur&nbsp;zur&nbsp;Ansicht</span></footer>
 <dialog id="impressum" aria-labelledby="i1"><h2 id="i1">Impressum</h2>
   <p>Dan’s LAB GmbH<br>Totentanz 10<br>4051 Basel</p><p>Telefon <a href="tel:+41768228223">076 822 82 23</a><br>UID CHE-311.423.725</p>
   <form method="dialog"><button class="knopf">Schliessen</button></form></dialog>
