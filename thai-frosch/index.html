@@ -9,16 +9,21 @@
 <meta name="theme-color" content="#0f7263">
 <link rel="icon" href="img/zeichen.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/prompt300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/prompt400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/prompt500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/schale.webp" as="image">
 <style>
-@font-face{font-family:Prompt;font-weight:300;font-display:swap;src:url(fonts/prompt300.woff2) format("woff2")}
-@font-face{font-family:Prompt;font-weight:400;font-display:swap;src:url(fonts/prompt400.woff2) format("woff2")}
-@font-face{font-family:Prompt;font-weight:500;font-display:swap;src:url(fonts/prompt500.woff2) format("woff2")}
-@font-face{font-family:PromptThai;font-weight:300;font-display:swap;src:url(fonts/prompt300thai.woff2) format("woff2");unicode-range:U+0E01-0E5B}
+@font-face{font-family:Prompt;font-weight:300;font-display:block;src:url(fonts/prompt300.woff2) format("woff2")}
+@font-face{font-family:Prompt;font-weight:400;font-display:block;src:url(fonts/prompt400.woff2) format("woff2")}
+@font-face{font-family:Prompt;font-weight:500;font-display:block;src:url(fonts/prompt500.woff2) format("woff2")}
+@font-face{font-family:PromptThai;font-weight:300;font-display:block;src:url(fonts/prompt300thai.woff2) format("woff2");unicode-range:U+0E01-0E5B}
+@font-face{font-family:"Prompt Ersatz";src:local("Arial"),local("Roboto");font-weight:300;size-adjust:108.46%;ascent-override:100.50%;descent-override:38.91%;line-gap-override:0%;unicode-range:U+20-7E,U+A0-17F,U+2013-2014,U+2018-201E,U+2026,U+20AC}
+@font-face{font-family:"Prompt Ersatz";src:local("Arial"),local("Roboto");font-weight:400;size-adjust:108.63%;ascent-override:100.34%;descent-override:38.85%;line-gap-override:0%;unicode-range:U+20-7E,U+A0-17F,U+2013-2014,U+2018-201E,U+2026,U+20AC}
+@font-face{font-family:"Prompt Ersatz";src:local("Arial"),local("Roboto");font-weight:500;size-adjust:109.76%;ascent-override:99.31%;descent-override:38.45%;line-gap-override:0%;unicode-range:U+20-7E,U+A0-17F,U+2013-2014,U+2018-201E,U+2026,U+20AC}
 :root{--gr:#0b5f52;--mk:#0f7263;--ge:#ffdd33;--tx:#f9f3e0;--zw:#cde1d9;--du:#10201c;--rot:#ff5a36}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
-body{font:400 17px/1.55 Prompt,PromptThai,system-ui,sans-serif;color:var(--tx);background-color:var(--gr);background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.028) .8px,transparent 1.6px);background-size:5px 5px;overflow-x:hidden}
+body{font:400 17px/1.55 Prompt,PromptThai,"Prompt Ersatz",system-ui,sans-serif;color:var(--tx);background-color:var(--gr);background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.028) .8px,transparent 1.6px);background-size:5px 5px;overflow-x:hidden}
 img,svg{display:block}ul{list-style:none;padding:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ge);outline-offset:4px;border-radius:6px}
 .in{width:min(1326px,100% - 48px);margin:0 auto}
