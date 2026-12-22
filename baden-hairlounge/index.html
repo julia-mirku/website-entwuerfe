@@ -206,7 +206,7 @@ var Q=new URLSearchParams(location.search).get('jetzt');
 function jetzt(){if(Q){var m=Q.match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);if(m)return{j:+m[1],m:+m[2],t:+m[3],min:+m[4]*60+ +m[5]}}
   var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(p){o[p.type]=+p.value});
   return{j:o.year,m:o.month,t:o.day,min:o.hour*60+o.minute}}
-var TG=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],FT={'12-24':1,'12-25':1,'12-26':1,'12-31':1,'1-1':1,'1-2':1};
+var TG=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],FT={'12-25':1,'12-26':1,'1-1':1,'1-2':1};
 function tag(n,k){var d=new Date(Date.UTC(n.j,n.m-1,n.t+k)),w=d.getUTCDay(),f=w!==0&&FT[(d.getUTCMonth()+1)+'-'+d.getUTCDate()];
   return{n:TG[w],dt:d.getUTCDate()+'.'+(d.getUTCMonth()+1)+'.',f:!!f,zu:w===0,bis:w===6?18:19}}
 var held;
