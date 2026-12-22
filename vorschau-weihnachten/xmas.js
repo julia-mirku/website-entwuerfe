@@ -23,7 +23,7 @@ de: {
   g_f: 'Für welchen Betrieb?', g_ph: 'Name des Betriebs', g_err: 'Bitte zuerst den Namen Ihres Betriebs eintragen.', g_box: 'Päckchen öffnen',
   p_k: 'Ihr Geschenk', p_code: 'Code', p_for: 'Betrieb', p_ref: 'Empfohlen von <i>(freiwillig)</i>',
   p_save: 'Geschenk sichern', p_mail: 'oder per E-Mail senden',
-  c_ok: 'Code aktiviert', c_until: 'Gültig bis 31.01.2027. Nennen Sie den Code einfach, wenn Sie Ihre Website bestellen.', c_keep: 'Der Code bleibt auf dieser Seite für Sie gespeichert.', c_copy: 'Code kopieren', c_copied: 'Kopiert', c_other: 'Anderer Betrieb',
+  c_ok: 'Code aktiviert', c_until: 'Gültig bis 31.01.2027. Nennen Sie den Code einfach, wenn Sie Ihre Website bestellen.', c_keep: 'Der Code bleibt in diesem Browser gespeichert.', c_copy: 'Code kopieren', c_copied: 'Kopiert', c_other: 'Anderer Betrieb',
   pr_5: '5' + NB + '% Rabatt', pr_5d: 'auf Ihre Website',
   pr_10: '10' + NB + '% Rabatt', pr_10d: 'auf Ihre Website',
   pr_g: 'Google-Profil gratis', pr_gd: 'Wir richten Ihr Google-Profil ein, ohne Kosten.',
@@ -43,7 +43,7 @@ de: {
     'Antworten Sie auf jede Bewertung, auch auf die ganz kurzen. Ein Danke genügt.',
     'Ihre Telefonnummer sollte auf dem Handy mit einem Tipp anrufbar sein.',
     'Schreiben Sie Ihre Preise auf die Website. Das spart Ihnen viele Anrufe.',
-    'Heute ist Samichlaus. Ein kleines Dankeschön an Ihre Stammkunden kommt immer gut an.',
+    'Am 6. Dezember ist Samichlaus. Ein kleines Dankeschön an Ihre Stammkunden kommt immer gut an.',
     'Prüfen Sie, ob Ihr Eintrag auf Google Maps genau an der richtigen Stelle sitzt.',
     'Verkaufen Sie Gutscheine? Sagen Sie es auf Ihrer Website. Viele suchen gerade nach Geschenken.',
     'Fotos vom Handy reichen völlig. Am besten bei Tageslicht, nah am Fenster.',
@@ -71,13 +71,13 @@ en: {
   g_f: 'Which business is it for?', g_ph: 'Name of your business', g_err: 'Please enter the name of your business first.', g_box: 'Open the present',
   p_k: 'Your gift', p_code: 'Code', p_for: 'Business', p_ref: 'Recommended by <i>(optional)</i>',
   p_save: 'Claim your gift', p_mail: 'or send it by email',
-  c_ok: 'Code activated', c_until: 'Valid until 31 January 2027. Just mention the code when you order your website.', c_keep: 'The code stays saved on this page for you.', c_copy: 'Copy code', c_copied: 'Copied', c_other: 'Another business',
-  pr_5: '5' + NB + '% off', pr_5d: 'your website',
-  pr_10: '10' + NB + '% off', pr_10d: 'your website',
+  c_ok: 'Code activated', c_until: 'Valid until 31 January 2027. Just mention the code when you order your website.', c_keep: 'The code stays saved in this browser.', c_copy: 'Copy code', c_copied: 'Copied', c_other: 'Another business',
+  pr_5: '5% off', pr_5d: 'your website',
+  pr_10: '10% off', pr_10d: 'your website',
   pr_g: 'Free Google profile', pr_gd: 'We set up your Google profile at no cost.',
-  pr_s: 'Free special block', pr_sd: 'An animation, a calculator or a builder for your website',
+  pr_s: 'Free special block', pr_sd: 'An animation, a calculator or a configurator for your website',
   small1: 'Valid if you send us the code by 31 January 2027. One gift per business. The code is only valid for the business named.',
-  small2: 'With a referral, an extra 5' + NB + '%, up to 15' + NB + '% in total.',
+  small2: 'With a referral, an extra 5%, up to 15% in total.',
   m_gift: 'My gift', m_code: 'Code', m_b: 'Business', m_ref: 'Recommended by', m_subj: 'My Christmas gift',
   a_h: 'Advent calendar', a_l: 'A door a day, each with a small tip for your business.<br>You can reread the doors of past days.',
   a_today: 'Today', a_door: 'Door', a_fut: 'This door opens on {d}.', a_past: 'This door was for {d}.',
@@ -91,7 +91,7 @@ en: {
     'Reply to every review, even the very short ones. A thank you is enough.',
     'On a phone, your number should be one tap away from a call.',
     'Put your prices on your website. It saves you a lot of phone calls.',
-    'Today is St Nicholas Day. A small thank you to your regulars always goes down well.',
+    '6 December is St Nicholas Day. A small thank you to your regulars always goes down well.',
     'Check that your pin on Google Maps sits exactly in the right place.',
     'Do you sell gift vouchers? Say so on your website. Lots of people are looking for presents right now.',
     'Photos from your phone are perfectly fine. Daylight near a window works best.',
@@ -119,7 +119,7 @@ fr: {
   g_f: 'Pour quelle entreprise ?', g_ph: 'Nom de l’entreprise', g_err: 'Veuillez d’abord indiquer le nom de votre entreprise.', g_box: 'Ouvrir le paquet',
   p_k: 'Votre cadeau', p_code: 'Code', p_for: 'Entreprise', p_ref: 'Recommandé par <i>(facultatif)</i>',
   p_save: 'Réserver mon cadeau', p_mail: 'ou l’envoyer par e‑mail',
-  c_ok: 'Code activé', c_until: 'Valable jusqu’au 31.01.2027. Indiquez simplement le code lors de votre commande.', c_keep: 'Le code reste enregistré pour vous sur cette page.', c_copy: 'Copier le code', c_copied: 'Copié', c_other: 'Autre entreprise',
+  c_ok: 'Code activé', c_until: 'Valable jusqu’au 31.01.2027. Indiquez simplement le code lors de votre commande.', c_keep: 'Le code reste enregistré dans ce navigateur.', c_copy: 'Copier le code', c_copied: 'Copié', c_other: 'Autre entreprise',
   pr_5: '5' + NB + '% de rabais', pr_5d: 'sur votre site web',
   pr_10: '10' + NB + '% de rabais', pr_10d: 'sur votre site web',
   pr_g: 'Profil Google offert', pr_gd: 'Nous configurons votre profil Google gratuitement.',
@@ -139,7 +139,7 @@ fr: {
     'Répondez à chaque avis, même aux plus courts. Un merci suffit.',
     'Sur mobile, votre numéro doit pouvoir être appelé d’un seul geste.',
     'Affichez vos prix sur votre site. Cela vous évite bien des appels.',
-    'C’est la Saint-Nicolas. Un petit merci à vos fidèles clients fait toujours plaisir.',
+    'Le 6 décembre, c’est la Saint-Nicolas. Un petit merci à vos fidèles clients fait toujours plaisir.',
     'Vérifiez que votre repère sur Google Maps est exactement au bon endroit.',
     'Vous vendez des bons cadeaux ? Dites-le sur votre site. Beaucoup cherchent des cadeaux en ce moment.',
     'Des photos prises au téléphone suffisent. Le mieux : à la lumière du jour, près d’une fenêtre.',
@@ -593,7 +593,7 @@ function treeAndGifts() {
   wa.addEventListener('click', function () {
     if (!cur) return;
     if (!pz.classList.contains('claimed')) {
-      claim(); track('xmas-gift-claim', { prize: PRIZE_DE[cur.prize], betrieb: cur.name.slice(0, 80), code: cur.code, ref: ref.value.trim().slice(0, 80) });
+      claim(); track('xmas-gift-claim', { prize: PRIZE_DE[cur.prize], betrieb: cur.name.slice(0, 80), code: cur.code });
       return;
     }
     var s2 = wa.querySelector('.xp-s2'), done = function () { s2.textContent = t('c_copied'); wa.classList.add('copied'); setTimeout(function () { s2.textContent = t('c_copy'); wa.classList.remove('copied'); }, 1800); };
