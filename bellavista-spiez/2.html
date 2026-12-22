@@ -83,7 +83,7 @@ h1{font-size:clamp(40px,3.88vw,57px)}
 .g .z{display:flex;gap:9px;align-items:center;font-weight:600}.g b{font-weight:600}.g .z img{width:26px;height:26px;border-radius:50%;margin:-2px 0}
 .g em{margin-left:auto;padding-left:8px;font-style:normal;color:var(--honig);font-variant-numeric:tabular-nums}
 .g small{display:block;font-size:14.5px;line-height:1.4;color:var(--leise);padding-right:56px;text-wrap:pretty}
-.g.an{background:rgba(246,236,220,.09)}.gross{display:none}
+.g.an{background:rgba(246,236,220,.09)}.roll{display:none}
 .zusatz{margin-top:16px;color:var(--leise);font-size:15.5px}.zusatz b{color:var(--creme);font-weight:600}
 
 /* 3 Kueche */
@@ -112,7 +112,7 @@ cite{display:block;font-style:normal;font-weight:600;margin-top:8px;color:var(--
 .pl::before{content:"";position:absolute;inset:4% 1% -5% 3%;border-radius:50%;background:radial-gradient(closest-side,rgba(24,9,2,.85) 86%,transparent)}
 .pl img,.pl canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 .feld{margin-top:18px}.feld>span{display:block;font-weight:600;margin-bottom:8px}
-.wahl{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#zeit{grid-template-columns:repeat(7,1fr)}
+.wahl{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#zeit{grid-template-columns:repeat(8,1fr)}
 .wahl button{min-height:44px;padding:6px 0;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--rand);font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
 @media (hover:hover){.wahl button:hover,.zahl button:hover,.pf:hover,.unter button:hover{box-shadow:inset 0 0 0 1.5px var(--honig)}}
 .wahl button[aria-pressed=true]{background:var(--honig);color:var(--dunkel);box-shadow:none;font-weight:600}
@@ -156,7 +156,6 @@ dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2{font-size:26px;margin-bo
  .reihe{--a:160px;margin:10px -20px 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}.reihe::-webkit-scrollbar{display:none}
  .rolle{font-size:15.5px}
  .tafel{columns:1;margin:6px -10px 0}.g{min-height:44px;padding:8px 10px}
- .g.auf .gross{display:block;width:100%;height:210px;object-fit:cover;border-radius:10px;margin:8px 0 5px}
  #dazu{display:block;margin-bottom:6px}#dazu[hidden]{display:none}
  .kueche{padding:40px 0 34px}.kueche .w{display:block}.portrait{min-height:0;height:auto;aspect-ratio:1050/1175;max-width:480px;margin-bottom:22px}.kueche p{font-size:16.5px}
  .mitte{display:block}.paar{margin-top:20px;gap:14px}.paar img{height:172px}
@@ -175,7 +174,7 @@ dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2{font-size:26px;margin-bo
 @media (min-width:600px) and (max-width:900px){
  .held{--t:430px}.text p.lang{display:block;margin-top:10px;font-size:17px;max-width:none}.reihe{margin:10px 0 0;overflow:visible}
  .tafel{columns:2;column-gap:10px}.portrait{height:460px;aspect-ratio:auto;width:46%;float:left;margin:0 30px 0 0}.kueche .w::after{content:"";display:block;clear:both}.kueche .w{display:flow-root}
- .mitte{display:flow-root}.trf{clear:both;padding-top:34px;margin:0 auto;width:430px}.raum{height:380px}.runde{width:600px}.wahl{grid-template-columns:repeat(6,1fr)}#zeit{grid-template-columns:repeat(7,1fr)}
+ .mitte{display:flow-root}.trf{clear:both;padding-top:34px;margin:0 auto;width:430px}.raum{height:380px}.runde{width:600px}.wahl{grid-template-columns:repeat(6,1fr)}#zeit{grid-template-columns:repeat(8,1fr)}
 }
 @media (min-width:381px) and (max-width:900px){.unter{position:relative;inset:auto;display:block}.unter button{position:absolute;right:0;top:-6px;padding:5px 13px}.unter button::after{content:"";position:absolute;inset:-8px 0}}
 @media (min-width:901px) and (max-width:1100px){.text{width:41vw}.text p{font-size:16px;max-width:23em}}
@@ -185,6 +184,15 @@ dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2{font-size:26px;margin-bo
 }
 /* Finger: wer die Reibe selbst anfasst, fuehrt sie in jede Richtung; daneben rollt die Seite wie bisher */
 @media (any-pointer:coarse){#rb{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}#rb::before{content:"";position:absolute;inset:-14px}#rb img{-webkit-user-drag:none}}
+@media (max-width:639px){
+ .g[data-f]{position:relative;min-height:64px;padding-left:70px}.g[data-f] .z img{position:absolute;left:10px;top:8px;width:48px;height:48px;margin:0}
+ .roll{display:grid;grid-template-rows:0fr;margin-left:-60px;visibility:hidden;transition:grid-template-rows .24s ease .26s,visibility 0s .5s}
+ .roll>span{min-height:0;overflow:hidden;margin:0 -30px}
+ .lauf{display:block;position:relative;width:min(290px,76vw);aspect-ratio:1;margin:14px auto 32px;border-radius:50%;box-shadow:0 18px 26px -10px rgba(6,3,24,.75);transform:translateX(-62%);opacity:0;transition:transform .5s cubic-bezier(.3,.7,.25,1),opacity .28s}
+ .dreh{position:absolute;inset:0;transform:rotate(-71deg);transition:transform .5s cubic-bezier(.3,.7,.25,1)}
+ .dreh img{position:absolute;border-radius:50%}.dreh .e{inset:4.5%;width:91%;height:91%;object-fit:cover}.dreh .ri{inset:0;width:100%;height:100%}
+ .auf .roll{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .2s ease-out,visibility 0s}.auf .lauf{transform:none;opacity:1;transition:transform .5s cubic-bezier(.3,.7,.25,1),opacity .22s .1s}.auf .dreh{transform:none}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
 .v12{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;gap:2px;padding:3px;border-radius:99px;background:#FBF6EC;box-shadow:0 4px 16px rgba(20,12,50,.4)}
 .v12 a{display:grid;place-items:center;width:42px;height:38px;border-radius:99px;font:600 16px/1 "Instrument Sans",sans-serif;color:#2B2350;text-decoration:none}.v12 a[aria-current]{background:#2B2350;color:#FBF6EC}
@@ -320,6 +328,12 @@ var innenBild=matchMedia('(max-width:639px)');
 /* ein Gericht mit Foto zeigt sich im gewaehlten Fass */
 function zeig(f){var o=RO[akt],n=o.f.querySelectorAll('.e')[1],i='img/'+f+'.webp';if(n.getAttribute('src')!==i)n.src=i;o.f.classList.add('zwei');
  document.querySelectorAll('.g[data-f]').forEach(function(g){g.classList.toggle('an',g.dataset.f===f)})}
+/* Telefon: das Gericht rollt als runder Teller im Fass unter die Zeile und wieder zurueck */
+function teller(e,f){var r=e.querySelector('.roll'),auf=!e.classList.contains('auf');
+ if(!r){r=document.createElement('span');r.className='roll';r.innerHTML='<span><span class="lauf"><span class="dreh"><img class="e" src="img/'+f+'.webp" alt=""><img class="ri" src="img2/ring.webp" alt=""></span></span></span>';e.appendChild(r);r.offsetWidth}
+ e.setAttribute('aria-expanded',auf);if(!auf){e.classList.remove('auf');return}
+ var los=0,geh=function(){if(los++)return;if(e.getAttribute('aria-expanded')==='true')e.classList.add('auf')},b=r.querySelector('.e');
+ if(b.decode)b.decode().then(geh,geh);else geh();setTimeout(geh,300)}
 K.forEach(function(k,n){
  var b=document.createElement('button');b.type='button';b.className='rolle';b.setAttribute('role','tab');b.id='r'+n;b.setAttribute('aria-controls','t'+n);
  b.innerHTML='<span class="f"><img class="e" src="img2/k'+n+'.webp" width="600" height="600" alt=""><img class="e" alt=""><img class="ri" src="img2/ring.webp" width="640" height="640" alt=""></span><span class="t">'+k[0]+'</span>';ba.appendChild(b);
@@ -327,8 +341,9 @@ K.forEach(function(k,n){
  var t=document.createElement('div');t.className='tafel';t.id='t'+n;t.setAttribute('role','tabpanel');t.setAttribute('aria-labelledby','r'+n);
  k[2].forEach(function(g){var e=document.createElement(g[3]?'button':'div');e.className='g';if(g[3]){e.type='button';e.dataset.f=g[3];
    e.addEventListener('mouseenter',function(){zeig(g[3])});e.addEventListener('focus',function(){zeig(g[3])});
-   e.addEventListener('click',function(){zeig(g[3]);if(!innenBild.matches)return;var b=e.querySelector('.gross'),zu=b&&e.classList.contains('auf');document.querySelectorAll('.g.auf').forEach(function(x){x.classList.remove('auf')});if(zu)return;if(!b){b=new Image();b.className='gross';b.alt=namen[g[3]];b.src='img/'+g[3]+'.webp';e.appendChild(b)}e.classList.add('auf')})}
-  e.innerHTML='<span class="z">'+(g[3]?'<img src="img/'+g[3]+'_k.webp" width="26" height="26" loading="lazy" alt="">':'')+'<b>'+g[0]+'</b><em>'+g[2]+'</em></span><small>'+g[1]+'</small>';t.appendChild(e)});
+   e.setAttribute('aria-expanded','false');
+   e.addEventListener('click',function(){zeig(g[3]);if(innenBild.matches)teller(e,g[3])})}
+  e.innerHTML='<span class="z">'+(g[3]?'<img src="img2/t_'+g[3]+'.webp" width="48" height="48" loading="lazy" alt="">':'')+'<b>'+g[0]+'</b><em>'+g[2]+'</em></span><small>'+g[1]+'</small>';t.appendChild(e)});
  ta.appendChild(t);
  b.addEventListener('click',function(){waehle(n)});
  b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();var m=(n+d+K.length)%K.length;waehle(m);$('r'+m).focus({preventScroll:true})}})});
