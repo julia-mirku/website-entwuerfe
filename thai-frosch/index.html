@@ -102,7 +102,7 @@ main>section{padding:46px 0}
 .tafel li{display:flex;justify-content:space-between;gap:20px;padding:9px 0;font-size:19px}
 .tafel ul{margin:12px 0 14px;max-width:420px}
 .tafel .kn{margin-top:18px}figcaption{margin-top:14px;color:var(--zw);font-size:16px;text-align:center}
-.tafel figure img{width:100%;height:auto}.kok figcaption{margin-top:34px}.kok img{filter:drop-shadow(0 20px 22px rgba(0,22,18,.5))}.foto{border-radius:18px;overflow:hidden}.foto img{transition:transform .9s cubic-bezier(.2,.6,.2,1)}figure:hover .foto img{transform:scale(1.035)}
+.tafel figure img{width:100%;height:auto}.kok figcaption{margin-top:34px}.kb{position:relative}.kb img{position:relative}.kb::before{content:"";position:absolute;inset:22% 3% -3%;border-radius:50%;background:rgba(0,22,18,.6);filter:blur(18px)}.foto{border-radius:18px;overflow:hidden}.foto img{transition:transform .9s cubic-bezier(.2,.6,.2,1)}figure:hover .foto img{transform:scale(1.035)}
 /* Haus */
 .haus{display:grid;grid-template-columns:330px minmax(0,1fr) minmax(0,520px);gap:56px;align-items:center}
 .haus .foto img{width:100%;height:480px;object-fit:cover;object-position:50% 22%}
@@ -129,7 +129,7 @@ dialog{margin:auto;width:min(480px,100% - 32px);max-height:calc(100% - 32px);ove
  .links{display:contents}h1{font-size:38px;line-height:1.08}.lead{font-size:16.500px;line-height:1.42;margin:8px 0 0;max-width:none}.links .kn{order:5;margin-top:20px}.hier{order:6;text-align:center;margin-top:12px}
  .szene{min-width:0;width:min(400px,108%);align-self:center;margin:2px 0 0;left:-6%}.teller{display:none}
  .rechts{margin-top:10px}.stufen span{height:50px}.antwort{height:auto;min-height:352px;margin-top:12px}.wort{font-size:23px;min-height:0}.ant ul{margin-top:2px}.ant li a{min-height:62px}
- main>section{padding:34px 0}.kopfz{margin-bottom:14px}.filter button{padding:0 15px}.karte{display:flex;flex-direction:column}.karte>div{display:contents}.fuss{order:9}.tafel,.haus,.besuch{grid-template-columns:minmax(0,1fr);gap:28px}.tafel ul{max-width:none}.kok img{max-width:330px;margin:0 auto}
+ main>section{padding:34px 0}.kopfz{margin-bottom:14px}.filter button{padding:0 15px}.karte{display:flex;flex-direction:column}.karte>div{display:contents}.fuss{order:9}.tafel,.haus,.besuch{grid-template-columns:minmax(0,1fr);gap:28px}.tafel ul{max-width:none}.kb{max-width:330px;margin:0 auto}
  .haus .foto img{height:400px}.haus .kob{font-size:84px}.gz>*,.gz>.lang,.gz>.lang+.lang{grid-column:1/-1}.gz{gap:22px}table,.besuch small{max-width:none}
  .lage{order:0;margin-top:10px;font-size:15px;justify-content:space-between}.szene,.rechts{order:1}
  .gr{border-bottom:1px solid rgba(255,221,51,.28)}.gr h3{margin:0}.gr h3 button{pointer-events:auto;display:flex;align-items:center;gap:10px;width:100%;min-height:58px;text-align:left;letter-spacing:inherit}.gr h3 i{display:block;font-style:normal;font-size:15px;font-weight:400;color:var(--zw)}.gr h3 svg{display:block;width:16px;height:10px;margin-left:auto;fill:none;stroke:var(--ge);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s;transform:rotate(180deg)}.gr.zu h3 svg{transform:none}
@@ -159,7 +159,7 @@ dialog{margin:auto;width:min(480px,100% - 32px);max-height:calc(100% - 32px);ove
 </div></section>
 
 <section id="tafel"><div class="in tafel"><div><h2>Von unserer Tafel</h2><p class="fragen" style="margin-top:8px">Mittagsmenü, Stand September 2026</p><ul><li><span>Rotes Curry vegetarisch</span><span class="pr">16.–</span></li><li><span>Satay mit Reis</span><span class="pr">14.–</span></li></ul><p style="margin-top:12px;max-width:420px">Zum Mitnehmen rufen Sie uns am besten kurz&nbsp;vorher&nbsp;an.</p><a class="kn v" href="tel:+41415251780">Anrufen und bestellen</a></div>
-<figure class="kok"><img src="img/kokossuppe.webp" width="855" height="900" loading="lazy" alt="Kokosnusssuppe mit Zitrone, Koriander und Chili"><figcaption>Kokosnusssuppe</figcaption></figure>
+<figure class="kok"><div class="kb"><img src="img/kokossuppe.webp" width="855" height="900" loading="lazy" alt="Kokosnusssuppe mit Zitrone, Koriander und Chili"></div><figcaption>Kokosnusssuppe</figcaption></figure>
 <figure><div class="foto"><img src="img/sommerrollen.webp" width="900" height="900" loading="lazy" alt="Teller mit Sommerrollen und zwei Saucen"></div><figcaption>Sommerrollen</figcaption></figure></div></section>
 
 <section id="haus"><div class="in haus"><figure><div class="foto"><img src="img/haus.webp" width="880" height="1429" loading="lazy" alt="Lachende Frau in gelber Bluse vor dem Restaurant"></div></figure>
