@@ -3,23 +3,27 @@
 <meta name="robots" content="noindex,nofollow"><title>SKULL INK Tattoo &amp; Piercing, Aarau</title>
 <meta name="description" content="Tattoo und Piercing bei SKULL INK in Aarau. Jedes Piercing 70 CHF, ohne Termin.">
 <meta name="theme-color" content="#2b0f16"><link rel="icon" href="img/logo.webp">
-<link rel="preload" href="fonts/GrenzeGotisch_400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GrenzeGotisch_400-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/FamiljenGrotesk_400-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:Grenze;src:url(fonts/GrenzeGotisch_400-800.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:Familjen;src:url(fonts/FamiljenGrotesk_400-700.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Grenze Ersatz";src:local("Times New Roman Bold"),local("Noto Serif Bold");font-weight:400 800;size-adjust:86.60%;ascent-override:127.02%;descent-override:43.88%;line-gap-override:0%;unicode-range:U+20-7E,U+A0-17F,U+2013-2014,U+2018-201E,U+2026,U+20AC}
+@font-face{font-family:"Familjen Ersatz";src:local("Arial"),local("Roboto");font-weight:400;size-adjust:94.00%;ascent-override:109.04%;descent-override:23.94%;line-gap-override:0%;unicode-range:U+20-7E,U+A0-17F,U+2013-2014,U+2018-201E,U+2026,U+20AC}
+@font-face{font-family:"Familjen Ersatz";src:local("Arial"),local("Roboto");font-weight:500;size-adjust:99.00%;ascent-override:103.54%;descent-override:22.73%;line-gap-override:0%;unicode-range:U+20-7E,U+A0-17F,U+2013-2014,U+2018-201E,U+2026,U+20AC}
+@font-face{font-family:"Familjen Ersatz";src:local("Arial Bold"),local("Roboto Bold");font-weight:600 700;size-adjust:92.50%;ascent-override:110.81%;descent-override:24.32%;line-gap-override:0%;unicode-range:U+20-7E,U+A0-17F,U+2013-2014,U+2018-201E,U+2026,U+20AC}
 @property --p{syntax:"<length>";inherits:false;initial-value:9px}
 :root{--grund:#2b0f16;--tief:#1c090e;--flaeche:#3a1720;--text:#f3e4da;--leise:#d3b6ab;--lila:#b7a0f5;--kontur:#dccfff;--haut:#eeb298;--rand:clamp(20px,4.4vw,72px)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{background:var(--grund) url(img/korn.webp) 0 0/240px;color:var(--text);font:400 17px/1.5 Familjen,system-ui,sans-serif;overflow-x:hidden}
+body{background:var(--grund) url(img/korn.webp) 0 0/240px;color:var(--text);font:400 17px/1.5 Familjen,"Familjen Ersatz",system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--lila);outline-offset:3px;border-radius:4px}
-h1,h2,.wort{font-family:Grenze,serif;font-weight:560;line-height:.95;letter-spacing:.002em}
+h1,h2,.wort{font-family:Grenze,"Grenze Ersatz",serif;font-weight:560;line-height:.95;letter-spacing:.002em}
 h2{font-size:clamp(44px,4.6vw,66px);margin-bottom:clamp(20px,2.4vw,32px)}
 section{padding:clamp(36px,3.5vw,54px) var(--rand);max-width:1560px;margin:auto;position:relative}
 .kopf{position:fixed;inset:0 0 auto;z-index:20;height:64px;display:flex;align-items:center;gap:30px;padding:0 max(var(--rand),calc((100vw - 1560px)/2 + var(--rand)));background:var(--tief);transition:transform .45s cubic-bezier(.3,.7,.2,1)}
 .kopf.weg{transform:translateY(-102%)}
-.marke{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 25px/1 Grenze,serif;margin-right:auto;white-space:nowrap}
+.marke{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 25px/1 Grenze,"Grenze Ersatz",serif;margin-right:auto;white-space:nowrap}
 .marke img{width:42px;height:46px}
 .kopf nav{display:flex;gap:28px}
 .kopf nav a,.insta{text-decoration:none;font-weight:500;padding:8px 0;transition:color .25s}
@@ -65,7 +69,7 @@ h1 span{display:block}
 .bild img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .bild:hover img{transform:scale(1.035)}
 .bild span{display:block;margin-top:9px;color:var(--leise);transition:color .25s}.bild:hover span{color:var(--lila)}
-.punkte{-webkit-mask-image:radial-gradient(circle,#000 calc(var(--p) - .6px),transparent var(--p));mask-image:radial-gradient(circle,#000 calc(var(--p) - .6px),transparent var(--p));-webkit-mask-size:9px 9px;mask-size:9px 9px;animation:punkte .75s ease-out both}
+.punkte img{-webkit-mask-image:radial-gradient(circle,#000 calc(var(--p) - .6px),transparent var(--p));mask-image:radial-gradient(circle,#000 calc(var(--p) - .6px),transparent var(--p));-webkit-mask-size:9px 9px;mask-size:9px 9px;animation:punkte .75s ease-out both}
 @keyframes punkte{from{--p:0px}to{--p:7.2px}}
 .neben{margin-top:24px;color:var(--leise)}.neben a{color:var(--lila);text-underline-offset:4px}
 /* Piercing */
@@ -108,6 +112,8 @@ main{position:relative;z-index:0}
 footer{background:var(--tief);margin-top:14px;padding:24px max(var(--rand),calc((100vw - 1560px)/2 + var(--rand))) 26px;align-items:center;display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;color:var(--leise);font-size:15px}
 dialog{margin:auto;border:0;padding:0;background:none;color:var(--text);max-width:min(94vw,1100px);max-height:94vh;max-height:94svh;overflow:visible}
 dialog::backdrop{background:rgba(20,7,11,.93)}
+/* Foto laedt noch: dunkler Grund und ein ruhiger Punkt, kein leerer Rahmen */
+dialog.laedt .rahmen,dialog.laedt p{visibility:hidden}dialog.laedt::after{content:"";position:fixed;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:currentColor;animation:warte 1.6s ease-in-out infinite}@keyframes warte{0%,100%{opacity:.15}50%{opacity:.6}}@media(prefers-reduced-motion:reduce){dialog.laedt::after{animation:none;opacity:.5}}
 dialog .rahmen{display:grid;grid-template-columns:56px auto 56px;align-items:center;justify-items:center;gap:8px}
 dialog img{max-height:82vh;max-height:82svh;max-width:min(76vw,900px);border-radius:4px}
 dialog p{text-align:center;padding-top:12px}
@@ -317,15 +323,21 @@ function zeige(){var j=z(window.__JETZT?new Date(window.__JETZT):new Date()),p=p
  $$("[data-woche] tr").forEach(function(r,i){r.className=!sonder&&i===(j.wt===0?2:j.wt===6?1:0)?"heute":""});
  var B=$("[data-fest]");B.hidden=!fest;if(fest)$("table",B).innerHTML=[["24.12.","11:00 bis 16:00","2026-12-24","2026-12-24"],["25.12. bis 27.12.","geschlossen","2026-12-25","2026-12-27"],["28.12. bis 30.12.","13:00 bis 19:00","2026-12-28","2026-12-30"],["31.12.","11:00 bis 16:00","2026-12-31","2026-12-31"],["01.01. bis 03.01.","geschlossen","2027-01-01","2027-01-03"]].map(function(r){return"<tr"+(j.tag>=r[2]&&j.tag<=r[3]?' class="heute"':"")+"><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>"}).join("")}
 zeige();setInterval(zeige,30000)})();
-/* Grosses Foto */
-var D=$("dialog"),dl=[],di=0;
-function dz(i){di=(i+dl.length)%dl.length;var b=$("img",D);b.src="img/"+dl[di][0]+"_g.webp";b.alt=dl[di][2];$("p",D).textContent=dl[di][1]}
-function gross(l,i){dl=l;$$(".vor,.rueck",D).forEach(function(b){b.style.visibility=l.length>1?"":"hidden"});dz(i);if(D.showModal)D.showModal()}
+/* Grosses Foto: erst laden und auspacken, dann Foto und Text zusammen zeigen */
+var D=$("dialog"),dl=[],di=0,dn=0,dv={},dt;
+function dq(i){return"img/"+dl[(i+dl.length)%dl.length][0]+"_g.webp"}
+function dlade(q){return dv[q]||(dv[q]=new Promise(function(ok){var n=0;(function lade(){var v=new Image();v.onload=function(){function da(){ok(v)}if(v.decode)v.decode().then(da,da);else da()};v.onerror=function(){if(n++){delete dv[q];ok(null)}else setTimeout(lade,1500)};v.src=q+(n?"?r="+n:"")})()}))}
+function dz(i){di=(i+dl.length)%dl.length;var nr=++dn,d=dl[di],q=dq(di);clearTimeout(dt);if(!D.open)dt=setTimeout(function(){D.classList.add("laedt");if(D.showModal)D.showModal()},150);
+ dlade(q).then(function(v){if(nr!==dn)return;clearTimeout(dt);var b=$("img",D);b.decoding="sync";b.src=v?v.src:q;b.alt=d[2];$("p",D).textContent=d[1];D.classList.remove("laedt");if(D.showModal&&!D.open)D.showModal();if(dl.length>1){dlade(dq(di+1));dlade(dq(di-1))}})}
+function gross(l,i){dl=l;$$(".vor,.rueck",D).forEach(function(b){b.style.visibility=l.length>1?"":"hidden"});dz(i)}
+D.addEventListener("close",function(){dn++;clearTimeout(dt);D.classList.remove("laedt")});
+document.addEventListener("pointerover",function(e){var k=e.pointerType==="mouse"&&e.target.closest&&e.target.closest(".bild"),m=k&&/([\w-]+?)(_g)?\.webp/.exec($("img",k).getAttribute("src"));if(m)dlade("img/"+m[1]+"_g.webp")});
 $(".vor",D).onclick=function(){dz(di-1)};$(".rueck",D).onclick=function(){dz(di+1)};$(".zu",D).onclick=function(){D.close()};
 D.addEventListener("click",function(e){if(e.target===D||e.target.className==="rahmen")D.close()});D.addEventListener("keydown",function(e){if(dl.length>1&&e.key==="ArrowLeft")dz(di-1);if(dl.length>1&&e.key==="ArrowRight")dz(di+1)});
-function punkte(i){if(RUHIG)return;i.classList.remove("punkte");void i.offsetWidth;i.classList.add("punkte");i.onanimationend=function(e){if(e.animationName==="punkte")i.classList.remove("punkte")}}
+/* das alte Bild bleibt darunter stehen, bis die Punkte zu sind: keine leere Flaeche beim Wechsel */
+function punkte(i,alt){if(RUHIG)return;i.classList.remove("punkte");i.style.background=alt?'url("'+alt+'") 50%/cover':"";void i.offsetWidth;i.classList.add("punkte");i.onanimationend=function(e){if(e.animationName==="punkte"){i.classList.remove("punkte");i.style.background=""}}}
 /* Bild erst zeigen, wenn es da ist */
-function wechsel(img,name,alt,nach){var n=0;(function lade(){var v=new Image();v.onload=function(){if(img._soll!==name)return;img.src=v.src;img.alt=alt;punkte(img.parentNode);nach&&nach()};v.onerror=function(){if(n<3&&img._soll===name)setTimeout(lade,[1500,4000,10000][n++])};img._soll=name;v.src="img/"+name+".webp"+(n?"?r="+n:"")})()}
+function wechsel(img,name,alt,nach){var n=0;(function lade(){var v=new Image();v.onload=function(){function zeig(){if(img._soll!==name)return;var vor=img.complete&&img.naturalWidth?img.currentSrc||img.src:"";img.src=v.src;img.alt=alt;punkte(img.parentNode,vor);nach&&nach()}if(v.decode)v.decode().then(zeig,zeig);else zeig()};v.onerror=function(){if(n<3&&img._soll===name)setTimeout(lade,[1500,4000,10000][n++])};img._soll=name;v.src="img/"+name+".webp"+(n?"?r="+n:"")})()}
 /* Tattoo nach Stil */
 var S=[["Fineline",[["lilie","Eugen","Lilie über den ganzen Rücken"],["falter","Lori Black","Drei Schmetterlinge auf dem Unterarm"],["bluete","Eugen","Lilien auf dem Unterarm"]]],
 ["Lettering",[["ruecken","OCE ONE","Schriftzüge über den ganzen Rücken"],["rippen","OCE ONE","Schriftzug auf den Rippen"],["intensa","OCE ONE","Schriftzug Intensa auf dem Schulterblatt"]]],
