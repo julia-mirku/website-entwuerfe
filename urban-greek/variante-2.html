@@ -36,7 +36,7 @@ body[data-s=vegan]{--lang:url(img2/strich_lang_vegan.webp);--kurz:url(img2/stric
 .anruf svg{display:none;width:21px;height:21px}
 /* Erstes Bild */
 .held{padding:0;overflow-x:clip;position:relative}
-.held .w{position:relative;height:clamp(560px,calc(100svh - 96px),760px);--tb:min(1060px,69.5vw,calc((100svh - 96px)*1.46))}
+.held .w{position:relative;height:clamp(560px,calc(100svh - 96px),760px);--tb:min(max(1060px,min(1200px,(100svh - 96px)*1.2)),69.5vw,calc(77vw - 186px),calc((100svh - 96px)*1.36))}
 .links{position:absolute;z-index:3;left:var(--rand);top:0;bottom:0;width:clamp(330px,25.6vw,376px);display:flex;flex-direction:column;justify-content:center;gap:19px;padding-bottom:26px}
 h1{font-size:clamp(44px,min(3.95vw,8.6svh),58px)}.links>p{color:var(--leise)}
 .saucen{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -163,6 +163,9 @@ dialog.recht{margin:auto;width:min(560px,calc(100vw - 32px));height:fit-content;
 /* Fusszeile schmal: am Computer eine Zeile, am Telefon ohne Leerraum */
 footer{padding:14px 0}footer .w{align-items:center;gap:0 30px}footer .w>span{text-wrap:balance}
 @media(max-width:640px){footer{padding:10px 0 12px}footer button{padding:11px 0}footer .recht-links{gap:26px}footer .w>span:not(.recht-links){flex:1 0 100%}}
+/* Erster Bildschirm fuellt auch hohe Fenster; am Telefon passt der Knopf ganz ins Bild */
+@media(min-width:961px) and (min-aspect-ratio:1/1){.held .w{height:max(560px,calc(100svh - 96px))}}
+@media(max-width:640px){.held .w{gap:11px}.buehne{gap:9px}.info{gap:8px}}
 </style>
 </head>
 <body id="top" data-s="urban">
