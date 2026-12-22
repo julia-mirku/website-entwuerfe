@@ -537,6 +537,30 @@ function paketMagie(wrap, bx, boxes) {
   };
   return api;
 }
+/* Kugeln am Baum: gleiches Schwingen wie bisher (4 Grad, 2,2 s); geht die Maus weg, pendelt die Kugel vom jetzigen Winkel in 0,5 s ruhig aus */
+function kugelSchwung(tr) {
+  var S = [0, 4, 0, -4, 0].map(function (w) { return { transform: 'rotate(' + w + 'deg)' }; }).filter(function (x, i) { return i !== 2; }), O = [0, .25, .75, 1];
+  S.forEach(function (x, i) { x.offset = O[i]; x.easing = 'ease-in-out'; });
+  [].forEach.call(tr.querySelectorAll('.xball'), function (b) {
+    var sw = b.querySelector('.xb-sw'), an = [], lauf = false; if (!sw || !sw.animate) return;
+    function winkel() { var m = /matrix\(([^,]+),([^,]+)/.exec(getComputedStyle(sw).transform); return m ? Math.atan2(+m[2], +m[1]) * 180 / Math.PI : 0; }
+    function weg() { an.forEach(function (a) { a.onfinish = null; a.cancel(); }); an = []; }
+    function stand() {
+      var soll = (matchMedia('(hover:hover)').matches && b.matches(':hover')) || b.matches(':focus-visible');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) soll = false;
+      if (soll === lauf) return; lauf = soll;
+      var w = winkel(); weg();
+      if (soll) {
+        if (Math.abs(w) < .05) { an = [sw.animate(S, { duration: 2200, iterations: Infinity })]; return; }
+        var d = Math.max(200, 550 * (4 - w) / 4);
+        an = [sw.animate([{ transform: 'rotate(' + w + 'deg)' }, { transform: 'rotate(4deg)' }], { duration: d, easing: 'ease-in-out', fill: 'forwards' }), sw.animate(S, { duration: 2200, delay: d, iterationStart: .25, iterations: Infinity })];
+      } else if (Math.abs(w) >= .05) {
+        var a = sw.animate([{ transform: 'rotate(' + w + 'deg)' }, { transform: 'rotate(0deg)' }], { duration: 500, easing: 'cubic-bezier(.3,0,.3,1)' }); an = [a]; a.onfinish = function () { an = []; };
+      }
+    }
+    ['mouseenter', 'mouseleave', 'focus', 'blur'].forEach(function (e) { b.addEventListener(e, stand); });
+  });
+}
 function treeAndGifts() {
   var sec = document.getElementById('muster'); if (!sec) return;
   var cards = [].slice.call(sec.querySelectorAll('a.mcard')); if (!cards.length) return;
@@ -563,7 +587,7 @@ function treeAndGifts() {
     '</div></div>');
   function small() { var sm = wrap.querySelector('.xg-small'); sm.innerHTML = ''; (t('small1') + ' ' + t('small2')).replace(/\. (?=[A-ZÄÖÜÉ])/g, '.\n').split('\n').forEach(function (x) { var sp = document.createElement('span'); sp.textContent = x; sm.appendChild(sp); }); }
   var mbox = sec.querySelector('.mbox'); (mbox ? mbox.parentNode : sec.querySelector('.wrap')).insertBefore(wrap, mbox ? mbox.nextSibling : null);
-  applyT(wrap);
+  applyT(wrap); kugelSchwung(wrap);
 
   var inp = wrap.querySelector('.xg-name'), err = wrap.querySelector('.xg-err'), bx = wrap.querySelector('.xboxes'),
       pz = wrap.querySelector('.xprize'), ref = wrap.querySelector('.xg-ref'), wa = wrap.querySelector('.xp-wa'), ml = wrap.querySelector('.xp-mail'), cur = null, boxes = bx.querySelectorAll('.xbox'), magie = paketMagie(wrap, bx, boxes);
@@ -695,6 +719,17 @@ function advent() {
   before.parentNode.insertBefore(s, before);
   applyT(s);
   var out = s.querySelector('.xdoor-out'), shown = 0;
+  /* Tipp unter den Türchen: Höhe wächst ruhig in 0,28 s, die Schneekugel rutscht mit */
+  var tan = null;
+  function ruhig(zeigen) {
+    var war = !out.hidden, h0 = war ? out.offsetHeight : 0; if (tan) { tan.cancel(); tan = null; }
+    zeigen(); if (!out.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var h1 = out.offsetHeight; if (h0 === h1) return;
+    var c = getComputedStyle(out), a = { height: h0 + 'px' }, z = { height: h1 + 'px' };
+    if (!war) ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth', 'marginTop'].forEach(function (k) { a[k] = '0px'; z[k] = c[k]; });
+    a.boxSizing = z.boxSizing = 'border-box'; a.overflow = z.overflow = 'hidden';
+    tan = out.animate([a, z], { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)' }); tan.onfinish = function () { tan = null; };
+  }
   function render() {
     if (!shown) return;
     var n = shown, d = dayName(n);
@@ -720,7 +755,7 @@ function advent() {
     b.setAttribute('aria-label', t('a_door') + ' ' + n);
     b.addEventListener('click', function () {
       tagNeu(); if (n === today) b.classList.add('open');
-      shown = n; out.hidden = false; render();
+      shown = n; ruhig(function () { out.hidden = false; render(); });
     });
   });
   onLang.push(function () { render(); [].forEach.call(s.querySelectorAll('.xdoor'), function (b) { b.setAttribute('aria-label', t('a_door') + ' ' + b.getAttribute('data-d')); }); });

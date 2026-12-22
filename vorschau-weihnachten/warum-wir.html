@@ -3772,7 +3772,7 @@ html body [data-l="de"] h1:not(#zz){-webkit-hyphens:manual!important;hyphens:man
 /* 360 FR: Adresszeile «votre-commerce.ch» wurde mitten getrennt */
 @media (max-width:380px){html body main.ww div.ww-addr.ww-addr{gap:5px;padding-left:12px;padding-right:14px}}
 </style>
-<script id="xmas-mode">(function(){var on=false;try{var q=new URLSearchParams(location.search).get("xmas");if(q==="1"||q==="0")sessionStorage.setItem("jr-xmas",q);var f=sessionStorage.getItem("jr-xmas");if(f==="1")on=true;else if(f==="0")on=false;else{var d=new Date(),m=d.getMonth()+1,t=d.getDate();/* 01.12.–14.01., Zürcher Datum */try{var c=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit"}).format(d).split("-");if(c.length===3){m=+c[1];t=+c[2];}}catch(e){}on=(m===12)||(m===1&&t<=14);if(d>=new Date("2027-01-15T00:00:00+01:00"))on=false;}}catch(e){}if(on){document.documentElement.classList.add("xmas");document.write('<link rel="stylesheet" href="xmas.css?v=52"><script defer src="xmas.js?v=52"><\/script>');}})();</script></head>
+<script id="xmas-mode">(function(){var on=false;try{var q=new URLSearchParams(location.search).get("xmas");if(q==="1"||q==="0")sessionStorage.setItem("jr-xmas",q);var f=sessionStorage.getItem("jr-xmas");if(f==="1")on=true;else if(f==="0")on=false;else{var d=new Date(),m=d.getMonth()+1,t=d.getDate();/* 01.12.–14.01., Zürcher Datum */try{var c=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit"}).format(d).split("-");if(c.length===3){m=+c[1];t=+c[2];}}catch(e){}on=(m===12)||(m===1&&t<=14);if(d>=new Date("2027-01-15T00:00:00+01:00"))on=false;}}catch(e){}if(on){document.documentElement.classList.add("xmas");document.write('<link rel="stylesheet" href="xmas.css?v=54"><script defer src="xmas.js?v=54"><\/script>');}})();</script></head>
 <body class="j78page wwpage"><script id="xmas-load">(function(){var H=document.documentElement;if(!H.classList.contains("xmas"))return;
 var ny=false;try{ny=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-")[1]==="01";}catch(e){ny=new Date().getMonth()===0;}if(ny)H.classList.add("xny");
 var force=false;try{force=new URLSearchParams(location.search).get("xmas")==="1";if(sessionStorage.getItem("jr-xmas-load")&&!force)return;sessionStorage.setItem("jr-xmas-load","1");}catch(e){}
@@ -6211,5 +6211,22 @@ html body footer:not(#zz):not(#zy):not(#zx):not(#zw){padding-top:8px!important}h
 @media(max-width:600px){html body footer .wrap{row-gap:0!important}html body footer .j121a{font-size:14px;text-wrap:balance}}
 @media(min-width:601px) and (max-width:900px){html body footer:not(#zz):not(#zy):not(#zx):not(#zw){padding-bottom:84px!important}}
 </style>
+<style id="maus-zone-22-12">/* 22.12.2026: Beim Zeigen hebt sich die Karte wie bisher, die Zone fuer die Maus bleibt darunter liegen (kein Zittern am unteren Rand) */
+@media(hover:hover){
+html body #fragen details,html body #fragen details>summary,html body .j78kp .kpc,#ki-assistent .aid,html body .uchips li:not(.ubtn),.totop,.cinfo .trust.hours.hz{position:relative}
+html body #fragen details:hover,html body .j78kp .kpc:hover,#ki-assistent .aid:hover,html body #leistungen .sv:not(#zz):not(#zy):hover,html body .uchips li:not(.ubtn):hover,.totop:hover,.cinfo .trust.hours.hz:hover{z-index:0}
+html body #fragen details[open]:hover::after,html body #fragen details:not([open]):hover>summary::after,html body .j78kp .kpc:hover::after,#ki-assistent .aid:hover::after,html body #leistungen .sv:not(#zz):not(#zy):hover::after,html body .uchips li:not(.ubtn):hover::after,.totop:hover::after,.cinfo .trust.hours.hz:hover::after{content:"";position:absolute;inset:-2px -2px -7px;z-index:-1;border-radius:inherit;background:none;pointer-events:auto}
+:where(html body .btn,html body .contact .box,html body .wcard,html body .j78back){position:relative}
+html body .btn:hover,html body .contact .box:hover,html body .wcard:hover,html body .j78back:hover{z-index:0}
+html body .btn:hover::before,html body .contact .box:hover::after,html body .wcard:hover::after,html body .j78back:hover::after{content:"";position:absolute;inset:-2px -2px -7px;z-index:-1;margin:0;border-radius:inherit;background:none;pointer-events:auto}
+html body .btn:hover::before{inset:-2px -2px -5px}
+html body .j78back:hover::after{inset:-2px -2px -6px}
+html body .btn.aid-b:hover::before{inset:-2px -2px -9px}
+html body .wcard:hover::after{inset:-2px -2px -10px}
+html body .tphone:hover{z-index:0}
+html body .tphone:hover::after{content:"";position:absolute;inset:-2px -11px -12px;z-index:-1;border-radius:inherit;background:none;pointer-events:auto}
+#ki-assistent .aid:hover::after{inset:-3px -3px -8px}
+.totop:hover::after{inset:0 0 -5px}
+}</style>
 </body>
 </html>

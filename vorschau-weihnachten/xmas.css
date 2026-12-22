@@ -107,9 +107,6 @@ html.xmas #muster .mbox{display:none}
 .xball:has(.xb-b) .xb-sw:before{content:"";position:absolute;left:1px;right:1px;bottom:1px;height:calc(var(--bs) - 2px);border-radius:50%;box-shadow:0 2px 3px rgba(31,35,40,.45)}
 .xb-n{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:var(--xi);color:#fff;font:700 14px/1 'Albert Sans',system-ui,sans-serif;font-style:normal;padding:7px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .15s}
 .xball:hover .xb-n,.xball:focus-visible .xb-n{opacity:1}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .xball:hover .xb-sw,.xball:focus-visible .xb-sw{animation:xsw 1.1s ease-in-out infinite}
-}
 @keyframes xsw{0%,100%{transform:rotate(0)}25%{transform:rotate(9deg)}75%{transform:rotate(-9deg)}}
 
 /* ---------- Geschenke ---------- */
@@ -197,9 +194,7 @@ html.xmas .usart .heart{display:none}
 .xtree .xball:before{content:"";pointer-events:none;position:absolute;left:-9%;width:124%;height:calc(var(--bs) * 1.24);bottom:calc(var(--bs) * -.2);border-radius:50%;background:radial-gradient(closest-side,rgba(5,22,14,.62) 62%,rgba(5,22,14,.3) 80%,rgba(5,22,14,0))}
 .xtree .xball:nth-last-child(-n+5):before{width:112%;left:-5%;height:calc(var(--bs) * 1.1);bottom:calc(var(--bs) * -.06);opacity:.6}
 .xtree .xball:has(.xb-b) .xb-sw:before{display:none}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .xtree .xball:hover .xb-sw,.xtree .xball:focus-visible .xb-sw{animation:xswb 2.2s ease-in-out infinite}
-}
+/* Schwingen der Kugeln: kugelSchwung() in xmas.js */
 @keyframes xswb{0%,100%{transform:rotate(0)}25%{transform:rotate(4deg)}75%{transform:rotate(-4deg)}}
 
 /* ---------- Wunschzettel ---------- */

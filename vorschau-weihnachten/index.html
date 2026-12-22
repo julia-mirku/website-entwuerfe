@@ -3818,7 +3818,7 @@ html body [data-l="de"] h1:not(#zz){-webkit-hyphens:manual!important;hyphens:man
 /* 360 FR: Adresszeile «votre-commerce.ch» wurde mitten getrennt */
 @media (max-width:380px){html body main.ww div.ww-addr.ww-addr{gap:5px;padding-left:12px;padding-right:14px}}
 </style>
-<script id="xmas-mode">(function(){var on=false;try{var q=new URLSearchParams(location.search).get("xmas");if(q==="1"||q==="0")sessionStorage.setItem("jr-xmas",q);var f=sessionStorage.getItem("jr-xmas");if(f==="1")on=true;else if(f==="0")on=false;else{var d=new Date(),m=d.getMonth()+1,t=d.getDate();/* 01.12.–14.01., Zürcher Datum */try{var c=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit"}).format(d).split("-");if(c.length===3){m=+c[1];t=+c[2];}}catch(e){}on=(m===12)||(m===1&&t<=14);if(d>=new Date("2027-01-15T00:00:00+01:00"))on=false;}}catch(e){}if(on){document.documentElement.classList.add("xmas");document.write('<link rel="stylesheet" href="xmas.css?v=52"><script defer src="xmas.js?v=52"><\/script>');}else{/* Geschenk-Code bleibt bis 31.01.2027 sichtbar, ohne Baum */var z="";try{z=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}catch(e){}if(z>="2027-01-15"&&z<="2027-01-31"){document.documentElement.classList.add("xgift");document.write('<link rel="stylesheet" href="xmas.css?v=52"><script defer src="xmas.js?v=52"><\/script>');}}})();</script><style id="btn-schrift">.xprize button.btn{font-family:inherit}</style>
+<script id="xmas-mode">(function(){var on=false;try{var q=new URLSearchParams(location.search).get("xmas");if(q==="1"||q==="0")sessionStorage.setItem("jr-xmas",q);var f=sessionStorage.getItem("jr-xmas");if(f==="1")on=true;else if(f==="0")on=false;else{var d=new Date(),m=d.getMonth()+1,t=d.getDate();/* 01.12.–14.01., Zürcher Datum */try{var c=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit"}).format(d).split("-");if(c.length===3){m=+c[1];t=+c[2];}}catch(e){}on=(m===12)||(m===1&&t<=14);if(d>=new Date("2027-01-15T00:00:00+01:00"))on=false;}}catch(e){}if(on){document.documentElement.classList.add("xmas");document.write('<link rel="stylesheet" href="xmas.css?v=54"><script defer src="xmas.js?v=54"><\/script>');}else{/* Geschenk-Code bleibt bis 31.01.2027 sichtbar, ohne Baum */var z="";try{z=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}catch(e){}if(z>="2027-01-15"&&z<="2027-01-31"){document.documentElement.classList.add("xgift");document.write('<link rel="stylesheet" href="xmas.css?v=54"><script defer src="xmas.js?v=54"><\/script>');}}})();</script><style id="btn-schrift">.xprize button.btn{font-family:inherit}</style>
 </head>
 <body><script id="xmas-load">(function(){var H=document.documentElement;if(!H.classList.contains("xmas"))return;
 var ny=false;try{ny=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-")[1]==="01";}catch(e){ny=new Date().getMonth()===0;}if(ny)H.classList.add("xny");
@@ -6806,5 +6806,32 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
+<style id="maus-zone-22-12">/* 22.12.2026: Beim Zeigen hebt sich die Karte wie bisher, die Zone fuer die Maus bleibt darunter liegen (kein Zittern am unteren Rand) */
+@media(hover:hover){
+html body #fragen details,html body #fragen details>summary,html body .j78kp .kpc,#ki-assistent .aid,html body .uchips li:not(.ubtn),.totop,.cinfo .trust.hours.hz{position:relative}
+html body #fragen details:hover,html body .j78kp .kpc:hover,#ki-assistent .aid:hover,html body #leistungen .sv:not(#zz):not(#zy):hover,html body .uchips li:not(.ubtn):hover,.totop:hover,.cinfo .trust.hours.hz:hover{z-index:0}
+html body #fragen details[open]:hover::after,html body #fragen details:not([open]):hover>summary::after,html body .j78kp .kpc:hover::after,#ki-assistent .aid:hover::after,html body #leistungen .sv:not(#zz):not(#zy):hover::after,html body .uchips li:not(.ubtn):hover::after,.totop:hover::after,.cinfo .trust.hours.hz:hover::after{content:"";position:absolute;inset:-2px -2px -7px;z-index:-1;border-radius:inherit;background:none;pointer-events:auto}
+:where(html body .btn,html body .contact .box,html body .wcard,html body .j78back){position:relative}
+html body .btn:hover,html body .contact .box:hover,html body .wcard:hover,html body .j78back:hover{z-index:0}
+html body .btn:hover::before,html body .contact .box:hover::after,html body .wcard:hover::after,html body .j78back:hover::after{content:"";position:absolute;inset:-2px -2px -7px;z-index:-1;margin:0;border-radius:inherit;background:none;pointer-events:auto}
+html body .btn:hover::before{inset:-2px -2px -5px}
+html body .j78back:hover::after{inset:-2px -2px -6px}
+html body .btn.aid-b:hover::before{inset:-2px -2px -9px}
+html body .wcard:hover::after{inset:-2px -2px -10px}
+html body .tphone:hover{z-index:0}
+html body .tphone:hover::after{content:"";position:absolute;inset:-2px -11px -12px;z-index:-1;border-radius:inherit;background:none;pointer-events:auto}
+#ki-assistent .aid:hover::after{inset:-3px -3px -8px}
+.totop:hover::after{inset:0 0 -5px}
+}</style>
+<style id="fragen-ruhig-22-12">html body #fragen details.fzu summary .pm{background:var(--sky)}html body #fragen details.fzu summary .pm::after{transform:translate(-50%,-50%) rotate(90deg)}</style>
+<script id="fragen-ruhig-22-12-js">/* 22.12.2026: Fragen gehen ruhig auf und zu (0,28 s); bei reduzierter Bewegung sofort */
+(function(){var F=document.getElementById('fragen');if(!F||!F.animate)return;
+addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('summary'),d=s&&s.parentNode;if(!d||d.tagName!=='DETAILS'||!F.contains(d)||e.defaultPrevented)return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+e.preventDefault();var h=d.offsetHeight,auf=!d.open||d.classList.contains('fzu');if(d.fan){d.fan.onfinish=null;d.fan.cancel();d.fan=null}
+var z;if(auf){d.classList.remove('fzu');d.open=true;z=d.offsetHeight}else{d.open=false;z=d.offsetHeight;d.open=true;d.classList.add('fzu')}
+d.style.overflow='hidden';d.style.boxSizing='border-box';
+var a=d.fan=d.animate([{height:h+'px'},{height:z+'px'}],{duration:280,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+a.onfinish=function(){d.fan=null;if(!auf){d.open=false;d.classList.remove('fzu')}d.style.overflow='';d.style.boxSizing='';a.cancel()}})})();</script>
 </body>
 </html>
