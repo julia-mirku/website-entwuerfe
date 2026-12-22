@@ -599,5 +599,11 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 @media(hover:hover){
 .schnitt .trz:hover .tr{transform:scale(1.04,.92)}
 }
+
+/* Fusszeile schmaler, 22.12.2026 */
+footer{padding-top:8px;padding-bottom:8px}
+@media(max-width:700px){footer{padding-top:14px;padding-bottom:4px}footer .in{row-gap:0}footer .von{padding-top:6px}footer nav a,footer nav button{display:inline-flex;align-items:center;min-height:40px}}
+@media(min-width:561px) and (max-width:900px){footer{padding-top:4px;padding-bottom:12px}footer .in{row-gap:0}footer b{flex:0 1 auto}footer nav{margin-left:auto}footer .von{order:3;padding-top:0;font-size:15px}footer nav a,footer nav button{display:inline-flex;align-items:center;min-height:40px}}
+@media(min-width:400px) and (max-width:560px){footer{padding-top:4px;padding-bottom:12px}footer .in{column-gap:10px}footer b{flex:0 0 auto;font-size:15px}footer nav{margin-left:auto;gap:10px;font-size:13.5px}footer .von{order:3;padding-top:0}}
 </style>
 </body></html>
