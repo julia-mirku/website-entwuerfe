@@ -81,13 +81,13 @@ section{padding:44px 0}
 .reiter button[aria-selected=true]{background:var(--blau);color:#FBF6EC}
 .karte{display:grid;grid-template-columns:372px 1fr;gap:44px}
 .bild{position:relative;height:410px;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 34px -20px rgba(60,36,12,.75)}
-.bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.035);transition:opacity .5s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.035);transition:opacity .28s,transform .9s cubic-bezier(.2,.7,.2,1);color:transparent}
 .bild img.an{opacity:1;transform:none}
-/* 22.12: beim Wechsel scheint der helle Grund nicht mehr durch das Foto */
-.bild{isolation:isolate}.bild img{mix-blend-mode:plus-lighter}
+.bild{isolation:isolate}
 .bildname{margin-top:10px;font-size:15.5px;color:var(--leise);min-height:24px}
 .tafeln{display:grid}
 .tafel{grid-area:1/1;columns:2;column-gap:44px;visibility:hidden;opacity:0;transition:opacity .14s,visibility .14s}
+.tafel:not(.an){pointer-events:none}
 .tafel.an{visibility:visible;opacity:1;transition:opacity .3s .08s,visibility 0s}
 .tafel.eins{columns:1}
 .g{break-inside:avoid;display:block;width:100%;text-align:left;padding:7px 10px;margin:0 -10px;border-radius:10px;transition:background .25s}
@@ -351,23 +351,42 @@ var K=[["Antipasti und Salate","antipasto",[
 ["Tagliata di manzo","Rindfleisch in Tranchen mit Rucola, Cherrytomaten, Parmesan und Rosmarinkartoffeln","48.90","tagliata"],
 ["Ossobuco di manzo","Rindsossobuco mit Safranrisotto","48.90","ossobuco"],
 ["Parmigiana, vegetarisch","Auberginen, Tomaten, Grana Padano, Mozzarella und Basilikum","28.90"]]]];
+/* Fotowechsel 22.12: jedes Gericht hat sein eigenes Foto im Stapel. Das zuletzt gewaehlte blendet oben ein,
+   das vorige bleibt darunter deckend, bis es verdeckt ist. Ein neuer Wunsch gilt sofort, nichts wartet auf das Laden */
+function stapel(alle){var ziel=null,oben=0,uhr=0;return function(e){if(e===ziel)return;ziel=e;if(!e._z)e.style.zIndex=e._z=++oben;
+  alle.forEach(function(k){if((k._z||0)>e._z)k.classList.remove('an')});e.classList.add('an');clearTimeout(uhr);
+  uhr=setTimeout(function(){alle.forEach(function(k){if(k===e)return;k.style.transition='none';k.classList.remove('an');k._z=0;k.style.zIndex=''});e.offsetWidth;alle.forEach(function(k){k.style.transition=''});e.style.zIndex=e._z=oben=1},400)}}
+/* Zeile unter der Maus: nur die letzte zaehlt, auch wenn die Karte unter der ruhigen Maus wechselt oder scrollt */
+var maus=null,wo=null,rz=0,sz=0;
+function zeile(g){if(g===wo)return;wo=g;clearTimeout(rz);marke(g);if(g.dataset.f)zeig(g.dataset.f);else rz=setTimeout(grund,90)}
+function marke(g){document.querySelectorAll('.g.an').forEach(function(x){if(x!==g)x.classList.remove('an')});if(g)g.classList.add('an')}
+function pruefe(){sz=0;if(!maus)return;var e=document.elementFromPoint(maus.x,maus.y),g=e&&e.closest('.tafel.an .g');if(g)zeile(g)}
+document.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')maus={x:e.clientX,y:e.clientY}},{passive:true});
+document.documentElement.addEventListener('mouseleave',function(){maus=null});
+addEventListener('scroll',function(){if(maus&&!sz)sz=setTimeout(pruefe,60)},{passive:true});
+$('tafeln').addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;maus={x:e.clientX,y:e.clientY};var g=e.target.closest('.tafel.an .g');if(g)zeile(g)});
+/* am Computer liegen alle Fotos bereit, bevor jemand zur Karte kommt */
+function vorab(f){if(!matchMedia('(hover:hover) and (min-width:640px)').matches)return;if(document.readyState==='complete')f();else addEventListener('load',f)}
 var namen={pizza:""},rt=document.querySelector('.reiter'),ta=$('tafeln'),bi=$('bild'),bilder={},akt=0;
 K.forEach(function(k){k[2].forEach(function(g){if(g[3])namen[g[3]]=g[0]})});
-Object.keys(namen).forEach(function(f){var i=new Image();i.alt=namen[f]||'Pizza aus unserer Küche';i.dataset.src='img/'+f+'.webp';bi.appendChild(i);bilder[f]=i});
+Object.keys(namen).forEach(function(f){var i=new Image();i.alt=namen[f]||'Pizza aus unserer Küche';i.dataset.src='img/'+f+'.webp';i.style.background='url(img/'+f+'_k.webp) center/cover';bi.appendChild(i);bilder[f]=i});
+/* Gericht ohne eigenes Foto: der Gastraum, ohne Unterschrift */
+bilder.raum=new Image();bilder.raum.alt='Gastraum am Abend';bilder.raum.dataset.src='img/raum.webp';bilder.raum.style.background='#3B2414';bi.appendChild(bilder.raum);
+var oben=stapel(Object.keys(bilder).map(function(f){return bilder[f]}));vorab(function(){Object.keys(bilder).forEach(lade)});
 var innenBild=matchMedia('(max-width:639px)');
-function lade(f){var i=bilder[f];if(!i.getAttribute('src'))i.src=i.dataset.src}
-function zeig(f){lade(f);for(var n in bilder)bilder[n].classList.toggle('an',n===f);$('bildname').textContent=namen[f]||'Pizza aus unserer Küche';
- document.querySelectorAll('.g[data-f]').forEach(function(g){g.classList.toggle('an',g.dataset.f===f)})}
+function lade(f){var i=bilder[f];if(i.getAttribute('src'))return;i.src=i.dataset.src;if(i.decode)i.decode().catch(function(){})}
+function zeig(f){lade(f);oben(bilder[f]);$('bildname').textContent=namen[f]||'Pizza aus unserer Küche'}
+function grund(){lade('raum');oben(bilder.raum);$('bildname').textContent=''}
 K.forEach(function(k,n){
  var b=document.createElement('button');b.type='button';b.role='tab';b.setAttribute('role','tab');b.id='r'+n;b.textContent=k[0];b.setAttribute('aria-controls','t'+n);rt.appendChild(b);
  var t=document.createElement('div');t.className='tafel'+(k[2].length<7?' eins':'');t.id='t'+n;t.setAttribute('role','tabpanel');t.setAttribute('aria-labelledby','r'+n);
  k[2].forEach(function(g){var e=document.createElement(g[3]?'button':'div');e.className='g';if(g[3]){e.type='button';e.dataset.f=g[3];
-   e.addEventListener('mouseenter',function(){zeig(g[3])});e.addEventListener('click',function(){zeig(g[3]);if(!innenBild.matches)return;var b=e.querySelector('.gross'),zu=b&&e.classList.contains('auf');document.querySelectorAll('.g.auf').forEach(function(x){x.classList.remove('auf')});if(zu)return;if(!b){b=new Image();b.className='gross';b.alt=namen[g[3]]||'';b.src='img/'+g[3]+'.webp';e.appendChild(b)}e.classList.add('auf')});e.addEventListener('focus',function(){zeig(g[3])})}
+   e.addEventListener('click',function(){wo=null;zeile(e);if(!innenBild.matches)return;var b=e.querySelector('.gross'),zu=b&&e.classList.contains('auf');document.querySelectorAll('.g.auf').forEach(function(x){x.classList.remove('auf')});if(zu)return;if(!b){b=new Image();b.className='gross';b.alt=namen[g[3]]||'';b.src='img/'+g[3]+'.webp';e.appendChild(b)}e.classList.add('auf')});e.addEventListener('focus',function(){if(e.matches(':focus-visible'))zeile(e)})}
   e.innerHTML='<span class="z">'+(g[3]?'<img src="img/'+g[3]+'_k.webp" width="26" height="26" alt="">':'')+'<b>'+g[0]+'</b><em>'+g[2]+'</em></span><small>'+g[1]+'</small>';t.appendChild(e)});
  ta.appendChild(t);
  b.addEventListener('click',function(){waehle(n)});
  b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();var m=(n+d+K.length)%K.length;waehle(m);$('r'+m).focus()}})});
-function waehle(n){akt=n;K.forEach(function(k,i){var a=i===n;$('r'+i).setAttribute('aria-selected',a);$('r'+i).tabIndex=a?0:-1;$('t'+i).classList.toggle('an',a)});$('dazu').hidden=n!==2&&n!==3;zeig(K[n][1])}
+function waehle(n){akt=n;K.forEach(function(k,i){var a=i===n;$('r'+i).setAttribute('aria-selected',a);$('r'+i).tabIndex=a?0:-1;$('t'+i).classList.toggle('an',a)});$('dazu').hidden=n!==2&&n!==3;clearTimeout(rz);wo=null;zeig(K[n][1]);marke($('t'+n).querySelector('[data-f="'+K[n][1]+'"]'));requestAnimationFrame(pruefe)}
 waehle(0);
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();setTimeout(function(){Object.keys(bilder).forEach(lade)},700)}},{rootMargin:'300px'}).observe($('karte'));
 
