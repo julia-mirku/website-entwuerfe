@@ -422,7 +422,7 @@ let knopf=null,raf=0;const weich=x=>x<.5?2*x*x:1-2*(1-x)*(1-x);
 function fahre(ms){von={...(knopf||z)};t0=performance.now();dauer=ms;bisT=t0+ms+(ruhig?0:7000);if(!raf)raf=requestAnimationFrame(bild)}
 let tt=0,tl=0;
 function bild(n){raf=0;const x=dauer?Math.max(0,Math.min(1,(n-t0)/dauer)):1;for(const k in ziel)z[k]=von[k]+(ziel[k]-von[k])*weich(x);knopf={...z};
- if(dauer>2000&&x<.7){const f=x*9;z.l=ziel.l*(x<.18?0:(Math.sin(f*7)>.1||x>.45?Math.min(1,(x-.18)*3):.15));z.c=ziel.c*Math.max(0,(x-.4)*1.67)}
+ if(dauer>2000&&x<1){const f=x*9;/* bis zum Ende, sonst springt das Licht bei 70 % */z.l=ziel.l*(x<.18?0:(Math.sin(f*7)>.1||x>.45?Math.min(1,(x-.18)*3):.15));z.c=ziel.c*Math.max(0,(x-.4)*1.67)}
  const rest=Math.max(0,Math.min(1,(bisT-n)/1800));tt+=Math.min(.05,(n-(tl||n))/1000)*rest;tl=n;if(fertig==2)male(tt);zeig();if(n<bisT&&(!document.hidden))raf=requestAnimationFrame(bild);else tl=0}
 function zeig(){const q=x<1?z:ziel;var x;$$('.bahn').forEach(e=>{const v=(knopf||z)[e.dataset.k],k=e.querySelector('.kn'),f=e.querySelector('.fl');if(hoch()){k.style.left='';k.style.top=`calc(4px + ${(1-v)*100}% - ${(1-v)*8}px)`;f.style.height=`calc(${v*100}% - ${v*8}px)`;f.style.width=''}else{k.style.left=v*100+'%';f.style.width=v*100+'%';f.style.height=''}e.setAttribute('aria-valuenow',Math.round(v*100))});
  $$('.punkt').forEach(e=>e.setAttribute('aria-pressed',ziel[e.dataset.k]>.04));
@@ -437,7 +437,7 @@ function ziehen(e,setz,senk){let an=0,st=null;const wo=v=>{const r=e.getBounding
 $$('.bahn').forEach(e=>{const k=e.dataset.k,s=v=>{ziel[k]=v;z[k]=v;if(knopf)knopf[k]=v;if(k=='h'){ziel.ws=0;ziel.w=Math.max(ziel.w,.5)}$$('.sz').forEach(x=>x.setAttribute('aria-pressed',false));fahre(ruhig?0:350)};ziehen(e,s,hoch);e.setAttribute('aria-valuemin',0);e.setAttribute('aria-valuemax',100);
  e.onkeydown=v=>{const d={ArrowUp:.05,ArrowRight:.05,ArrowDown:-.05,ArrowLeft:-.05}[v.key];if(v.key=='Home'||v.key=='End'){v.preventDefault();s(v.key=='End'?1:0)}else if(d){v.preventDefault();s(Math.max(0,Math.min(1,ziel[k]+d)))}}});
 addEventListener('resize',()=>{mass();zeig();plan()});
-wahl();start();zeig();
+wahl();mass();/* Lichtpunkte sofort an ihren Platz */start();zeig();
 
 /* Tischplan */
 /* Hufeisen um die Tanzflaeche: zwei gleiche Seiten, darunter mittige, gleich volle Reihen */
@@ -507,11 +507,11 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
 (()=>{const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,pl=$('#p');
 function ort(e){const m=/translate\(([-\d.]+)px,\s*([-\d.]+)px/.exec(e.style.transform);return m?[+m[1],+m[2]]:[0,0]}
 function anstossen(von){if(ruhig)return;const alle=$$('.platz',pl).filter(e=>!e.firstChild.classList.contains('weg')),o=von?ort(von):[pl.viewBox.baseVal.width/2,pl.viewBox.baseVal.height*.3],rund=$('.form button[data-f=r]').getAttribute('aria-pressed')=='true';
- alle.forEach(e=>{const q=ort(e),d=Math.hypot(q[0]-o[0],q[1]-o[1])*1.5,tp=$('.tp',e),kz=tp.nextElementSibling;
+ alle.forEach(e=>{const q=ort(e),d=Math.hypot(q[0]-o[0],q[1]-o[1])*1.5,tp=$('.tp',e),kz=tp.nextElementSibling;setTimeout(()=>{/* jeder Tisch startet erst, wenn er dran ist, nicht alle Stuehle in einem Bild */
   $$('.st',e).forEach(c=>{const x=+c.getAttribute('cx'),y=+c.getAttribute('cy'),n=Math.hypot(x,y)||1,tx=rund?-x/n*12:-Math.sign(x)*9,ty=rund?-y/n*12:0;
-   c.animate([{transform:'none',fill:'#b98a5e'},{transform:`translate(${tx}px,${ty}px)`,fill:'#ffcf8a',offset:.36},{transform:`translate(${tx*.75}px,${ty*.75}px)`,fill:'#ffcf8a',offset:.5},{transform:'none',fill:'#b98a5e'}],{duration:760,delay:d,easing:'cubic-bezier(.3,.7,.3,1)'})});
-  tp.animate([{fill:'#f4eadd'},{fill:'#ffc87a',offset:.4},{fill:'#f4eadd'}],{duration:980,delay:d});
-  if(rund){kz.style.transformBox='fill-box';kz.style.transformOrigin='center';kz.animate([{transform:'none',opacity:.75},{transform:'scale(1.9)',opacity:1,offset:.4},{transform:'none',opacity:.75}],{duration:980,delay:d})}});}
+   c.animate([{transform:'none',fill:'#b98a5e'},{transform:`translate(${tx}px,${ty}px)`,fill:'#ffcf8a',offset:.36},{transform:`translate(${tx*.75}px,${ty*.75}px)`,fill:'#ffcf8a',offset:.5},{transform:'none',fill:'#b98a5e'}],{duration:760,easing:'cubic-bezier(.3,.7,.3,1)'})});
+  tp.animate([{fill:'#f4eadd'},{fill:'#ffc87a',offset:.4},{fill:'#f4eadd'}],{duration:980});
+  if(rund){kz.style.transformBox='fill-box';kz.style.transformOrigin='center';kz.animate([{transform:'none',opacity:.75},{transform:'scale(1.9)',opacity:1,offset:.4},{transform:'none',opacity:.75}],{duration:980})}},d)});}
 pl.addEventListener('click',e=>{const t=e.target.closest('.platz');if(t)anstossen(t)});
 $('#g').addEventListener('pointerup',()=>setTimeout(anstossen,420));$$('.form button').forEach(b=>b.addEventListener('click',()=>setTimeout(anstossen,480)));
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(anstossen,350)}},{threshold:.6}).observe(pl);
