@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bellavista Spiez · Ristorante Pizzeria</title>
+<meta name="description" content="Typisch italienische Küche: hausgemachte Pasta, Pizza und Pinsa. Speisekarte mit Preisen, Öffnungszeiten und Reservation.">
+<meta name="theme-color" content="#F6F0E6">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="fonts/YoungSerif.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Young Serif";src:url(fonts/YoungSerif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--tinte:#2A211B;--leise:#65543F;--blau:#2B2350;--tomate:#A3371F;--gold:#B08A4A;--linie:rgba(90,66,40,.2);--r:14px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:14px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--tinte);background:linear-gradient(#F7F2E9,#EADDC8) #EADDC8;position:relative;overflow-x:clip}
+body::before{content:"";position:absolute;inset:0;background:url(img/leinen.png) 0 0/180px;pointer-events:none;z-index:-1}
+body{isolation:isolate}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blau);outline-offset:3px;border-radius:6px}
+.w{width:min(1240px,100% - 64px);margin:auto}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--blau);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:38px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--blau);color:#FBF6EC;text-decoration:none;font-weight:600;transition:background .25s,transform .25s,box-shadow .25s}
+.knopf:hover{background:#3C3270;transform:translateY(-1px);box-shadow:0 8px 18px -8px rgba(43,35,80,.6)}
+.knopf.hell{background:rgba(255,252,245,.75);color:var(--blau);box-shadow:inset 0 0 0 1.5px rgba(43,35,80,.35)}
+.knopf.hell:hover{background:#fff;box-shadow:inset 0 0 0 1.5px var(--blau)}
+
+/* Kopf */
+.kopf{background:var(--blau);color:#FBF6EC;position:fixed;inset:0 0 auto;z-index:20;height:64px;transition:transform .38s cubic-bezier(.3,.7,.3,1),background .3s,box-shadow .3s}
+.kopf.weg{transform:translateY(-105%)}
+.kopf.fest{box-shadow:0 8px 22px -12px rgba(30,20,60,.7)}
+.kopf .w{height:100%;display:flex;align-items:center;gap:30px}
+.kopf .logo{align-self:flex-start;background:#FBF6EC;border-radius:0 0 14px 14px;padding:7px 14px 8px;box-shadow:0 8px 18px -10px rgba(30,20,60,.65)}
+.kopf .logo img{height:58px;width:auto}
+.kopf .knopf{background:#FBF6EC;color:var(--blau)}.kopf .knopf:hover{background:#fff}
+.kopf :focus-visible{outline-color:#FBF6EC}
+.kopf nav{margin-left:auto;display:flex;gap:28px}
+.kopf nav a{text-decoration:none;font-weight:500;padding:8px 0;background:linear-gradient(#E9C27A,#E9C27A) 0 calc(100% - 5px)/0 2px no-repeat;transition:background-size .3s}
+.kopf nav a:hover{background-size:100% 2px}
+.kopf .knopf{min-height:42px}
+.menuk{display:none}
+
+/* Teller */
+.held{overflow-x:clip;height:100svh;min-height:612px;max-height:820px;padding-top:64px;display:flex}
+.held .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
+.held h1{font-size:clamp(42px,3.9vw,58px);max-width:11.5em}
+.held .text p{margin-top:18px;max-width:30em;font-size:18px;text-wrap:pretty}
+.held .kn{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.heute{display:inline-flex;align-items:center;gap:10px;margin-top:24px!important;font-weight:600;font-size:16px!important}
+.heute::before{content:"";width:9px;height:9px;border-radius:50%;background:#9A8468}
+.heute.auf::before{background:#3E8A4E}
+.tisch{position:relative;--d:min(546px,100svh - 160px);width:var(--d);display:grid;justify-items:center;gap:10px;margin-right:24px}
+.teller{position:relative;width:var(--d);height:var(--d);border-radius:50%;touch-action:pan-y;cursor:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.teller::before,.teller::after{content:"";position:absolute;border-radius:50%;z-index:-1}
+.teller::before{inset:3% 1% -3.5% 2%;background:rgba(62,38,16,.42);filter:blur(24px)}
+.teller::after{inset:1% .4% -1% .4%;background:rgba(44,26,10,.55);filter:blur(7px)}
+.teller>img,.teller canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.teller canvas{border-radius:50%}
+#bak{transition:opacity .6s}
+.rb{position:absolute;left:0;top:0;width:var(--rw,240px);pointer-events:none;will-change:transform;z-index:2}
+.rb img{width:100%;height:auto}
+.rb #kaese{position:absolute;width:23%;left:13.5%;top:50%;margin-top:-11.5%;will-change:transform}
+.rb.s{z-index:1;width:calc(var(--rw,240px)*1.1667)}
+.hinw{pointer-events:none;position:absolute;z-index:3;left:-96px;top:4px;width:190px;font-weight:600;font-size:18px;line-height:1.3;color:var(--blau);text-wrap:balance}
+.unter{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;min-height:48px;gap:4px 16px}
+.unter b{font-weight:600}.unter i{font-style:normal;font-weight:600;color:var(--tomate);margin-left:10px;white-space:nowrap}
+.unter span{color:var(--leise);font-size:15.5px;display:block}
+.unter button{padding:9px 16px;border-radius:99px;font-size:15px;font-weight:600;color:var(--blau);box-shadow:inset 0 0 0 1.5px rgba(43,35,80,.35);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s,background .25s}
+.unter button.da{opacity:1;visibility:visible}.unter button:hover{background:#fff}
+
+section{padding:44px 0}
+/* Karte */
+.reiter{display:flex;gap:8px;margin:20px 0 22px;flex-wrap:wrap}
+.reiter button{padding:10px 18px;border-radius:99px;font-weight:600;font-size:16px;background:rgba(255,252,245,.7);color:var(--blau);transition:background .25s,color .25s,box-shadow .25s;box-shadow:inset 0 0 0 1.5px rgba(43,35,80,.18)}
+.reiter button:hover{box-shadow:inset 0 0 0 1.5px var(--blau)}
+.reiter button[aria-selected=true]{background:var(--blau);color:#FBF6EC}
+.karte{display:grid;grid-template-columns:372px 1fr;gap:44px}
+.bild{position:relative;height:410px;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 34px -20px rgba(60,36,12,.75)}
+.bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.035);transition:opacity .5s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.bild img.an{opacity:1;transform:none}
+.bildname{margin-top:10px;font-size:15.5px;color:var(--leise);min-height:24px}
+.tafeln{display:grid}
+.tafel{grid-area:1/1;columns:2;column-gap:44px;visibility:hidden;opacity:0;transition:opacity .35s}
+.tafel.an{visibility:visible;opacity:1}
+.tafel.eins{columns:1}
+.g{break-inside:avoid;display:block;width:100%;text-align:left;padding:7px 10px;margin:0 -10px;border-radius:10px;transition:background .25s}
+.g .z{display:flex;gap:9px;align-items:center}
+.g .z b{font-weight:600;font-size:17px;line-height:1.3}
+.g .z em{margin-left:auto;font-style:normal;font-weight:600;color:var(--tomate);font-variant-numeric:tabular-nums}
+.g .z img{width:26px;height:26px;margin:-3px 0 3px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,252,245,.9),0 2px 5px rgba(60,36,12,.5);flex:none;transition:transform .3s}
+.g small{display:block;font-size:14px;line-height:1.35;color:var(--leise);padding-right:62px;text-wrap:pretty}
+.g[data-f]{cursor:pointer}
+.g[data-f]:hover,.g.an{background:rgba(255,252,245,.72)}
+.g[data-f]:hover .z img,.g.an .z img{transform:scale(1.06)}
+.g .gross{display:none}
+#dazu{margin-right:14px}
+.zusatz{margin-top:14px;font-size:15.5px;color:var(--leise)}
+.zusatz b{color:var(--tinte);font-weight:600}
+
+/* Kueche */
+.kueche{display:grid;grid-template-columns:400px 1fr;gap:52px;align-items:stretch}
+.portrait{border-radius:var(--r);overflow:hidden;box-shadow:0 18px 34px -20px rgba(60,36,12,.75);height:470px}
+.portrait img,.paar img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.portrait:hover img,.paar figure:hover img{transform:scale(1.03)}
+.kueche .rechts{display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.kueche p{margin-top:14px;font-size:18px;max-width:38em}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.paar div{height:236px;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 34px -20px rgba(60,36,12,.75)}
+figcaption{margin-top:10px;font-size:15.5px;color:var(--leise)}
+figcaption b{color:var(--tinte);font-weight:600}
+
+/* Gaeste */
+.gaeste{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.gaeste .raum{height:430px;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 34px -20px rgba(60,36,12,.75)}
+.gaeste .raum img{width:100%;height:100%;object-fit:cover}
+.wert{margin-top:10px;color:var(--leise)}.wert b{color:var(--tinte)}
+.stimmen{display:grid;grid-template-columns:44px 1fr 44px;gap:14px;align-items:center;margin:22px -10px 0}
+.stimmen .pf{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(43,35,80,.35);color:var(--blau);display:grid;place-items:center;transition:background .25s}
+.stimmen .pf:hover{background:#fff}
+.stapel{display:grid;align-items:start;transition:height .45s cubic-bezier(.3,.7,.3,1);touch-action:pan-y}
+.stapel blockquote{grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(14px);transition:opacity .4s,transform .4s,visibility .4s;align-self:start}
+.stapel blockquote.an{opacity:1;visibility:visible;transform:none}
+.stapel p{font-size:19px;line-height:1.5}
+.stapel cite{display:block;margin-top:12px;font-style:normal;font-weight:600;color:var(--blau)}
+.stapel cite::after{content:"★★★★★";margin-left:10px;color:var(--gold);letter-spacing:2px}
+
+/* Reservation */
+.res{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:start}
+.feld{margin-top:18px}.feld>span{display:block;font-weight:600;margin-bottom:8px}
+.wahl{display:flex;gap:8px;flex-wrap:wrap}
+.wahl button{min-height:44px;padding:6px 14px;border-radius:10px;background:rgba(255,252,245,.75);box-shadow:inset 0 0 0 1.5px rgba(43,35,80,.16);font-size:16px;font-variant-numeric:tabular-nums;transition:background .2s,color .2s,box-shadow .2s}
+.wahl button:hover{box-shadow:inset 0 0 0 1.5px var(--blau)}
+.wahl button[aria-pressed=true]{background:var(--blau);color:#FBF6EC}
+.zahl{display:inline-flex;align-items:center;gap:6px}
+.zahl button{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(43,35,80,.35);font-size:22px;line-height:1;color:var(--blau)}
+.zahl button:hover{background:#fff}.zahl output{min-width:104px;text-align:center;font-weight:600}
+.satz{text-wrap:balance;margin:20px 0 14px;font-weight:600;font-size:20px;color:var(--blau);line-height:1.3;min-height:28px}
+.res .kn{display:flex;gap:12px;flex-wrap:wrap}
+.klein{font-size:15px;color:var(--leise);margin-top:12px}
+.zeiten{width:100%;border-collapse:collapse;margin-top:16px}
+.zeiten td,.zeiten th{padding:7px 0;text-align:left;font-weight:400;vertical-align:top;font-variant-numeric:tabular-nums}
+.zeiten th{font-weight:600;padding-right:18px}
+.adr{font-style:normal;margin-top:18px;line-height:1.7}
+.adr a{text-decoration-color:var(--gold);text-underline-offset:4px}.adr a:hover{color:var(--tomate)}
+
+.fuss{margin-top:14px;padding:22px 0 24px;font-size:15px;background:var(--blau);color:#EFE8DA}.fuss :focus-visible{outline-color:#FBF6EC}
+.fuss .w{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.fuss button{padding:0;margin-right:16px;text-decoration:underline;text-underline-offset:3px}
+dialog{margin:auto;border:0;border-radius:var(--r);padding:30px;max-width:min(520px,calc(100vw - 32px));background:#FBF7EF;color:var(--tinte);box-shadow:0 30px 80px rgba(40,24,8,.45)}
+dialog::backdrop{background:rgba(42,33,27,.5)}
+dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
+
+@media (min-width:1500px){.held{max-height:900px}.tisch{--d:min(620px,100svh - 160px)}}
+@media (max-width:1180px){.kopf nav{gap:18px}.karte{grid-template-columns:300px 1fr;gap:30px}.tafel{column-gap:26px}.held h1{font-size:42px}.kueche{grid-template-columns:320px 1fr;gap:34px}.gaeste,.res{gap:36px}.tisch{--d:min(480px,46vw,100svh - 160px);margin-right:10px}}
+@media (max-width:900px){
+ .stimmen{align-items:start}
+ .w{width:calc(100% - 40px)}
+ body{font-size:16.5px}h2{font-size:31px}
+ .kopf{height:60px}.kopf .logo{padding:6px 11px 7px}.kopf .logo img{height:46px}.kopf .w{gap:10px}
+ .kopf .knopf{margin-left:auto;min-height:42px;padding:0 16px;font-size:15.5px}
+ .menuk{display:grid;place-items:center;width:44px;height:44px;margin-right:-8px}
+ .menuk i,.menuk i::before,.menuk i::after{display:block;width:22px;height:2px;background:#FBF6EC;border-radius:2px;content:"";transition:transform .3s,background .3s}
+ .menuk i::before{transform:translateY(-7px)}.menuk i::after{transform:translateY(5px)}
+ .offen .menuk i{background:transparent}.offen .menuk i::before{transform:translateY(2px) rotate(45deg)}.offen .menuk i::after{transform:rotate(-45deg)}
+ .kopf nav{position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:0;padding:16px 20px 14px;background:var(--blau);box-shadow:0 18px 24px -16px rgba(60,40,20,.6);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
+ .kopf nav a{padding:12px 0;font-size:18px}
+ .offen nav{opacity:1;visibility:visible;transform:none}
+ .held{height:auto;max-height:none;min-height:0;padding:72px 0 18px}
+ .held .w{grid-template-columns:1fr;gap:16px;justify-items:center}
+ .held .text{width:100%}
+ .held h1{font-size:33px}.held .text p{margin-top:10px;font-size:16.5px;text-wrap:balance}
+ .held .kn{max-width:420px;margin-top:14px;gap:10px;flex-wrap:nowrap}.held .kn .knopf{flex:1;padding:0 10px}
+ .heute{margin-top:12px!important}
+ .held{overflow-x:clip}
+ .unter{min-height:42px}.unter span{display:none}
+ .hinw{position:static;width:100%;max-width:420px;font-size:16.5px;margin:0}
+ .held .heute{margin-top:10px}
+ .tisch{--d:min(316px,100vw - 60px);margin:0;gap:12px;width:100%}
+ .unter{max-width:420px}
+ section{padding:30px 0}
+ .reiter{gap:7px;margin:14px 0}.reiter button{padding:9px 14px;font-size:15.5px;min-height:42px}
+ .karte{grid-template-columns:1fr;gap:12px}
+ .chf{display:block}#dazu{margin:0}
+ .g.auf .gross{display:block;width:100%;height:210px;object-fit:cover;border-radius:10px;margin:8px 0 5px}
+ .bild{height:230px}.bildname{margin-top:8px}
+ .tafel{columns:1;display:none}.tafel.an{display:block}
+ .g{min-height:44px;padding:8px 10px}
+ .kueche,.gaeste,.res{grid-template-columns:1fr;gap:22px}
+ .portrait{height:350px}.portrait img{object-position:50% 30%}
+ .kueche p{font-size:16.5px}
+ .paar{gap:12px}.paar div{height:165px}figcaption{font-size:15px}
+ .gaeste .raum{height:250px}
+ .stimmen{margin:16px -6px 0;gap:8px}.stapel p{font-size:17px}
+ .wahl button{padding:6px 12px}
+ .fuss .w{flex-direction:column}
+}
+@media (max-width:389px){.unter{column-gap:6px}.unter b,.unter i{font-size:14.5px}.unter i{margin-left:6px}.unter button{padding:8px 11px;font-size:14px}}
+@media (min-width:640px) and (max-width:900px){.bild{height:340px}.tafel.an{columns:2}.tisch{--d:420px;width:100%}.portrait{height:480px}.paar div{height:260px}.gaeste .raum{height:380px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="kopf" id="kopf"><div class="w">
+ <a class="logo" href="#start" aria-label="Bellavista, zum Anfang"><img src="img/logo.webp" width="640" height="368" alt="Ristorante Pizzeria Bella Vista, Cucina tipica italiana"></a>
+ <nav id="nav"><a href="#karte">Speisekarte</a><a href="#kueche">Küche</a><a href="#gaeste">Gäste</a><a href="#kontakt">Kontakt</a><a href="https://www.instagram.com/bellavistaspiez/" target="_blank" rel="noopener">Instagram</a></nav>
+ <a class="knopf" href="#kontakt">Reservieren</a>
+ <button class="menuk" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><i></i></button>
+</div></header>
+<main>
+<div class="held" id="start"><div class="w">
+ <div class="text">
+  <h1>Hausgemachte Pasta und Pizza von Michelangelo</h1>
+  <p>Typisch italienische Küche. Gnocchi, Chitarra, Fettuccine und Lasagne entstehen bei uns im Haus.</p>
+  <div class="kn"><a class="knopf" href="#kontakt">Tisch reservieren</a><a class="knopf hell" href="#karte">Speisekarte</a></div>
+  <p class="heute" id="heute"></p>
+ </div>
+ <div class="tisch">
+  <p class="hinw">Fahren Sie mit der Reibe über den Teller</p>
+  <div class="teller" id="teller" tabindex="0" role="button" aria-label="Käse über die Carbonara reiben">
+   <img src="img/teller.webp" srcset="img/teller_m.webp 720w, img/teller.webp 1120w" sizes="(max-width:900px) 340px, 560px" alt="Chitarra alla carbonara im dunklen Teller mit goldenem Rand" fetchpriority="high">
+   <canvas id="bak"></canvas><canvas id="flug"></canvas>
+   <div class="rb s" id="rbs"><img src="img/reibe_schatten.webp" width="420" height="158" alt=""></div>
+   <div class="rb" id="rb"><img src="img/reibe.webp" width="960" height="261" alt=""><img id="kaese" src="img/kaese.webp" width="360" height="360" alt=""></div>
+  </div>
+  <div class="unter"><div><b>Chitarra alla carbonara</b><i>27.90</i><span id="tipp" aria-live="polite">Hausgemacht, mit Guanciale und Pecorino</span></div><button type="button" id="neu">Neuer Teller</button></div>
+ </div>
+</div></div>
+
+<section id="karte"><div class="w">
+ <h2>Speisekarte</h2>
+ <div class="reiter" role="tablist" aria-label="Speisekarte"></div>
+ <div class="karte"><div><div class="bild" id="bild"></div><p class="bildname" id="bildname"></p></div>
+  <div><div class="tafeln" id="tafeln"></div></div></div>
+ <p class="zusatz"><span id="dazu"><b>Dazu</b> Trüffelsauce 7.50 · Frischer Trüffel 9.50 · Büffelmozzarella 7.50 · Burrata 8.00 · Ricotta 6.50</span> <span class="chf">Preise in CHF</span></p>
+</div></section>
+
+<section id="kueche"><div class="w kueche">
+ <figure><div class="portrait"><img loading="lazy" src="img/michelangelo.webp" width="1050" height="1175" alt="Michelangelo mit einer frisch gebackenen Pizza auf dem Holzbrett"></div></figure>
+ <div class="rechts"><div><h2>Aus unserer Küche</h2>
+  <p>Auf dieser Pizza hat Michelangelo eine Blumenwiese angelegt, aus Tomaten, Oliven und Kräutern. Der Teig für unsere Pinsa geht zweimal auf. Und das Tiramisù machen wir selbst, nach italienischer Tradition.</p></div>
+  <div class="paar"><figure><div><img loading="lazy" src="img/pasta.webp" width="900" height="900" alt="Frisch geformte, gefüllte Pasta auf hellem Tuch"></div><figcaption><b>Hausgemachte Pasta</b></figcaption></figure>
+  <figure><div><img loading="lazy" src="img/trueffel.webp" width="900" height="900" alt="Schwarze Trüffel auf einem Holzfass"></div><figcaption><b>Frischer Trüffel</b></figcaption></figure></div></div>
+</div></section>
+
+<section id="gaeste"><div class="w gaeste">
+ <div class="raum"><img loading="lazy" src="img/raum.webp" width="1088" height="806" alt="Gedeckte Tische im Restaurant am Abend"></div>
+ <div><h2>Was unsere Gäste sagen</h2><p class="wert"><b>4,8 von 5</b> bei 454 Google-Bewertungen</p>
+  <div class="stimmen"><button class="pf" type="button" id="zur" aria-label="Vorherige Bewertung"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3 5 9l6 6"/></svg></button>
+  <div class="stapel" id="stapel" aria-live="polite">
+   <blockquote class="an"><p>Wenn wir könnten, würden wir noch viel mehr Sterne vergeben. Von der Begrüßung bis zur Verabschiedung fühlt man sich als Gast herzlich willkommen. Das Essen ist top. Die herzliche Bedienung einzigartig. Und die Tiramisu ist die beste der Schweiz. Wir kommen gerne wieder. Ganz lieben Dank für zwei schöne Abende.</p><cite>Andreas Gauding</cite></blockquote>
+   <blockquote><p>Gutes Essen trifft hier auf guten Service!Hervorragende italienische Küche, Pasta ist hausgemacht. Pizza so,wie eine Pizza sein muss. Service sehr freundlich. Als häufig in Italien weilender bin ich tief beeindruckt. Besser als an manchen Orten in Italien.....</p><cite>Luciano Milesi</cite></blockquote>
+   <blockquote><p>Das Bella Vista ist eins der Besten italienischen Restaurants im Berner Oberland. Das Essen schmeckt hervorragend und das Personal ist sehr freundlich und aufmerksam.<br>100% Weiterempfehlung</p><cite>Salome Büschlen</cite></blockquote>
+   <blockquote><p>Sehr Sympathisches Team. Man fühlt sich sofort Willkommen. Das Essen ist ein Traum🥰 Man spürt ihre Liebe und Leidenschaft überall 🤩🫶</p><cite>Fabienne Krebs</cite></blockquote>
+  </div><button class="pf" type="button" id="vor" aria-label="Nächste Bewertung"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 3 6 6-6 6"/></svg></button></div></div>
+</div></section>
+
+<section id="kontakt"><div class="w res">
+ <div><h2>Ihr Tisch</h2>
+  <div class="feld"><span id="l1">Tag</span><div class="wahl" id="tage" role="group" aria-labelledby="l1"></div></div>
+  <div class="feld"><span id="l2">Uhrzeit</span><div class="wahl" id="zeit" role="group" aria-labelledby="l2"></div></div>
+  <div class="feld"><span>Personen</span><div class="zahl"><button type="button" id="min" aria-label="Eine Person weniger">−</button><output id="pers">2 Personen</output><button type="button" id="plu" aria-label="Eine Person mehr">+</button></div></div>
+  <p class="satz" id="satz" aria-live="polite"></p>
+  <div class="kn"><a class="knopf" id="mail" href="mailto:bellavistaspiez@gmail.com">E-Mail vorbereiten</a><a class="knopf hell" href="tel:+41319919999">031 991 99 99</a></div>
+  <p class="klein">Ihre Reservation gilt, sobald wir sie bestätigt haben.</p>
+ </div>
+ <div><h2>Öffnungszeiten</h2>
+  <table class="zeiten"><tr><th>Dienstag bis Freitag</th><td>11:30 bis 14:30<br>17:30 bis 22:00</td></tr><tr><th>Samstag</th><td>12:00 bis 15:00<br>17:30 bis 22:00</td></tr><tr><th>Sonntag und Montag</th><td>geschlossen</td></tr><tr><th>24., 25., 26., 31. Dezember<br>1. und 2. Januar</th><td>Zeiten auf Anfrage</td></tr></table>
+  <address class="adr"><b>Bellavista</b><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Bellavista+Restaurant+Pizzeria+Oberlandstrasse+37+3700+Spiez" target="_blank" rel="noopener">Oberlandstrasse 37, 3700 Spiez</a><br><a href="mailto:bellavistaspiez@gmail.com">bellavistaspiez@gmail.com</a><br>Speisen vor Ort oder zum Mitnehmen</address>
+ </div>
+</div></section>
+</main>
+<footer class="fuss"><div class="w"><span>Bellavista Spiez GmbH</span><span><button type="button" data-d="impressum">Impressum</button><button type="button" data-d="datenschutz">Datenschutz</button></span><span>Website von Julia &amp; Robin Mirku · nur zur Ansicht</span></div></footer>
+<dialog id="impressum"><h2>Impressum</h2><p>Bellavista Spiez GmbH<br>Oberlandstrasse 37, 3700 Spiez<br>UID CHE-413.377.338</p><p>031 991 99 99<br>bellavistaspiez@gmail.com</p><button class="knopf" type="button">Schliessen</button></dialog>
+<dialog id="datenschutz"><h2>Datenschutz</h2><p>Diese Seite setzt keine Cookies und sammelt keine Besucherdaten. Ihre Angaben zur Reservation bleiben in Ihrem Browser, bis Sie die E-Mail selbst senden.</p><button class="knopf" type="button">Schliessen</button></dialog>
+<script>
+(function(){"use strict";
+var $=function(i){return document.getElementById(i)},ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- Speisekarte: Preise von der Karte, Oktober 2026 ---------- */
+var K=[["Antipasti und Salate","antipasto",[
+["Bruschetta classica","Geröstetes Brot, frische Tomaten, Zwiebeln, Rucola, Basilikum, Balsamico","13.00"],
+["Antipasto Bella Vista","Burrata, Ei mit frischem Trüffel, Zucchiniblüte mit Mozzarella und Sardellen, Knoblauch-Bruschetta, frittiertes Gemüse, Focaccia","31.90","antipasto"],
+["Impepata di cozze e vongole","Miesmuscheln, Venusmuscheln, Zitrone, Knoblauch, Pfeffer, geröstetes Brot","24.90"],
+["Mini arancini siciliani","Reisbällchen mit Mozzarella, Erbsen und Tomaten","14.90"],
+["Fiori di zucca","Frittierte Zucchiniblüten, gefüllt mit Mozzarella und Sardellen","14.90"],
+["Patatine fritte","Pommes frites","9.90"],
+["Caprese","Tomaten, Büffelmozzarella, Basilikum, Olivenöl","19.90"],
+["Insalata Bella Vista","Rucola, Salat, Mais, Ei, schwarze Oliven, Käse, Poulet","19.90"]]],
+["Pasta und Risotti","tonnarelli",[
+["Gnocchi funghi e castagne","Hausgemacht, mit Pilzen, Schnittlauch und glasierten Marroni","28.90"],
+["Chitarra alla carbonara","Hausgemacht, mit Guanciale, Ei, Pecorino Romano und Pfeffer","27.90","carbonara"],
+["Alla Norma","Hausgemachte Ingannapreti, Cherrytomaten, Auberginen, Basilikum, gesalzene Ricotta","28.90"],
+["Fettuccine alla bolognese","Hausgemacht, mit Bolognese nach italienischem Rezept","26.90"],
+["Pappardelle d’agnello","Hausgemacht, mit weissem Lammragout","31.90"],
+["Risotto d’inverno","Mit Salsiccia und Steinpilzen","28.90","risotto"],
+["Pasta nera e vongole","Hausgemacht, mit Tintenfischtinte, Venusmuscheln und Brotbröseln","29.90"],
+["Tonnarelli ai frutti di mare","Hausgemacht, mit Meeresfrüchten in Tomatensauce","32.80","tonnarelli"],
+["Lasagna","Hausgemacht, mit Bolognese","27.90"],
+["Fettuccine aglio, olio, peperoncino","Hausgemacht, mit Peperone crusco","28.90"]]],
+["Pizze rosse","pizza",[
+["Margherita","Tomaten, Mozzarella, Basilikum","17.00"],
+["Napoli","Tomaten, Sardellen, Oliven, Kapern, Basilikum","25.90"],
+["Catanese","Tomaten, Schinken, Oliven, Mozzarella","24.90"],
+["Parmigiana","Tomaten, Auberginen, Grana Padano, Mozzarella, Basilikum","24.90"],
+["Olivia","Tomaten, Thunfisch, rote Zwiebeln, Oliven, Mozzarella","24.90"],
+["Attraction","Tomaten, Peperoni, Knoblauch, rote Zwiebeln, Mozzarella","24.90"],
+["Messicana","Tomaten, scharfe Salami, rote Zwiebeln, Chili, Mozzarella","24.90"],
+["Capricciosa","Tomaten, Schinken, Oliven, Champignons, Artischocken, Ei, Mozzarella","28.90"],
+["Boscaiola","Tomaten, Salsiccia, Steinpilze, Mozzarella","27.90"],
+["Vegetariana","Tomaten, gemischtes Gemüse, Mozzarella","24.90"],
+["Frutti di mare","Tomaten, Meeresfrüchte, Crevetten, Knoblauch, Mozzarella","29.90"],
+["Rosabella","Tomaten, Räucherlachs, Rucola, Grana Padano, Mozzarella","28.90"],
+["Tricolore","Tomaten, Rucola, Grana Padano, Büffelmozzarella, Basilikum","27.90"]]],
+["Weitere Pizze und Pinsa","pinsa",[
+["Serafino","Mozzarella, italienischer Speck, Gorgonzola, Birnen, Baumnüsse","27.90"],
+["Patatosa","Mozzarella, Salsiccia, Pommes frites, Trüffelsauce","27.90"],
+["Buon Appetito","Mozzarella, italienischer Speck, Cherrytomaten, Scamorza, Basilikum","27.90"],
+["4 Formaggi","Mozzarella, Gorgonzola, Büffelmozzarella, Grana Padano","26.90"],
+["Calzone rosso","Tomaten, Schinken, Champignons, Mozzarella, Basilikum","25.80","calzone"],
+["Pinsa Nina","Rucola, Mais, Cherrytomaten, Mozzarella, Büffelmozzarella","28.90"],
+["Pinsa Pinta","Rucola, italienischer Rohschinken, Mozzarella, Burrata","31.80","pinsa"],
+["Terraviva, vegan","Tomatensauce, veganer Mozzarella, Rucola, veganer Lachs","29.00"],
+["Biancaneve, vegan","Rucola, Mais, Cherrytomaten, veganer Mozzarella","28.00"],
+["Incantevole, Bio-Dinkelteig","Auberginen, Scamorza, Cherrytomaten, Mozzarella","28.00"]]],
+["Secondi","tagliata",[
+["Pesce spada alla siciliana","Schwertfisch mit getrockneten Tomaten, Kapern, Oliven und Butterspinat","47.90"],
+["Branzino alla mugnaia","Wolfsbarsch in Butter und Zitronensauce, mit zwei Beilagen nach Wahl: Pommes frites, Spinat, Kartoffeln oder Caponata","43.90"],
+["Tagliata di manzo","Rindfleisch in Tranchen mit Rucola, Cherrytomaten, Parmesan und Rosmarinkartoffeln","48.90","tagliata"],
+["Ossobuco di manzo","Rindsossobuco mit Safranrisotto","48.90","ossobuco"],
+["Parmigiana, vegetarisch","Auberginen, Tomaten, Grana Padano, Mozzarella und Basilikum","28.90"]]]];
+var namen={pizza:""},rt=document.querySelector('.reiter'),ta=$('tafeln'),bi=$('bild'),bilder={},akt=0;
+K.forEach(function(k){k[2].forEach(function(g){if(g[3])namen[g[3]]=g[0]})});
+Object.keys(namen).forEach(function(f){var i=new Image();i.alt=namen[f]||'Pizza aus unserer Küche';i.dataset.src='img/'+f+'.webp';bi.appendChild(i);bilder[f]=i});
+var innenBild=matchMedia('(max-width:639px)');
+function lade(f){var i=bilder[f];if(!i.getAttribute('src'))i.src=i.dataset.src}
+function zeig(f){lade(f);for(var n in bilder)bilder[n].classList.toggle('an',n===f);$('bildname').textContent=namen[f]||'Pizza aus unserer Küche';
+ document.querySelectorAll('.g[data-f]').forEach(function(g){g.classList.toggle('an',g.dataset.f===f)})}
+K.forEach(function(k,n){
+ var b=document.createElement('button');b.type='button';b.role='tab';b.setAttribute('role','tab');b.id='r'+n;b.textContent=k[0];b.setAttribute('aria-controls','t'+n);rt.appendChild(b);
+ var t=document.createElement('div');t.className='tafel'+(k[2].length<7?' eins':'');t.id='t'+n;t.setAttribute('role','tabpanel');t.setAttribute('aria-labelledby','r'+n);
+ k[2].forEach(function(g){var e=document.createElement(g[3]?'button':'div');e.className='g';if(g[3]){e.type='button';e.dataset.f=g[3];
+   e.addEventListener('mouseenter',function(){zeig(g[3])});e.addEventListener('click',function(){zeig(g[3]);if(!innenBild.matches)return;var b=e.querySelector('.gross'),zu=b&&e.classList.contains('auf');document.querySelectorAll('.g.auf').forEach(function(x){x.classList.remove('auf')});if(zu)return;if(!b){b=new Image();b.className='gross';b.alt=namen[g[3]]||'';b.src='img/'+g[3]+'.webp';e.appendChild(b)}e.classList.add('auf')});e.addEventListener('focus',function(){zeig(g[3])})}
+  e.innerHTML='<span class="z">'+(g[3]?'<img src="img/'+g[3]+'_k.webp" width="26" height="26" alt="">':'')+'<b>'+g[0]+'</b><em>'+g[2]+'</em></span><small>'+g[1]+'</small>';t.appendChild(e)});
+ ta.appendChild(t);
+ b.addEventListener('click',function(){waehle(n)});
+ b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();var m=(n+d+K.length)%K.length;waehle(m);$('r'+m).focus()}})});
+function waehle(n){akt=n;K.forEach(function(k,i){var a=i===n;$('r'+i).setAttribute('aria-selected',a);$('r'+i).tabIndex=a?0:-1;$('t'+i).classList.toggle('an',a)});$('dazu').hidden=n!==2&&n!==3;zeig(K[n][1])}
+waehle(0);
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();setTimeout(function(){Object.keys(bilder).forEach(lade)},700)}},{rootMargin:'300px'}).observe($('karte'));
+
+/* ---------- Zeiten, immer Zuercher Uhr ---------- */
+var MI=[690,870],AB=[1050,1320],SA=[720,900],W=[[],[],[MI,AB],[MI,AB],[MI,AB],[MI,AB],[SA,AB]],TN=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],TK=['So','Mo','Di','Mi','Do','Fr','Sa'],MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function jetzt(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(window.__jetzt||new Date()).forEach(function(x){p[x.type]=+x.value});return{d:new Date(Date.UTC(p.year,p.month-1,p.day)),m:p.hour*60+p.minute}}
+function fest(d){return [1224,1225,1226,1231,101,102].indexOf((d.getUTCMonth()+1)*100+d.getUTCDate())>=0}
+function uhr(m){return ('0'+(m/60|0)).slice(-2)+':'+('0'+m%60).slice(-2)}
+function status(){var n=jetzt(),z=W[n.d.getUTCDay()],el=$('heute'),auf=false,t;
+ if(fest(n.d))t='Heute: Zeiten auf Anfrage';
+ else if(!z.length)t='Heute geschlossen';
+ else{t='';z.forEach(function(x){if(t)return;if(n.m>=x[0]&&n.m<x[1]){auf=true;t='Jetzt geöffnet bis '+uhr(x[1])}else if(n.m<x[0])t='Heute ab '+uhr(x[0])+' geöffnet'});if(!t)t='Für heute geschlossen'}
+ el.textContent=t;el.classList.toggle('auf',auf)}
+status();setInterval(status,60000);
+
+/* ---------- Tisch anfragen ---------- */
+var tag=null,ze=null,pe=2;
+function druck(box,b){box.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}
+function satz(){var s=tag?TN[tag.getUTCDay()]+', '+tag.getUTCDate()+'. '+MN[tag.getUTCMonth()]+(ze?', '+uhr(ze)+'\u00a0Uhr':'')+', '+(pe===1?'1\u00a0Person':pe+'\u00a0Personen'):'';
+ $('satz').textContent=s;$('pers').textContent=pe===1?'1 Person':pe+' Personen';
+ $('mail').href='mailto:bellavistaspiez@gmail.com?subject='+encodeURIComponent('Reservation '+s)+'&body='+encodeURIComponent('Guten Tag\n\nIch möchte gerne einen Tisch reservieren:\n'+s+'\n\nName:\nTelefon:\n\nFreundliche Grüsse')}
+function zeiten(){var b=$('zeit'),n=jetzt(),h=+tag===+n.d;b.innerHTML='';var erst=null;
+ W[tag.getUTCDay()].forEach(function(x){for(var m=x[0];m<=x[1]-60;m+=30){if(h&&m<n.m+60)continue;(function(m){var k=document.createElement('button');k.type='button';k.textContent=uhr(m);k.onclick=function(){ze=m;druck(b,k);satz()};b.appendChild(k);if(m===ze||(!erst&&m>=1110))erst=k})(m)}});
+ erst=erst||b.lastChild;if(erst)erst.click()}
+(function(){var n=jetzt(),b=$('tage'),c=0,erst;for(var i=0;c<6&&i<40;i++){var d=new Date(+n.d+i*864e5);if(fest(d)||!W[d.getUTCDay()].length||(i===0&&n.m>1200))continue;c++;
+ (function(d){var k=document.createElement('button');k.type='button';k.textContent=TK[d.getUTCDay()]+' '+d.getUTCDate()+'.'+(d.getUTCMonth()+1)+'.';k.onclick=function(){tag=d;druck(b,k);zeiten();satz()};b.appendChild(k);erst=erst||k})(d)}erst.click()})();
+$('min').onclick=function(){if(pe>1){pe--;satz()}};$('plu').onclick=function(){if(pe<20){pe++;satz()}};
+
+/* ---------- Bewertungen ---------- */
+var bq=[].slice.call($('stapel').children),bn=0;function stimme(d){bq[bn].classList.remove('an');bn=(bn+d+bq.length)%bq.length;bq[bn].classList.add('an');hoehe()}
+function hoehe(){$('stapel').style.height=matchMedia('(max-width:900px)').matches?bq[bn].offsetHeight+'px':''}hoehe();addEventListener('resize',hoehe);if(document.fonts)document.fonts.ready.then(hoehe);
+$('zur').onclick=function(){stimme(-1)};$('vor').onclick=function(){stimme(1)};
+(function(){var x=null,y;$('stapel').addEventListener('touchstart',function(e){x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});$('stapel').addEventListener('touchend',function(e){var t=e.changedTouches[0],d=t.clientX-x;if(Math.abs(d)>45&&Math.abs(d)>1.4*Math.abs(t.clientY-y))stimme(d<0?1:-1)},{passive:true})})();
+
+/* ---------- Kopf ---------- */
+var ko=$('kopf'),ly=0,mk=document.querySelector('.menuk');
+var spr=0;function spring(ms){clearTimeout(spr);spr=setTimeout(function(){spr=0},ms)}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash!=='#start')spring(700)});
+function menu(a){ko.classList.toggle('offen',a);mk.setAttribute('aria-expanded',a)}
+addEventListener('scroll',function(){var y=Math.max(0,scrollY);ko.classList.toggle('fest',y>20);if(spr){ko.classList.toggle('weg',y>120);ly=y;spring(180);return}if(Math.abs(y-ly)>5){if(y>ly&&y>120){ko.classList.add('weg');menu(false)}else ko.classList.remove('weg');ly=y}},{passive:true});
+mk.onclick=function(){menu(!ko.classList.contains('offen'))};$('nav').onclick=function(){menu(false)};ko.addEventListener('focusin',function(){ko.classList.remove('weg')});
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){$(b.dataset.d).showModal()}});
+document.querySelectorAll('dialog').forEach(function(d){d.onclick=function(e){if(e.target===d||e.target.tagName==='BUTTON')d.close()}});
+
+/* ---------- Die Reibe ---------- */
+var TI=$('tipp').textContent,te=$('teller'),bak=$('bak'),fl=$('flug'),bc=bak.getContext('2d'),fc=fl.getContext('2d'),rb=$('rb'),rs=$('rbs'),D=0,RW=0,S=1,dpr=1,sp=new Image(),warm,schat,
+ P={x:0,y:0,a:-16},Z={x:0,y:0},ruhe={},luft=[],zahl=0,gitter={},halten=false,lauf=false,rest=0,hub=0,sicht=true,fuehrung=null,letzt=0,ZE=70;
+function masse(){var d=te.clientWidth;if(!d||d===D)return;var alt=D;var kopie=null;
+ if(alt&&zahl){kopie=document.createElement('canvas');kopie.width=bak.width;kopie.height=bak.height;kopie.getContext('2d').drawImage(bak,0,0)}
+ D=d;dpr=Math.min(2,devicePixelRatio||1);[bak,fl].forEach(function(c){c.width=c.height=Math.round(D*dpr)});if(kopie)bc.drawImage(kopie,0,0,bak.width,bak.height);
+ RW=D*.66;te.style.setProperty('--rw',RW+'px');S=D/1300*1.42;ruhe={x:D*.54,y:D*.17};if(!halten&&!fuehrung){Z.x=P.x=ruhe.x;Z.y=P.y=ruhe.y}stelle()}
+function stelle(){$('kaese').style.transform='translateX('+(Math.sin(hub)*RW*.105)+'px)';/* P = Mitte des Blatts */
+ var bx=RW*.25,by=RW*0.1359;rb.style.transform='translate('+(P.x-bx)+'px,'+(P.y-by)+'px) rotate('+P.a+'deg)';rb.style.transformOrigin=bx+'px '+by+'px';
+ var o=RW*.0833;rs.style.transform='translate('+(P.x-bx-o+D*.018)+'px,'+(P.y-by-o+D*.04)+'px) rotate('+P.a+'deg)';rs.style.transformOrigin=(bx+o)+'px '+(by+o)+'px'}
+function toene(){function f(c,a){var k=document.createElement('canvas');k.width=sp.width;k.height=sp.height;var x=k.getContext('2d');x.drawImage(sp,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=c;x.globalAlpha=a;x.fillRect(0,0,k.width,k.height);return k}
+ warm=f('#FFE3A6',.2)}
+function wurf(){/* ein Span unter dem Kaesestueck; fast alles faellt auf die Pasta, wenig auf den Rand */
+ var a=P.a*Math.PI/180,x,y,m=0;do{var u=(Math.random()-.5)*RW*.42,v=(Math.random()-.5)*RW*.22;x=P.x+u*Math.cos(a)-v*Math.sin(a);y=P.y+u*Math.sin(a)+v*Math.cos(a)}while(Math.hypot(x-D/2,y-D/2)>D*.2&&++m<8);if(m>7&&Math.random()>.1)return;
+ for(var t=0;t<4;t++){var g=(x/D*30|0)+'_'+(y/D*30|0);if((gitter[g]||0)<2)break;x+=(Math.random()-.5)*D*.09;y+=(Math.random()-.5)*D*.09}
+ var r=Math.hypot(x-D/2,y-D/2)/(D/2);if(r>.955||luft.length>130||(gitter[g]||0)>2)return;gitter[g]=(gitter[g]||0)+1;
+ luft.push({x:x,y:y,n:Math.random()*40|0,w:Math.random()*6.283,dw:(Math.random()-.5)*2.6,s:S*(.5+Math.random()*.52),t:0,d:290+Math.random()*170,dx:(Math.random()-.5)*D*.03,dy:-D*.045,w1:r<.42})}
+function mal(c,b,q,x,y,w,s,al){c.globalAlpha=al;c.setTransform(dpr*s*Math.cos(w),dpr*s*Math.sin(w),-dpr*s*Math.sin(w),dpr*s*Math.cos(w),dpr*x,dpr*y);c.drawImage(b,q%10*ZE,(q/10|0)*ZE,ZE,ZE,-ZE/2,-ZE/2,ZE,ZE)}
+function lege(k){mal(bc,schat,k.n,k.x+D*.002,k.y+D*.004,k.w+k.dw,k.s,.24);mal(bc,k.w1?warm:sp,k.n,k.x,k.y,k.w+k.dw,k.s,1);zahl++;
+ if(zahl===60){$('neu').classList.add('da')}if(zahl===200)$('tipp').textContent='Buon appetito!'}
+function reibe(weg){if(!warm)return;var r=Math.hypot(P.x-D/2,P.y-D/2);if(r>D*.56)return;rest+=weg/(D*.016);var n=Math.min(5,rest|0);rest-=n;if(rest>5)rest=0;while(n--)wurf()}
+function bild(t){var dt=Math.min(50,t-letzt||16);letzt=t;
+ if(fuehrung){fuehrung.t+=dt;var q=Math.min(1,fuehrung.t/fuehrung.d),e=q*q*(3-2*q),h=Math.sin(e*Math.PI*fuehrung.n);Z.x=fuehrung.x+h*fuehrung.w;Z.y=fuehrung.y+(e-.5)*fuehrung.h;if(q>=1){fuehrung=null;if(!halten){Z.x=ruhe.x;Z.y=ruhe.y}}}
+ var f=1-Math.pow(.82,dt/16.7),dx=(Z.x-P.x)*f,dy=(Z.y-P.y)*f;P.x+=dx;P.y+=dy;hub+=Math.hypot(dx,dy)/D*9;P.a+=((-16+Math.max(-6,Math.min(6,dx*.8)))-P.a)*Math.min(1,f*.8);stelle();
+ if(halten||fuehrung)reibe(Math.hypot(dx,dy));
+ fc.setTransform(1,0,0,1,0,0);fc.globalAlpha=1;fc.clearRect(0,0,fl.width,fl.height);
+ for(var i=luft.length-1;i>=0;i--){var k=luft[i];k.t+=dt;var p=k.t/k.d;if(p>=1){lege(k);luft.splice(i,1);continue}
+  var g=1-p*p,x=k.x+k.dx*(1-p),y=k.y+k.dy*g,s=k.s*(1+.55*g);mal(fc,schat,k.n,k.x+D*(.003+.02*g),k.y+D*(.005+.03*g),k.w+k.dw*p,s,.4-.2*g);mal(fc,k.w1?warm:sp,k.n,x,y,k.w+k.dw*p,s,1)}
+ if(sicht&&!document.hidden&&(luft.length||fuehrung||Math.hypot(Z.x-P.x,Z.y-P.y)>.3||Math.abs(P.a+16)>.1)){requestAnimationFrame(bild)}else{luft.forEach(lege);luft=[];fc.setTransform(1,0,0,1,0,0);fc.clearRect(0,0,fl.width,fl.height);lauf=false}}
+function los(){if(!lauf){lauf=true;letzt=0;requestAnimationFrame(function(t){letzt=t-16;bild(t)})}}
+function zug(n,d){if(ruhig){P.x=D/2;P.y=D/2;for(var i=0;i<26*n;i++)wurf();luft.forEach(lege);luft=[];P.x=ruhe.x;P.y=ruhe.y;stelle();return}
+ fuehrung={t:0,d:d||650*n,n:n*2,x:D*.5,y:D*.47,w:D*.2,h:D*.24};los()}
+function ort(e){var r=te.getBoundingClientRect();Z.x=e.clientX-r.left;Z.y=e.clientY-r.top-(e.pointerType==='mouse'?0:44);var m=Math.hypot(Z.x-D/2,Z.y-D/2),g=D*.53;if(m>g){Z.x=D/2+(Z.x-D/2)*g/m;Z.y=D/2+(Z.y-D/2)*g/m}}
+function weg(){halten=false;Z.x=ruhe.x;Z.y=ruhe.y;los()}
+te.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){fuehrung=null;halten=true;ort(e);los()}});
+te.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||halten){if(e.pointerType==='mouse'){halten=true;fuehrung=null}ort(e);los()}});
+te.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'){fuehrung=null;halten=true;ort(e);los()}});
+te.addEventListener('pointerleave',weg);te.addEventListener('pointercancel',weg);
+te.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')weg()});
+te.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();zug(3)}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();zug(1)}else if(e.key==='Escape')frisch()});
+te.addEventListener('contextmenu',function(e){e.preventDefault()});
+function frisch(){bak.style.opacity=0;luft=[];setTimeout(function(){bc.setTransform(1,0,0,1,0,0);bc.clearRect(0,0,bak.width,bak.height);bak.style.transition='none';bak.style.opacity=1;bak.offsetWidth;bak.style.transition='';zahl=0;gitter={};$('neu').classList.remove('da');$('tipp').textContent=TI},ruhig?0:600)}
+$('neu').onclick=frisch;
+masse();new ResizeObserver(masse).observe(te);
+new IntersectionObserver(function(e){sicht=e[0].isIntersecting;if(sicht&&(luft.length||fuehrung))los()}).observe(te);
+sp.onload=function(){toene();setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700)};schat=new Image();schat.src='img/spaene_schatten.webp';sp.src='img/spaene.webp';
+window.__reibe=function(){return{zahl:zahl,luft:luft.length,lauf:lauf,x:P.x/D,y:P.y/D}};
+})();
+</script>
+<script id="bild-nachladen-js">/* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
+   wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
+   Sucht alles selbst: alle <img> (auch lazy und spaeter eingefuegte) und alle url(...) in den Stilen der Seite.
+   Aendert nichts am Aussehen. Fasst keine data:-Bilder, keine #-Verweise und keine <img> ohne src an. */
+(function(){
+"use strict";
+if(window.__bildNachladen)return;window.__bildNachladen=1;
+var WARTE=[1500,4000,10000],MAX=WARTE.length,doc=document;
+
+function mitR(u,n){/* ?r=N setzen, vorhandene Parameter und #Anker bleiben */
+  try{var x=new URL(u,doc.baseURI);if(x.protocol!=="http:"&&x.protocol!=="https:")return u;x.searchParams.set("r",n);return x.href}catch(e){return u}}
+function ohneR(u){try{var x=new URL(u,doc.baseURI);x.searchParams.delete("r");return x.href}catch(e){return u}}
+function brauchbar(u){return !!u&&!/^\s*(data:|blob:|#|about:)/i.test(u)}
+function wennOnline(f){if(navigator.onLine!==false)return f();addEventListener("online",function g(){removeEventListener("online",g);f()})}
+function srcsetMitR(s,n){return s.split(",").map(function(t){t=t.trim();var i=t.search(/\s/),u=i<0?t:t.slice(0,i),r=i<0?"":t.slice(i);return brauchbar(u)?mitR(u,n)+r:t}).join(", ")}
+
+/* ---------- Fotos <img> ---------- */
+var kaputtImg=[];
+function imgNeu(img,n){
+  var p=img.parentNode;
+  if(p&&p.tagName==="PICTURE")[].forEach.call(p.querySelectorAll("source[srcset]"),function(s){s.srcset=srcsetMitR(s.getAttribute("srcset"),n)});
+  if(img.getAttribute("srcset"))img.srcset=srcsetMitR(img.getAttribute("srcset"),n);
+  img.src=mitR(img.getAttribute("src"),n)}
+function imgFehler(img){
+  var s=img.getAttribute("src");if(!brauchbar(s))return;
+  /* v3: nur ein echter, abgeschlossener Fehler zaehlt. Ein Versuch wartet schon: nichts tun.
+     Laedt das Bild gerade neu (z. B. abgebrochener Abruf nach srcset+src): nicht fertig, nichts tun. */
+  if(img.__nlWartet||!img.complete||img.naturalWidth>0)return;
+  var n=+(img.getAttribute("data-nachladen")||0);
+  if(kaputtImg.indexOf(img)<0)kaputtImg.push(img);
+  if(n>=MAX)return;/* aufgeben, nur "online" versucht es noch einmal */
+  img.setAttribute("data-nachladen",n+1);img.__nlWartet=1;
+  setTimeout(function(){wennOnline(function(){img.__nlWartet=0;imgNeu(img,n+1)})},WARTE[n])}
+function imgOk(img){var i=kaputtImg.indexOf(img);if(i>=0)kaputtImg.splice(i,1)}
+doc.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgFehler(t)},true);
+doc.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgOk(t)},true);
+function imgPruefen(){[].forEach.call(doc.images,function(img){
+  /* schon vor diesem Skript kaputt: fertig, aber ohne Breite (SVG ohne Groesse auslassen) */
+  if(img.complete&&img.naturalWidth===0&&brauchbar(img.getAttribute("src"))&&!/\.svg(\?|#|$)/i.test(img.getAttribute("src"))&&!img.hasAttribute("data-nachladen"))imgFehler(img)})}
+
+/* ---------- Hintergruende aus CSS ---------- */
+var URLRE=/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,karte={},stand={},fremd={},maske={},bild={};/* karte: absolute Adresse -> [[Stil, Basisadresse]] */
+/* v3: Kurzschreibweisen mit var() zerlegt der Browser nicht, die Einzelwerte sind dann leer: diese auch lesen */
+var KURZ=["background","background-image","mask","-webkit-mask","mask-image","-webkit-mask-image","border-image","list-style","content","cursor"];
+function namen(st){var n=[].slice.call(st);KURZ.forEach(function(k){if(n.indexOf(k)<0&&st.getPropertyValue(k))n.push(k)});return n}
+function sammle(st,basis){if(!st)return;var N=namen(st);for(var i=0;i<N.length;i++){var v=st.getPropertyValue(N[i]);if(v.indexOf("url(")<0)continue;
+  v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;var a;try{a=ohneR(new URL(u,basis).href)}catch(e){return m}
+    var l=karte[a]=karte[a]||[];if(!l.some(function(x){return x[0]===st}))l.push([st,basis]);if(/mask/i.test(N[i]))maske[a]=1;else bild[a]=1;return m})}}
+function regeln(rs,basis){if(!rs)return;for(var i=0;i<rs.length;i++){var r=rs[i];
+  if(r.type===5)continue;/* @font-face: Schriften nicht */
+  if(r.style)sammle(r.style,basis);
+  if(r.cssRules)regeln(r.cssRules,basis)}}
+function scanne(){karte={};
+  [].forEach.call(doc.styleSheets,function(sh){var rs;try{rs=sh.cssRules}catch(e){return}regeln(rs,sh.href||doc.baseURI)});
+  [].forEach.call(doc.querySelectorAll("[style*='url(']"),function(el){sammle(el.style,doc.baseURI)})}
+function ersetze(a,n){var neu=mitR(a,n);(karte[a]||[]).forEach(function(x){var st=x[0],basis=x[1],N=namen(st);
+  /* erst die Einzelwerte; was danach noch die alte Adresse hat (Kurzschreibweise mit var()), dort ersetzen */
+  for(var i=0;i<N.length;i++){var p=N[i],v=st.getPropertyValue(p);if(v.indexOf("url(")<0)continue;
+    var w=v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;try{return ohneR(new URL(u,basis).href)===a?'url("'+neu+'")':m}catch(e){return m}});
+    if(w!==v)st.setProperty(p,w,st.getPropertyPriority(p))}})}
+function bgVersuch(a){var s=stand[a];if(s.ok||s.n>=MAX)return;var n=++s.n;
+  setTimeout(function(){wennOnline(function(){var im=new Image();if(maske[a]&&!bild[a])im.crossOrigin="anonymous";
+    im.onload=function(){s.ok=1;ersetze(a,n)};
+    im.onerror=function(){bgVersuch(a)};
+    im.src=mitR(a,n)})},WARTE[n-1])}
+function bgFehler(a){if(!karte[a])return;var s=stand[a]=stand[a]||{n:0,ok:0};if(s.ok||s.lauf)return;s.lauf=1;bgVersuch(a)}
+function bgPruefen(a,status){
+  if(!karte[a]&&!fremd[a]){scanne();if(!karte[a])fremd[a]=1}if(!karte[a]||stand[a])return;
+  if(status>=400){bgFehler(a);return}
+  if(status>=200)return;/* Browser meldet Erfolg */
+  /* Kein Status (Safari, Netzfehler): mit einem Probebild im Speicher nachsehen.
+     v2: Masken laedt der Browser im CORS-Modus, deshalb das Probebild fuer Masken auch so (crossOrigin),
+     sonst findet Safari sie nicht im Speicher und holt sie neu (Fehler v1: Logo doppelt, Eleganz).
+     Nicht sofort im Speicher: nie sofort als kaputt werten. Kaputt nur, wenn das Probebild nicht laedt,
+     oder wenn es laedt, aber dafuer neu aus dem Netz geholt wurde (der erste Abruf kam also nicht an). */
+  var im=new Image(),vor=abrufe(a);if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.src=a;if(im.complete&&im.naturalWidth>0)return;
+  im.onerror=function(){bgFehler(a)};
+  im.onload=function(){setTimeout(function(){if(abrufe(a)>vor)bgFehler(a)},60)}}
+function abrufe(a){try{return performance.getEntriesByName(a).length}catch(e){return 0}}
+function eintrag(e){if(/^(img|image)$/.test(e.initiatorType))return;/* <img> laeuft ueber error */
+  var a=ohneR(e.name);if(!/^https?:/.test(a))return;
+  if(!karte[a]&&!/\.(webp|png|jpe?g|gif|avif|svg)(\?|#|$)/i.test(a))return;
+  bgPruefen(a,typeof e.responseStatus==="number"?e.responseStatus:0)}
+
+function start(){scanne();imgPruefen();
+  if(window.PerformanceObserver){try{new PerformanceObserver(function(l){l.getEntries().forEach(eintrag)}).observe({type:"resource",buffered:true})}catch(e){performance.getEntriesByType("resource").forEach(eintrag)}}}
+addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einmal */
+  kaputtImg.slice().forEach(function(img){imgNeu(img,"o"+Date.now()%1e4)});
+  Object.keys(stand).forEach(function(a){var s=stand[a];if(s.ok)return;var im=new Image(),k="o"+Date.now()%1e4;if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.onload=function(){s.ok=1;ersetze(a,k)};im.src=mitR(a,k)})});
+if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
+</body>
+</html>
