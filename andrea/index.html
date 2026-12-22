@@ -1187,7 +1187,7 @@ main p,main li,.foot p{text-wrap:pretty}
 <dialog class="pop wide" id="dlg-urkunde" aria-labelledby="t-urk">
   <button class="x" type="button" aria-label="Schließen">×</button>
   <h2 id="t-urk">Urkunde</h2>
-  <img class="doc" src="andrea_urkunde_web.jpg" alt="Urkunde: Seminar „Gesundheit durch Entschlackung“, Gesundheitsverlag Peter Jentschura" width="945" height="1300" loading="lazy">
+  <img class="doc" src="andrea_urkunde_web.jpg" alt="Urkunde: Seminar „Gesundheit durch Entschlackung“, Gesundheitsverlag Peter Jentschura" width="1079" height="1500" loading="lazy">
   <p class="cap">Seminar „Gesundheit durch Entschlackung“, Gesundheitsverlag Peter Jentschura, Stuttgart, 01./02. März 2008</p>
 </dialog>
 <dialog class="pop" id="dlg-datenschutz" aria-labelledby="t-ds">
@@ -1283,7 +1283,7 @@ main p,main li,.foot p{text-wrap:pretty}
   var box=document.querySelector('.lang'),bs=[];
   function set(l){
     var d=I18N[l];
-    nodes.forEach(function(n){n.el.innerHTML=(l==='de'||!d||!d.text[n.key])?n.de:n.pre+d.text[n.key]});
+    nodes.forEach(function(n){var h=(l==='de'||!d||!d.text[n.key])?n.de:n.pre+d.text[n.key];if(n.el.innerHTML!==h)n.el.innerHTML=h});
     attrs.forEach(function(a){a[0].setAttribute(a[1],(l!=='de'&&d&&d.attr[a[2]])||a[2])});
     document.title=(l!=='de'&&d&&d.title)||title0;if(md)md.content=(l!=='de'&&d&&d.desc)||desc0;
     document.documentElement.lang=l;
@@ -1329,7 +1329,7 @@ main p,main li,.foot p{text-wrap:pretty}
     var c=src.cloneNode(true);c.removeAttribute('id');c.removeAttribute('hidden');c.classList.remove('drawer-src');
     [].forEach.call(c.querySelectorAll('[id]'),function(x){x.removeAttribute('id')});
     [].forEach.call(c.querySelectorAll('.reveal'),function(x){x.classList.add('in')});
-    [].forEach.call(c.querySelectorAll('img[loading]'),function(x){x.loading='eager'});
+    [].forEach.call(c.querySelectorAll('img[loading]'),function(x){x.loading='eager';x.decoding='sync'});
     body.innerHTML='';body.appendChild(c);
     var det=c.querySelector('details.more'),mb=c.querySelector('.more-body');
     function chk(){if(!det||!mb)return;c.classList.toggle('second',det.open&&mb.getBoundingClientRect().top<innerHeight*.55)}
@@ -1407,6 +1407,9 @@ main p,main li,.foot p{text-wrap:pretty}
 })();
 </script>
 <script>
+/* 22.12 Fotos der Seitenleiste und der Urkunde nach dem Laden der Seite einzeln vorbereiten: sie gehen sonst mit leerem Rahmen auf */
+(function(){function los(){var L=[].slice.call(document.querySelectorAll('#dlg-urkunde img,.drawer-src img'));(function n(){var m=L.shift();if(!m)return;m.decoding='sync';m.loading='eager';(m.decode?m.decode():Promise.resolve()).catch(function(){}).then(n)})()}
+ if(document.readyState==='complete')setTimeout(los,300);else addEventListener('load',function(){setTimeout(los,300)})})();
 /* IDEE 1 Atem */
 (function(){var b=document.querySelector('.theme .breath');if(!b)return;var t=b.closest('.theme'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(still)return;
  function go(){if(!t.classList.contains('shown')||b.classList.contains('go'))return;b.classList.add('go')}
