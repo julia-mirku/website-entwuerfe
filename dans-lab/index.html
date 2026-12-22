@@ -157,7 +157,7 @@ footer button{all:unset;cursor:pointer;text-decoration:underline;text-underline-
 footer button:hover{text-decoration-thickness:3px}
 footer .recht{display:flex;gap:24px}
 @media(max-width:480px){footer{padding:4px var(--rand) 14px;gap:0 14px}footer .recht{gap:16px}footer button{padding:10px 0}}
-@media(max-width:375px){footer>span:last-child{font-size:15px;white-space:nowrap}}
+@media(max-width:375px){footer>span:last-child{font-size:15px;text-wrap:balance}}
 @media(max-width:345px){footer{font-size:14px}footer .recht{gap:14px}footer>span:last-child{font-size:14px;white-space:normal;text-wrap:balance}}
 dialog{margin:auto;border:0;padding:34px 36px 32px;width:min(560px,calc(100vw - 32px));max-height:86vh;overflow:auto;background:var(--glas);color:var(--kobalt)}
 dialog::backdrop{background:#212A68CC}
@@ -210,11 +210,13 @@ dialog .knopf{margin-top:8px}
  .auslauf{height:210px;margin-top:0;background-size:700px 228px}
 }
 @media(max-width:760px) and (orientation:landscape){:root{--tmin:260px}}
-@media(max-width:345px){.nochmal{right:-21%!important}.mk{font-size:15px!important;padding:0 3px!important}}
+@media(max-width:345px) and (max-height:600px){:root{--tmin:184px}}
+@media(max-width:345px){.nochmal{right:-21%!important}@media(max-height:600px){.nochmal{right:-34%!important;bottom:-29%!important;padding:10px 14px!important;font-size:16px!important}}.mk{font-size:15px!important;padding:0 3px!important}}
 @media(max-width:380px){.tun{gap:12px!important;font-size:16px}.tun .knopf{padding:16px 15px;font-size:17px;white-space:nowrap}.heute{gap:7px!important;font-size:16px}}
 @media(min-width:761px) and (max-height:500px){.guss{min-height:0!important;height:calc(100svh - var(--kopf))}.links{gap:10px}h1{font-size:min(calc((100vw - var(--tb) - var(--rand) - 6px)/6.3),15vh)}.unter{line-height:1.35}.motive button{font-size:25px;padding:5px 0 4px}.tun .knopf{padding:13px 20px}main::before{height:40px;background-size:430px 40px}}
 @media(max-width:375px){.motive button{font-size:24px}h1{margin-top:38px}.brote b{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:900px){h1 span{white-space:normal!important}.trinken li{white-space:normal!important;padding-right:0!important;margin-right:-12px!important}}
 .wahl{position:fixed;left:16px;bottom:16px;z-index:15;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;background:#212A68;color:#fff;font-size:16px;font-weight:600;box-shadow:0 0 0 2px #ffffffb3}
 .wahl a{width:40px;height:40px;text-align:center;line-height:40px;color:#fff;text-decoration:none}
 .wahl a[aria-current]{background:#F2C6D6;color:#212A68}
@@ -495,11 +497,11 @@ document.querySelectorAll('[data-auf]').forEach(function(b){var d=document.getEl
       grund.src=b[0].src;fuss.src=b[4].src;box.dataset.m=n;
       var tausch=function(){if(w!==wahl)return;m=M[n];leeren();lade('leer',b[0]);lade('foto',b[1]);lade('karte',b[2]);lade('maske',b[3]);Z=zeitkarte(b[2]);bereit=true;welle=0;schritt(0);male();cv.style.transition='none';cv.style.opacity=1;warte=setTimeout(function(){if(sicht&&!giesst)start(true);else if(!sicht)warte=-1},erst?1000:650)};
       if(erst)tausch();else{cv.style.transition='opacity .28s';cv.style.opacity=0;setTimeout(tausch,300)}
-    },function(){if(w===wahl&&!bereit)schlicht()});
+    },function(){if(w!==wahl)return;if(!bereit)return schlicht();for(var a in M)if(M[a]===m){name=a;knoepfe(a);text(m)}cv.style.transition='none';cv.style.opacity=1;if(!fertig&&!giesst)warte=setTimeout(function(){start(true)},500)});
   }
   kn.forEach(function(b){b.addEventListener('click',function(){waehle(b.dataset.m,false)});b.addEventListener('pointerenter',function(){['-leer.webp','.webp','-karte.png','-maske2.webp','-fuss.webp'].forEach(function(e){bild(b.dataset.m+e).catch(function(){})})})});
   function neu(){leeren();schritt(0);start(true)}
-  function nochmal(){cv.style.transition='opacity .25s';cv.style.opacity=0;setTimeout(function(){leeren();schritt(0);male();cv.style.transition='none';cv.style.opacity=1;warte=setTimeout(function(){start(true)},500)},260)}
+  function nochmal(){var w=wahl;clearTimeout(warte);cv.style.transition='opacity .25s';cv.style.opacity=0;setTimeout(function(){if(w!==wahl)return;leeren();schritt(0);male();cv.style.transition='none';cv.style.opacity=1;warte=setTimeout(function(){start(true)},500)},260)}
   noch.addEventListener('click',function(e){e.stopPropagation();nochmal()});
   box.addEventListener('pointerdown',function(e){tipp=fertig&&e.target!==noch&&drin(zu(e))});
   box.addEventListener('click',function(e){if(e.target===noch||!tipp||!fertig)return;tipp=false;maus=false;nochmal()});

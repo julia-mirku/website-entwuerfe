@@ -142,7 +142,7 @@ footer button{all:unset;cursor:pointer;text-decoration:underline;text-underline-
 footer button:hover{text-decoration-thickness:3px}
 footer .recht{display:flex;gap:24px}
 @media(max-width:480px){footer{padding:4px var(--rand) 14px;gap:0 14px}footer .recht{gap:16px}footer button{padding:10px 0}}
-@media(max-width:375px){footer>span:last-child{font-size:15px;white-space:nowrap}}
+@media(max-width:375px){footer>span:last-child{font-size:15px;text-wrap:balance}}
 @media(max-width:345px){footer{font-size:14px}footer .recht{gap:14px}footer>span:last-child{font-size:14px;white-space:normal;text-wrap:balance}}
 dialog{margin:auto;border:0;padding:34px 36px 32px;width:min(560px,calc(100vw - 32px));max-height:86vh;overflow:auto;background:#fff;color:var(--kobalt)}
 dialog::backdrop{background:#232C6BCC}
@@ -195,6 +195,7 @@ dialog .knopf{margin-top:8px}
 @media(max-width:345px){.trinken{font-size:17px}.mk{font-size:16px!important;padding:0 6px!important}.motive{flex-wrap:nowrap;gap:4px 8px}.motive button{font-size:25px}.tun{flex-wrap:nowrap;gap:12px;margin-top:8px}.tun .knopf{padding:14px 15px;font-size:17px;white-space:nowrap}.heute{gap:7px;font-size:16px;line-height:1.25;min-width:0}}
 @media(max-width:760px) and (max-height:430px){.blatt{padding:0 20px 8px;max-height:calc(100svh - 58px);overflow-y:auto}.kopf .blatt a{padding:9px 0}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:900px){h1 span{white-space:normal!important}.trinken li{white-space:normal!important;padding-right:0!important;margin-right:-12px!important}}
 .wahl{position:fixed;left:16px;bottom:16px;z-index:15;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;background:#212A68;color:#fff;font-size:16px;font-weight:600;box-shadow:0 0 0 2px #ffffffb3}
 .wahl a{width:40px;height:40px;text-align:center;line-height:40px;color:#fff;text-decoration:none}
 .wahl a[aria-current]{background:#F2C6D6;color:#212A68}
