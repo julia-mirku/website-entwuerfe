@@ -63,14 +63,16 @@ function band(b){rest.splice(rest.indexOf(b),1);gl.colorMask(b===0,b===1,b===2,b
 function sichtbar(){var B=H[1]/4;rest.slice().forEach(function(b){if(scrollY-40<(b+1)*B&&scrollY+innerHeight+40>b*B)band(b)})}
 function groesse(){if(!da)return;var w=document.documentElement.clientWidth,vh=innerHeight,h=Math.round(Math.max(vh,w<800?screen.height:0)*1.5);var hh=opt.hoehe();h=Math.min(h,hh);
  if(w===G[0]&&h===G[1]&&hh===H[1])return;
- G=[w,h];H=[w,hh];dpr=Math.min(devicePixelRatio||1,w<800?2:1.6)*fein;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.width=w+'px';cv.style.height=h+'px';
+ G=[w,h];H=[w,hh];dpr=Math.min(devicePixelRatio||1,w<800?1.5:1.6)*fein;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.width=w+'px';cv.style.height=h+'px';
  var o=opt.tropfen(w,hh),ks=o.ruhe||[];nOps=o.length;var f=new Float32Array(Math.max(nOps,ks.length)*12);ks.forEach(function(q,i){f.set(q,(2*nOps+i)*4)});o.forEach(function(q,i){f.set([q[0],q[1],q[2],q[3]],i*4);if(q[4]!==undefined)f.set([q[4],q[5],q[6],q[7]],(nOps+i)*4)});
  [Z,V,V2,A,A2,Q,Q2,E,ops].forEach(weg);ops=tex(Math.max(nOps,ks.length),3,gl.RGBA32F,gl.RGBA,gl.FLOAT,gl.NEAREST,gl.CLAMP_TO_EDGE,f);
  var mx=Math.min(4096,gl.getParameter(gl.MAX_TEXTURE_SIZE)),bd=hh/4+16,k=Math.min(w<800?1.6:1.25,mx/bd,mx/w);Z=tex(Math.round(w*k),Math.round(bd*k),gl.RGBA16F,gl.RGBA,gl.HALF_FLOAT,gl.LINEAR,gl.CLAMP_TO_EDGE);
  Pu={n:nOps,nk:ks.length,px:1/k,erste:o.erste,naht:o.naht};rest=[0,1,2,3];sichtbar();if(fertig)while(rest.length)band(rest[0]);fertig=true;ab=performance.now();
  if(!S){S=tex(1024,1024,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,gl.LINEAR,gl.REPEAT);lauf(Ps,S,{});gl.bindTexture(gl.TEXTURE_2D,S.t);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
  var vw=Math.max(48,Math.round(w/10)),vhh=Math.round(h/10),aw=Math.round(w/3),ah=Math.round(h/3);V=hf(vw,vhh);V2=hf(vw,vhh);Q=hf(vw,vhh);Q2=hf(vw,vhh);E=hf(vw,vhh);A=hf(aw,ah);A2=hf(aw,ah);T=lage();vor=T}
-function lage(){return Math.max(0,Math.min(H[1]-G[1],Math.round(scrollY-(G[1]-innerHeight)*.5)))}
+/* Versatz nur in Schritten, die auf ganze Bildschirmpunkte fallen (Samsung: Dichte 2.8125 oder 3.75), sonst flimmert der Grund */
+function schritt(){var r=devicePixelRatio||1;for(var n=1;n<=16;n++)if(Math.abs(n*r-Math.round(n*r))<.004)return n;return 1}
+function lage(){var n=G[0]<800?schritt():1;return Math.max(0,Math.floor(Math.min(H[1]-G[1],Math.round(scrollY-(G[1]-innerHeight)*.5))/n)*n)}
 var maus=[-999,-999],zuletzt=null,kraft=[],guesse=[],licht=[G[0]*.6,200];
 function farben(n){return opt.farben[n]}
 var von=farben(opt.start),nach=von,welle=-1e3,wL=false,mitte=[0,0];
@@ -87,7 +89,7 @@ function bild(jetzt){var dt=Math.min(.033,Math.max(.004,(jetzt-tv)/1000));tv=jet
  var zx=maus[0]<-900?G[0]*.62+Math.sin(t*.23)*160:maus[0],zy=maus[0]<-900?scrollY+innerHeight*.35:maus[1]+scrollY;licht[0]+=(zx-licht[0])*.06;licht[1]+=(zy-licht[1])*.06;
  lauf(Pl,null,{Z:Z,S:S,A:A,G:G,H:H,T:T,t:t,maus:licht,mitte:mitte,tasse:opt.tasse(),welle:welle,a0:von[0],a1:von[1],a2:von[2],b0:nach[0],b1:nach[1],b2:nach[2]})}
 /* In Ruhe wird nicht gezeichnet: nach 7 s ohne Eingabe laeuft die Bewegung weich aus, dann steht alles still */
-var aktiv=performance.now(),wo=scrollY,nr=0;
+var aktiv=performance.now(),wo=scrollY;
 function weck(){aktiv=performance.now();if(schlaf&&laeuft){schlaf=false;tv=aktiv;requestAnimationFrame(schleife)}}
 /* Langsame Geraete: erst grober zeichnen, hilft das nicht, bleibt das fertige Bild stehen */
 var letzt=0;
@@ -97,7 +99,9 @@ function aus(){laeuft=false;da=false;if(opt.aus)opt.aus()}
 cv.addEventListener('webglcontextlost',function(e){e.preventDefault();aus()});
 function schleife(j){if(!da||!laeuft||schlaf)return;tempo(j);if(scrollY!==wo||wL||guesse.length||kraft.length){aktiv=performance.now();wo=scrollY}
  var ruhe=performance.now()-aktiv>7000;amb+=((ruhe?0:1)-amb)*(ruhe?.03:.08);if(ruhe&&amb<.012){amb=0;schlaf=true;return}
- nr++;if(G[0]>=800||j-aktiv<2500||nr%2)bild(j);requestAnimationFrame(schleife)}
+ /* Handy: gleichmaessig 30 Bilder je Sekunde, damit Antippen und Scrollen fluessig bleiben */
+ if(G[0]>=800){bild(j)}else if(j-gezeichnet>=30){gezeichnet=j;bild(j)}requestAnimationFrame(schleife)}
+var gezeichnet=0;
 ['pointermove','pointerdown','touchmove','scroll','resize','keydown'].forEach(function(n){addEventListener(n,weck,{passive:true})});
 function los(){if(gl.isContextLost())return;da=true;groesse();bild(performance.now());if(window.ResizeObserver){var rh=0;new ResizeObserver(function(){clearTimeout(rh);rh=setTimeout(function(){if(Math.abs(opt.hoehe()-H[1])>1){groesse();weck()}},150)}).observe(document.body)}requestAnimationFrame(schleife);if(opt.da)opt.da()}
 var par=gl.getExtension('KHR_parallel_shader_compile');
