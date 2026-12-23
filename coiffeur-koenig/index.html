@@ -378,13 +378,13 @@ const noetig=k=>[...new Set([grund(sicht),grund(stand),grund(ohne(stand,k)),grun
 const vorbereiten=async()=>{await lad('vorher');for(const k of['haar','alles','bart','brauenLang','brauenKurz'])lad(k);if(ruhig)return;await frei();if(!rahmen.classList.contains('an')){fein();mass();rahmen.classList.add('warm')}
  for(const k of['vorher','haar','alles','bart']){await lad(k);await frei();ebne(k)}await lad('brauenLang');await lad('brauenKurz');if(!Object.keys(QU).every(k=>da(bild[k])))return;
  const v={},h={h:1},b={b:1},a={h:1,b:1},e={e:1};for(const z of[v,h,a,b,e]){await frei();pix(z)}for(const[x,y]of[[v,h],[h,a],[v,b],[b,a],[v,e]]){await frei();const id=diff,q=punkt;probe(x,y);if(id){diff=id;punkt=q}}rahmen.dataset.bereit=1};
-let weg=null;const waehl=async(k,hand)=>{const g=++gang;if(weg&&k!=weg.k&&performance.now()-weg.t<2000)stand={...stand,...weg.stand};ab();rahmen.classList.remove('nah');zug=null;if(!(k==gew&&!hand))druck(k);await Promise.all(noetig(k).map(lad));if(g!=gang)return;if(!noetig(k).every(n=>da(bild[n]))){druck(gew);return}neuFein();mass();
- if(k==gew&&!hand&&Object.keys(TEIL[k]).every(t=>stand[t])){weg={k,stand,t:performance.now()};stand=ohne(stand,k);gew='';druck('');kroneAuf(false);fege();if(ruhig){sicht=stand;male(un,stand);oben.style.opacity=0;rahmen.classList.add('an')}else blende(stand,g,450);return} // noch einmal gedrückt: dieser Teil geht zurück
- const vor=ohne(stand,k),neu={...stand,...TEIL[k]};gew=k;druck(k);stand=neu;if(k!='alles')kroneAuf(false);
+let laeuft=['',0];const waehl=async k=>{const l=laeuft=[k,gang+1];try{await zeige(k)}finally{if(l==laeuft)laeuft=['',0]}};
+const zeige=async k=>{const g=++gang;ab();rahmen.classList.remove('nah');zug=null;druck(k);await Promise.all(noetig(k).map(lad));if(g!=gang)return;if(!noetig(k).every(n=>da(bild[n]))){druck(gew);return}neuFein();mass();
+ const vor=ohne(stand,k),neu={...stand,...TEIL[k]};gew=k;druck(k);stand=neu;kroneAuf(false);
  if(ruhig){sicht=stand;male(un,stand);oben.style.opacity=0;rahmen.classList.add('an');kroneAuf(k=='alles');return}
  if(k=='brauen'){rahmen.classList.add('nah')}
- let s={...stand};const T=Object.keys(TEIL[k]).filter(t=>!sicht[t]);const tun=T.length?T:(k=='alles'&&!auf?[]:Object.keys(TEIL[k]));tun.forEach(t=>delete s[t]);
- const halb=rahmen.classList.contains('an')&&+oben.style.opacity>0&&!(glatt&&tun.length);glatt=false;if(halb||!gleich(s,sicht)){await blende(s,g);if(g!=gang)return}
+ let s={...stand};const tun=Object.keys(TEIL[k]);tun.forEach(t=>delete s[t]);
+ const halb=rahmen.classList.contains('an')&&+oben.style.opacity>0;if(halb||!gleich(s,sicht)){await blende(s,g);if(g!=gang)return}
  if(k=='brauen'){await warte(650);if(g!=gang)return}
  for(const t of tun){s={...s,[t]:1};await teil(t,s,g);if(g!=gang)return}
  if(k=='brauen'){await warte(900);if(g==gang)rahmen.classList.remove('nah')}
@@ -392,7 +392,7 @@ let weg=null;const waehl=async(k,hand)=>{const g=++gang;if(weg&&k!=weg.k&&perfor
 // Darüberfahren genügt: hält die Maus auf einer Zeile an oder wird sie langsam, beginnt nach knapp 90 ms der Schnitt. Rasches Streichen ändert nichts.
 // Scrollen zählt nie: danach 100 ms Ruhe, und erst wenn sich die Maus wieder um einige Pixel bewegt hat.
 const LANGSAM=.2; // Pixel je Millisekunde
-let gescrollt=-1e9,mausX=null,mausY=0,ruheX=0,ruheY=0,bewegt=false,besuch='',vorig=null,uhrS=0,nr=0,spur=[],glatt=false;
+let gescrollt=-1e9,mausX=null,mausY=0,ruheX=0,ruheY=0,bewegt=false,besuch='',vorig=null,uhrS=0,nr=0,spur=[];
 const halteUhr=()=>{nr++;clearTimeout(uhrS);uhrS=0},hell=b=>$$('.zeile').forEach(z=>z.classList.toggle('ueber',z==b));
 const rollt=()=>{gescrollt=performance.now();bewegt=false;ruheX=mausX;ruheY=mausY;halteUhr();hell(null)};
 addEventListener('scroll',rollt,{passive:true,capture:true});addEventListener('wheel',rollt,{passive:true});
@@ -403,14 +403,14 @@ addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const x=e.cl
 const tempo=()=>{const a=spur[0],b=spur[spur.length-1];return Math.hypot(b[1]-a[1],b[2]-a[2])/Math.min(60,Math.max(1,b[0]-a[0]))};
 // Neue Zeile, bevor die vorige überhaupt geschnitten hat: die vorige zählt nicht, das Bild geht weich vom jetzigen Stand weiter
 const schweb=k=>{const t=performance.now();let zurueck=false;
- if(vorig&&t-vorig.t<250){stand=vorig.stand;sicht=vorig.sicht;gew=vorig.gew;zurueck=glatt=true}
- vorig={t,stand,sicht,gew};if(gew!=k){waehl(k);return}if(!zurueck)return;
- const g=++gang;ab();rahmen.classList.remove('nah');druck(k);if(k=='alles')kroneAuf(true);if(ruhig){male(un,stand);oben.style.opacity=0}else blende(stand,g)};
+ if(vorig&&t-vorig.t<250){stand=vorig.stand;sicht=vorig.sicht;gew=vorig.gew;zurueck=true}
+ vorig={t,stand,sicht,gew};if(laeuft[0]==k&&laeuft[1]==gang&&!zurueck)return; // kurz vom Rand gerutscht, während dieser Schnitt noch läuft: weiterlaufen lassen
+ waehl(k)};
 $$('.zeile').forEach(b=>{const k=b.dataset.k;
  b.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons||!bewegt)return;if(!b.classList.contains('ueber'))hell(b);if(besuch==k||uhrS&&tempo()<=LANGSAM)return;
   halteUhr();const n=nr;uhrS=setTimeout(()=>requestAnimationFrame(()=>{if(n==nr)uhrS=setTimeout(()=>{if(n!=nr)return;halteUhr();besuch=k;schweb(k)},0)}),tempo()>.3?150:75)}); // bricht die Bewegung mitten im Schwung ab, etwas länger warten: das ist meist ein Aussetzer, kein Halt
  b.addEventListener('pointerleave',()=>{halteUhr();besuch='';b.geklickt=false;b.classList.remove('ueber')});
- // Der erste Klick nach dem Darüberfahren macht nichts rückgängig
+ // Der erste Klick nach dem Darüberfahren startet nicht noch einmal, jeder weitere zeigt den Schnitt neu
  b.addEventListener('click',e=>{const schon=besuch==k&&e.detail>0&&!b.geklickt;halteUhr();if(e.pointerType!='touch'&&e.detail>0){besuch=k;b.geklickt=true}if(!schon){vorig=null;waehl(k)}})});
 vorbereiten();
 // ---- Selber schneiden: mit Maus oder Finger darüberziehen, die Seite scrollt trotzdem
