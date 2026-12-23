@@ -175,7 +175,6 @@ header .in{position:relative}
 .v12 button:hover,.v12 [aria-pressed=true]{color:var(--licht)}.v12 [aria-pressed=true] span{box-shadow:0 2px 0 var(--messing)}
 /* Drei Schilder unten auf dem ersten Bildschirm, nur Telefon */
 .schi{display:none}
-.sa .fl{display:none}
 @media(max-width:620px){.v12{left:72px}
 .v2 .auf .t{padding-bottom:16px}
 .v2 .schi{display:flex;gap:6px;margin-top:24px}
@@ -194,13 +193,8 @@ header .in{position:relative}
 @media(max-width:980px){.lh{--c:24px}.lh i{height:760px;margin-top:-380px}}
 @media(max-width:620px){.f .lh{top:21px}}
 /* Flakon */
-.v2 .pa>svg{display:none}
-.v2 .pa .fl{display:block;position:relative;width:62px;height:78px;padding:0;margin:-2px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.v2 .pa .fl svg{display:block;width:62px;height:78px;overflow:visible}
 .fl .kp{transition:transform .16s}.fl.sp1 .kp{transform:translateY(2.5px)}
 .fl i{position:absolute;left:48px;top:14px;width:30px;height:30px;margin:-15px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(226,250,249,.5),rgba(190,238,239,.2) 50%,rgba(150,225,228,0))}
-.v2 .pa h3,.v2 .pa p{position:relative}
-@media(max-width:1180px){.v2 .pa .fl{grid-row:1/3;align-self:center}}
 
 /* Julia 23.12.: Foto kommt beim Darueberfahren sanft naeher, der Rahmen steht */
 .sp>span{position:relative}
@@ -223,13 +217,13 @@ header .in{position:relative}
 /* Handy und Tablet: Antippen wirkt wie die Maus, etwas kraeftiger (html.tf setzt tipp.js nur auf Geraeten mit Finger) */
 .tf a,.tf button,.tf label,.tf .la{-webkit-tap-highlight-color:transparent}
 /* Leuchte bleibt nach dem Tipp an */
-.tf .sl .la.glut::before,.tf .sl.tipp .la::before{opacity:1}
-.tf .sl .la.glut svg,.tf .sl.tipp .la svg{filter:brightness(1.24) drop-shadow(0 0 13px rgba(255,226,170,.95))}
+.tf .sl .la.glut::before,.tf .sl.jr-beruehrt .la::before{opacity:1}
+.tf .sl .la.glut svg,.tf .sl.jr-beruehrt .la svg{filter:brightness(1.24) drop-shadow(0 0 13px rgba(255,226,170,.95))}
 .tf .sl .la::before{transition-duration:.28s}.tf .sl .la svg{transition-duration:.2s}
 .tf .sl .la.aus.aus::before{opacity:0}.tf .sl .la.aus.aus svg{filter:none}
 /* Fotos */
 .tf .sp,.tf .sp>span{transition-duration:.22s}.tf .sp .zo img{transition-duration:.34s}
-.tf figure.tipp .sp,.tf .sp.tipp{filter:drop-shadow(0 0 16px rgba(255,214,150,.7))}.tf figure.tipp .sp>span{background:var(--licht)}
+.tf figure.jr-beruehrt .sp,.tf .sp.jr-beruehrt{filter:drop-shadow(0 0 16px rgba(255,214,150,.7))}.tf figure.jr-beruehrt .sp>span{background:var(--licht)}
 /* Knoepfe, Zeilen, Karten */
 .tf .k{transition:background .2s,box-shadow .2s,transform .2s}
 .tf .kon{transition:color .15s,transform .2s}
@@ -237,20 +231,59 @@ header .in{position:relative}
 .tf .schi button{transition:background .2s,box-shadow .2s,transform .2s}
 .tf .re button,.tf .reiter button,.tf .v12 button span,.tf .li b,.tf header img,.tf dialog button{transition:color .15s,background .2s,box-shadow .2s,transform .2s}
 .tf .li label::before{transition-duration:.18s}
-.tf .li label.tipp::before{opacity:.8}.tf .li label.an.tipp::before{opacity:1}
-.tf .ho div:not(.st1).tipp{background:rgba(255,224,172,.2)}
-.tf .ho .he.he.tipp{background:linear-gradient(90deg,rgba(255,206,130,.72),rgba(255,206,130,.26))}
-.tf .reiter button.tipp{color:var(--licht)}
-.tf .schi button.tipp{background:#3b2c17;box-shadow:inset 0 0 0 1.5px var(--licht),0 0 18px rgba(255,206,130,.35)}
-.tf .pk button.tipp{box-shadow:inset 0 0 0 1.5px var(--licht)}
+.tf .li label.jr-beruehrt::before{opacity:.8}.tf .li label.an.jr-beruehrt::before{opacity:1}
+.tf .ho div:not(.st1).jr-beruehrt{background:rgba(255,224,172,.2)}
+.tf .ho .he.he.jr-beruehrt{background:linear-gradient(90deg,rgba(255,206,130,.72),rgba(255,206,130,.26))}
+.tf .reiter button.jr-beruehrt{color:var(--licht)}
+.tf .schi button.jr-beruehrt{background:#3b2c17;box-shadow:inset 0 0 0 1.5px var(--licht),0 0 18px rgba(255,206,130,.35)}
+.tf .pk button.jr-beruehrt{box-shadow:inset 0 0 0 1.5px var(--licht)}
 @media(prefers-reduced-motion:no-preference){
-.tf .sp.tipp .zo img,.tf figure.tipp .zo img{transform:scale(1.1)}
-.tf .k.tipp{transform:scale(1.05)}.tf .kon.tipp,.tf .re button.tipp{transform:scale(1.1)}
-.tf .pk button.tipp{transform:scale(1.035)}.tf .schi button.tipp{transform:scale(1.05)}
-.tf .bw blockquote.tipp{transform:scale(1.025)}
-.tf .li label.tipp b{transform:scale(1.18)}
-.tf .reiter button.tipp,.tf header a.tipp img{transform:scale(1.07)}.tf .v12 button.tipp span,.tf dialog button.tipp{transform:scale(1.18)}
+.tf .sp.jr-beruehrt .zo img,.tf figure.jr-beruehrt .zo img{transform:scale(1.1)}
+.tf .k.jr-beruehrt{transform:scale(1.05)}.tf .kon.jr-beruehrt,.tf .re button.jr-beruehrt{transform:scale(1.1)}
+.tf .pk button.jr-beruehrt{transform:scale(1.035)}.tf .schi button.jr-beruehrt{transform:scale(1.05)}
+.tf .bw blockquote.jr-beruehrt{transform:scale(1.025)}
+.tf .li label.jr-beruehrt b{transform:scale(1.18)}
+.tf .reiter button.jr-beruehrt,.tf header a.jr-beruehrt img{transform:scale(1.07)}.tf .v12 button.jr-beruehrt span,.tf dialog button.jr-beruehrt{transform:scale(1.18)}
 }
+
+/* 23.12. abends: Duft auf den Nacken, neue Reihenfolge, Instagram */
+.sa{grid-template-columns:minmax(0,1.12fr) repeat(3,minmax(0,1fr))}
+.pa{position:relative;z-index:3;justify-content:flex-start;padding:0}
+.pa .fl{--fb:clamp(74px,7.6vw,114px);display:block;position:relative;z-index:3;flex:none;width:var(--fb);height:calc(var(--fb)*1.258);align-self:flex-end;margin:calc(50% - var(--fb)*.23) 0 0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pa .fl svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 90%;transition:transform .3s,filter .3s}
+.fl i{left:0;top:0}
+.pa h3{margin:10px 0 8px}
+@media(hover:hover){.pa .fl:hover svg{transform:rotate(-4deg) scale(1.06);filter:drop-shadow(0 0 12px rgba(150,232,236,.45))}}
+@media(max-width:1180px){.sa{grid-template-columns:clamp(84px,13vw,140px) repeat(3,minmax(0,1fr));gap:20px 18px}
+.sa .pa{display:contents}.sa .pa .fl{--fb:clamp(66px,9.4vw,98px);grid-area:1/1;align-self:start;justify-self:end;margin:0;top:calc((100vw - 2*var(--rand) - clamp(84px,13vw,140px) - 54px)/3*1.333*.43 - var(--fb)*.23)}
+.sa>button{grid-row:1}.sa .pa h3{grid-area:2/1/3/5;margin:4px 0 -12px}.sa .pa p{grid-area:3/1/4/5}}
+@media(max-width:620px){.sa{grid-template-columns:repeat(12,minmax(0,1fr));gap:12px 10px}
+.sa .pa .fl{--fb:72px;grid-area:1/1/2/5;justify-self:center;top:calc((100vw - 36px)*.667*1.333*.43 - var(--fb)*.23)}
+.sa>button:nth-of-type(1){grid-area:1/5/2/13}.sa .pa h3{grid-area:2/1/3/13;margin:6px 0 -6px}.sa .pa p{grid-area:3/1/4/13;margin-bottom:6px}
+.sa>button:nth-of-type(2){grid-area:4/1/5/7}.sa>button:nth-of-type(3){grid-area:4/7/5/13}}
+/* Instagram */
+.ig{position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:0 clamp(18px,2vw,30px);margin-top:26px;padding:16px 26px 16px 20px;background:#8c744c;transition:background .35s;--e:16px;clip-path:polygon(var(--e) 0,calc(100% - var(--e)) 0,100% var(--e),100% calc(100% - var(--e)),calc(100% - var(--e)) 100%,var(--e) 100%,0 calc(100% - var(--e)),0 var(--e))}
+.ig::before{content:"";position:absolute;inset:1.5px;z-index:-1;--e:15.4px;background:linear-gradient(100deg,#0b2022,#123436);clip-path:polygon(var(--e) 0,calc(100% - var(--e)) 0,100% var(--e),100% calc(100% - var(--e)),calc(100% - var(--e)) 100%,var(--e) 100%,0 calc(100% - var(--e)),0 var(--e));transition:background .35s}
+.ig .lo{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:#050c0d;box-shadow:inset 0 0 0 1.5px #0b2022,0 0 0 2px #d3a45d;transition:box-shadow .3s,transform .3s}
+.ig .lo img{width:66px;height:auto}
+.ig .tt b{display:block;font:400 clamp(24px,2.2vw,33px)/1.15 "Antic Didone","AD Ersatz",serif;color:var(--licht);overflow-wrap:anywhere}
+.ig .tt span{display:block;text-wrap:balance;margin-top:4px;color:var(--leise)}
+.ig .dr{display:flex;gap:10px}.ig .dr span{display:block;width:112px;height:112px;overflow:hidden;box-shadow:0 0 0 1px #a98a5c;transition:box-shadow .3s}
+.ig .dr img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.25,.6,.3,1)}
+.ig .k{transition:background .25s,box-shadow .25s}
+@media(hover:hover){.ig:hover{background:var(--licht)}.ig:hover .lo{box-shadow:inset 0 0 0 1.5px #0b2022,0 0 0 2px var(--licht),0 0 18px rgba(255,214,150,.45)}.ig:hover .k2{background:rgba(255,224,172,.1);box-shadow:inset 0 0 0 1.5px var(--licht)}.ig .dr span:hover{box-shadow:0 0 0 2px var(--licht)}.ig .dr span:hover img{transform:scale(1.09)}.ig .lo:hover{transform:scale(1.05)}}
+@media(max-width:1180px){.ig{grid-template-columns:auto minmax(0,1fr) auto;padding:16px 18px 16px 18px;gap:12px 18px}.ig .lo{grid-row:1/3;width:84px;height:84px}.ig .lo img{width:60px}.ig .tt{align-self:end}.ig .dr{grid-area:1/3/3/4}.ig .dr span{width:clamp(76px,12.5vw,112px);height:clamp(76px,12.5vw,112px)}.ig .k{grid-area:2/2;justify-self:start;align-self:start;min-height:44px;padding:0 18px}}
+@media(max-width:760px){.ig{grid-template-columns:auto minmax(0,1fr);gap:14px 16px;padding:18px 16px 16px;margin-top:20px}.ig .tt{align-self:center}.ig .lo{grid-row:1;width:70px;height:70px}.ig .lo img{width:50px}.ig .dr{grid-area:2/1/3/3}.ig .dr span{flex:1 1 0;width:auto;height:auto;aspect-ratio:1/1}.ig .k{grid-area:3/1/4/3;justify-self:stretch;min-height:50px}}
+@media(max-width:385px){.ig{gap:14px 12px;padding:16px 13px 14px}.ig .tt b{font-size:clamp(17px,5.7vw,22px)}.ig .lo{width:62px;height:62px}.ig .lo img{width:45px}}
+/* Maus: alles antwortet, andere Tage deutlich blasser als heute */
+.ho .he{transition:box-shadow .2s}.inf .dot,.inf .st,.bw .g b,.tr figcaption b,header img{transition:text-shadow .25s,box-shadow .25s,color .25s,transform .25s}.inf .st{display:inline-block}
+@media(hover:hover){.ho div:not(.he):not(.st1):not(#tage):hover{background:rgba(255,215,150,.15)}.ho .he.he:hover{background:linear-gradient(90deg,rgba(255,206,130,.55),rgba(255,206,130,.16))}.ho #tage:hover{background:none}
+.st1:hover .dot,.inf .status:hover .dot{box-shadow:0 0 14px 5px rgba(255,214,150,.8)}.inf span:hover>.st,.bw .g:hover .st{text-shadow:0 0 12px rgba(255,214,150,.95)}.bw .g:hover b{text-shadow:0 0 18px rgba(255,214,150,.6)}
+.tr figure:hover .sp{filter:drop-shadow(0 0 16px rgba(255,214,150,.6))}.tr figure:hover .sp>span{background:var(--licht)}.tr figure:hover .zo img{transform:scale(1.055)}.tr figure:hover figcaption b{color:var(--licht)}
+.li label b{transition:text-shadow .25s}.li label.an:hover::before{opacity:1;filter:brightness(1.3)}.li label.an:hover span{text-shadow:0 0 14px rgba(255,224,170,.75)}.li label.an:hover b{text-shadow:0 0 14px rgba(255,224,170,.9)}
+header a:hover>img{transform:scale(1.05)}}
+.tf .ho div:not(.he):not(.st1):not(#tage).jr-beruehrt{background:rgba(255,215,150,.17)}.tf .ho #tage.jr-beruehrt{background:none}
+.tf .ig .dr span,.tf .ig .lo{transition-duration:.2s}.tf .ig .dr img{transition-duration:.3s}
 </style><style id="start-css">.auf .sl,.auf .f{transition:opacity .3s}.warte-s .auf .sl,.warte-f .auf .f{opacity:0}@media(prefers-reduced-motion:reduce){.auf .sl,.auf .f{transition:none}}</style>
 <script>document.documentElement.classList.add('warte-s','warte-f')</script>
 </head><body>
@@ -284,8 +317,8 @@ setTimeout(function(){um=1;pruef()},4000);
 <blockquote>Sehr beeindruckt von diesem Laden. Der Friseur Hussein macht seinen Job richtig gut.<cite>B B</cite></blockquote>
 <blockquote lang="en">The best barbershop in town, and the staff are all so friendly!<cite>Azmir Pane</cite></blockquote>
 <blockquote class="w">Top Haarschnitt vom Huseyn.<br>Hat sich Mühe gegeben und man sieht es das er schneiden kann&nbsp;. Gerne wieder<cite>Fabio Pantaleo</cite></blockquote></div></div></div></section>
-<section id="salon"><div class="in"><h2>So sieht es bei uns aus</h2><div class="sa"><button type="button" aria-label="Foto vergrössern: Salon"><span class="sp"><span><i class="zo"><img src="raum.webp" srcset="raum_t360.webp 360w, raum_t660.webp 660w, raum.webp 900w" sizes="(max-width:620px) calc(33.3vw - 22px), (max-width:1100px) 28vw, 320px" alt="Barberstuhl, Spiegel mit Lichtrahmen und Kristallleuchten" width="900" height="1199" loading="lazy"></i></span></span></button><button type="button" aria-label="Foto vergrössern: Arbeit"><span class="sp"><span><i class="zo"><img src="arbeit.webp" srcset="arbeit_t360.webp 360w, arbeit_t660.webp 660w, arbeit.webp 900w" sizes="(max-width:620px) calc(33.3vw - 22px), (max-width:1100px) 28vw, 320px" alt="Ein Barber schneidet einem Kunden die Haare" width="900" height="1200" loading="lazy"></i></span></span></button><button type="button" aria-label="Foto vergrössern: Haarschnitt"><span class="sp"><span><i class="zo"><img src="schnitt.webp" srcset="schnitt_t360.webp 360w, schnitt_t660.webp 660w, schnitt.webp 900w" sizes="(max-width:620px) calc(33.3vw - 22px), (max-width:1100px) 28vw, 320px" alt="Fertiger Haarschnitt mit Bart im Profil" width="900" height="1199" loading="lazy"></i></span></span></button>
-<div class="pa"><svg viewBox="0 0 58 74" fill="none" stroke="#d3a45d" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true"><path d="M7 32h44v36a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4z"/><path d="M13 48h32v18H13z" fill="rgba(57,188,198,.35)" stroke="none"/><path d="M18 32v-6h22v6M23 26V12h12v14M35 17h7"/><path d="M48 10h.01M54 6h.01M54 14h.01" stroke-width="3.500" stroke-linecap="round" stroke="#ffe0ac"/></svg><h3>Parfum auffrischen</h3><p>In unserem Salon können Sie sich kostenlos mit einem hochwertigen Duft auffrischen.</p></div></div></div></section>
+<section id="salon"><div class="in"><h2>So sieht es bei uns aus</h2><div class="sa"><div class="pa"><h3>Parfum auffrischen</h3><p>In unserem Salon können Sie sich kostenlos mit einem hochwertigen Duft auffrischen.</p></div><button type="button" aria-label="Foto vergrössern: Haarschnitt"><span class="sp"><span><i class="zo"><img src="schnitt.webp" srcset="schnitt_t360.webp 360w, schnitt_t660.webp 660w, schnitt.webp 900w" sizes="(max-width:620px) 64vw, (max-width:1180px) 28vw, 320px" alt="Fertiger Haarschnitt mit Bart im Profil" width="900" height="1199" loading="lazy"></i></span></span></button><button type="button" aria-label="Foto vergrössern: Salon"><span class="sp"><span><i class="zo"><img src="raum.webp" srcset="raum_t360.webp 360w, raum_t660.webp 660w, raum.webp 900w" sizes="(max-width:620px) 46vw, (max-width:1180px) 28vw, 320px" alt="Barberstuhl, Spiegel mit Lichtrahmen und Kristallleuchten" width="900" height="1199" loading="lazy"></i></span></span></button><button type="button" aria-label="Foto vergrössern: Arbeit"><span class="sp"><span><i class="zo"><img src="arbeit.webp" srcset="arbeit_t360.webp 360w, arbeit_t660.webp 660w, arbeit.webp 900w" sizes="(max-width:620px) 46vw, (max-width:1180px) 28vw, 320px" alt="Ein Barber schneidet einem Kunden die Haare" width="900" height="1200" loading="lazy"></i></span></span></button></div>
+<a class="ig" href="https://www.instagram.com/baden_hairlounge" target="_blank" rel="noopener" aria-label="Baden Hairlounge auf Instagram"><span class="lo"><img src="logo.webp" alt="" width="269" height="193" loading="lazy"></span><span class="tt"><b>@baden_hairlounge</b><span>Mehr aus dem Salon sehen Sie auf Instagram</span></span><span class="dr"><span><img src="ig_loewe.webp" alt="Löwe im Anzug, Wandbild im Salon" width="520" height="520" loading="lazy"></span><span><img src="ig_sessel.webp" alt="Barberstuhl mit goldenen Armlehnen" width="520" height="520" loading="lazy"></span><span><img src="ig_theke.webp" alt="Goldenes BH am Empfang" width="520" height="520" loading="lazy"></span></span><span class="k k2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>Instagram öffnen</span></a></div></section>
 <section id="kontakt"><div class="in"><h2>Öffnungszeiten und Anfahrt</h2><div class="ko"><div class="f"><span class="sp"><span><i class="zo"><img src="front.webp" srcset="front_t1130.webp 1130w, front.webp 1400w" sizes="(max-width:620px) calc(100vw - 42px), (max-width:1100px) 90vw, 500px" alt="Schaufenster und Eingang der Baden Hairlounge am Abend" width="1400" height="1050" loading="lazy"></i></span></span></div>
 <div class="ho"><div class="status st1"><span class="dot"></span><i style="font-style:normal"></i></div><div id="tage" style="display:block;padding:0;background:none"></div></div>
 <div class="ad"><address><b>Baden Hairlounge</b><br>Stadtturmstrasse 1<br>5400 Baden</address><div><a class="kon" href="tel:+41562104954"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.700 4.500-2.200 1.600a12 12 0 0 0 5.400 5.400l1.600-2.200L20 15v4a1.500 1.500 0 0 1-1.600 1.500C10.500 20 4 13.500 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></svg>056 210 49 54</a><br><a class="kon" href="mailto:badenhairlounge@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>badenhairlounge@gmail.com</a><br><a class="kon" href="https://www.instagram.com/baden_hairlounge" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>Instagram</a>&emsp;<a class="kon" href="https://www.tiktok.com/@baden_hairlounge" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.500a3.800 3.800 0 1 1-3.800-3.800M14 4c.3 2.600 2 4.300 4.700 4.500"/></svg>TikTok</a></div><p>Parkhaus: Gstühlplatz 3</p><a class="k" href="https://www.google.com/maps/dir/?api=1&destination=Baden+Hairlounge%2C+Stadtturmstrasse+1%2C+5400+Baden" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Route planen</a></div></div></div></section></main>
@@ -428,8 +461,13 @@ var pa=$('.pa'),fl=neu('button','fl','<svg viewBox="0 0 62 78" aria-hidden="true
 fl.type='button';fl.setAttribute('aria-label','Duft versprühen');pa.insertBefore(fl,pa.firstChild);
 fl.addEventListener('click',function(){
   fl.classList.add('sp1');setTimeout(function(){fl.classList.remove('sp1')},220);if(ruhig||!fl.animate)return;
-  for(var k=0;k<22;k++)(function(k){var i=neu('i'),t=k<13,x=t?34+Math.random()*52:16+k*3+Math.random()*16,y=(Math.random()-.5)*(t?46:26)*(x/60)-6,g=t?.1+Math.random()*.1:.6+Math.random()*.7;fl.appendChild(i);
-    i.animate([{opacity:0,transform:'translate(0,0) scale('+g*.2+')'},{opacity:t?1:.55,transform:'translate('+x*.7+'px,'+y*.7+'px) scale('+g*.8+')',offset:.25},{opacity:0,transform:'translate('+x*1.2+'px,'+(y*1.2-(t?0:9))+'px) scale('+g*(t?1:1.7)+')'}],{duration:850+Math.random()*450,delay:Math.random()*150,easing:'cubic-bezier(.12,.7,.35,1)',fill:'backwards'}).onfinish=function(){i.remove()}})(k)});
+  /* Nacken: 21 % von links, 44 % von oben im ersten Foto */
+  var d=$('.kp rect:last-child',fl).getBoundingClientRect(),o=fl.getBoundingClientRect(),z=$('.sa>button .sp').getBoundingClientRect(),nx=d.right-o.left,ny=d.top+d.height/2-o.top,X=z.left+z.width*.21-d.right,Y=z.top+z.height*.44-d.top-d.height/2,D=Math.sqrt(X*X+Y*Y),ux=X/D,uy=Y/D,B=Math.min(1.5,Math.max(.8,z.width/230));
+  /* Tropfen fliegen als Kegel, dahinter Nebel, der sich am Nacken ausbreitet */
+  for(var k=0;k<84;k++)(function(k){var i=neu('i'),t=k<54,w=t?.8+Math.random()*.3:.7+Math.random()*.36,q=Math.random()+Math.random()-1,c=q*(t?.2:.17),g=(t?.12+Math.random()*.13:.75+Math.random()*.75)*B,n0=t?1:.5,de=Math.pow(Math.random(),.8)*520,du=520+Math.random()*260;
+    function p(f,m){var x=D*w*f,n=c*x;return'translate('+(ux*x-uy*n).toFixed(1)+'px,'+(uy*x+ux*n).toFixed(1)+'px) scale('+(g*m).toFixed(3)+')'}
+    i.style.left=nx+'px';i.style.top=ny+'px';fl.appendChild(i);
+    i.animate([{opacity:0,transform:p(0,t?.5:.1),easing:'linear'},{opacity:n0,transform:p(.12,t?.7:.2),offset:.08,easing:'cubic-bezier(.3,.6,.6,1)'},{opacity:n0,transform:p(1,1),offset:.62,easing:'ease-out'},{opacity:0,transform:p(1.05,t?.6:1.5)}],{duration:du/.62,delay:de,fill:'backwards'}).onfinish=function(){i.remove()}})(k)});
 /* Schalter 1 und 2 */
 var v=neu('div','v12','<button type="button" aria-label="Ansicht 1"><span>1</span></button><button type="button" aria-label="Ansicht 2"><span>2</span></button>');
 v.setAttribute('role','group');v.setAttribute('aria-label','Ansicht');$('header .in').appendChild(v);
@@ -447,7 +485,7 @@ function aus(){if(!an)return;var l=an;an=null;l.classList.remove('glut');l.class
 function ein(la){if(an!==la){aus();an=la}la.classList.remove('aus');la.classList.add('glut');melde(la,1)}
 function wackel(e,k){if(!ruhig&&e&&e.animate)e.animate([{transform:'none'},{transform:'scale('+(1+k)+') rotate(-5deg)',offset:.25},{transform:'scale('+(1+k*.7)+') rotate(4deg)',offset:.5},{transform:'scale('+(1+k*.25)+') rotate(-2deg)',offset:.75},{transform:'none'}],{duration:620,easing:'ease-in-out'})}
 var o={passive:true,capture:true};
-addEventListener('touchstart',function(e){if(e.touches.length>1){st=null;return}var p=e.touches[0];maus(0);st={x:p.clientX,y:p.clientY,z:e.target,weg:0}},o);
+addEventListener('touchstart',function(e){if(e.touches.length>1){st=null;return}var p=e.touches[0];st={x:p.clientX,y:p.clientY,z:e.target,weg:0}},o);
 addEventListener('touchmove',function(e){if(!st||st.weg)return;var p=e.touches[0];if(Math.abs(p.clientX-st.x)+Math.abs(p.clientY-st.y)<=8)return;st.weg=1;
   var l=st.z.closest&&st.z.closest('.la.zieh');if(l)ein(l)},o);
 addEventListener('touchcancel',function(){st=null},o);
@@ -460,12 +498,6 @@ addEventListener('touchend',function(){var s=st;st=null;if(!s||s.weg||!s.z.close
 /* Foto im Salon: erst kommt es naeher, dann oeffnet es gross */
 $$('.sa button').forEach(function(b){if(b.classList.contains('fl'))return;b.parentNode.addEventListener('click',function(e){
   if(!b.contains(e.target)||b._auf||ruhig||Date.now()-tz>700)return;e.stopPropagation();e.preventDefault();setTimeout(function(){b._auf=1;b.click();b._auf=0},240)},true)});
-/* Nach einem Tipp bleibt sonst :hover haengen: solange der Finger dran ist, gelten die Mausregeln nicht */
-var R=null,m=1;
-function sammle(l){[].forEach.call(l,function(r){if(r.selectorText){if(r.selectorText.indexOf(':hover')>=0)R.push([r,r.selectorText])}else if(r.cssRules)sammle(r.cssRules)})}
-function maus(x){if(m===x||document.readyState!=='complete')return;m=x;if(!R){R=[];[].forEach.call(document.styleSheets,function(s){try{sammle(s.cssRules)}catch(e){}})}
-  R.forEach(function(r){r[0].selectorText=x?r[1]:r[1].replace(/:hover/g,'.nur-maus')})}
-addEventListener('pointermove',function(e){if(e.pointerType!=='touch')maus(1)},{passive:true});
 })();
 })();
 </script>
@@ -564,16 +596,17 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 
 </script>
 <script id="tippen-js">
-/* tippen_v2: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
+/* tippen_v3 (wie v2, dazu: nach dem Tippen bleibt :hover nicht kleben, auch beim Samsung mit S Pen): Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
-  var K='tipp',MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
+  var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i];
       if(r.selectorText){
         if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
         var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
         css+=s+'{'+r.style.cssText+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} /* gilt nur, solange kein Finger im Spiel ist */
       }else if(r.cssRules){
         var m=r.media&&r.media.mediaText;
         if(m&&/hover|pointer/.test(m)){ /* Maus-Block: nur die Breite weiter beachten */
@@ -589,13 +622,14 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
     var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
   function weg(){clearTimeout(ab);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
   function an(e){if(e.touches.length>1)return weg();
-    weg();var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];
+    weg();H.classList.add(F);var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];
     for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
   function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
     addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
-    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o)}
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)} /* echte Maus: wieder wie am Computer */
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();
 </script>
