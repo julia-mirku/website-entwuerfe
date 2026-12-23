@@ -262,7 +262,7 @@ dialog h2:focus{outline:0}dialog h2{font-size:26px;margin-bottom:12px}dialog p{m
 </div></section>
 
 <section id="kueche"><div class="w kueche">
- <figure><div class="portrait"><img loading="lazy" src="img/michelangelo.webp" width="1050" height="1175" alt="Michelangelo mit einer frisch gebackenen Pizza auf dem Holzbrett"></div></figure>
+ <figure><div class="portrait"><img loading="lazy" data-spaeter="img/michelangelo.webp" width="1050" height="1175" alt="Michelangelo mit einer frisch gebackenen Pizza auf dem Holzbrett"></div></figure>
  <div class="rechts"><div><h2>Aus unserer Küche</h2>
   <p>Auf dieser Pizza hat Michelangelo eine Blumenwiese angelegt, aus Tomaten, Oliven und Kräutern. Der Teig für unsere Pinsa geht zweimal auf. Und das Tiramisù machen wir selbst, nach italienischer Tradition.</p></div>
   <div class="paar"><figure><div><img loading="lazy" src="img/pasta.webp" width="900" height="900" alt="Frisch geformte, gefüllte Pasta auf hellem Tuch"></div><figcaption><b>Hausgemachte Pasta</b></figcaption></figure>
@@ -357,9 +357,13 @@ var K=[["Antipasti und Salate","antipasto",[
 ["Parmigiana, vegetarisch","Auberginen, Tomaten, Grana Padano, Mozzarella und Basilikum","28.90"]]]];
 /* Fotowechsel 22.12: jedes Gericht hat sein eigenes Foto im Stapel. Das zuletzt gewaehlte blendet oben ein,
    das vorige bleibt darunter deckend, bis es verdeckt ist. Ein neuer Wunsch gilt sofort, nichts wartet auf das Laden */
+/* Zuerst der Teller, danach die Fotos weiter unten (hoechstens 2,5 s warten) */
+var tellerDaIst=false,nachher=[];function nachTeller(f){if(tellerDaIst)f();else nachher.push(f)}
+(function(i){function da(){if(tellerDaIst)return;tellerDaIst=true;nachher.splice(0).forEach(function(f){f()})}if(!i||i.complete&&i.naturalWidth)da();else{i.addEventListener('load',da);i.addEventListener('error',da);setTimeout(da,2500)}})(document.querySelector('#teller img'));
 function stapel(alle){var ziel=null,oben=0,uhr=0;return function(e){if(e===ziel)return;ziel=e;if(!e._z)e.style.zIndex=e._z=++oben;
   alle.forEach(function(k){if((k._z||0)>e._z)k.classList.remove('an')});e.classList.add('an');clearTimeout(uhr);
   uhr=setTimeout(function(){alle.forEach(function(k){if(k===e)return;k.style.transition='none';k.classList.remove('an');k._z=0;k.style.zIndex=''});e.offsetWidth;alle.forEach(function(k){k.style.transition=''});e.style.zIndex=e._z=oben=1},400)}}
+nachTeller(function(){document.querySelectorAll('.portrait img[data-spaeter]').forEach(function(i){i.src=i.dataset.spaeter;i.removeAttribute('data-spaeter')})});
 /* Zeile unter der Maus: nur die letzte zaehlt, auch wenn die Karte unter der ruhigen Maus wechselt oder scrollt */
 var maus=null,wo=null,rz=0,sz=0;
 function zeile(g){if(g===wo)return;wo=g;clearTimeout(rz);marke(g);if(g.dataset.f)zeig(g.dataset.f);else rz=setTimeout(grund,90)}
@@ -378,7 +382,7 @@ Object.keys(namen).forEach(function(f){var i=new Image();i.alt=namen[f]||'Pizza 
 bilder.raum=new Image();bilder.raum.alt='Gastraum am Abend';bilder.raum.dataset.src='img/raum.webp';bilder.raum.style.background='#3B2414';bi.appendChild(bilder.raum);
 var oben=stapel(Object.keys(bilder).map(function(f){return bilder[f]}));vorab(function(){Object.keys(bilder).forEach(lade)});
 var innenBild=matchMedia('(max-width:639px)');
-function lade(f){var i=bilder[f];if(i.getAttribute('src'))return;i.src=i.dataset.src;if(i.decode)i.decode().catch(function(){})}
+function lade(f){var i=bilder[f];if(i._w)return;i._w=1;nachTeller(function(){i.src=i.dataset.src;if(i.decode)i.decode().catch(function(){})})}
 function zeig(f){lade(f);oben(bilder[f]);$('bildname').textContent=namen[f]||'Pizza aus unserer Küche'}
 function grund(){lade('raum');oben(bilder.raum);$('bildname').textContent=''}
 K.forEach(function(k,n){
@@ -487,7 +491,7 @@ new IntersectionObserver(function(e){sicht=e[0].isIntersecting;if(sicht&&(luft.l
 function hol(b,u,n){b.onerror=function(){if(n<3)setTimeout(function(){hol(b,u,n+1)},[1500,4000,10000][n])};b.src=u+(n?'?r='+n:'')}
 /* Kaese erst zeichnen, wenn Spaene und Teller fertig dekodiert sind, hoechstens 2,5 s warten */
 function dekod(b){return b&&b.decode?b.decode().catch(function(){}):Promise.resolve()}
-sp.onload=function(){Promise.race([Promise.all([sp,schat,te.querySelector('img')].map(dekod)),new Promise(function(j){setTimeout(j,2500)})]).then(function(){toene();setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700)})};schat=new Image();hol(schat,'img/spaene_schatten.webp',0);hol(sp,'img/spaene.webp',0);
+sp.onload=function(){Promise.race([Promise.all([sp,schat,te.querySelector('img')].map(dekod)),new Promise(function(j){setTimeout(j,2500)})]).then(function(){toene();setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700)})};schat=new Image();nachTeller(function(){hol(schat,'img/spaene_schatten.webp',0);hol(sp,'img/spaene.webp',0);});
 window.__reibe=function(){return{zahl:zahl,luft:luft.length,lauf:lauf,x:P.x/D,y:P.y/D}};
 })();
 </script>
