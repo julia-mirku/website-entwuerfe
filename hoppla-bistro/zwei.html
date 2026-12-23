@@ -35,13 +35,13 @@ h2{font-size:46px}
 .kopf .w{position:relative;height:68px;display:flex;align-items:center;gap:34px}
 .kopf .logo{display:block;margin-right:auto}.logo img{width:98px;height:56px}
 .kopf nav{display:flex;gap:30px}.kopf nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 0;background:linear-gradient(#E0535B,#E0535B) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size .3s}
-.kopf nav a:hover{background-size:100% 2px}
+@media(hover:hover) and (pointer:fine){.kopf nav a:hover{background-size:100% 2px}}
 .kn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:8px;background:var(--rot);color:#fff;text-decoration:none;font-weight:600;font-size:16px;transition:background .25s,transform .25s,box-shadow .25s;box-shadow:0 2px 0 var(--rot2)}
-.kn:hover{background:#B3232B;box-shadow:0 4px 0 var(--rot2),0 12px 24px rgba(126,18,25,.22)}
+@media(hover:hover) and (pointer:fine){.kn:hover{background:#B3232B;box-shadow:0 4px 0 var(--rot2),0 12px 24px rgba(126,18,25,.22)}}
 .kn svg{width:18px;height:18px;flex:none}
 .kopf .kn{min-height:42px;padding:0 18px;font-size:15px}
 .kn2{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:48px;gap:9px;padding:0 4px;color:var(--t)}
-.kn2 i{font-style:normal;transition:transform .25s}.kn2:hover i{transform:translateY(4px)}.kn2:hover{color:var(--rot)}
+.kn2 i{font-style:normal;transition:transform .25s}@media(hover:hover) and (pointer:fine){.kn2:hover i{transform:translateY(4px)}}@media(hover:hover) and (pointer:fine){.kn2:hover{color:var(--rot)}}
 .recht h2:focus{outline:0}.kopf :focus-visible,.fuss :focus-visible{outline-color:#F4EEE4}html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 /* Erster Schirm */
 .start{height:calc(100svh - 68px);min-height:540px;max-height:720px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:44px;align-items:center;padding-bottom:22px}
@@ -53,12 +53,12 @@ h1{font-size:clamp(34px,6.4svh,46px)}
 .frage{margin-top:clamp(12px,2.6svh,22px);font-weight:600;font-size:15px}
 .sorten{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px}
 .sorten button{position:relative;display:flex;align-items:center;gap:11px;min-height:48px;padding:6px 18px 6px 13px;border-radius:8px;background:rgba(255,253,249,.72);box-shadow:0 0 0 1px rgba(90,60,40,.20);font-weight:500;font-size:15px;transition:box-shadow .25s,background .25s,transform .25s}
-.sorten button:hover{background:#fff;box-shadow:0 0 0 1px rgba(90,60,40,.38),0 8px 18px rgba(70,40,20,.10)}
+@media(hover:hover) and (pointer:fine){.sorten button:hover{background:#fff;box-shadow:0 0 0 1px rgba(90,60,40,.38),0 8px 18px rgba(70,40,20,.10)}}
 .sorten button[aria-pressed=true]{background:#fff;box-shadow:0 0 0 2px var(--rot)}
-.gl{width:19px;height:30px;flex:none}.gl .f{transition:transform .5s;transform:translateY(4.5px)}button:hover .gl .f,[aria-pressed=true] .gl .f{transform:none}
+.gl{width:19px;height:30px;flex:none}.gl .f{transition:transform .5s;transform:translateY(4.5px)}[aria-pressed=true] .gl .f{transform:none}@media(hover:hover) and (pointer:fine){button:hover .gl .f{transform:none}}
 .tun{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:clamp(14px,3svh,26px)}
 .fakt{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:clamp(10px,2svh,18px);font-size:15px;color:var(--t2)}
-.fakt b{color:var(--t);font-weight:600}.fakt a{text-decoration:none}.fakt a:hover b{color:var(--rot)}
+.fakt b{color:var(--t);font-weight:600}.fakt a{text-decoration:none}@media(hover:hover) and (pointer:fine){.fakt a:hover b{color:var(--rot)}}
 .pkt{display:inline-block;width:9px;height:9px;border-radius:50%;background:#A08D7C;margin-right:8px}.pkt.auf{background:#3E8A4C}
 .re{width:min(486px,71svh);margin:0}
 .foto{position:relative;aspect-ratio:.9;border-radius:var(--r);overflow:hidden;background:#E7DDCE;box-shadow:0 24px 50px -18px rgba(70,35,15,.45)}
@@ -81,14 +81,14 @@ h3{font-size:25px;color:var(--rot);margin-bottom:4px}
 .g .p{font-family:Bebas,Impact,sans-serif;font-size:20.5px;letter-spacing:.04em;line-height:1.2;color:var(--rot);font-variant-numeric:tabular-nums}
 .g .b{font-size:14px;line-height:1.4;color:var(--t2);grid-column:1}
 .g .mini{display:none}
-.z{white-space:nowrap}button.g:hover,button.g.an{background:#F6EDE0}button.g .z::after{content:"";display:inline-block;width:15px;height:12px;margin-left:9px;background:currentColor;opacity:.42;-webkit-mask:url(img/foto.svg) center/contain no-repeat;mask:url(img/foto.svg) center/contain no-repeat;transition:opacity .2s}
-button.g:hover .z::after,button.g.an .z::after{opacity:1;color:var(--rot)}
+.z{white-space:nowrap}button.g.an{background:#F6EDE0}@media(hover:hover) and (pointer:fine){button.g:hover{background:#F6EDE0}}button.g .z::after{content:"";display:inline-block;width:15px;height:12px;margin-left:9px;background:currentColor;opacity:.42;-webkit-mask:url(img/foto.svg) center/contain no-repeat;mask:url(img/foto.svg) center/contain no-repeat;transition:opacity .2s}
+button.g.an .z::after{opacity:1;color:var(--rot)}@media(hover:hover) and (pointer:fine){button.g:hover .z::after{opacity:1;color:var(--rot)}}
 .gross{display:none}
 .klein{text-wrap:balance;margin-top:12px;text-align:center;font-size:13.5px;color:var(--t2);padding:0 60px}
 /* Kuchen */
 .kuchen{display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr;gap:22px;align-items:center}
 .kuchen p{margin-top:12px;max-width:31ch}
-.kuchen .kf{height:270px;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 36px -18px rgba(70,35,15,.45)}.kuchen img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.6,.2,1)}.kf:hover img{transform:scale(1.06)}
+.kuchen .kf{height:270px;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 36px -18px rgba(70,35,15,.45)}.kuchen img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.6,.2,1)}@media(hover:hover) and (pointer:fine){.kf:hover img{transform:scale(1.06)}}
 /* Weinkarte */
 .wein{display:grid;grid-template-columns:350px 1fr;gap:30px;align-items:stretch}
 .wein .foto{aspect-ratio:auto;min-height:100%}
@@ -99,12 +99,12 @@ button.g:hover .z::after,button.g.an .z::after{opacity:1;color:var(--rot)}
 .karte h3{color:#F4EEE4;display:flex;align-items:baseline;gap:10px;margin:8px 0 1px;font-size:23px}.karte h3 span{margin-left:auto;font:400 12.5px Pop,Arial,sans-serif;letter-spacing:0;color:#CFC5B7;display:grid;grid-template-columns:50px 62px;text-align:right}
 .karte h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--f);align-self:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 .v{display:grid;grid-template-columns:1fr 50px 62px;align-items:baseline;padding:2px 8px;margin:0 -8px;border-radius:5px;transition:background .2s}
-.v:hover{background:rgba(255,255,255,.08)}
+@media(hover:hover) and (pointer:fine){.v:hover{background:rgba(255,255,255,.08)}}
 .v b{font:400 18px/1.2 Bebas,Impact,sans-serif;letter-spacing:.05em}.v i{font:400 18px/1.2 Bebas,Impact,sans-serif;letter-spacing:.03em;text-align:right}
 .v small{grid-column:1/-1;font-size:12.5px;line-height:1.3;color:#C3B8AA}
 .dazu{text-wrap:balance;margin-top:8px;text-align:center;font-size:13.5px;color:#CFC5B7;padding:0 40px}.wt{display:none}
 /* Gaeste */
-.gkopf{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}.gkopf a{font-weight:500;text-underline-offset:4px;text-decoration-color:var(--rot)}.gkopf a:hover{color:var(--rot)}
+.gkopf{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}.gkopf a{font-weight:500;text-underline-offset:4px;text-decoration-color:var(--rot)}@media(hover:hover) and (pointer:fine){.gkopf a:hover{color:var(--rot)}}
 .stimmen{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:34px}
 .stimmen blockquote{margin:0;display:flex;flex-direction:column}.stimmen p{font-size:15.5px;line-height:1.6}
 .pf{display:none}
@@ -115,9 +115,9 @@ button.g:hover .z::after,button.g.an .z::after{opacity:1;color:var(--rot)}
 .besuch h2{grid-column:auto}.zt{width:100%;border-collapse:collapse;margin-top:8px}.zt td{padding:7px 10px}.zt td:last-child{text-align:right;font-variant-numeric:tabular-nums}.zt tr.h td{background:#fffdf8;font-weight:600}.zt tr.h td:first-child{border-radius:6px 0 0 6px;box-shadow:inset 3px 0 0 var(--rot)}.zt tr.h td:last-child{border-radius:0 6px 6px 0}
 .fest{margin-top:10px;padding:0 10px;font-size:14px;color:var(--t2)}
 .besuch .li2 .tel{font:400 32px/1 Bebas,Impact,sans-serif;letter-spacing:.05em;min-height:60px;padding:3px 28px 0;margin:18px 0 6px}.tel svg{width:22px;height:22px;margin-top:-4px}.besuch .li2 .rt{margin-top:4px}
-.besuch .li2 p{margin-top:12px}.besuch .li2 a:not(.kn):not(.tel){text-underline-offset:4px;text-decoration-color:rgba(158,27,34,.5)}.besuch .li2 a:not(.kn):hover{color:var(--rot)}
-.besuch .li2 a.kn:hover{color:#fff}
-.fuss{margin-top:16px;padding:12px 0;font-size:14px}.fuss .w{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap}.fuss img{width:80px;height:46px}.fuss a{text-underline-offset:4px}.fuss a:hover,.fuss button:hover{color:#F0A3A7}.fuss nav{display:flex;gap:24px}.fuss button{padding:12px 0;text-decoration:underline;text-underline-offset:4px;transition:color .2s}
+.besuch .li2 p{margin-top:12px}.besuch .li2 a:not(.kn):not(.tel){text-underline-offset:4px;text-decoration-color:rgba(158,27,34,.5)}@media(hover:hover) and (pointer:fine){.besuch .li2 a:not(.kn):hover{color:var(--rot)}}
+@media(hover:hover) and (pointer:fine){.besuch .li2 a.kn:hover{color:#fff}}
+.fuss{margin-top:16px;padding:12px 0;font-size:14px}.fuss .w{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap}.fuss img{width:80px;height:46px}.fuss a{text-underline-offset:4px}@media(hover:hover) and (pointer:fine){.fuss a:hover,.fuss button:hover{color:#F0A3A7}}.fuss nav{display:flex;gap:24px}.fuss button{padding:12px 0;text-decoration:underline;text-underline-offset:4px;transition:color .2s}
 .recht{margin:auto;border:0;border-radius:var(--r);padding:28px 32px 30px;width:min(540px,100% - 32px);max-height:86vh;overflow:auto;overscroll-behavior:contain;background:#FFFDF8;color:var(--t);box-shadow:0 30px 80px rgba(20,10,5,.5)}.recht::backdrop{background:rgba(28,26,24,.62)}.recht h2{font-size:36px;margin-bottom:12px}.recht p{margin-bottom:12px;overflow-wrap:anywhere}.recht .kn{margin-top:6px}
 @media(max-width:1240px){.speis{grid-template-columns:270px 1fr 1fr;gap:0 28px}.set{padding:34px 36px 24px}.wein{grid-template-columns:240px 1fr}.karte{padding:24px 32px 20px}.wk{gap:0 28px}.besuch{grid-template-columns:320px 1fr 1fr;gap:32px}.stimmen{gap:24px}.re{width:min(410px,62svh)}.start{gap:28px}}
 @media(max-width:1020px){
@@ -168,19 +168,19 @@ button.g{grid-template-columns:78px minmax(0,1fr) auto;grid-template-rows:auto 1
 .pl{display:grid;grid-template-columns:69% 1fr;gap:18px;align-items:center;text-decoration:none;transform:translateX(-34px);transition:transform .35s}.pl+.pl{grid-template-columns:1fr 69%;transform:translateX(34px)}
 .gd.an .pl{transform:none;transition:transform .8s cubic-bezier(.2,.75,.2,1) .08s}
 .pl+.pl .te{order:2}.pl+.pl .ps{text-align:right}
-.ps b{display:block;font:400 25px/1.1 Bebas,Impact,sans-serif;letter-spacing:.045em;transition:color .2s}.ps i{display:block;margin-top:5px;font:400 25px/1.1 Bebas,Impact,sans-serif;letter-spacing:.04em;color:var(--rot)}.pl:hover b{color:var(--rot)}
-.g,.g:hover{padding:8px 0;margin:0;width:100%;background:none}.g .n{transition:color .2s;hyphens:manual}.ge:hover .n{color:var(--rot)}
+.ps b{display:block;font:400 25px/1.1 Bebas,Impact,sans-serif;letter-spacing:.045em;transition:color .2s}.ps i{display:block;margin-top:5px;font:400 25px/1.1 Bebas,Impact,sans-serif;letter-spacing:.04em;color:var(--rot)}@media(hover:hover) and (pointer:fine){.pl:hover b{color:var(--rot)}}
+.g{padding:8px 0;margin:0;width:100%;background:none}@media(hover:hover) and (pointer:fine){.g:hover{padding:8px 0;margin:0;width:100%;background:none}}.g .n{transition:color .2s;hyphens:manual}@media(hover:hover) and (pointer:fine){.ge:hover .n{color:var(--rot)}}
 .vor,.haupt,.ohne{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 34px}
 .vor{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:end;gap:0 56px}.vor .vt{align-self:center}.vt h2{margin-bottom:26px}
 .ge{display:grid;grid-template-rows:1fr auto;align-items:end}.haupt .ge .te{margin-bottom:calc(20px - 10%)}
 .vor .ge .te{width:101.2%;margin:-1.84% -.6% calc(20px - 9.2%)}
 .ht{margin:34px 0 14px}.ohne{margin-top:16px}h3{font-size:28px}
 .klein{margin-top:22px}
-.kuchen .kf img{width:110%}.kuchen .kf,.kuchen .kf img{height:auto;overflow:visible;border-radius:0;box-shadow:none;background:none}.kuchen .kf:hover img{transform:none}.kuchen{gap:36px}
+.kuchen .kf img{width:110%}.kuchen .kf,.kuchen .kf img{height:auto;overflow:visible;border-radius:0;box-shadow:none;background:none}@media(hover:hover) and (pointer:fine){.kuchen .kf:hover img{transform:none}}.kuchen{gap:36px}
 .karte{color:var(--t);background:none;box-shadow:none;border-radius:0;padding:0}.karte h2,.karte .unter{text-align:left}.karte h2{font-size:46px}.karte .unter,.karte .dazu{color:var(--t2)}
 .wein{gap:48px;align-items:center}.wein .foto{min-height:0;height:auto;aspect-ratio:.66}
 .wk{gap:0 52px;margin-top:10px}.karte h3{color:var(--rot);align-items:center;font-size:27px;margin:12px 0 3px}.karte h3::before{display:none}.karte h3 span{color:var(--t2);align-self:end}.karte h3 .gl{width:17px;height:27px;margin-top:-4px}.voll .f{transform:none}
-.v,.v:hover{padding:2px 0;margin:0;background:none}.v small{color:var(--t2)}.v b{transition:color .2s}.v:hover b{color:var(--rot)}
+.v{padding:2px 0;margin:0;background:none}@media(hover:hover) and (pointer:fine){.v:hover{padding:2px 0;margin:0;background:none}}.v small{color:var(--t2)}.v b{transition:color .2s}@media(hover:hover) and (pointer:fine){.v:hover b{color:var(--rot)}}
 .dazu{text-align:left;padding:0;margin-top:16px}
 @media(max-width:1240px){.start{grid-template-columns:minmax(0,1fr) min(470px,70svh)}.vor{gap:0 32px}.haupt,.ohne{gap:0 24px}.ps b,.ps i{font-size:21px}.wk{gap:0 30px}.wein{gap:32px}}
 @media(max-width:1020px){.start{gap:0}.glas{width:108%}.re{max-width:620px;margin:20px auto 8px}.pl{transform:translateY(16px)}.pl+.pl{transform:translateY(16px)}
@@ -196,7 +196,7 @@ button.g{grid-template-columns:78px minmax(0,1fr) auto;grid-template-rows:auto 1
 .ge .g{grid-template-columns:1fr;align-content:start}.ge{grid-template-rows:auto 1fr;align-items:start}.ge .te{align-self:end}.ge .p{grid-row:3;margin-top:3px}.haupt,.vor{grid-auto-flow:row}
 .klein{padding:0;text-align:left}
 .kuchen{grid-template-columns:1fr 1fr;gap:18px}.kuchen .kf:nth-child(2){grid-column:1/-1;width:84%;margin:0 auto}
-.karte{padding:0;margin:0}.wt button{box-shadow:0 0 0 1px rgba(90,60,40,.20);background:rgba(255,253,249,.72)}.wt button[aria-pressed=true]{background:#fff;color:var(--t);box-shadow:0 0 0 2px var(--rot)}.v,.v:hover{padding:7px 0;margin:0}.dazu{padding:0}.wein .foto{aspect-ratio:1.1}}
+.karte{padding:0;margin:0}.wt button{box-shadow:0 0 0 1px rgba(90,60,40,.20);background:rgba(255,253,249,.72)}.wt button[aria-pressed=true]{background:#fff;color:var(--t);box-shadow:0 0 0 2px var(--rot)}.v{padding:7px 0;margin:0}@media(hover:hover) and (pointer:fine){.v:hover{padding:7px 0;margin:0}}.dazu{padding:0}.wein .foto{aspect-ratio:1.1}}
 @media(max-width:640px) and (max-height:719px){.glas{width:88%;margin:-10px auto -10px}h1{text-align:center}.frage{margin-top:6px}.sorten button{min-height:52px}.gd{grid-template-columns:1fr 1fr;gap:14px;align-content:start}.pl,.pl+.pl{grid-template-columns:1fr;grid-template-rows:130px auto;gap:8px}.pl .te{align-self:center}.pl+.pl .te{order:0}.pl+.pl .ps{text-align:left}.ps b,.ps i{font-size:20px}.start .tun{margin-top:10px}}
 
 .ge{grid-row:span 2;grid-template-rows:subgrid;align-items:end}.ge .g,.ohne .g{align-self:start;align-content:start}.vor,.haupt{row-gap:0}.vor .vt{grid-row:span 2}
@@ -216,10 +216,10 @@ button.g{grid-template-columns:78px minmax(0,1fr) auto;grid-template-rows:auto 1
 /* Weinkarte: ein Glas giesst mit */
 .karte{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:0 34px;align-content:start}.karte>*{grid-column:1}
 .karte>.kelch{grid-column:2;grid-row:1/span 5;position:sticky;top:86px;width:100%;height:auto;align-self:start;overflow:visible;--a:#3E0711;--b:#8E1527;--c:#B4374A}
-.karte>.kelch.weiss{--a:#BFA548;--b:#E4D385;--c:#F3EBBD}.karte>.kelch.rose{--a:#CF7763;--b:#EDA592;--c:#F8CFC2}
-.v[role=button]{cursor:pointer;border-radius:4px;transition:background .25s,box-shadow .25s}.v.da,.v.da:hover{background:rgba(255,253,249,.85);box-shadow:-9px 0 0 rgba(255,253,249,.85),9px 0 0 rgba(255,253,249,.85)}.v.da b{color:var(--rot)}
+.karte>.kelch.weiss{--a:#D3D1A0;--b:#ECEAC6;--c:#F8F7E6}.karte>.kelch.rose{--a:#CF7763;--b:#EDA592;--c:#F8CFC2}
+.v[role=button]{cursor:pointer;border-radius:4px;transition:background .25s,box-shadow .25s}.v.da{background:rgba(255,253,249,.85);box-shadow:-9px 0 0 rgba(255,253,249,.85),9px 0 0 rgba(255,253,249,.85)}@media(hover:hover) and (pointer:fine){.v.da:hover{background:rgba(255,253,249,.85);box-shadow:-9px 0 0 rgba(255,253,249,.85),9px 0 0 rgba(255,253,249,.85)}}.v.da b{color:var(--rot)}
 @media(max-width:1240px){.karte{grid-template-columns:minmax(0,1fr) 104px;gap:0 26px}}
-@media(max-width:640px){.karte{grid-template-columns:minmax(0,1fr) 74px;gap:0 20px}.karte h2{font-size:min(42px,10vw)}.karte>.kelch{top:78px}.wt{gap:6px}.v,.v:hover{grid-template-columns:minmax(0,1fr) 40px 56px}.karte h3 span{grid-template-columns:40px 56px}}
+@media(max-width:640px){.karte{grid-template-columns:minmax(0,1fr) 74px;gap:0 20px}.karte h2{font-size:min(42px,10vw)}.karte>.kelch{top:78px}.wt{gap:6px}.v{grid-template-columns:minmax(0,1fr) 40px 56px}@media(hover:hover) and (pointer:fine){.v:hover{grid-template-columns:minmax(0,1fr) 40px 56px}}.karte h3 span{grid-template-columns:40px 56px}}
 @media(max-width:350px){.karte{grid-template-columns:minmax(0,1fr) 56px;gap:0 14px}.v b,.v i{font-size:17.5px}.wt button{font-size:18px}}
 @media(max-height:480px){.karte>.kelch{top:66px;max-height:calc(100svh - 84px)}}
 main:not(:has(#kueche)) :is(.frage,.sorten,.tun,.fakt,figcaption){visibility:hidden}
@@ -230,7 +230,7 @@ main:not(:has(#kueche)) :is(.frage,.sorten,.tun,.fakt,figcaption){visibility:hid
 @media(max-width:400px){.fuss .w>span{font-size:13.5px;text-wrap:balance}}
 /* Grosse Schrift: Spaltentitel der Weine bleiben getrennt */
 .karte h3 span{grid-template-columns:50px minmax(62px,max-content)}.karte h3 span em:last-child{padding-left:8px}
-@media(max-width:640px){.karte h3 span{grid-template-columns:40px minmax(56px,max-content)}.v,.v:hover{grid-template-columns:minmax(0,1fr) minmax(40px,max-content) minmax(56px,max-content)}}
+@media(max-width:640px){.karte h3 span{grid-template-columns:40px minmax(56px,max-content)}.v{grid-template-columns:minmax(0,1fr) minmax(40px,max-content) minmax(56px,max-content)}@media(hover:hover) and (pointer:fine){.v:hover{grid-template-columns:minmax(0,1fr) minmax(40px,max-content) minmax(56px,max-content)}}}
 /* 23.12.: weniger Luft um Hauptspeisen, Fusszeile am Telefon in drei Zeilen */
 .ht{margin:14px 0 -6px}@media(max-width:1020px){.ht{margin:14px 0 2px}}@media(max-width:640px){.ht{margin:9px 0 6px}
 .fuss .ig{display:none}.fuss .w{gap:0 18px;flex-wrap:wrap}.fuss nav{flex:0 0 auto;gap:18px}}
@@ -240,13 +240,22 @@ main:not(:has(#kueche)) :is(.frage,.sorten,.tun,.fakt,figcaption){visibility:hid
 .stimmen{gap:18px}.stimmen blockquote{padding:20px 22px 18px;border-radius:var(--r);background:rgba(255,253,249,.66);box-shadow:inset 0 0 0 1px rgba(90,60,40,.16);transition:background .3s,box-shadow .3s}.stimmen footer{margin-top:auto;padding-top:12px}
 .zt td{transition:background .25s}.zt td:first-child{border-radius:6px 0 0 6px}.zt td:last-child{border-radius:0 6px 6px 0}
 .li2 .bl{margin-top:10px;padding:14px 18px 16px;border-radius:var(--r);background:rgba(255,253,249,.66);box-shadow:inset 0 0 0 1px rgba(90,60,40,.16);transition:background .3s,box-shadow .3s}.li2 .bl p:first-child{margin-top:0}.besuch .li2 .bl .rt{margin-top:4px}.besuch .li2 .bl .tel{display:flex;margin:14px 0 0}
-@media(hover:hover){.ge:hover .te,.pl:hover .te,.kuchen .kf:hover img.te{transform:scale(1.07)}.ohne .g:hover .n,.vt .g:hover .n{color:var(--rot);transform:scale(1.07)}
-.stimmen blockquote:hover,.li2 .bl:hover{background:#fff;box-shadow:inset 0 0 0 1px rgba(158,27,34,.34),0 10px 24px -8px rgba(70,40,20,.22)}
-.zt tr:hover td{background:rgba(255,253,248,.92)}.zt tr:hover td:first-child{box-shadow:inset 3px 0 0 rgba(158,27,34,.45)}.zt tr.h:hover td{background:#fff}.zt tr.h:hover td:first-child{box-shadow:inset 3px 0 0 var(--rot)}}
+@media(hover:hover){@media(hover:hover) and (pointer:fine){.ge:hover .te,.pl:hover .te,.kuchen .kf:hover img.te{transform:scale(1.07)}}@media(hover:hover) and (pointer:fine){.ohne .g:hover .n,.vt .g:hover .n{color:var(--rot);transform:scale(1.07)}}
+@media(hover:hover) and (pointer:fine){.stimmen blockquote:hover,.li2 .bl:hover{background:#fff;box-shadow:inset 0 0 0 1px rgba(158,27,34,.34),0 10px 24px -8px rgba(70,40,20,.22)}}
+@media(hover:hover) and (pointer:fine){.zt tr:hover td{background:rgba(255,253,248,.36)}}@media(hover:hover) and (pointer:fine){.zt tr:hover td:first-child{box-shadow:inset 3px 0 0 rgba(158,27,34,.32)}}@media(hover:hover) and (pointer:fine){.zt tr.h:hover td{background:#fff}}@media(hover:hover) and (pointer:fine){.zt tr.h:hover td:first-child{box-shadow:inset 3px 0 0 var(--rot)}}}
 @media(max-width:1020px){.besuch .li2 .bl p a{padding:6px 0}.besuch .li2 .bl{padding:12px 16px}.besuch .li2 .bl .tel{margin-top:12px}}
 @media(max-width:640px){.stimmen{gap:0;align-items:stretch}.stimmen blockquote{padding:16px 16px 14px;border:4px solid transparent;border-radius:14px;background-clip:padding-box}}
+.kn{transition:background .25s,transform .25s,box-shadow .25s,scale .35s}.kn.jr-beruehrt{scale:1.05;background:#C42C35!important;transition-duration:.1s}
+.foto img{transition:transform 1.6s cubic-bezier(.2,.6,.2,1),scale .6s cubic-bezier(.2,.7,.2,1)}@media(hover:hover) and (pointer:fine){.foto:hover img.an{scale:1.045}}.pf.jr-beruehrt{scale:1.25}.kelch{pointer-events:all}
+/* Beruehrung: kommt sofort, geht weich; das Aufblitzen des Browsers braucht es dann nicht */
+.jr-beruehrt .te,.kuchen .kf.jr-beruehrt img.te{transition-duration:.18s}.ohne .g.jr-beruehrt .n,.vt .g.jr-beruehrt .n{transition-duration:.18s}
+.stimmen blockquote,.li2 .bl{transition:background .3s,box-shadow .3s,scale .4s}.stimmen blockquote.jr-beruehrt,.li2 .bl.jr-beruehrt{scale:1.015;box-shadow:inset 0 0 0 2px rgba(158,27,34,.6),0 10px 24px -8px rgba(70,40,20,.22)!important;transition-duration:.12s}
+.zt .jr-beruehrt td,.v.jr-beruehrt,.v.jr-beruehrt b,.gkopf a.jr-beruehrt{transition-duration:.1s}
+.kelch{transform-origin:50% 93%;transition:rotate .4s,scale .4s}.kelch.jr-beruehrt{rotate:4deg;scale:1.05;transition-duration:.18s}
+@media(max-width:640px){.stimmen blockquote{background-clip:padding-box!important}}
+a,button,.ge,.pl,.kf,.g,.v,.glas,.kelch,blockquote,.bl,tr{-webkit-tap-highlight-color:transparent}
 </style><script>/* Eingebettete Schriften sofort laden, damit das erste Bild schon die richtige Schrift zeigt */try{document.fonts.forEach(function(f){if(f.display==='block')f.load()})}catch(e){}</script>
-<style id="jr-fuss-css">.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;white-space:nowrap}.jr-fuss a:hover{opacity:.75}.fuss .jr-fuss a{display:inline;padding:0}</style></head>
+<style id="jr-fuss-css">.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;white-space:nowrap}@media(hover:hover) and (pointer:fine){.jr-fuss a:hover{opacity:.75}}.fuss .jr-fuss a{display:inline;padding:0}</style></head>
 <body>
 <header class="kopf" id="kopf"><div class="w">
 <a class="logo" href="#oben" aria-label="Hopplá Bistro, nach oben"><img src="img/logo.svg" alt="Hopplá! Bistro" width="98" height="56"></a>
@@ -261,7 +270,7 @@ main:not(:has(#kueche)) :is(.frage,.sorten,.tun,.fakt,figcaption){visibility:hid
 <p class="frage" id="fr">Was darf ins Glas?</p>
 <div class="sorten" role="group" aria-labelledby="fr">
 <button type="button" aria-pressed="true" data-i="0" data-s="rot"><svg class="gl" viewBox="0 0 19 30" aria-hidden="true"><clipPath id="ka"><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500z"/></clipPath><g clip-path="url(#ka)"><rect class="f" x="1" y="7.500" width="17" height="11" fill="#7A1020"/></g><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500zM9.500 16.600v11M5 28.200h9" fill="none" stroke="#3A2A22" stroke-width="1.300" stroke-linecap="round"/></svg><span><b>Rotwein</b><small>Ruppert Cabernet Franc, <span class="z">1 dl 9.00</span></small></span></button>
-<button type="button" aria-pressed="false" data-i="1" data-s="weiss"><svg class="gl" viewBox="0 0 19 30" aria-hidden="true"><clipPath id="kb"><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500z"/></clipPath><g clip-path="url(#kb)"><rect class="f" x="1" y="7.500" width="17" height="11" fill="#DCCB78"/></g><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500zM9.500 16.600v11M5 28.200h9" fill="none" stroke="#3A2A22" stroke-width="1.300" stroke-linecap="round"/></svg><span><b>Weisswein</b><small>aus Ungarn, <span class="z">1 dl ab 5.60</span></small></span></button>
+<button type="button" aria-pressed="false" data-i="1" data-s="weiss"><svg class="gl" viewBox="0 0 19 30" aria-hidden="true"><clipPath id="kb"><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500z"/></clipPath><g clip-path="url(#kb)"><rect class="f" x="1" y="7.500" width="17" height="11" fill="#E5E3B6"/></g><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500zM9.500 16.600v11M5 28.200h9" fill="none" stroke="#3A2A22" stroke-width="1.300" stroke-linecap="round"/></svg><span><b>Weisswein</b><small>aus Ungarn, <span class="z">1 dl ab 5.60</span></small></span></button>
 </div>
 <div class="tun"><a class="kn" href="tel:+41796168695"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg> Tisch reservieren</a><a class="kn2" href="#kueche">Zur Speisekarte <i aria-hidden="true">↓</i></a></div>
 <div class="fakt"><a href="#gaeste"><b>4,8</b> von 5 bei <b>741</b> Google-Bewertungen</a><span id="status" hidden></span></div>
@@ -307,7 +316,7 @@ main:not(:has(#kueche)) :is(.frage,.sorten,.tun,.fakt,figcaption){visibility:hid
 </svg>
 <h2>Ungarische Weine</h2><p class="unter">Vom Furmint bis zum Stierblut, viele davon auch glasweise</p>
 <div class="wt" role="group" aria-label="Weinfarbe"><button type="button" aria-pressed="false" data-w="rose">Rosé</button><button type="button" aria-pressed="false" data-w="weiss">Weiss</button><button type="button" aria-pressed="true" data-w="rot">Rot</button></div>
-<div class="wk"><div><div class="wg" data-w="rose" style="--f:#E2957F"><h3><svg class="gl voll" viewBox="0 0 19 30" aria-hidden="true"><clipPath id="kwrose"><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500z"/></clipPath><g clip-path="url(#kwrose)"><rect class="f" x="1" y="7.500" width="17" height="11" fill="#E2957F"/></g><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500zM9.500 16.600v11M5 28.200h9" fill="none" stroke="#3A2A22" stroke-width="1.300" stroke-linecap="round"/></svg>Rosé<span><em style="font-style:normal">1 dl</em><em style="font-style:normal">Flasche</em></span></h3><div class="v"><b>Konyári Rosé</b><i>5.50</i><i>38.00</i><small>rote Beeren, angenehme Säure</small></div><div class="v"><b>Sauska Rosé</b><i>6.00</i><i>41.00</i><small>frisch, Pfirsich, Erdbeere</small></div><div class="v"><b>St. Andrea «Mit Liebe»</b><i></i><i>43.00</i><small>Himbeeren, langer Abgang</small></div></div><div class="wg" data-w="weiss" style="--f:#DCCB78"><h3><svg class="gl voll" viewBox="0 0 19 30" aria-hidden="true"><clipPath id="kwweiss"><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500z"/></clipPath><g clip-path="url(#kwweiss)"><rect class="f" x="1" y="7.500" width="17" height="11" fill="#DCCB78"/></g><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500zM9.500 16.600v11M5 28.200h9" fill="none" stroke="#3A2A22" stroke-width="1.300" stroke-linecap="round"/></svg>Weiss<span><em style="font-style:normal">1 dl</em><em style="font-style:normal">Flasche</em></span></h3><div class="v"><b>Etyeki Kúria Chardonnay</b><i></i><i>45.00</i><small>Honig, tropische Früchte, Aprikose</small></div><div class="v"><b>Nyakas Irsai Olivér</b><i>6.00</i><i>40.00</i><small>Trauben, Zitrusfrüchte</small></div><div class="v"><b>Czurda Riesling</b><i>7.90</i><i>55.00</i><small>getrocknete Früchte, halbsüss</small></div><div class="v"><b>Mád Tokaj Furmint</b><i>5.60</i><i>40.00</i><small>mineralisch, Zitrusaromen</small></div><div class="v"><b>Gizella Furmint-Hárslevelű</b><i>6.20</i><i>42.00</i><small>lebendige Säure, feine Mineralität</small></div><div class="v"><b>Sauska Sárgamuskotály</b><i>6.40</i><i>42.00</i><small>Aprikosen, Mandelblüten</small></div><div class="v"><b>Kreinbacher Juhfark&nbsp;Selection</b><i></i><i>59.00</i><small>Birnen, rauchig-salzig</small></div><div class="v"><b>Szepsy Furmint</b><i></i><i>68.00</i><small>Zitrusfrüchte, Honig, komplex</small></div></div></div><div><div class="wg an" data-w="rot" style="--f:#8E1522"><h3><svg class="gl voll" viewBox="0 0 19 30" aria-hidden="true"><clipPath id="kwrot"><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500z"/></clipPath><g clip-path="url(#kwrot)"><rect class="f" x="1" y="7.500" width="17" height="11" fill="#8E1522"/></g><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500zM9.500 16.600v11M5 28.200h9" fill="none" stroke="#3A2A22" stroke-width="1.300" stroke-linecap="round"/></svg>Rot<span><em style="font-style:normal">1 dl</em><em style="font-style:normal">Flasche</em></span></h3><div class="v"><b>Etyeki Kúria Pinot Noir</b><i>7.80</i><i>54.00</i><small>Erdbeeren, milde Tannine, Vanille</small></div><div class="v"><b>Lelovits Cabernet Franc</b><i></i><i>70.00</i><small>Schwarzkirsche, Vanille, Tabak</small></div><div class="v"><b>St. Andrea Áldás Stierblut</b><i>7.00</i><i>48.00</i><small>rote Beeren, würzig</small></div><div class="v"><b>Ruppert Cabernet Franc</b><i>9.00</i><i>60.00</i><small>schwarze Früchte, würzig</small></div><div class="v"><b>Daniel Merlot</b><i>7.20</i><i>50.00</i><small>Bitterschokolade, elegante Säure</small></div><div class="v"><b>Gróf Buttler Kadarka</b><i>11.00</i><i>65.00</i><small>Zwetschgenkonfitüre, Sandelholz</small></div><div class="v"><b>Mészáros Pál Malbec</b><i>8.50</i><i>58.00</i><small>Kirsche, Zwetschge, sanft</small></div><div class="v"><b>St. Andrea Merengő</b><i></i><i>82.00</i><small>harmonisch, fruchtig</small></div><div class="v"><b>Bolyki Stierblut</b><i>6.00</i><i>40.00</i><small>Sauerkirsche, Brombeere</small></div><div class="v"><b>Heimann Birtokbor</b><i>6.80</i><i>48.00</i><small>saftig, samtige Tannine</small></div><div class="v"><b>St. Andrea Agapé</b><i></i><i>158.00</i><small>saftig, samtige Tannine</small></div></div></div></div>
+<div class="wk"><div><div class="wg" data-w="rose" style="--f:#E2957F"><h3><svg class="gl voll" viewBox="0 0 19 30" aria-hidden="true"><clipPath id="kwrose"><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500z"/></clipPath><g clip-path="url(#kwrose)"><rect class="f" x="1" y="7.500" width="17" height="11" fill="#E2957F"/></g><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500zM9.500 16.600v11M5 28.200h9" fill="none" stroke="#3A2A22" stroke-width="1.300" stroke-linecap="round"/></svg>Rosé<span><em style="font-style:normal">1 dl</em><em style="font-style:normal">Flasche</em></span></h3><div class="v"><b>Konyári Rosé</b><i>5.50</i><i>38.00</i><small>rote Beeren, angenehme Säure</small></div><div class="v"><b>Sauska Rosé</b><i>6.00</i><i>41.00</i><small>frisch, Pfirsich, Erdbeere</small></div><div class="v"><b>St. Andrea «Mit Liebe»</b><i></i><i>43.00</i><small>Himbeeren, langer Abgang</small></div></div><div class="wg" data-w="weiss" style="--f:#E5E3B6"><h3><svg class="gl voll" viewBox="0 0 19 30" aria-hidden="true"><clipPath id="kwweiss"><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500z"/></clipPath><g clip-path="url(#kwweiss)"><rect class="f" x="1" y="7.500" width="17" height="11" fill="#E5E3B6"/></g><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500zM9.500 16.600v11M5 28.200h9" fill="none" stroke="#3A2A22" stroke-width="1.300" stroke-linecap="round"/></svg>Weiss<span><em style="font-style:normal">1 dl</em><em style="font-style:normal">Flasche</em></span></h3><div class="v"><b>Etyeki Kúria Chardonnay</b><i></i><i>45.00</i><small>Honig, tropische Früchte, Aprikose</small></div><div class="v"><b>Nyakas Irsai Olivér</b><i>6.00</i><i>40.00</i><small>Trauben, Zitrusfrüchte</small></div><div class="v"><b>Czurda Riesling</b><i>7.90</i><i>55.00</i><small>getrocknete Früchte, halbsüss</small></div><div class="v"><b>Mád Tokaj Furmint</b><i>5.60</i><i>40.00</i><small>mineralisch, Zitrusaromen</small></div><div class="v"><b>Gizella Furmint-Hárslevelű</b><i>6.20</i><i>42.00</i><small>lebendige Säure, feine Mineralität</small></div><div class="v"><b>Sauska Sárgamuskotály</b><i>6.40</i><i>42.00</i><small>Aprikosen, Mandelblüten</small></div><div class="v"><b>Kreinbacher Juhfark&nbsp;Selection</b><i></i><i>59.00</i><small>Birnen, rauchig-salzig</small></div><div class="v"><b>Szepsy Furmint</b><i></i><i>68.00</i><small>Zitrusfrüchte, Honig, komplex</small></div></div></div><div><div class="wg an" data-w="rot" style="--f:#8E1522"><h3><svg class="gl voll" viewBox="0 0 19 30" aria-hidden="true"><clipPath id="kwrot"><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500z"/></clipPath><g clip-path="url(#kwrot)"><rect class="f" x="1" y="7.500" width="17" height="11" fill="#8E1522"/></g><path d="M3.600 1.500h11.800c1.600 8.500.4 15.100-5.900 15.100S2 10 3.600 1.500zM9.500 16.600v11M5 28.200h9" fill="none" stroke="#3A2A22" stroke-width="1.300" stroke-linecap="round"/></svg>Rot<span><em style="font-style:normal">1 dl</em><em style="font-style:normal">Flasche</em></span></h3><div class="v"><b>Etyeki Kúria Pinot Noir</b><i>7.80</i><i>54.00</i><small>Erdbeeren, milde Tannine, Vanille</small></div><div class="v"><b>Lelovits Cabernet Franc</b><i></i><i>70.00</i><small>Schwarzkirsche, Vanille, Tabak</small></div><div class="v"><b>St. Andrea Áldás Stierblut</b><i>7.00</i><i>48.00</i><small>rote Beeren, würzig</small></div><div class="v"><b>Ruppert Cabernet Franc</b><i>9.00</i><i>60.00</i><small>schwarze Früchte, würzig</small></div><div class="v"><b>Daniel Merlot</b><i>7.20</i><i>50.00</i><small>Bitterschokolade, elegante Säure</small></div><div class="v"><b>Gróf Buttler Kadarka</b><i>11.00</i><i>65.00</i><small>Zwetschgenkonfitüre, Sandelholz</small></div><div class="v"><b>Mészáros Pál Malbec</b><i>8.50</i><i>58.00</i><small>Kirsche, Zwetschge, sanft</small></div><div class="v"><b>St. Andrea Merengő</b><i></i><i>82.00</i><small>harmonisch, fruchtig</small></div><div class="v"><b>Bolyki Stierblut</b><i>6.00</i><i>40.00</i><small>Sauerkirsche, Brombeere</small></div><div class="v"><b>Heimann Birtokbor</b><i>6.80</i><i>48.00</i><small>saftig, samtige Tannine</small></div><div class="v"><b>St. Andrea Agapé</b><i></i><i>158.00</i><small>saftig, samtige Tannine</small></div></div></div></div>
 <p class="dazu">Dazu Pálinka 2 cl 7.50, Unicum 2 cl 5.00, hausgemachte Limonade 40 cl 6.00 und Bier von Jungfraubräu. Preise in CHF.</p>
 </div></div></section>
 
@@ -431,7 +440,7 @@ void main(){
   tex(1,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,o.raum);
   tex(2,gl.NEAREST);
   gl.uniform1i(U.K,0);gl.uniform1i(U.R,1);gl.uniform1i(U.Q,2);
-  var SORTE={rot:{a:[1.05,4.6,3.7],g:[.70,.045,.10]},weiss:{a:[.05,.09,.43],g:[.93,.87,.56]},rose:{a:[.05,.62,.55],g:[.98,.52,.42]}};
+  var SORTE={rot:{a:[1.05,4.6,3.7],g:[.70,.045,.10]},weiss:{a:[.05,.042,.16],g:[.95,.94,.80]},rose:{a:[.05,.62,.55],g:[.98,.52,.42]}};
   var h=new Float32Array(N),v=new Float32Array(N),sorte=SORTE[o.sorte||'rot'],voll=.60,fuell=o.start==null?0:o.start,ziel=voll,naechste=null;
   var tot=false,neig=0,zug=0,li=[0,0],lz=[0,0],tr=null,lt=0,letzt=0,ruhe=0,an=false,sicht=true,akk=0,wach=0;
   function schritt(dt){
@@ -486,7 +495,7 @@ kopf.addEventListener('focusin',function(){kopf.classList.remove('auf')});
 var box=$('#glas'),g=null,sorte='rot',leer=$('.leer',box),aus=false;
 /* Bis das Glas da ist, steht das erste Bild der Animation (leeres Glas) schon in der Seite */
 function leerWeg(){if(leer){leer.style.display='none';leer=null}}
-function standbild(){aus=true;box.classList.add('bild');$$('img[data-s]',box).forEach(function(i){if(i.dataset.s===sorte)i.addEventListener('load',leerWeg,{once:true});if(!i.src)i.src='wort-'+i.dataset.s+'.webp';i.classList.toggle('an',i.dataset.s===sorte)})}
+function standbild(){aus=true;box.classList.add('bild');$$('img[data-s]',box).forEach(function(i){if(i.dataset.s===sorte)i.addEventListener('load',leerWeg,{once:true});if(!i.src)i.src='wort-'+i.dataset.s+(i.dataset.s==='weiss'?'-2':'')+'.webp';i.classList.toggle('an',i.dataset.s===sorte)})}
 function lade(u,n){n=n||0;return new Promise(function(ja,nein){var i=new Image();i.onload=function(){ja(i)};i.onerror=function(){if(n>=3)return nein();setTimeout(function(){lade(u,n+1).then(ja,nein)},[1500,4000,10000][n])};i.fetchPriority='high';i.src=u+(n?'?r='+n:'')})}
 if(location.protocol==='file:')standbild();
 else Promise.all([lade('img/glas_v2.webp'),lade('img/raum_klein.webp')]).then(function(b){
@@ -497,10 +506,12 @@ else Promise.all([lade('img/glas_v2.webp'),lade('img/raum_klein.webp')]).then(fu
   if(!g)return standbild();g.malen();leerWeg();if(ruhig)return;g.los();
   var lx=null,li=$('.start');
   li.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||!g)return;var r=box.getBoundingClientRect();g.licht(Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)),Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1)))});
-  var fx=0,fy=0,quer=false;box.addEventListener('pointerdown',function(e){fx=e.clientX;fy=e.clientY;quer=false;lx=null});
-  box.addEventListener('pointermove',function(e){if(!g)return;if(e.pointerType!=='mouse'&&!quer){var a=Math.abs(e.clientX-fx);if(a<6||a<=Math.abs(e.clientY-fy)*1.2)return;quer=true;lx=fx}if(lx!=null)g.schwung((e.clientX-lx)*(e.pointerType==='mouse'?.34:.62));lx=e.clientX});
+  var fx=0,fy=0,quer=false,halt=0,getan=false;function ort(e){var r=box.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+  box.addEventListener('pointerdown',function(e){fx=e.clientX;fy=e.clientY;quer=getan=false;lx=null;clearTimeout(halt);if(e.pointerType!=='mouse'){var o=ort(e);halt=setTimeout(function(){if(g){getan=true;g.stoss(o[0]);g.licht(o[0]*2-1,o[1]*2-1)}},80)}});
+  box.addEventListener('pointercancel',function(){clearTimeout(halt)});
+  box.addEventListener('pointermove',function(e){if(!g)return;if(e.pointerType!=='mouse'){var a=Math.abs(e.clientX-fx),b=Math.abs(e.clientY-fy);if(a+b>8)clearTimeout(halt);if(!quer){if(a<6||a<=b*1.2)return;quer=true;lx=fx}var o=ort(e);g.licht(Math.max(-1,Math.min(1,o[0]*2-1)),Math.max(-1,Math.min(1,o[1]*2-1)))}if(lx!=null)g.schwung((e.clientX-lx)*(e.pointerType==='mouse'?.34:.62));lx=e.clientX});
   box.addEventListener('pointerleave',function(){lx=null});box.addEventListener('pointercancel',function(){lx=null});
-  box.addEventListener('click',function(e){if(!g)return;var r=box.getBoundingClientRect();g.stoss((e.clientX-r.left)/r.width)});
+  box.addEventListener('click',function(e){clearTimeout(halt);if(!g)return;if(getan){getan=false;return}var r=box.getBoundingClientRect();g.stoss((e.clientX-r.left)/r.width)});
 }).catch(standbild);
 /* Untere Fotos: zuerst nur, was im Fenster steht; sobald der erste Bildschirm geladen ist, 1700 px voraus */
 function hole(i){var s=i.dataset.src;if(!s)return;i.removeAttribute('data-src');i.addEventListener('load',function(){if(i.currentSrc.slice(0,5)!=='data:')i.da=true});if(i.dataset.srcset)i.srcset=i.dataset.srcset;i.src=s}
@@ -521,8 +532,9 @@ $$('.recht').forEach(function(d){$('button',d).addEventListener('click',function
 var wt=$$('.wt button');wt.forEach(function(b){b.addEventListener('click',function(){wt.forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('.wg').forEach(function(x){x.classList.toggle('an',x.dataset.w===b.dataset.w)})})});
 /* Weinkarte: Zeile oder Farbe gewaehlt, das Glas giesst sie ein */
 (function(){var k=$('#kelch'),w=$('#kwein'),o=$('#kflaeche'),VOLL=70,LEER=146,y=VOLL,farbe='rot',soll='rot',lauf=0,warten,voll=true;
-function mal(y,t){var l=(y-t).toFixed(1),r=(y+t).toFixed(1),h=Math.max(0,Math.min(7,(LEER-y)/6)),u=(y+h).toFixed(1);
-  w.setAttribute('d','M0 '+l+'Q60 '+u+' 120 '+r+'V150H0z');o.setAttribute('d','M0 '+l+'Q60 '+u+' 120 '+r+'Q60 '+(y-h).toFixed(1)+' 0 '+l+'z')}
+var sk=0,sv=0,sm=0,sw=0,zt=0,da=false,sl=false,sz=0,ph=0;
+function mal(y,t){zt=t;var f=Math.max(0,Math.min(1,(LEER-y)/40));t+=sk*f;var l=(y-t).toFixed(1),r=(y+t).toFixed(1),h=Math.max(0,Math.min(7,(LEER-y)/6)),u=(y+h+sm*f).toFixed(1);
+  w.setAttribute('d','M0 '+l+'Q60 '+u+' 120 '+r+'V150H0z');o.setAttribute('d','M0 '+l+'Q60 '+u+' 120 '+r+'Q60 '+(y-h+sm*f).toFixed(1)+' 0 '+l+'z')}
 function ton(f){farbe=f;k.classList.toggle('weiss',f==='weiss');k.classList.toggle('rose',f==='rose')}
 function giess(f){soll=f;if(ruhig){ton(f);return}
   var von=y,neu=f!==farbe,tief=neu?LEER:Math.min(LEER,Math.max(von,VOLL+26)),ab=neu?.24:.2,s=0,n=++lauf;voll=false;
@@ -531,6 +543,14 @@ function giess(f){soll=f;if(ruhig){ton(f);return}
     if(t>.95)voll=true;if(t>2.1){y=VOLL;mal(y,0);return}
     mal(y,t<ab?0:5.5*Math.sin((t-ab)*11)*Math.exp(-(t-ab)*2.6)*Math.min(1,(t-ab)*6));requestAnimationFrame(bild)})}
 mal(y,0);
+function schwapp(j){var dt=Math.min(.033,sz?(j-sz)/1000:.016);sz=j;ph+=dt;for(var i=0;i<4;i++){var d=dt/4;sv+=((da?4.2*Math.sin(ph*7.4):0)*62-sk*110-2.6*sv)*d;sk=Math.max(-11,Math.min(11,sk+sv*d));sw+=((da?2.4*Math.sin(ph*11.3+1):0)*90-sm*260-4*sw)*d;sm=Math.max(-6,Math.min(6,sm+sw*d))}
+  if(!da&&Math.abs(sk)<.06&&Math.abs(sv)<.6&&Math.abs(sm)<.06&&Math.abs(sw)<.8){sk=sv=sm=sw=0;sl=false;mal(y,zt);return}mal(y,zt);requestAnimationFrame(schwapp)}
+function stups(s){if(ruhig)return;sv+=s;sw+=Math.abs(s)*.45;if(!sl){sl=true;sz=0;requestAnimationFrame(schwapp)}}
+var kx=null,kh=0;k.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;da=!ruhig;ph=0;kx=e.clientX;stups(46)});
+k.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;if(kx!=null)stups(Math.max(-26,Math.min(26,(e.clientX-kx)*2.2)));kx=e.clientX});
+k.addEventListener('pointerleave',function(){da=false;kx=null});
+k.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;clearTimeout(kh);var x=e.clientX,y0=e.clientY;kh=setTimeout(function(){stups(95)},80);k.onpointermove=function(m){if(m.pointerType!=='mouse'&&Math.abs(m.clientX-x)+Math.abs(m.clientY-y0)>8)clearTimeout(kh)}});
+k.addEventListener('pointercancel',function(){clearTimeout(kh)});
 var z=$$('.wk .v');function nimm(v,tipp){var f=v.parentNode.dataset.w;if(v.classList.contains('da')&&soll===f&&!(tipp&&voll))return;z.forEach(function(x){x.classList.toggle('da',x===v);x.setAttribute('aria-pressed',x===v)});giess(f)}
 z.forEach(function(v){v.setAttribute('role','button');v.tabIndex=0;var a=$('b',v).textContent==='Ruppert Cabernet Franc';v.classList.toggle('da',a);v.setAttribute('aria-pressed',a);
   v.addEventListener('click',function(){nimm(v,true)});v.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nimm(v,true)}});
@@ -669,10 +689,10 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
-<script>/* tippen_v1: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
+<script>/* tippen_v2: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
 (function(){
-  if(!matchMedia('(hover: none)').matches&&!navigator.maxTouchPoints)return;
-  var K='tipp',MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
+  var K='jr-beruehrt',MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i];
       if(r.selectorText){
@@ -703,4 +723,9 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o)}
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
+<script>/* Finger da: Mausregeln ruhen; Maus bewegt sich: sie gelten wieder */
+(function(){var L=null,aus=false,da=false;addEventListener('load',function(){da=true});function such(r){[].forEach.call(r,function(x){if(!x.media||!x.cssRules)return;if(/hover/.test(x.media.mediaText))L.push([x,x.media.mediaText]);else such(x.cssRules)})}
+function setz(a){if(a===aus)return;aus=a;if(!L){L=[];[].forEach.call(document.styleSheets,function(s){try{such(s.cssRules)}catch(e){}})}L.forEach(function(p){p[0].media.mediaText=a?'not all':p[1]})}
+addEventListener('touchstart',function(){if(da)setTimeout(function(){setz(true)},0)},{passive:true,capture:true});
+addEventListener('pointermove',function(e){if(aus&&e.pointerType==='mouse')setz(false)},{passive:true})})();</script>
 </body></html>
