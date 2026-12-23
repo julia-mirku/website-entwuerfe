@@ -542,7 +542,7 @@ dialog h2{font-size:30px;margin-bottom:14px}dialog h2:focus{outline:0}dialog p+p
     if(zieh&&zieh.id===e.pointerId){var x=e.clientX-zieh.x,y=e.clientY-zieh.y,l=Math.hypot(x,y),M=.30*G,k=l?M*(1-Math.exp(-l/M))/l:0;if(l>5)zieh.weg=true;zieh.z=[zieh.s[0]+x*k,zieh.s[1]+y*k];los();return}
     if(e.pointerType!=='mouse')return;var i=treffer(e);if(i!==hover){hover=i;P.style.cursor=i<0?'':'grab';los()}});
   P.addEventListener('pointerleave',function(){if(hover>=0){hover=-1;los()}});
-  P.addEventListener('pointerdown',function(e){if(e.button||!T.length)return;var i=treffer(e);if(i<0)return;mass();zieh={i:i,id:e.pointerId,x:e.clientX,y:e.clientY,s:T[i].p.slice(),z:T[i].p.slice(),weg:false};T.forEach(function(t,n){t.k.style.zIndex=n===i?3:n===offen?2:''});
+  P.addEventListener('pointerdown',function(e){if(e.button||!T.length)return;var i=treffer(e);if(i<0)return;mass();zieh={i:i,id:e.pointerId,x:e.clientX,y:e.clientY,s:T[i].p.slice(),z:T[i].p.slice(),weg:false};if(i===12&&offen!==12&&e.pointerType==='touch')zieh.s=zieh.z=[T[12].r[0]*.018*G,T[12].r[1]*.018*G];T.forEach(function(t,n){t.k.style.zIndex=n===i?3:n===offen?2:''});
     try{P.setPointerCapture(e.pointerId)}catch(x){}P.classList.add('zieht');if(e.pointerType==='mouse')e.preventDefault();los()});
   function ab(e,nein){if(!zieh||zieh.id!==e.pointerId)return;var z=zieh,t=T[z.i],w=t.r[0]*z.z[0]+t.r[1]*z.z[1];if(z.i===12){var q=Math.hypot(z.z[0],z.z[1]);if(z.weg&&q>.045*G){t.r=[z.z[0]/q,z.z[1]/q];w=q}else if(offen!==12)t.r=D.st[12].slice(4,6)}zieh=null;P.classList.remove('zieht');
     if(!nein){if(!z.weg)offen=offen===z.i?-1:z.i;else if(w>.045*G)offen=z.i;else if(offen===z.i)offen=-1;P.classList.add('benutzt')}los()}
