@@ -734,7 +734,7 @@ function advent() {
     if (!shown) return;
     var n = shown, d = dayName(n);
     out.classList.remove('split');
-    if (n > today) { out.innerHTML = '<b>' + t('a_door') + ' ' + n + '</b>' + t('a_fut').replace('{d}', d); return; }
+    if (n > today) { out.innerHTML = '<b>' + t('a_door') + ' ' + n + '</b>' + t('a_fut').replace('{d}', d.replace(' ', '\u00a0')); return; }
     /* heute und vergangene Türchen: Tipp zeigen (Юля 11.12) */
     out.innerHTML = '<b>' + d + '</b>' + T[L()].tips[n - 1].replace(/([.?!]) (?=[A-ZÄÖÜÉ<])/g, '$1 <br class="xtbr">');
     if (out.querySelector('.xtbr')) { var lh = parseFloat(getComputedStyle(out).lineHeight) || 26, b0 = out.querySelector('b');
