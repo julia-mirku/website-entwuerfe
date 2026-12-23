@@ -492,7 +492,7 @@ var spr=0;function spring(ms){clearTimeout(spr);spr=setTimeout(function(){spr=0}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash!=='#start')spring(700)});
 function menu(a){ko.classList.toggle('offen',a);mk.setAttribute('aria-expanded',a)}
 addEventListener('scroll',function(){var y=Math.max(0,scrollY);ko.classList.toggle('fest',y>20);var ab=y>Math.max(120,$('karte').getBoundingClientRect().top+y-ko.offsetHeight);if(spr){ko.classList.toggle('weg',ab);ly=y;spring(180);return}if(!ab){ko.classList.remove('weg');if(y>ly+5&&y>120)menu(false);ly=y;return}if(Math.abs(y-ly)>5){if(y>ly){ko.classList.add('weg');menu(false)}else ko.classList.remove('weg');ly=y}},{passive:true});
-mk.onclick=function(){menu(!ko.classList.contains('offen'))};$('nav').onclick=function(){menu(false)};ko.querySelector('a.knopf').addEventListener('click',function(){menu(false)});ko.addEventListener('focusin',function(){ko.classList.remove('weg')});
+mk.onclick=function(){menu(!ko.classList.contains('offen'))};$('nav').onclick=function(){menu(false)};ko.querySelectorAll('.w>a,.v12 a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});ko.addEventListener('focusin',function(){ko.classList.remove('weg')});
 document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){$(b.dataset.d).showModal()}});
 document.querySelectorAll('dialog').forEach(function(d){d.onclick=function(e){if(e.target===d||e.target.tagName==='BUTTON')d.close()}});
 
