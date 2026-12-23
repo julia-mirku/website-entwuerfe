@@ -137,7 +137,7 @@ dialog.recht .blatt{background:var(--flaeche);border-radius:6px;padding:30px 32p
  .knoepfe{gap:10px}.held .knopf{flex:1 1 40%;padding:0 12px;white-space:nowrap}.status{margin-top:12px;font-size:15px;gap:2px 20px}
  .unter{padding:6px 20px;font-size:15px}.nadel{width:72px;height:252px;transform-origin:36px 249px}
  .drei,.stimmen{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--rand));padding:0 var(--rand);scroll-padding:0 var(--rand);gap:14px;scrollbar-width:none;overscroll-behavior-x:contain}
- .drei::-webkit-scrollbar,.stimmen::-webkit-scrollbar{display:none}.drei .bild{flex:0 0 68vw;scroll-snap-align:start}.stimmen figure{flex:0 0 100%;scroll-snap-align:start}.stimmen{gap:28px}.stimmen figcaption{text-align:center;min-height:44px}
+ .drei::-webkit-scrollbar,.stimmen::-webkit-scrollbar{display:none}.drei .bild{flex:0 0 68vw;scroll-snap-align:start;scroll-snap-stop:always}.stimmen figure{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}.stimmen{gap:28px}.stimmen figcaption{text-align:center;min-height:44px}
  .wort{font-size:36px;min-height:44px}.stechen,.danach .reihe,.kontakt{grid-template-columns:1fr}.stechen{gap:22px}.stechen>.bild i{aspect-ratio:1/1}.danach .reihe{gap:12px}.danach a.karte{padding:18px 20px}
  .stimmenkopf{gap:0}.stimmenkopf h2{margin-bottom:8px}.stimmenkopf p{margin-bottom:18px}.studio{min-height:0;height:calc((100vw - 40px)*.8)}.studio img{object-position:50% 12%}.kontakt{gap:26px}
  dialog .rahmen{grid-template-columns:1fr 1fr;gap:12px}dialog img{grid-column:1/-1;grid-row:1;max-width:92vw;max-height:74svh}dialog .vor{justify-self:start}dialog .rueck{justify-self:end}}
@@ -167,9 +167,9 @@ footer{padding-top:7px;padding-bottom:7px;gap:0 30px;line-height:1.4}
 @media(max-width:760px){footer{padding-top:12px;padding-bottom:12px;flex-direction:column;align-items:flex-start}footer .recht{gap:26px}footer button{padding:10px 0}}
 </style><script>/* eingebettete Schriften sofort bereit */document.fonts&&document.fonts.forEach(function(f){if(/^U\+20/i.test(f.unicodeRange))f.load().catch(function(){})})</script><style id="jr-fuss-css">.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;white-space:nowrap}.jr-fuss a:hover{opacity:.75}</style><script>/* Zeiten im Titel sofort zeigen, damit nichts nachrueckt */(function(){var N={1:[13,19],2:[13,19],3:[13,19],4:[13,19],5:[13,19],6:[11,16],0:null},T=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
 var F={"2026-12-24":[11,16],"2026-12-25":null,"2026-12-26":null,"2026-12-27":null,"2026-12-31":[11,16],"2027-01-01":null,"2027-01-02":null,"2027-01-03":null};
-var OFFEN_FRAGE={"12-25":1,"12-26":1,"01-01":1,"01-02":1};
+/* feiertage-2027: Feiertage Bezirk Aarau AG und 02.01., Ostern berechnet */function feierTag(j,m,t){var a=j%19,b=j/100|0,c=j%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,q=h+l-7*((a+11*h+22*l)/451|0)+114,x=Math.round((Date.UTC(j,m-1,t)-Date.UTC(j,(q/31|0)-1,q%31+1))/864e5);return [101,102,801,1225,1226].indexOf(m*100+t)>=0||[-2,0,1,39,49,50].indexOf(x)>=0}function frei(tag,wt){return N[wt]&&feierTag(+tag.slice(0,4),+tag.slice(5,7),+tag.slice(8))}
 function z(d){var o={};new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).forEach(function(p){o[p.type]=p.value});return{tag:o.year+"-"+o.month+"-"+o.day,min:+o.hour*60+ +o.minute,wt:new Date(o.year+"-"+o.month+"-"+o.day+"T12:00:00Z").getUTCDay()}}
-function plan(tag,wt){if(tag in F)return F[tag];if(OFFEN_FRAGE[tag.slice(5)])return"frage";return N[wt]}
+function plan(tag,wt){if(tag in F)return F[tag];if(frei(tag,wt))return"frage";return N[wt]}
 function weiter(tag,n){var d=new Date(tag+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return{tag:d.toISOString().slice(0,10),wt:d.getUTCDay()}}
 function zeige(){var j=z(window.__JETZT?new Date(window.__JETZT):new Date()),p=plan(j.tag,j.wt),t,ja=false;
  if(p==="frage")t="Heute: Zeiten auf Anfrage";
@@ -320,9 +320,9 @@ var RUHIG=matchMedia("(prefers-reduced-motion:reduce)").matches;
 /* Zeiten */
 (function(){var N={1:[13,19],2:[13,19],3:[13,19],4:[13,19],5:[13,19],6:[11,16],0:null},T=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
 var F={"2026-12-24":[11,16],"2026-12-25":null,"2026-12-26":null,"2026-12-27":null,"2026-12-31":[11,16],"2027-01-01":null,"2027-01-02":null,"2027-01-03":null};
-var OFFEN_FRAGE={"12-25":1,"12-26":1,"01-01":1,"01-02":1};
+/* feiertage-2027: Feiertage Bezirk Aarau AG und 02.01., Ostern berechnet */function feierTag(j,m,t){var a=j%19,b=j/100|0,c=j%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,q=h+l-7*((a+11*h+22*l)/451|0)+114,x=Math.round((Date.UTC(j,m-1,t)-Date.UTC(j,(q/31|0)-1,q%31+1))/864e5);return [101,102,801,1225,1226].indexOf(m*100+t)>=0||[-2,0,1,39,49,50].indexOf(x)>=0}function frei(tag,wt){return N[wt]&&feierTag(+tag.slice(0,4),+tag.slice(5,7),+tag.slice(8))}
 function z(d){var o={};new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).forEach(function(p){o[p.type]=p.value});return{tag:o.year+"-"+o.month+"-"+o.day,min:+o.hour*60+ +o.minute,wt:new Date(o.year+"-"+o.month+"-"+o.day+"T12:00:00Z").getUTCDay()}}
-function plan(tag,wt){if(tag in F)return F[tag];if(OFFEN_FRAGE[tag.slice(5)])return"frage";return N[wt]}
+function plan(tag,wt){if(tag in F)return F[tag];if(frei(tag,wt))return"frage";return N[wt]}
 function weiter(tag,n){var d=new Date(tag+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return{tag:d.toISOString().slice(0,10),wt:d.getUTCDay()}}
 function zeige(){var j=z(window.__JETZT?new Date(window.__JETZT):new Date()),p=plan(j.tag,j.wt),t,ja=false;
  if(p==="frage")t="Heute: Zeiten auf Anfrage";
@@ -330,9 +330,9 @@ function zeige(){var j=z(window.__JETZT?new Date(window.__JETZT):new Date()),p=p
  else if(p&&j.min<p[0]*60)t="Heute offen ab "+p[0]+":00";
  else for(var i=1;i<12;i++){var w=weiter(j.tag,i),q=plan(w.tag,w.wt);if(q==="frage"){t="Jetzt geschlossen, nächste Zeiten auf Anfrage";break}if(q){t="Jetzt geschlossen, "+(i===1?"morgen":"am "+T[w.wt])+" ab "+q[0]+":00 offen";break}}
  $$("[data-status]").forEach(function(e){e.textContent=t;e.classList.toggle("ja",ja)});
- var fest=j.tag>="2026-12-01"&&j.tag<="2027-01-03",sonder=(j.tag in F)||OFFEN_FRAGE[j.tag.slice(5)];
+ var fest=j.tag>="2026-12-01"&&j.tag<="2027-01-03",sonder=(j.tag in F)||frei(j.tag,j.wt);
  $$("[data-woche] tr").forEach(function(r,i){r.className=!sonder&&i===(j.wt===0?2:j.wt===6?1:0)?"heute":""});
- var B=$("[data-fest]");B.hidden=!fest;if(fest)$("table",B).innerHTML=[["24.12.","11:00 bis 16:00","2026-12-24","2026-12-24"],["25.12. bis 27.12.","geschlossen","2026-12-25","2026-12-27"],["28.12. bis 30.12.","13:00 bis 19:00","2026-12-28","2026-12-30"],["31.12.","11:00 bis 16:00","2026-12-31","2026-12-31"],["01.01. bis 03.01.","geschlossen","2027-01-01","2027-01-03"]].map(function(r){return"<tr"+(j.tag>=r[2]&&j.tag<=r[3]?' class="heute"':"")+"><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>"}).join("")}
+ var B=$("[data-fest]");B.hidden=!fest;if(fest)$("table",B).innerHTML=[["24.12.","11:00 bis 16:00","2026-12-24","2026-12-24"],["25.12. bis 27.12.","geschlossen","2026-12-25","2026-12-27"],["28.12. bis 30.12.","13:00 bis 19:00","2026-12-28","2026-12-30"],["31.12.","11:00 bis 16:00","2026-12-31","2026-12-31"],["01.01. bis 03.01.","geschlossen","2027-01-01","2027-01-03"]].map(function(r){return"<tr"+(j.tag>=r[2]&&j.tag<=r[3]?' class="heute"':"")+"><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>"}).join("");else if(p==="frage"){B.hidden=false;$("table",B).innerHTML='<tr class="heute"><td>'+j.tag.slice(8)+"."+j.tag.slice(5,7)+".</td><td>Zeiten auf Anfrage</td></tr>"}}
 zeige();setInterval(zeige,30000)})();
 /* Grosses Foto: erst laden und auspacken, dann Foto und Text zusammen zeigen */
 var D=$("dialog"),dl=[],di=0,dn=0,dv={},dt;
