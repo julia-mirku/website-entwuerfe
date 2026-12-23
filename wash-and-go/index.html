@@ -255,6 +255,20 @@ main .note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .mk{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:12px;padding:8px 14px;font-weight:600;white-space:nowrap;box-shadow:0 8px 18px -12px #0a1630}.mk i{font-style:normal;color:#e39a12;font-size:18px;line-height:1}.mk b{margin:0}
 @media(max-width:640px){main .note>span:first-child{flex-basis:100%}.mk{padding:8px 11px;gap:6px}}
 </style>
+<style id="tippen-stil-23-12">/* nur auf Geräten mit Touch (html.tf); am Computer mit Maus ändert sich nichts */
+@media not all and (prefers-reduced-motion:reduce){
+.tf .schritt,.tf .gast,.tf .ort,.tf .mk,.tf .tuer,.tf .prog div,.tf .knopf,.tf .logo,.tf .tel,.tf .spr button,.tf .haelften button,.tf .pfeile button,.tf .schildpreis>div,.tf .sp>div{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s,background-color .28s,opacity .2s}
+.tf .schritt .bild img,.tf .ort .bild img,.tf .warten img{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.tf .schritt.tipp,.tf .ort.tipp{transform:scale(1.015)}.tf .schritt.tipp .bild img,.tf .ort.tipp .bild img,.tf .warten figure.tipp img{transform:scale(1.09)}
+.tf .gast.tipp{transform:scale(1.02)}
+.tf .prog div.tipp,.tf .knopf.tipp,.tf .haelften button.tipp{transform:scale(1.045)}
+.tf .mk.tipp,.tf .logo.tipp,.tf .spr button.tipp,.tf .pfeile button.tipp{transform:scale(1.1)}
+.tf .schildpreis>div,.tf .sp>div,.tf .tel{transform-origin:0 50%}.tf .schildpreis>div.tipp,.tf .sp>div.tipp,.tf .tel.tipp{transform:scale(1.08)}
+.tf .tel{display:inline-block}
+.tf .tuer.tipp{animation:tuer-ruck .5s ease-in-out}
+@keyframes tuer-ruck{0%,100%{transform:none}30%{transform:scale(1.05) rotate(-3deg)}65%{transform:scale(1.05) rotate(3deg)}}}
+.tf .m.tipp polygon{fill-opacity:.2}.tf .m.tipp .r{opacity:1}
+</style>
 </head>
 <body><script>/* 23.12 Schriften sofort bereitstellen, bevor der erste Text steht */try{document.fonts.forEach(function(f){f.load()})}catch(e){}</script>
 <header id="kopf"><div class="b">
@@ -404,10 +418,10 @@ Object.keys(M).forEach(function(k){var n=+k,m=M[k],g=document.createElementNS(S,
   g.addEventListener('click',function(){wahl(n)});
   g.addEventListener('keydown',function(v){if(v.key==='Enter'||v.key===' '){v.preventDefault();wahl(n)}});
   g.addEventListener('pointerenter',function(v){if(v.pointerType==='mouse')zeig(n)});
-  g.addEventListener('pointerleave',function(){schild.classList.remove('da')});
+  g.addEventListener('pointerleave',function(v){if(v.pointerType==='mouse')schild.classList.remove('da')});
   g.addEventListener('focus',function(){if(g.matches(':focus-visible'))zeig(n)});g.addEventListener('blur',function(){schild.classList.remove('da')});
 });
-var schild=$('#schild'),foto=$('#foto');
+var schild=$('#schild'),foto=$('#foto');window.__zeig=zeig;
 function zeig(n){schild.textContent=JT[L].n1+n+' · '+name(n);
   var f=foto.getBoundingClientRect(),r=G[n].querySelector('polygon').getBoundingClientRect(),b=schild.offsetWidth,
       x=Math.max(8,Math.min(f.width-b-8,r.left-f.left+r.width/2-b/2)),y=Math.max(8,Math.min(f.height-42,r.bottom-f.top-40));
@@ -677,5 +691,51 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
+<script id="tippen-23-12">/* tippen_v2: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
+  var K='tipp',MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i];
+      if(r.selectorText){
+        if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
+        css+=s+'{'+r.style.cssText+'}\n';
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover|pointer/.test(m)){ /* Maus-Block: nur die Breite weiter beachten */
+          var b=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+          if(b&&!matchMedia(b).matches)continue; if(/prefers-reduced-motion:\s*reduce/.test(m))continue;
+          regeln(r.cssRules);
+        }else if(m){var v=css;css='';regeln(r.cssRules);css=v+(css?'@media '+m+'{'+css+'}\n':'')}
+        else regeln(r.cssRules);
+      }
+    }
+  }
+  function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
+  function weg(){clearTimeout(ab);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){if(e.touches.length>1)return weg();
+    weg();var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];
+    for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
+  function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o)}
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();</script>
+<script id="tippen-eigen-23-12">/* eigene Bewegungen: Name der Maschine, Wasser in der Trommel; nach dem Tippen bleibt kein :hover hängen */
+(function(){if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
+var h=document.documentElement,o={passive:true,capture:true},x=0,y=0,uhr=0,s=document.getElementById('schild'),da=0;h.classList.add('tf');
+function weg(){clearTimeout(uhr);if(da){da=0;s.classList.remove('da')}}
+addEventListener('touchstart',function(e){h.classList.add('finger');weg();if(e.touches.length>1)return;var p=e.touches[0],m=e.target.closest&&e.target.closest('.m'),t=e.target.closest&&e.target.closest('.tuer');x=p.clientX;y=p.clientY;
+  if(m&&window.__zeig){da=1;window.__zeig(+m.dataset.n);uhr=setTimeout(weg,1600)}
+  if(t&&window.__trommel){var z=window.__trommel.stand().zu[16];if(z.h>0){z.vz+=2.4;window.__trommel.neu()}}},o);
+addEventListener('touchmove',function(e){var p=e.touches[0];if(Math.abs(p.clientX-x)+Math.abs(p.clientY-y)>8)weg()},o);addEventListener('touchcancel',weg,o);
+addEventListener('pointermove',function(e){if(e.pointerType==='mouse')h.classList.remove('finger')},o);
+function klar(l){[].forEach.call(l,function(r){if(r.selectorText&&r.selectorText.indexOf(':hover')>=0){try{r.selectorText=r.selectorText.split(/,(?![^(]*\))/).map(function(t){return t.indexOf(':hover')<0?t:':where(html:not(.finger)) '+t.trim()}).join(',')}catch(e){}}else if(r.cssRules&&r.cssRules.length)klar(r.cssRules)})}
+function los(){[].forEach.call(document.styleSheets,function(b){try{klar(b.cssRules)}catch(e){}})}
+if(document.readyState==='complete')los();else addEventListener('load',los)})();</script>
 </body>
 </html>
