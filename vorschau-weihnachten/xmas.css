@@ -422,3 +422,9 @@ html.xmas .usart .mini,html.xmas .usart .ring{display:none}
 
 /* 22.12.2026 (Julia): Kugel gedrückt, Herz sichtbar: «Mehr über uns» gelb wie beim Überfahren */
 .usw.xhz .ubar span{background:var(--sun);box-shadow:0 0 0 2px var(--ink)}
+/* 23.12.2026 (Julia): unter der Maus leuchten Fenster, Laternen und Lichterkette wärmer und heller, solange sie auf der Kugel ist; nach einem Druck 4 s */
+.xsk .xsk-glut{opacity:0;mix-blend-mode:screen;filter:contrast(1.75) saturate(1.4) sepia(.18) blur(1.2px);transition:opacity .7s ease}
+.xsk .xsk-i,.xsk .xsk-h,.xsk .xsk-v{transition:filter .7s ease}
+.xglobe.glueht .xsk-glut{opacity:.75}
+.xglobe.glueht .xsk-h,.xglobe.glueht .xsk-v{filter:brightness(1.14) saturate(1.12)}
+@media (hover:hover){.xglobe:hover .xsk-glut{opacity:.75}.xglobe:hover .xsk-h,.xglobe:hover .xsk-v{filter:brightness(1.14) saturate(1.12)}}
