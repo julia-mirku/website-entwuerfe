@@ -109,6 +109,6 @@ function zug(x,y){var X=x,Y=y+scrollY;if(zuletzt&&performance.now()-zuletzt[2]<1
 addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){maus=[e.clientX,e.clientY];zug(e.clientX,e.clientY)}},{passive:true});
 var tz=null;addEventListener('touchmove',function(e){var q=e.touches[0];if(tz&&(e.target.closest('.tasse')||Math.abs(q.clientX-tz[0])>Math.abs(q.clientY-tz[1]))){maus=[q.clientX,q.clientY];aktiv=performance.now();zug(q.clientX,q.clientY)}tz=[q.clientX,q.clientY]},{passive:true});
 addEventListener('touchstart',function(){zuletzt=null;tz=null},{passive:true});
-return{stand:function(){return{bilder:nBild,schlaf:schlaf,welle:wL}},giessen:function(x,y,R,d){if(!da)return;weck();if(guesse.length<4)guesse.push({x:x,y:y,R:R||70,r:0,t:0,d:d||.9})},ziehen:function(x,y,dx,dy){kraft.push([x,y,dx,dy])},
+return{stand:function(){return{bilder:nBild,schlaf:schlaf,welle:wL}},giessen:function(x,y,R,d){if(!da)return;weck();maus=[x,y-scrollY];if(guesse.length<4)guesse.push({x:x,y:y,R:R||70,r:0,t:0,d:d||.9})},ziehen:function(x,y,dx,dy){kraft.push([x,y,dx,dy])},
  getraenk:function(n,x,y){if(!da){von=nach=farben(n);return}weck();if(wL){von=nach}nach=farben(n);mitte=[x,y];welle=0;wZeit=performance.now();wL=true},neu:groesse}
 };

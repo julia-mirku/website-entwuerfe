@@ -59,7 +59,7 @@ window.Guss=function(box,opt){
   }
   try{auf()}catch(e){console.log(e);return null}
   function lade(n,i){gl.activeTexture(gl.TEXTURE0+TN.indexOf(n));gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i)}
-  var m=M[name],bereit=false,g=0,giesst=false,fertig=false,selbst=false,maus=false,px=.5,py=.5,zx=.5,zy=.5,kopfY=0,fussY=0,welle=0,pause=0,anim=0,letzt=0,uhr=0,sicht=true,warte=0,finger=null,schnitt=[1,1,0,0],oben=.1,tipp=false,lauf=0,dreh=0,dv=0,neig=.05,dick=1,tropf=0,sanft=1,zaeh=0,nach=0,ziel=false,stoss=0;
+  var m=M[name],bereit=false,g=0,giesst=false,fertig=false,selbst=false,maus=false,px=.5,py=.5,zx=.5,zy=.5,kopfY=0,fussY=0,welle=0,pause=0,anim=0,letzt=0,uhr=0,sicht=true,warte=0,finger=null,schnitt=[1,1,0,0],oben=.1,tipp=false,lauf=0,dreh=0,dv=0,neig=.05,dick=1,tropf=0,sanft=1,zaeh=0,nach=0,ziel=false,stoss=0,von=null,hoch=0;
   function platz(){var l=m.l;box.style.left=l.l+'%';box.style.top=l.t+'%';box.style.width=l.w+'%';box.style.height=l.h+'%'}
   function mass(){var w=box.offsetWidth,h=box.offsetHeight,d=Math.min(devicePixelRatio||1,2);if(!w||!h)return;
     var T=opt.tasse,ob=Math.max(0,Math.ceil(T.offsetTop-T.offsetHeight/2+box.offsetTop));cv.style.top=-ob+'px';cv.style.height=h+ob+'px';oben=ob/h+.03;
@@ -127,11 +127,16 @@ window.Guss=function(box,opt){
       var k=klemm(p[0],p[1],.8);zx=k[0];zy=k[1];
       if(fertig){if(bereit&&kopfY===0&&tropf!==1){ziel=true;welle=Math.min(.55,welle+.05);weiter()}return}
       if(!giesst||selbst)start(false);maus=true}
-    else if(finger===e.pointerId){var f=klemm(p[0],p[1],.8);zx=f[0];zy=f[1]}});
+    else if(finger===e.pointerId){var ex=Math.abs(e.clientX-von.x),ey=Math.abs(e.clientY-von.y);if(!von.quer&&ex+ey>8){if(ey>=ex)return ab(e);von.quer=true}
+      var f=klemm(p[0],p[1],.8);zx=f[0];zy=f[1];if(fertig)wellen(.05)}});
   box.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&maus){maus=false;stop()}});
-  box.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||fertig)return;var p=zu(e);if(!drin(p))return;finger=e.pointerId;var f=klemm(p[0],p[1],.8);zx=f[0];zy=f[1];start(false)});
-  function los(e){if(finger!==e.pointerId)return;finger=null;stop()}
-  box.addEventListener('pointerup',los);box.addEventListener('pointercancel',los);
+  box.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||!bereit)return;var p=zu(e);if(!drin(p))return;clearTimeout(hoch);finger=e.pointerId;von={x:e.clientX,y:e.clientY,t:performance.now(),lief:giesst||nach,quer:false};var f=klemm(p[0],p[1],.8);zx=f[0];zy=f[1];if(fertig)wellen(.5);else start(false)});
+  /* volle Tasse: die Oberfläche antwortet auf den Finger wie auf die Maus */
+  function wellen(k){if(!bereit||kopfY!==0||tropf===1)return;ziel=true;welle=Math.min(.55,welle+k);if(k>.1)stoss=.14;weiter()}
+  /* Wischen: die Milch giesst ruhig weiter, als wäre nichts gewesen */
+  function ab(e){if(finger!==e.pointerId)return;finger=null;if(fertig)return;if(von.lief)start(true);else stop()}
+  function los(e){if(finger!==e.pointerId)return;finger=null;clearTimeout(hoch);var w=wahl;hoch=setTimeout(function(){if(w===wahl&&finger===null&&!selbst)stop()},Math.max(0,700-(performance.now()-von.t)))}
+  box.addEventListener('pointerup',los);box.addEventListener('pointercancel',ab);
   cv.addEventListener('webglcontextlost',function(e){e.preventDefault();tot=true;wahl++;clearTimeout(warte);bereit=giesst=false;cancelAnimationFrame(anim);anim=0;cv.style.transition='none';cv.style.opacity=0;cv.style.visibility='hidden';noch.classList.remove('da');opt.voll(name)});
   cv.addEventListener('webglcontextrestored',function(){tot=false;auf();waehle(name,true)});
   new ResizeObserver(mass).observe(box);

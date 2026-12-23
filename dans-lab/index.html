@@ -121,7 +121,7 @@ cite{font-style:normal;font-weight:700;font-size:16px}.sterne{display:block;widt
 .zeiten li.an{background:#ffffffb8}.zeiten li.jetzt{background:#E8982F;font-weight:750}
 .zeiten li>*,.liste li>*{pointer-events:none}
 .fen{height:440px}
-footer{position:relative;padding:14px var(--rand) 66px;font-size:16px;display:flex;flex-wrap:wrap;gap:2px 28px;justify-content:space-between;align-items:center}
+footer{position:relative;padding:14px var(--rand) 18px;font-size:16px;display:flex;flex-wrap:wrap;gap:2px 28px;justify-content:space-between;align-items:center}
 footer button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:4px 0}footer button:hover,footer a:hover{text-decoration-thickness:3px}footer button:focus-visible{outline:3px solid var(--tinte);outline-offset:3px}.recht{display:flex;gap:24px}
 dialog{margin:auto;border:0;border-radius:18px;padding:32px 34px;width:min(560px,calc(100vw - 32px));max-height:86vh;overflow:auto;background:var(--milch);color:var(--tinte)}dialog h2:focus{outline:0}dialog::backdrop{background:#121a02b8}dialog h2{font-size:38px;margin-bottom:16px;outline:0}dialog p{margin-bottom:14px}dialog .knopf{border:0;font:700 18px Mona;cursor:pointer;margin-top:8px}
 .schalter{position:fixed;right:16px;bottom:16px;z-index:9;display:flex;background:var(--milch);border-radius:24px;padding:4px;box-shadow:0 4px 16px #10180459;font-weight:750;font-size:16px}
@@ -154,6 +154,13 @@ dialog{margin:auto;border:0;border-radius:18px;padding:32px 34px;width:min(560px
 .liste li>span{max-width:none}.liste li>span,.text p,.zitate blockquote,.zitate p,.suess p{text-wrap:balance}
 @media(max-width:1180px) and (min-width:801px){.brot .liste{width:min(600px,54vw)}.brett{width:39vw;left:0}}
 @media(max-width:800px){.schalter{flex-direction:column;top:43%;bottom:auto;right:6px;padding:3px}.schalter a{min-width:36px;height:38px}footer{padding-bottom:14px}}
+</style>
+<style id="finger-css">@keyframes wackel{0%,100%{rotate:0deg}22%{rotate:-2.4deg}50%{rotate:1.9deg}76%{rotate:-.9deg}}@keyframes wippen{0%,100%{rotate:0deg}25%{rotate:-1.5deg}55%{rotate:1.2deg}80%{rotate:-.5deg}}.finger body{-webkit-tap-highlight-color:transparent}.stueck.tupf img{transform:translateY(-7px) scale(1.07);animation:wackel .62s ease-in-out}.bild.tupf img{transform:scale(1.11)}.finger .bild img{transition-duration:.45s}.finger .stueck img{transition-duration:.35s}
+.finger blockquote{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background-color .3s}.stimmen blockquote.tupf{transform:translateY(-4px) scale(1.025)}
+.finger .knopf{transition:background-color .2s,color .2s,scale .25s}.finger .nochmal{transition:opacity .35s,transform .35s,visibility .35s,background-color .2s,color .2s,scale .25s}.knopf.jr-beruehrt,.nochmal.jr-beruehrt{scale:1.07}
+.finger .mk,.finger .ruf,.finger .blatt a,.finger .gross{transition:scale .25s,background-size .28s}.mk.jr-beruehrt,.ruf.jr-beruehrt,.gross.jr-beruehrt{scale:1.07}.blatt a.jr-beruehrt{scale:1.05;transform-origin:0 50%}.gross{transform-origin:0 50%}
+.finger .schwebt{transition:scale .35s cubic-bezier(.2,.7,.2,1)}.tasse.tupf .schwebt{scale:1.05;animation:wippen .7s ease-in-out}
+.finger .wahl button{transition:border-color .25s,scale .25s}.wahl button.jr-beruehrt{scale:1.08}.finger .liste li>*{transition:transform .28s}.liste li.tupf>*{transform:translateX(6px)}.finger .trinken li,.finger .zeiten li{transition:background-color .25s,scale .25s}.trinken li.tupf,.zeiten li.tupf{scale:1.03}
 </style>
 </head>
 <body>
@@ -204,7 +211,6 @@ dialog{margin:auto;border:0;border-radius:18px;padding:32px 34px;width:min(560px
 </section>
 </main>
 <footer><span>Dan’s LAB GmbH</span><span class="recht"><button type="button" data-auf="impressum">Impressum</button><button type="button" data-auf="datenschutz">Datenschutz</button></span><span>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur&nbsp;zur&nbsp;Ansicht</span></footer>
-<nav class="schalter" aria-label="Variante"><a href="index.html" aria-current="page">1</a><a href="2.html">2</a></nav>
 <dialog id="impressum" aria-labelledby="i1"><h2 id="i1" tabindex="-1" autofocus>Impressum</h2>
   <p>Dan’s LAB GmbH<br>Totentanz 10<br>4051 Basel</p><p>Telefon <a href="tel:+41768228223">076 822 82 23</a><br>UID CHE-311.423.725</p>
   <form method="dialog"><button class="knopf">Schliessen</button></form></dialog>
@@ -243,7 +249,11 @@ dialog{margin:auto;border:0;border-radius:18px;padding:32px 34px;width:min(560px
   function ziel(e){return e.target.closest?e.target.closest(w):null}
   document.addEventListener('pointerover',function(e){if(e.pointerType==='mouse')setz(ziel(e))});
   document.documentElement.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')setz(null)});
-  document.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;clearTimeout(uhr);setz(ziel(e));uhr=setTimeout(function(){setz(null)},1100)},{passive:true});
+  var X=0,Y=0,Z=0,f=null;function fort(){clearTimeout(uhr);f=null;if(da)da.classList.remove('tupf');setz(null)}
+  document.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;fort();if(!e.isPrimary)return;X=e.clientX;Y=e.clientY;Z=Date.now();f=e.pointerId;setz(ziel(e)||(e.target.closest?e.target.closest('.liste li'):null));if(da)da.classList.add('tupf')},{passive:true});
+  document.addEventListener('pointermove',function(e){if(f===e.pointerId&&Math.abs(e.clientX-X)+Math.abs(e.clientY-Y)>8)fort()},{passive:true});
+  document.addEventListener('pointercancel',function(e){if(f===e.pointerId)fort()});
+  document.addEventListener('pointerup',function(e){if(f!==e.pointerId)return;f=null;clearTimeout(uhr);uhr=setTimeout(fort,Math.max(200,900-(Date.now()-Z)))});
 })();
 
 
@@ -254,8 +264,8 @@ document.querySelectorAll('[data-auf]').forEach(function(b){var d=document.getEl
 (function(){var k=document.querySelector('.kopf'),mk=document.getElementById('mk');function zu(a){k.classList.toggle('offen',a);mk.setAttribute('aria-expanded',a);mk.textContent=a?'Schliessen':'Menü'}
 mk.onclick=function(e){e.stopPropagation();zu(!k.classList.contains('offen'))};document.addEventListener('click',function(e){if(e.target.closest('.blatt a')||!e.target.closest('.kopf'))zu(false)});addEventListener('keydown',function(e){if(e.key==='Escape')zu(false)})})();
 </script>
-<script src="fluss2.js"></script>
-<script src="guss.js?v=2"></script>
+<script src="fluss2.js?v=3"></script>
+<script src="guss.js?v=3"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},body=document.body;
@@ -319,7 +329,14 @@ var jetzt='matcha',W={matcha:'Matcha',kaffee:'Kaffee',schoko:'Schokolade'};
 function tasse(g,voll){document.querySelectorAll('.tasse img').forEach(function(i){if(i.dataset.g===g){var s='img/t-'+g+(voll?'-voll':'-leer')+'.webp';if(i.getAttribute('src')!==s)i.src=s}i.classList.toggle('da',i.dataset.g===g)})}
 function waehle(g){if(g===jetzt)return;jetzt=g;document.querySelectorAll('.wahl button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===g)});tasse(g,giesser&&!gu);var h=$('titel');h.classList.add('um');setTimeout(function(){$('g').textContent=W[jetzt];h.classList.remove('um')},260);var m=mitteVon($('tasse'));if(fl)fl.getraenk(g,m[0],m[1]);else if($('ganz'))ganz(g);if(gu)gu.waehle(g);body.style.backgroundColor=tief[g];body.style.setProperty('--tinte',tinte[g])}
 document.querySelectorAll('.wahl button').forEach(function(b){b.onclick=function(){waehle(b.dataset.g)}});
-addEventListener('click',function(e){if(e.target.closest('a,button,.tasse,dialog,.blatt')||!fl)return;fl.giessen(e.pageX,e.pageY,innerWidth<800?58:84,1)});
+var bt=null,bz=0,NICHT='a,button,.tasse,dialog,.blatt';
+addEventListener('click',function(e){if(e.target.closest(NICHT)||!fl||Date.now()-bz<900)return;fl.giessen(e.pageX,e.pageY,innerWidth<800?58:84,1)});
+/* Finger: ein Tipp auf den Grund giesst einen Tropfen, Wischen nicht */
+(function(){var o={passive:true};function aus(){if(bt)clearTimeout(bt.u);bt=null}
+function tropf(){var b=bt;aus();if(b&&fl){bz=Date.now();fl.giessen(b.x,b.y+scrollY,innerWidth<800?58:84,1)}}
+addEventListener('touchstart',function(e){aus();var p=e.touches[0];if(e.touches.length>1)return;if(scrollY<innerHeight){mx=p.clientX/innerWidth-.5;my=p.clientY/innerHeight-.5}if(!e.target.closest||e.target.closest(NICHT)||!fl)return;bt={x:p.clientX,y:p.clientY,u:setTimeout(tropf,130)}},o);
+addEventListener('touchmove',function(e){var p=e.touches[0];if(bt&&Math.abs(p.clientX-bt.x)+Math.abs(p.clientY-bt.y)>8)aus();if(!e.target.closest||!e.target.closest('.tasse'))mx=my=0;else if(scrollY<innerHeight){mx=p.clientX/innerWidth-.5;my=p.clientY/innerHeight-.5}},o);
+addEventListener('touchend',function(){tropf();setTimeout(function(){mx=my=0},450)},o);addEventListener('touchcancel',function(){aus();mx=my=0},o)})();
 /* Tasse schwimmt, im selben Takt wie der Grund */
 var sw=$('schwebt'),tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}},{passive:true});
 function schwimmen(t){if(t===0||scrollY>innerHeight)return;var e=Math.min(1,t/1.5);tx+=(mx*16-tx)*.04;ty+=(my*12-ty)*.04;sw.style.transform='translate3d('+(tx+Math.sin(t/2.1)*4)*e+'px,'+(ty+Math.sin(t/1.7)*5)*e+'px,0) rotate('+(Math.sin(t/2.6)*1.1+tx*.09)*e+'deg)'}
@@ -415,6 +432,60 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
   kaputtImg.slice().forEach(function(img){imgNeu(img,"o"+Date.now()%1e4)});
   Object.keys(stand).forEach(function(a){var s=stand[a];if(s.ok)return;var im=new Image(),k="o"+Date.now()%1e4;if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.onload=function(){s.ok=1;ersetze(a,k)};im.src=mitR(a,k)})});
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
+<script id="tippen-js">/* tippen_v2: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
+  var K='jr-beruehrt',MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i];
+      if(r.selectorText){
+        if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
+        css+=s+'{'+r.style.cssText+'}\n';
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover|pointer/.test(m)){ /* Maus-Block: nur die Breite weiter beachten */
+          var b=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+          if(b&&!matchMedia(b).matches)continue; if(/prefers-reduced-motion:\s*reduce/.test(m))continue;
+          regeln(r.cssRules);
+        }else if(m){var v=css;css='';regeln(r.cssRules);css=v+(css?'@media '+m+'{'+css+'}\n':'')}
+        else regeln(r.cssRules);
+      }
+    }
+  }
+  function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
+  function weg(){clearTimeout(ab);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){if(e.touches.length>1)return weg();
+    weg();var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];
+    for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
+  function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o)}
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();
+/* Handy und Tablet, 23.12.: Tasse, Gebäck, Fotos und Knöpfe antworten auf eine Berührung. Am Computer ändert sich nichts */
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
+  document.documentElement.classList.add('finger');
+  var B=document.getElementById('tasse'),noch=document.getElementById('nochmal'),x0=0,y0=0,zeit=0,ab=0,an=false,quer=false;
+  function weg(){clearTimeout(ab);an=false;B.classList.remove('tupf')}
+  var o={passive:true,capture:true};
+  addEventListener('touchstart',function(e){weg();var p=e.touches[0];if(e.touches.length>1||!B.contains(e.target)||noch.contains(e.target))return;x0=p.clientX;y0=p.clientY;zeit=Date.now();an=true;quer=false;void B.offsetWidth;B.classList.add('tupf')},o);
+  addEventListener('touchmove',function(e){if(!an||quer)return;var p=e.touches[0],x=Math.abs(p.clientX-x0),y=Math.abs(p.clientY-y0);if(x+y<=8)return;if(y>=x)weg();else quer=true},o);
+  addEventListener('touchend',function(){if(an){clearTimeout(ab);ab=setTimeout(weg,Math.max(150,700-(Date.now()-zeit)))}},o);
+  addEventListener('touchcancel',weg,o);
+  /* Nach dem Tipp bleibt keine Mausfarbe stehen: Hover gilt erst wieder, wenn eine echte Maus kommt */
+  var H=document.documentElement;
+  addEventListener('touchstart',function(){H.classList.add('beruehrt')},o);
+  addEventListener('pointermove',function(e){if(e.pointerType==='mouse')H.classList.remove('beruehrt')},o);
+  function ruhig(L){for(var i=0;i<L.length;i++){var r=L[i];if(r.selectorText&&r.selectorText.indexOf(':hover')>=0)r.selectorText=r.selectorText.split(/,(?![^(]*\))/).map(function(s){return s.indexOf(':hover')<0?s:':where(html:not(.beruehrt)) '+s.trim()}).join(',');else if(r.cssRules&&r.cssRules.length)ruhig(r.cssRules)}}
+  function los(){[].forEach.call(document.styleSheets,function(s){try{ruhig(s.cssRules)}catch(e){}})}
+  if(document.readyState==='complete')los();else addEventListener('load',los);
 })();
 </script>
 </body>
