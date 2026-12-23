@@ -220,6 +220,37 @@ header .in{position:relative}
 .bw cite{font-size:14.5px;margin-top:3px}
 @media(hover:hover){.bw blockquote:hover{background:var(--licht)}.bw blockquote:hover::before{background:#1b4344}}
 @media(max-width:620px){.bw{gap:12px}.bw blockquote{grid-column:1/3;padding:14px 16px 13px;font-size:16px}}
+/* Handy und Tablet: Antippen wirkt wie die Maus, etwas kraeftiger (html.tf setzt tipp.js nur auf Geraeten mit Finger) */
+.tf a,.tf button,.tf label,.tf .la{-webkit-tap-highlight-color:transparent}
+/* Leuchte bleibt nach dem Tipp an */
+.tf .sl .la.glut::before,.tf .sl.tipp .la::before{opacity:1}
+.tf .sl .la.glut svg,.tf .sl.tipp .la svg{filter:brightness(1.24) drop-shadow(0 0 13px rgba(255,226,170,.95))}
+.tf .sl .la::before{transition-duration:.28s}.tf .sl .la svg{transition-duration:.2s}
+.tf .sl .la.aus.aus::before{opacity:0}.tf .sl .la.aus.aus svg{filter:none}
+/* Fotos */
+.tf .sp,.tf .sp>span{transition-duration:.22s}.tf .sp .zo img{transition-duration:.34s}
+.tf figure.tipp .sp,.tf .sp.tipp{filter:drop-shadow(0 0 16px rgba(255,214,150,.7))}.tf figure.tipp .sp>span{background:var(--licht)}
+/* Knoepfe, Zeilen, Karten */
+.tf .k{transition:background .2s,box-shadow .2s,transform .2s}
+.tf .kon{transition:color .15s,transform .2s}
+.tf .pk button,.tf .bw blockquote{transition:background .2s,box-shadow .2s,transform .22s}
+.tf .schi button{transition:background .2s,box-shadow .2s,transform .2s}
+.tf .re button,.tf .reiter button,.tf .v12 button span,.tf .li b,.tf header img,.tf dialog button{transition:color .15s,background .2s,box-shadow .2s,transform .2s}
+.tf .li label::before{transition-duration:.18s}
+.tf .li label.tipp::before{opacity:.8}.tf .li label.an.tipp::before{opacity:1}
+.tf .ho div:not(.st1).tipp{background:rgba(255,224,172,.2)}
+.tf .ho .he.he.tipp{background:linear-gradient(90deg,rgba(255,206,130,.72),rgba(255,206,130,.26))}
+.tf .reiter button.tipp{color:var(--licht)}
+.tf .schi button.tipp{background:#3b2c17;box-shadow:inset 0 0 0 1.5px var(--licht),0 0 18px rgba(255,206,130,.35)}
+.tf .pk button.tipp{box-shadow:inset 0 0 0 1.5px var(--licht)}
+@media(prefers-reduced-motion:no-preference){
+.tf .sp.tipp .zo img,.tf figure.tipp .zo img{transform:scale(1.1)}
+.tf .k.tipp{transform:scale(1.05)}.tf .kon.tipp,.tf .re button.tipp{transform:scale(1.1)}
+.tf .pk button.tipp{transform:scale(1.035)}.tf .schi button.tipp{transform:scale(1.05)}
+.tf .bw blockquote.tipp{transform:scale(1.025)}
+.tf .li label.tipp b{transform:scale(1.18)}
+.tf .reiter button.tipp,.tf header a.tipp img{transform:scale(1.07)}.tf .v12 button.tipp span,.tf dialog button.tipp{transform:scale(1.18)}
+}
 </style><style id="start-css">.auf .sl,.auf .f{transition:opacity .3s}.warte-s .auf .sl,.warte-f .auf .f{opacity:0}@media(prefers-reduced-motion:reduce){.auf .sl,.auf .f{transition:none}}</style>
 <script>document.documentElement.classList.add('warte-s','warte-f')</script>
 </head><body>
@@ -383,7 +414,8 @@ la.addEventListener('pointermove',function(e){if(!zug)return;var h=held.hoehe(),
 function los(){if(!zug)return;zug=false;if(Math.abs(yy-ruhe())<14){hz=null;richt();zu(ruhe())}}
 la.addEventListener('pointerup',los);la.addEventListener('pointercancel',los);la.addEventListener('lostpointercapture',los);
 la.addEventListener('pointerenter',function(e){if(e.pointerType==='touch')return;hov=1;ort();yy=held.wert();richt()});
-la.addEventListener('pointerleave',function(){hov=0;richt()});
+la.addEventListener('pointerleave',function(e){if(e.pointerType==='touch')return;hov=0;richt()});
+la.addEventListener('glut',function(e){hov=e.detail;ort();yy=held.wert();richt()});
 function setz(){ort();yy=held.wert();mal()}
 addEventListener('resize',function(){setTimeout(setz,140)});addEventListener('load',setz);
 /* 3 Flakon */
@@ -402,9 +434,38 @@ fl.addEventListener('click',function(){
 var v=neu('div','v12','<button type="button" aria-label="Ansicht 1"><span>1</span></button><button type="button" aria-label="Ansicht 2"><span>2</span></button>');
 v.setAttribute('role','group');v.setAttribute('aria-label','Ansicht');$('header .in').appendChild(v);
 function wahl(k){H.classList.toggle('v2',k===2);la.classList.toggle('zieh',k===2);$$('button',v).forEach(function(b,i){b.setAttribute('aria-pressed',i+1===k)});
-  if(k===1){hz=null;akt=ziel=0}mass();setz()}
+  if(k===1){hz=null;akt=ziel=0}mass();setz();if(hov)richt()}
 $$('button',v).forEach(function(b,i){b.addEventListener('click',function(){wahl(i+1);var u=new URL(location.href);if(i)u.searchParams.set('v','2');else u.searchParams.delete('v');try{history.replaceState(null,'',u)}catch(x){}})});
 wahl(new URLSearchParams(location.search).get('v')==='2'?2:1);
+})();
+/* Finger: Leuchte geht beim Tippen an und bleibt an, bis dieselbe oder eine andere getippt wird. Scrollen loest nichts aus */
+(function(){
+if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
+var H=document.documentElement,an=null,st=null,tz=0;H.classList.add('tf');
+function melde(la,x){la.dispatchEvent(new CustomEvent('glut',{detail:x}))}
+function aus(){if(!an)return;var l=an;an=null;l.classList.remove('glut');l.classList.add('aus');setTimeout(function(){l.classList.remove('aus')},650);melde(l,0)}
+function ein(la){if(an!==la){aus();an=la}la.classList.remove('aus');la.classList.add('glut');melde(la,1)}
+function wackel(e,k){if(!ruhig&&e&&e.animate)e.animate([{transform:'none'},{transform:'scale('+(1+k)+') rotate(-5deg)',offset:.25},{transform:'scale('+(1+k*.7)+') rotate(4deg)',offset:.5},{transform:'scale('+(1+k*.25)+') rotate(-2deg)',offset:.75},{transform:'none'}],{duration:620,easing:'ease-in-out'})}
+var o={passive:true,capture:true};
+addEventListener('touchstart',function(e){if(e.touches.length>1){st=null;return}var p=e.touches[0];maus(0);st={x:p.clientX,y:p.clientY,z:e.target,weg:0}},o);
+addEventListener('touchmove',function(e){if(!st||st.weg)return;var p=e.touches[0];if(Math.abs(p.clientX-st.x)+Math.abs(p.clientY-st.y)<=8)return;st.weg=1;
+  var l=st.z.closest&&st.z.closest('.la.zieh');if(l)ein(l)},o);
+addEventListener('touchcancel',function(){st=null},o);
+addEventListener('touchend',function(){var s=st;st=null;if(!s||s.weg||!s.z.closest)return;tz=Date.now();
+  var sl=s.z.closest('.sl'),la=sl&&$('.la',sl),r=s.z.closest('.li label'),b=s.z.closest('.schi button'),pa=s.z.closest('.pa>svg,.pa .fl');
+  if(la){if(an===la)aus();else ein(la);wackel($('svg',la),.2)}
+  else if(r){la=$('.la',r.closest('.gr'));ein(la);wackel($('svg',la),.14)}
+  else if(b)ein(S[b.dataset.p==='fade'?'haar':'bart'].la);
+  else if(pa)wackel(pa.tagName==='BUTTON'?$('svg',pa):pa,.12)},o);
+/* Foto im Salon: erst kommt es naeher, dann oeffnet es gross */
+$$('.sa button').forEach(function(b){if(b.classList.contains('fl'))return;b.parentNode.addEventListener('click',function(e){
+  if(!b.contains(e.target)||b._auf||ruhig||Date.now()-tz>700)return;e.stopPropagation();e.preventDefault();setTimeout(function(){b._auf=1;b.click();b._auf=0},240)},true)});
+/* Nach einem Tipp bleibt sonst :hover haengen: solange der Finger dran ist, gelten die Mausregeln nicht */
+var R=null,m=1;
+function sammle(l){[].forEach.call(l,function(r){if(r.selectorText){if(r.selectorText.indexOf(':hover')>=0)R.push([r,r.selectorText])}else if(r.cssRules)sammle(r.cssRules)})}
+function maus(x){if(m===x||document.readyState!=='complete')return;m=x;if(!R){R=[];[].forEach.call(document.styleSheets,function(s){try{sammle(s.cssRules)}catch(e){}})}
+  R.forEach(function(r){r[0].selectorText=x?r[1]:r[1].replace(/:hover/g,'.nur-maus')})}
+addEventListener('pointermove',function(e){if(e.pointerType!=='touch')maus(1)},{passive:true});
 })();
 })();
 </script>
@@ -501,5 +562,41 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 
+</script>
+<script id="tippen-js">
+/* tippen_v2: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
+  var K='tipp',MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i];
+      if(r.selectorText){
+        if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
+        css+=s+'{'+r.style.cssText+'}\n';
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover|pointer/.test(m)){ /* Maus-Block: nur die Breite weiter beachten */
+          var b=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+          if(b&&!matchMedia(b).matches)continue; if(/prefers-reduced-motion:\s*reduce/.test(m))continue;
+          regeln(r.cssRules);
+        }else if(m){var v=css;css='';regeln(r.cssRules);css=v+(css?'@media '+m+'{'+css+'}\n':'')}
+        else regeln(r.cssRules);
+      }
+    }
+  }
+  function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
+  function weg(){clearTimeout(ab);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){if(e.touches.length>1)return weg();
+    weg();var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];
+    for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
+  function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o)}
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();
 </script>
 </body></html>
