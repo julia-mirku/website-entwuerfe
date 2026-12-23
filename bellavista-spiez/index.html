@@ -57,11 +57,20 @@ h2{font-size:38px}
 .tisch{position:relative;--d:min(546px,100svh - 160px);width:var(--d);display:grid;justify-items:center;gap:10px;margin-right:24px}
 .teller{position:relative;width:var(--d);height:var(--d);border-radius:50%;touch-action:pan-y;cursor:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .teller::before,.teller::after{content:"";position:absolute;border-radius:50%;z-index:-1}
-.teller::before{inset:3% 1% -3.5% 2%;background:rgba(62,38,16,.42);filter:blur(24px)}
-.teller::after{inset:1% .4% -1% .4%;background:rgba(44,26,10,.55);filter:blur(7px)}
+/* 23.12: gleiche Schatten als Verlauf statt filter:blur, der Weichzeichner wurde bei jedem Bild der Reibe neu gerechnet */
+.teller::before{inset:calc(3% - 72px) calc(1% - 72px) calc(-3.5% - 72px) calc(2% - 72px);background:radial-gradient(closest-side,rgba(62,38,16,0.4194) calc(100% - 144.0px),rgba(62,38,16,0.4185) calc(100% - 136.8px),rgba(62,38,16,0.4166) calc(100% - 129.6px),rgba(62,38,16,0.4125) calc(100% - 122.4px),rgba(62,38,16,0.4049) calc(100% - 115.2px),rgba(62,38,16,0.3919) calc(100% - 108.0px),rgba(62,38,16,0.3717) calc(100% - 100.8px),rgba(62,38,16,0.3427) calc(100% - 93.6px),rgba(62,38,16,0.3048) calc(100% - 86.4px),rgba(62,38,16,0.2595) calc(100% - 79.2px),rgba(62,38,16,0.2100) calc(100% - 72.0px),rgba(62,38,16,0.1605) calc(100% - 64.8px),rgba(62,38,16,0.1152) calc(100% - 57.6px),rgba(62,38,16,0.0773) calc(100% - 50.4px),rgba(62,38,16,0.0483) calc(100% - 43.2px),rgba(62,38,16,0.0281) calc(100% - 36.0px),rgba(62,38,16,0.0151) calc(100% - 28.8px),rgba(62,38,16,0.0075) calc(100% - 21.6px),rgba(62,38,16,0.0034) calc(100% - 14.4px),rgba(62,38,16,0.0015) calc(100% - 7.2px),rgba(62,38,16,0.0000) calc(100% - 0.0px))}
+.teller::after{inset:calc(1% - 21px) calc(.4% - 21px) calc(-1% - 21px) calc(.4% - 21px);background:radial-gradient(closest-side,rgba(44,26,10,0.5493) calc(100% - 42.0px),rgba(44,26,10,0.5481) calc(100% - 39.9px),rgba(44,26,10,0.5455) calc(100% - 37.8px),rgba(44,26,10,0.5402) calc(100% - 35.7px),rgba(44,26,10,0.5302) calc(100% - 33.6px),rgba(44,26,10,0.5133) calc(100% - 31.5px),rgba(44,26,10,0.4867) calc(100% - 29.4px),rgba(44,26,10,0.4488) calc(100% - 27.3px),rgba(44,26,10,0.3992) calc(100% - 25.2px),rgba(44,26,10,0.3399) calc(100% - 23.1px),rgba(44,26,10,0.2750) calc(100% - 21.0px),rgba(44,26,10,0.2101) calc(100% - 18.9px),rgba(44,26,10,0.1508) calc(100% - 16.8px),rgba(44,26,10,0.1012) calc(100% - 14.7px),rgba(44,26,10,0.0633) calc(100% - 12.6px),rgba(44,26,10,0.0367) calc(100% - 10.5px),rgba(44,26,10,0.0198) calc(100% - 8.4px),rgba(44,26,10,0.0098) calc(100% - 6.3px),rgba(44,26,10,0.0045) calc(100% - 4.2px),rgba(44,26,10,0.0019) calc(100% - 2.1px),rgba(44,26,10,0.0000) calc(100% - 0.0px))}
+/* 23.12: Teller auf dem Fassdeckel, Masse wie in Ansicht 2; --t = Teller, --l = Deckel */
+.auflage{position:relative;width:var(--l);height:var(--l);flex:none}
+.auflage::before{content:"";pointer-events:none;position:absolute;border-radius:50%;inset:calc(3% - 66px) calc(1% - 66px) calc(-4% - 66px) calc(1% - 66px);background:radial-gradient(closest-side,rgba(62,38,16,0.5493) calc(100% - 132.0px),rgba(62,38,16,0.5481) calc(100% - 125.4px),rgba(62,38,16,0.5455) calc(100% - 118.8px),rgba(62,38,16,0.5402) calc(100% - 112.2px),rgba(62,38,16,0.5302) calc(100% - 105.6px),rgba(62,38,16,0.5133) calc(100% - 99.0px),rgba(62,38,16,0.4867) calc(100% - 92.4px),rgba(62,38,16,0.4488) calc(100% - 85.8px),rgba(62,38,16,0.3992) calc(100% - 79.2px),rgba(62,38,16,0.3399) calc(100% - 72.6px),rgba(62,38,16,0.2750) calc(100% - 66.0px),rgba(62,38,16,0.2101) calc(100% - 59.4px),rgba(62,38,16,0.1508) calc(100% - 52.8px),rgba(62,38,16,0.1012) calc(100% - 46.2px),rgba(62,38,16,0.0633) calc(100% - 39.6px),rgba(62,38,16,0.0367) calc(100% - 33.0px),rgba(62,38,16,0.0198) calc(100% - 26.4px),rgba(62,38,16,0.0098) calc(100% - 19.8px),rgba(62,38,16,0.0045) calc(100% - 13.2px),rgba(62,38,16,0.0019) calc(100% - 6.6px),rgba(62,38,16,0.0000) calc(100% - 0.0px))}
+.auflage::before,.auflage picture{will-change:transform}
+.auflage picture{position:absolute;inset:0;pointer-events:none}.brett{width:100%;height:100%;border-radius:50%}
+.auflage .teller{position:absolute;width:var(--t);height:var(--t);isolation:isolate}
+
 .teller>img,.teller canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .teller canvas{border-radius:50%}
 #bak{transition:opacity .6s}
+.auflage:not(.da){visibility:hidden}
 .rb{position:absolute;left:0;top:0;width:var(--rw,240px);pointer-events:none;will-change:transform;z-index:2}
 .rb img{width:100%;height:auto}
 .rb #kaese{position:absolute;width:23%;left:13.5%;top:50%;margin-top:-11.5%;will-change:transform}
@@ -153,7 +162,7 @@ figcaption b{color:var(--tinte);font-weight:600}
 .fuss{margin-top:14px;padding:15px 0;font-size:15px;background:var(--blau);color:#EFE8DA}.fuss :focus-visible{outline-color:#FBF6EC}
 .fuss .w{display:flex;gap:4px 24px;flex-wrap:wrap}.fuss .w>:first-child{margin-right:auto}.fuss span{text-wrap:balance}
 .fuss button{padding:0;text-decoration:underline;text-underline-offset:3px}.fuss button+button{margin-left:20px}
-@media(max-width:639px){.fuss{padding:12px 0 8px}.fuss .w{gap:2px 20px}.fuss .links{order:9;width:100%}.fuss button{min-height:44px}}
+@media(max-width:639px){.fuss{padding:8px 0 12px;font-size:14px}.fuss .w{gap:0 14px;align-items:center;justify-content:space-between}.fuss .w>:first-child{margin:0}.fuss button{min-height:44px}.fuss button+button{margin-left:14px}.fuss .jr-fuss{width:100%;line-height:1.6}}
 dialog{margin:auto;border:0;border-radius:var(--r);padding:30px;max-width:min(520px,calc(100vw - 32px));background:#FBF7EF;color:var(--tinte);box-shadow:0 30px 80px rgba(40,24,8,.45)}
 dialog::backdrop{background:rgba(42,33,27,.5)}
 dialog h2:focus{outline:0}dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
@@ -207,12 +216,26 @@ dialog h2:focus{outline:0}dialog h2{font-size:26px;margin-bottom:12px}dialog p{m
 @media (min-width:901px) and (min-height:481px) and (max-height:600px){.hinw{left:-136px}}
 @media (min-width:901px) and (max-width:1023px) and (min-height:601px){.hinw{left:-104px}}
 /* Finger: wer die Reibe selbst anfasst, fuehrt sie in jede Richtung; daneben rollt die Seite wie bisher */
-@media (any-pointer:coarse){#rb{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}#rb::before{content:"";position:absolute;inset:-14px}#rb img{-webkit-user-drag:none}}
+@media (any-pointer:coarse){#rb{pointer-events:auto;touch-action:pan-y;-webkit-touch-callout:none}#rb::before{content:"";position:absolute;inset:-14px}#rb img{-webkit-user-drag:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
 /* Erster Bildschirm fuellt das Fenster, der Platz geht an den Teller */
 @media (min-width:1181px){.held{max-height:1000px}.tisch{--d:min(max(546px,min(100svh - 240px,43.5vw,650px)),100svh - 160px)}}
 @media (min-width:1500px){.tisch{--d:min(max(620px,min(100svh - 240px,650px)),100svh - 160px)}}
 @media (max-width:599px){.held{min-height:min(100svh,1000px)}.held .w{margin:0 auto;align-content:space-between}.tisch{--d:max(min(316px,100vw - 60px),min(100svh - 485px,100vw - 40px))}}
+/* 23.12: Deckel ragt wie in Ansicht 2 ueber den Rand, Hinweis und Preis stehen beim Text */
+.held .hinw{position:static;width:auto;max-width:none;margin:0}
+.held .unter{width:100%;max-width:470px}
+@media (min-width:901px){.held{position:relative;--h:clamp(612px,100svh,820px);--u:min(var(--h),54.5vw);--o:30px;--t:calc(var(--u)*.755);--l:calc(var(--u)*1.19)}
+ .held .w{grid-template-columns:minmax(0,1fr);align-content:center;gap:24px}.held .text{max-width:min(540px,44vw - 40px)}
+ .tisch{position:static;width:auto;margin:0;justify-items:start;gap:4px}
+ .auflage{position:absolute;left:calc(50% - var(--u)*.103);top:calc(var(--o) - var(--u)*.2)}.auflage .teller{left:calc(var(--u)*.202);top:calc(var(--u)*.295)}}
+@media (min-width:1181px){.held{--h:clamp(612px,100svh,1000px)}}
+@media (min-width:1251px){.held{--u:min(var(--h),53.5vw,860px);--o:min(var(--h) - var(--u),var(--u)*.2)}.held .text{max-width:520px}}
+@media (max-width:900px){.held .w,.tisch{grid-template-columns:minmax(0,1fr)}.held .w{gap:8px;align-content:start}
+ .held{--t:440px;--l:calc(var(--t)*1.488);padding-bottom:14px}.tisch{width:100%;gap:0;justify-items:start}
+ .held .unter{order:-2;min-height:24px;max-width:none;position:relative}.unter button{position:absolute;right:0;top:2px}.held .hinw{order:-1;font-size:15.5px}.tisch:has(.unter .da) .hinw{visibility:hidden}
+ .auflage{justify-self:center;margin-top:4px}.auflage .teller{left:calc(var(--t)*.244);top:calc(var(--t)*.13)}}
+@media (max-width:599px){.held{--t:max(100vw - 60px,min(100svh - 480px,100vw - 40px))}}
 /* 4 Bellavista, вид 1 */
 @media(max-width:900px){.held .kn .knopf{text-align:center!important;padding:6px 10px!important}}
 /* Umschalter in der Kopfzeile, liegt auf keinem Inhalt mehr */
@@ -222,8 +245,34 @@ dialog h2:focus{outline:0}dialog h2{font-size:26px;margin-bottom:12px}dialog p{m
 @media print{.v12{display:none}}
 
 </style>
+<style id="gaeste-karten">/* 23.12: jede Bewertung auf einer eigenen, etwas helleren Karte */
+.stapel blockquote{background:#FDFAF4;border-radius:var(--r);padding:24px 28px;box-shadow:0 1px 2px rgba(74,48,26,.1),0 8px 22px rgba(74,48,26,.08);transition:opacity .4s,transform .4s,visibility .4s,background .25s,box-shadow .25s}
+@media (hover:hover){.stapel blockquote:hover{background:#fff;box-shadow:0 1px 2px rgba(74,48,26,.12),0 10px 28px rgba(74,48,26,.14)}}
+@media (min-width:901px){.stapel blockquote{align-self:stretch;display:flex;flex-direction:column;justify-content:center}}
+@media (max-width:900px){.stapel blockquote{padding:18px 18px 20px}}
+</style>
+<style id="tisch-karten">/* 23.12: Reservation und Oeffnungszeiten je auf einer Karte wie die Bewertungen */
+.res{gap:24px;align-items:stretch}
+.res>div{background:#FDFAF4;border-radius:var(--r);padding:26px 28px 28px;box-shadow:0 1px 2px rgba(74,48,26,.1),0 8px 22px rgba(74,48,26,.08);display:flex;flex-direction:column;min-width:0}
+.res .feld{margin-top:16px}.res .feld+.feld,.res .satz{border-top:1px solid rgba(90,66,40,.13);padding-top:15px}.res .satz{margin-top:18px;min-height:43px}
+.wahl{display:grid;grid-template-columns:repeat(6,1fr)}#zeit{grid-template-columns:repeat(8,1fr)}
+.wahl button{padding:6px 0;background:#F3EBDC;box-shadow:none;white-space:nowrap}
+.res .zeiten{width:calc(100% + 24px);margin:12px -12px 0;border-collapse:separate;border-spacing:0 2px}
+.res .zeiten th{padding:8px 14px 8px 12px}.res .zeiten td{padding:8px 12px 8px 0}
+.zeiten .tag th,.zeiten .tag td{background:#F3E8D2}.zeiten .tag th{border-radius:10px 0 0 10px}.zeiten .tag td{border-radius:0 10px 10px 0}
+.res .adr{margin-top:auto;padding-top:15px;border-top:1px solid rgba(90,66,40,.13)}.res .zeiten{margin-bottom:16px}
+@media (min-width:901px) and (max-width:1180px){.res{gap:18px}.wahl{grid-template-columns:repeat(3,1fr)}#zeit{grid-template-columns:repeat(4,1fr)}.res>div{padding:22px 22px 24px}}
+@media (max-width:900px){.res{gap:16px}.res>div{padding:20px 18px 22px}}
+@media (max-width:639px){.wahl{grid-template-columns:repeat(3,1fr)}#zeit{grid-template-columns:repeat(4,1fr)}.res .kn{flex-wrap:nowrap;gap:8px}.res .kn .knopf{flex:1 1 auto;padding-left:8px;padding-right:8px;white-space:nowrap}}
+@media (max-width:400px){.res .kn{gap:6px}.res .kn .knopf{font-size:15px;padding-left:4px;padding-right:4px}}
+@media (min-width:1000px) and (max-width:1180px){.res .zeiten th,.res .zeiten td{padding-top:14px;padding-bottom:14px}}
+@media (min-width:1181px){.res .zeiten{margin-top:14px;border-spacing:0 3px}.res .zeiten th,.res .zeiten td{padding-top:12px;padding-bottom:12px}}
+/* 23.12: Kopfzeile und beide Karten passen zusammen auf einen Bildschirm */
+@media (min-width:1181px){.res>div{padding:20px 28px 20px}.res .feld{margin-top:13px}.res .feld+.feld,.res .satz{padding-top:12px}.res .satz{margin-top:14px;min-height:38px;margin-bottom:12px}.feld>span{margin-bottom:7px}.res .klein{margin-top:10px}.res .zeiten{margin-top:10px;margin-bottom:12px}.res .zeiten th,.res .zeiten td{padding-top:10px;padding-bottom:10px}.res .adr{padding-top:12px;line-height:1.6}}
+</style>
 <style id="umbruch-22-12">/* 22.12 Umbruch: keine ein bis zwei Wörter allein in der letzten Zeile */p,.kueche p,.g small{text-wrap:balance}blockquote p{text-wrap:balance}.heute{min-height:24px}.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:3px!important;white-space:nowrap}.jr-fuss a:hover{opacity:.75}</style>
 <script>/* 23.12 Schriften sofort bereitstellen, bevor der erste Text steht */try{document.fonts.forEach(function(f){f.load()})}catch(e){}</script>
+<noscript><style>.auflage:not(.da){visibility:visible}</style></noscript>
 </head>
 <body>
 <header class="kopf" id="kopf"><div class="w">
@@ -243,12 +292,13 @@ dialog h2:focus{outline:0}dialog h2{font-size:26px;margin-bottom:12px}dialog p{m
  </div>
  <div class="tisch">
   <p class="hinw">Fahren Sie mit der Reibe über den Teller</p>
+  <div class="auflage"><picture><source media="(max-width:900px)" srcset="img/fass_m.webp"><img class="brett" src="img/fass.webp" width="1360" height="1360" alt="" fetchpriority="high"></picture>
   <div class="teller" id="teller" tabindex="0" role="button" aria-label="Käse über die Carbonara reiben">
    <img src="img/teller.webp" srcset="img/teller_m.webp 720w, img/teller.webp 1120w" sizes="(max-width:900px) 340px, 560px" alt="Chitarra alla carbonara im dunklen Teller mit goldenem Rand" fetchpriority="high">
    <canvas id="bak"></canvas><canvas id="flug"></canvas>
    <div class="rb s" id="rbs"><img src="img/reibe_schatten.webp" width="420" height="158" alt=""></div>
    <div class="rb" id="rb"><img draggable="false" src="img/reibe.webp" width="960" height="261" alt=""><img id="kaese" draggable="false" src="img/kaese.webp" width="360" height="360" alt=""></div>
-  </div>
+  </div></div>
   <div class="unter"><div><b>Chitarra alla carbonara</b><i>27.90</i><span id="tipp" aria-live="polite">Hausgemacht, mit Guanciale und Pecorino</span></div><button type="button" id="neu">Neuer Teller</button></div>
  </div>
 </div></div>
@@ -262,7 +312,7 @@ dialog h2:focus{outline:0}dialog h2{font-size:26px;margin-bottom:12px}dialog p{m
 </div></section>
 
 <section id="kueche"><div class="w kueche">
- <figure><div class="portrait"><img loading="lazy" data-spaeter="img/michelangelo.webp" width="1050" height="1175" alt="Michelangelo mit einer frisch gebackenen Pizza auf dem Holzbrett"></div></figure>
+ <figure><div class="portrait"><img loading="lazy" data-spaeter="img/michelangelo2.webp" width="1470" height="1645" alt="Michelangelo mit einer frisch gebackenen Pizza auf dem Holzbrett"></div></figure>
  <div class="rechts"><div><h2>Aus unserer Küche</h2>
   <p>Auf dieser Pizza hat Michelangelo eine Blumenwiese angelegt, aus Tomaten, Oliven und Kräutern. Der Teig für unsere Pinsa geht zweimal auf. Und das Tiramisù machen wir selbst, nach italienischer Tradition.</p></div>
   <div class="paar"><figure><div><img loading="lazy" src="img/pasta.webp" width="900" height="900" alt="Frisch geformte, gefüllte Pasta auf hellem Tuch"></div><figcaption><b>Hausgemachte Pasta</b></figcaption></figure>
@@ -360,6 +410,9 @@ var K=[["Antipasti und Salate","antipasto",[
 /* Zuerst der Teller, danach die Fotos weiter unten (hoechstens 2,5 s warten) */
 var tellerDaIst=false,nachher=[];function nachTeller(f){if(tellerDaIst)f();else nachher.push(f)}
 (function(i){function da(){if(tellerDaIst)return;tellerDaIst=true;nachher.splice(0).forEach(function(f){f()})}if(!i||i.complete&&i.naturalWidth)da();else{i.addEventListener('load',da);i.addEventListener('error',da);setTimeout(da,2500)}})(document.querySelector('#teller img'));
+/* 23.12: Deckel, Teller, Reibe und Schatten erscheinen gemeinsam, sobald alle Fotos da sind, vorher bleibt der Grund leer */
+var gezeigt=new Promise(function(ok){var k=document.querySelector('.auflage'),B=[].slice.call(k.querySelectorAll('img')),h;var n=B.length;function auf(){k.classList.add('da');ok()}
+ B.forEach(function(i){var w=0;function g(){if(w++)return;function z(){if(!--n)auf()}if(i.decode)i.decode().then(z,z);else z()}if(i.complete&&i.naturalWidth)g();else i.addEventListener('load',g)});setTimeout(auf,8000)});
 function stapel(alle){var ziel=null,oben=0,uhr=0;return function(e){if(e===ziel)return;ziel=e;if(!e._z)e.style.zIndex=e._z=++oben;
   alle.forEach(function(k){if((k._z||0)>e._z)k.classList.remove('an')});e.classList.add('an');clearTimeout(uhr);
   uhr=setTimeout(function(){alle.forEach(function(k){if(k===e)return;k.style.transition='none';k.classList.remove('an');k._z=0;k.style.zIndex=''});e.offsetWidth;alle.forEach(function(k){k.style.transition=''});e.style.zIndex=e._z=oben=1},400)}}
@@ -405,7 +458,7 @@ var MI=[690,870],AB=[1050,1320],SA=[720,900],W=[[],[],[MI,AB],[MI,AB],[MI,AB],[M
 function jetzt(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(window.__jetzt||new Date()).forEach(function(x){p[x.type]=+x.value});return{d:new Date(Date.UTC(p.year,p.month-1,p.day)),m:p.hour*60+p.minute}}
 /* feiertage-2027: Feiertage Kanton Bern und 02.01., Ostern berechnet */function feierTag(j,m,t){var a=j%19,b=j/100|0,c=j%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,q=h+l-7*((a+11*h+22*l)/451|0)+114,x=Math.round((Date.UTC(j,m-1,t)-Date.UTC(j,(q/31|0)-1,q%31+1))/864e5);return [101,102,801,1225,1226].indexOf(m*100+t)>=0||[-2,0,1,39,49,50].indexOf(x)>=0}function fest(d){return feierTag(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}
 function uhr(m){return ('0'+(m/60|0)).slice(-2)+':'+('0'+m%60).slice(-2)}
-function status(){var n=jetzt();if(+n.d>Date.UTC(2027,0,2)){var fz=$('festz'),fj=W[n.d.getUTCDay()].length&&fest(n.d);fz.style.display=fj?'':'none';if(fj)fz.cells[0].textContent=n.d.getUTCDate()+'. '+MN[n.d.getUTCMonth()]}var z=W[n.d.getUTCDay()],el=$('heute'),auf=false,t;
+function status(){var n=jetzt();if(+n.d>Date.UTC(2027,0,2)){var fz=$('festz'),fj=W[n.d.getUTCDay()].length&&fest(n.d);fz.style.display=fj?'':'none';if(fj)fz.cells[0].textContent=n.d.getUTCDate()+'. '+MN[n.d.getUTCMonth()]}var ze0=document.querySelector('.zeiten').rows,wt=n.d.getUTCDay(),hz=fest(n.d)&&$('festz').style.display!=='none'?3:wt===6?1:wt===0||wt===1?2:0;for(var q=0;q<ze0.length;q++)ze0[q].classList.toggle('tag',q===hz);var z=W[n.d.getUTCDay()],el=$('heute'),auf=false,t;
  if(z.length&&fest(n.d))t='Heute: Zeiten auf Anfrage';
  else if(!z.length)t='Heute geschlossen';
  else{t='';z.forEach(function(x){if(t)return;if(n.m>=x[0]&&n.m<x[1]){auf=true;t='Jetzt geöffnet bis '+uhr(x[1])}else if(n.m<x[0])t='Heute ab '+uhr(x[0])+' geöffnet'});if(!t)t='Für heute geschlossen'}
@@ -438,14 +491,14 @@ var ko=$('kopf'),ly=0,mk=document.querySelector('.menuk');
 var spr=0;function spring(ms){clearTimeout(spr);spr=setTimeout(function(){spr=0},ms)}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash!=='#start')spring(700)});
 function menu(a){ko.classList.toggle('offen',a);mk.setAttribute('aria-expanded',a)}
-addEventListener('scroll',function(){var y=Math.max(0,scrollY);ko.classList.toggle('fest',y>20);if(spr){ko.classList.toggle('weg',y>120);ly=y;spring(180);return}if(Math.abs(y-ly)>5){if(y>ly&&y>120){ko.classList.add('weg');menu(false)}else ko.classList.remove('weg');ly=y}},{passive:true});
+addEventListener('scroll',function(){var y=Math.max(0,scrollY);ko.classList.toggle('fest',y>20);var ab=y>Math.max(120,$('karte').getBoundingClientRect().top+y-ko.offsetHeight);if(spr){ko.classList.toggle('weg',ab);ly=y;spring(180);return}if(!ab){ko.classList.remove('weg');if(y>ly+5&&y>120)menu(false);ly=y;return}if(Math.abs(y-ly)>5){if(y>ly){ko.classList.add('weg');menu(false)}else ko.classList.remove('weg');ly=y}},{passive:true});
 mk.onclick=function(){menu(!ko.classList.contains('offen'))};$('nav').onclick=function(){menu(false)};ko.addEventListener('focusin',function(){ko.classList.remove('weg')});
 document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){$(b.dataset.d).showModal()}});
 document.querySelectorAll('dialog').forEach(function(d){d.onclick=function(e){if(e.target===d||e.target.tagName==='BUTTON')d.close()}});
 
 /* ---------- Die Reibe ---------- */
 var TI=$('tipp').textContent,te=$('teller'),bak=$('bak'),fl=$('flug'),bc=bak.getContext('2d'),fc=fl.getContext('2d'),rb=$('rb'),rs=$('rbs'),D=0,RW=0,S=1,dpr=1,sp=new Image(),warm,schat,
- P={x:0,y:0,a:-16},Z={x:0,y:0},ruhe={},luft=[],zahl=0,gitter={},halten=false,lauf=false,rest=0,hub=0,sicht=true,fuehrung=null,letzt=0,ZE=70;
+ P={x:0,y:0,a:-16,vx:0,vy:0},Z={x:0,y:0},ruhe={},luft=[],zahl=0,gitter={},halten=false,lauf=false,rest=0,hub=0,sicht=true,fuehrung=null,letzt=0,ZE=70;
 function masse(){var d=te.clientWidth;if(!d||d===D)return;var alt=D;var kopie=null;
  if(alt&&zahl){kopie=document.createElement('canvas');kopie.width=bak.width;kopie.height=bak.height;kopie.getContext('2d').drawImage(bak,0,0)}
  D=d;dpr=Math.min(2,devicePixelRatio||1);[bak,fl].forEach(function(c){c.width=c.height=Math.round(D*dpr)});if(kopie)bc.drawImage(kopie,0,0,bak.width,bak.height);
@@ -464,24 +517,32 @@ function mal(c,b,q,x,y,w,s,al){if(!b||b.naturalWidth===0||b.complete===false)ret
 function lege(k){mal(bc,schat,k.n,k.x+D*.002,k.y+D*.004,k.w+k.dw,k.s,.24);mal(bc,k.w1?warm:sp,k.n,k.x,k.y,k.w+k.dw,k.s,1);zahl++;
  if(zahl===60){$('neu').classList.add('da')}if(zahl===200)$('tipp').textContent='Buon appetito!'}
 function reibe(weg){if(!warm)return;var r=Math.hypot(P.x-D/2,P.y-D/2);if(r>D*.56)return;rest+=weg/(D*.016);var n=Math.min(5,rest|0);rest-=n;if(rest>5)rest=0;while(n--)wurf()}
+/* gedaempfte Feder: Geschwindigkeit ohne Sprung, zurueck zur Ruhe langsamer */
+function feder(k,dt){var s=dt/1000,o=halten||fuehrung?24:7,d=P[k]-Z[k],a=P[k],v=P['v'+k],q=(v+o*d)*s,e=Math.exp(-o*s);P['v'+k]=(v-o*q)*e;P[k]=Z[k]+(d+q)*e;return P[k]-a}
 function bild(t){var dt=Math.min(50,t-letzt||16);letzt=t;
  if(fuehrung){fuehrung.t+=dt;var q=Math.min(1,fuehrung.t/fuehrung.d),e=q*q*(3-2*q),h=Math.sin(e*Math.PI*fuehrung.n);Z.x=fuehrung.x+h*fuehrung.w;Z.y=fuehrung.y+(e-.5)*fuehrung.h;if(q>=1){fuehrung=null;if(!halten){Z.x=ruhe.x;Z.y=ruhe.y}}}
- var f=1-Math.pow(.82,dt/16.7),dx=(Z.x-P.x)*f,dy=(Z.y-P.y)*f;P.x+=dx;P.y+=dy;hub+=Math.hypot(dx,dy)/D*9;P.a+=((-16+Math.max(-6,Math.min(6,dx*.8)))-P.a)*Math.min(1,f*.8);stelle();
+ var f=1-Math.pow(.82,dt/16.7),dx=feder('x',dt),dy=feder('y',dt);hub+=Math.hypot(dx,dy)/D*9;P.a+=((-16+Math.max(-6,Math.min(6,dx*13.4/dt)))-P.a)*Math.min(1,f*.8);stelle();
  if(halten||fuehrung)reibe(Math.hypot(dx,dy));
  fc.setTransform(1,0,0,1,0,0);fc.globalAlpha=1;fc.clearRect(0,0,fl.width,fl.height);
  for(var i=luft.length-1;i>=0;i--){var k=luft[i];k.t+=dt;var p=k.t/k.d;if(p>=1){lege(k);luft.splice(i,1);continue}
   var g=1-p*p,x=k.x+k.dx*(1-p),y=k.y+k.dy*g,s=k.s*(1+.55*g);mal(fc,schat,k.n,k.x+D*(.003+.02*g),k.y+D*(.005+.03*g),k.w+k.dw*p,s,.4-.2*g);mal(fc,k.w1?warm:sp,k.n,x,y,k.w+k.dw*p,s,1)}
- if(sicht&&!document.hidden&&(luft.length||fuehrung||Math.hypot(Z.x-P.x,Z.y-P.y)>.3||Math.abs(P.a+16)>.1)){requestAnimationFrame(bild)}else{luft.forEach(lege);luft=[];fc.setTransform(1,0,0,1,0,0);fc.clearRect(0,0,fl.width,fl.height);lauf=false}}
+ if(sicht&&!document.hidden&&(luft.length||fuehrung||Math.hypot(Z.x-P.x,Z.y-P.y)>.3||Math.abs(P.a+16)>.1||Math.hypot(P.vx,P.vy)>4)){requestAnimationFrame(bild)}else{luft.forEach(lege);luft=[];fc.setTransform(1,0,0,1,0,0);fc.clearRect(0,0,fl.width,fl.height);lauf=false}}
 function los(){if(!lauf){lauf=true;letzt=0;requestAnimationFrame(function(t){letzt=t-16;bild(t)})}}
 function zug(n,d){if(!warm)return;if(ruhig){P.x=D/2;P.y=D/2;for(var i=0;i<26*n;i++)wurf();luft.forEach(lege);luft=[];P.x=ruhe.x;P.y=ruhe.y;stelle();return}
  fuehrung={t:0,d:d||650*n,n:n*2,x:D*.5,y:D*.47,w:D*.2,h:D*.24};los()}
-function ort(e){var r=te.getBoundingClientRect();Z.x=e.clientX-r.left;Z.y=e.clientY-r.top-(e.pointerType==='mouse'?0:44);var m=Math.hypot(Z.x-D/2,Z.y-D/2),g=D*.53;if(m>g){Z.x=D/2+(Z.x-D/2)*g/m;Z.y=D/2+(Z.y-D/2)*g/m}}
-function weg(){halten=false;Z.x=ruhe.x;Z.y=ruhe.y;los()}
-te.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){fuehrung=null;halten=true;ort(e);los()}});
-te.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||halten){if(e.pointerType==='mouse'){halten=true;fuehrung=null}ort(e);los()}});
-te.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'){fuehrung=null;halten=true;ort(e);los()}});
-te.addEventListener('pointerleave',weg);te.addEventListener('pointercancel',weg);
-te.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')weg()});
+/* Ziel = Finger oder Maus, aber die Reibflaeche bleibt auf dem Teller: draussen gilt der naechste Punkt am Rand */
+function ort(e,r){Z.x=e.clientX-r.left;Z.y=e.clientY-r.top-(e.pointerType==='mouse'?0:44);var m=Math.hypot(Z.x-D/2,Z.y-D/2),g=D*.335;if(m>g){Z.x=D/2+(Z.x-D/2)*g/m;Z.y=D/2+(Z.y-D/2)*g/m}}
+function weg(){if(!halten)return;halten=false;Z.x=ruhe.x;Z.y=ruhe.y;los()}
+/* Maus: beginnt auf dem Teller, endet erst deutlich ausserhalb, dazwischen kein Wechsel */
+document.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=te.getBoundingClientRect(),m=Math.hypot(e.clientX-r.left-D/2,e.clientY-r.top-D/2);
+ if(m<=D*(halten?.72:.5)&&(halten||te.contains(e.target))){fuehrung=null;halten=true;ort(e,r);los()}else weg()},{passive:true});
+document.documentElement.addEventListener('mouseleave',weg);
+/* Finger: ab einer Bewegung zur Seite folgt die Reibe, senkrecht rollt die Seite, auch auf der Reibe selbst */
+var tipp=null;
+te.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;tipp={x:e.clientX,y:e.clientY}});
+te.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')return;if(tipp&&Math.abs(e.clientX-tipp.x)>6){tipp=null;fuehrung=null;halten=true}if(halten){ort(e,te.getBoundingClientRect());los()}});
+te.addEventListener('pointerup',function(e){if(e.pointerType==='mouse')return;if(tipp){tipp=null;if(!fuehrung)zug(1)}weg()});
+te.addEventListener('pointercancel',function(){tipp=null;weg()});
 te.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();zug(3)}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();zug(1)}else if(e.key==='Escape')frisch()});
 te.addEventListener('contextmenu',function(e){e.preventDefault()});
 function frisch(){bak.style.opacity=0;luft=[];setTimeout(function(){bc.setTransform(1,0,0,1,0,0);bc.clearRect(0,0,bak.width,bak.height);bak.style.transition='none';bak.style.opacity=1;bak.offsetWidth;bak.style.transition='';zahl=0;gitter={};$('neu').classList.remove('da');$('tipp').textContent=TI},ruhig?0:600)}
@@ -491,7 +552,7 @@ new IntersectionObserver(function(e){sicht=e[0].isIntersecting;if(sicht&&(luft.l
 function hol(b,u,n){b.onerror=function(){if(n<3)setTimeout(function(){hol(b,u,n+1)},[1500,4000,10000][n])};b.src=u+(n?'?r='+n:'')}
 /* Kaese erst zeichnen, wenn Spaene und Teller fertig dekodiert sind, hoechstens 2,5 s warten */
 function dekod(b){return b&&b.decode?b.decode().catch(function(){}):Promise.resolve()}
-sp.onload=function(){Promise.race([Promise.all([sp,schat,te.querySelector('img')].map(dekod)),new Promise(function(j){setTimeout(j,2500)})]).then(function(){toene();setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700)})};schat=new Image();nachTeller(function(){hol(schat,'img/spaene_schatten.webp',0);hol(sp,'img/spaene.webp',0);});
+sp.onload=function(){Promise.race([Promise.all([sp,schat,te.querySelector('img')].map(dekod)),new Promise(function(j){setTimeout(j,2500)})]).then(function(){return gezeigt}).then(function(){toene();setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700)})};schat=new Image();nachTeller(function(){hol(schat,'img/spaene_schatten.webp',0);hol(sp,'img/spaene.webp',0);});
 window.__reibe=function(){return{zahl:zahl,luft:luft.length,lauf:lauf,x:P.x/D,y:P.y/D}};
 })();
 </script>
