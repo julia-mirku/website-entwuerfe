@@ -507,7 +507,7 @@ else Promise.all([lade('img/glas_v2.webp'),lade('img/raum_klein.webp')]).then(fu
   var lx=null,li=$('.start');
   li.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||!g)return;var r=box.getBoundingClientRect();g.licht(Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)),Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1)))});
   var fx=0,fy=0,quer=false,halt=0,getan=false;function ort(e){var r=box.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
-  box.addEventListener('pointerdown',function(e){fx=e.clientX;fy=e.clientY;quer=getan=false;lx=null;clearTimeout(halt);if(e.pointerType!=='mouse'){var o=ort(e);halt=setTimeout(function(){if(g){getan=true;g.stoss(o[0]);g.licht(o[0]*2-1,o[1]*2-1)}},80)}});
+  box.addEventListener('pointerdown',function(e){fx=e.clientX;fy=e.clientY;quer=getan=false;lx=null;clearTimeout(halt);if(e.pointerType!=='mouse'){var o=ort(e);halt=setTimeout(function(){if(g){getan=true;g.stoss(o[0]);g.licht(o[0]*2-1,o[1]*2-1)}},160)}});
   box.addEventListener('pointercancel',function(){clearTimeout(halt)});
   box.addEventListener('pointermove',function(e){if(!g)return;if(e.pointerType!=='mouse'){var a=Math.abs(e.clientX-fx),b=Math.abs(e.clientY-fy);if(a+b>8)clearTimeout(halt);if(!quer){if(a<6||a<=b*1.2)return;quer=true;lx=fx}var o=ort(e);g.licht(Math.max(-1,Math.min(1,o[0]*2-1)),Math.max(-1,Math.min(1,o[1]*2-1)))}if(lx!=null)g.schwung((e.clientX-lx)*(e.pointerType==='mouse'?.34:.62));lx=e.clientX});
   box.addEventListener('pointerleave',function(){lx=null});box.addEventListener('pointercancel',function(){lx=null});
@@ -549,7 +549,7 @@ function stups(s){if(ruhig)return;sv+=s;sw+=Math.abs(s)*.45;if(!sl){sl=true;sz=0
 var kx=null,kh=0;k.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;da=!ruhig;ph=0;kx=e.clientX;stups(46)});
 k.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;if(kx!=null)stups(Math.max(-26,Math.min(26,(e.clientX-kx)*2.2)));kx=e.clientX});
 k.addEventListener('pointerleave',function(){da=false;kx=null});
-k.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;clearTimeout(kh);var x=e.clientX,y0=e.clientY;kh=setTimeout(function(){stups(95)},80);k.onpointermove=function(m){if(m.pointerType!=='mouse'&&Math.abs(m.clientX-x)+Math.abs(m.clientY-y0)>8)clearTimeout(kh)}});
+k.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;clearTimeout(kh);var x=e.clientX,y0=e.clientY;kh=setTimeout(function(){stups(95)},160);k.onpointermove=function(m){if(m.pointerType!=='mouse'&&Math.abs(m.clientX-x)+Math.abs(m.clientY-y0)>8)clearTimeout(kh)}});
 k.addEventListener('pointercancel',function(){clearTimeout(kh)});
 var z=$$('.wk .v');function nimm(v,tipp){var f=v.parentNode.dataset.w;if(v.classList.contains('da')&&soll===f&&!(tipp&&voll))return;z.forEach(function(x){x.classList.toggle('da',x===v);x.setAttribute('aria-pressed',x===v)});giess(f)}
 z.forEach(function(v){v.setAttribute('role','button');v.tabIndex=0;var a=$('b',v).textContent==='Ruppert Cabernet Franc';v.classList.toggle('da',a);v.setAttribute('aria-pressed',a);
@@ -689,10 +689,10 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
-<script>/* tippen_v2: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
+<script>/* tippen_v2 mit dem Kniff aus v4: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus, aber erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. Scrollen löst nichts aus. */
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
-  var K='jr-beruehrt',MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
+  var K='jr-beruehrt',MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null,warte=null,ziel=null,WARTEN=160;
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i];
       if(r.selectorText){
@@ -712,14 +712,15 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
   }
   function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
     var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
-  function weg(){clearTimeout(ab);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
   function an(e){if(e.touches.length>1)return weg();
-    weg();var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];
-    for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
-  function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+    weg();var p=e.touches[0];x0=p.clientX;y0=p.clientY;ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;zeit=Date.now();alt=[];
+    for(var n=ziel;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
-    addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o)}
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
