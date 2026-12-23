@@ -378,8 +378,8 @@ const noetig=k=>[...new Set([grund(sicht),grund(stand),grund(ohne(stand,k)),grun
 const vorbereiten=async()=>{await lad('vorher');for(const k of['haar','alles','bart','brauenLang','brauenKurz'])lad(k);if(ruhig)return;await frei();if(!rahmen.classList.contains('an')){fein();mass();rahmen.classList.add('warm')}
  for(const k of['vorher','haar','alles','bart']){await lad(k);await frei();ebne(k)}await lad('brauenLang');await lad('brauenKurz');if(!Object.keys(QU).every(k=>da(bild[k])))return;
  const v={},h={h:1},b={b:1},a={h:1,b:1},e={e:1};for(const z of[v,h,a,b,e]){await frei();pix(z)}for(const[x,y]of[[v,h],[h,a],[v,b],[b,a],[v,e]]){await frei();const id=diff,q=punkt;probe(x,y);if(id){diff=id;punkt=q}}rahmen.dataset.bereit=1};
-const waehl=async(k,hand)=>{const g=++gang;ab();rahmen.classList.remove('nah');zug=null;if(!(k==gew&&!hand))druck(k);await Promise.all(noetig(k).map(lad));if(g!=gang)return;if(!noetig(k).every(n=>da(bild[n]))){druck(gew);return}neuFein();mass();
- if(k==gew&&!hand&&Object.keys(TEIL[k]).every(t=>stand[t])){stand=ohne(stand,k);gew='';druck('');kroneAuf(false);fege();if(ruhig){sicht=stand;male(un,stand);oben.style.opacity=0;rahmen.classList.add('an')}else blende(stand,g,450);return} // noch einmal gedrückt: dieser Teil geht zurück
+let weg=null;const waehl=async(k,hand)=>{const g=++gang;if(weg&&k!=weg.k&&performance.now()-weg.t<2000)stand={...stand,...weg.stand};ab();rahmen.classList.remove('nah');zug=null;if(!(k==gew&&!hand))druck(k);await Promise.all(noetig(k).map(lad));if(g!=gang)return;if(!noetig(k).every(n=>da(bild[n]))){druck(gew);return}neuFein();mass();
+ if(k==gew&&!hand&&Object.keys(TEIL[k]).every(t=>stand[t])){weg={k,stand,t:performance.now()};stand=ohne(stand,k);gew='';druck('');kroneAuf(false);fege();if(ruhig){sicht=stand;male(un,stand);oben.style.opacity=0;rahmen.classList.add('an')}else blende(stand,g,450);return} // noch einmal gedrückt: dieser Teil geht zurück
  const vor=ohne(stand,k),neu={...stand,...TEIL[k]};gew=k;druck(k);stand=neu;if(k!='alles')kroneAuf(false);
  if(ruhig){sicht=stand;male(un,stand);oben.style.opacity=0;rahmen.classList.add('an');kroneAuf(k=='alles');return}
  if(k=='brauen'){rahmen.classList.add('nah')}
@@ -408,7 +408,7 @@ const schweb=k=>{const t=performance.now();let zurueck=false;
  const g=++gang;ab();rahmen.classList.remove('nah');druck(k);if(k=='alles')kroneAuf(true);if(ruhig){male(un,stand);oben.style.opacity=0}else blende(stand,g)};
 $$('.zeile').forEach(b=>{const k=b.dataset.k;
  b.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons||!bewegt)return;if(!b.classList.contains('ueber'))hell(b);if(besuch==k||uhrS&&tempo()<=LANGSAM)return;
-  halteUhr();const n=nr;uhrS=setTimeout(()=>requestAnimationFrame(()=>{if(n==nr)uhrS=setTimeout(()=>{if(n!=nr)return;halteUhr();besuch=k;schweb(k)},0)}),tempo()>.5?150:75)}); // bricht die Bewegung mitten im Schwung ab, etwas länger warten: das ist meist ein Aussetzer, kein Halt
+  halteUhr();const n=nr;uhrS=setTimeout(()=>requestAnimationFrame(()=>{if(n==nr)uhrS=setTimeout(()=>{if(n!=nr)return;halteUhr();besuch=k;schweb(k)},0)}),tempo()>.3?150:75)}); // bricht die Bewegung mitten im Schwung ab, etwas länger warten: das ist meist ein Aussetzer, kein Halt
  b.addEventListener('pointerleave',()=>{halteUhr();besuch='';b.geklickt=false;b.classList.remove('ueber')});
  // Der erste Klick nach dem Darüberfahren macht nichts rückgängig
  b.addEventListener('click',e=>{const schon=besuch==k&&e.detail>0&&!b.geklickt;halteUhr();if(e.pointerType!='touch'&&e.detail>0){besuch=k;b.geklickt=true}if(!schon){vorig=null;waehl(k)}})});
