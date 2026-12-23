@@ -10,7 +10,7 @@
 <link rel="preload" as="image" href="img/f_still-m.webp" media="(max-width:560px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/f_still-klein.webp" media="(min-width:561px) and (max-width:860px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/f_still-gross.webp" media="(min-width:861px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/c_wand.webp" media="(min-width:861px)">
+<link rel="preload" as="image" href="img/c_wand.webp" media="(min-width:861px)" fetchpriority="low">
 <script>/* beim Neuladen: kein Bild ohne Haare dazwischen */
 (function(){try{var n=performance.getEntriesByType('navigation')[0],h=document.documentElement;if(!n||n.type==='navigate')return;h.classList.add('halt');window.haltWeg=function(){h.classList.remove('halt')};setTimeout(haltWeg,300)}catch(e){}})()</script>
 <style>
@@ -669,7 +669,9 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 .ruhe{--p:26px;--o:54px;--s:.042735;--h:1.105209;position:absolute;z-index:2;left:0;right:0;top:0;bottom:-16px;overflow:hidden;pointer-events:none}
 .ruhe img{position:absolute;max-width:none;object-fit:fill;top:var(--o);height:calc((100% - 22px - var(--o))*var(--h));left:calc(var(--p) - (100% - 2*var(--p))*var(--s));width:calc((100% - 2*var(--p))*(1 + 2*var(--s)))}
 .ruhe picture img:not(.da){opacity:0}
-.lebt .ruhe{visibility:hidden;transition:visibility 0s .08s}
+/* erstes Überfahren: beide Bilder blenden 0,3 s ineinander, die Summe bleibt immer 100 Prozent, darum blitzen die Spitzen nicht auf */
+.haarbild{position:absolute;inset:0;z-index:2;isolation:isolate;pointer-events:none}.haargl{mix-blend-mode:plus-lighter}
+.lebt .haargl{transition:opacity .3s linear}.lebt .ruhe{opacity:0;visibility:hidden;transition:opacity .3s linear,visibility 0s .3s}
 @media (max-width:860px){.ruhe{--p:14px;--o:40px;--s:.041899;--h:1.299213}}
 @media (max-width:560px){.ruhe{--s:.083333}}
 @media (scripting:none){.ruhe picture img:not(.da){opacity:1}}
@@ -687,6 +689,12 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 @media (max-width:860px){.erst .raster{grid-template-rows:minmax(348.5px,auto) auto}.erst .wandteil{grid-row:1}.erst .wort{grid-row:2}}
 @media (max-width:350px){.erst .raster{grid-template-rows:minmax(371px,auto) auto}}
 @media (min-width:861px){#oben .raster:not(:has(>.wandteil)) .wort>*{visibility:hidden}}
+.google{display:inline-block;padding:10px 0;margin:-10px 0}.google span{white-space:nowrap}
+/* Rezensionen: Sterne oben, Name immer am selben Ort unten */
+.karte{justify-content:space-between}
+.karte blockquote{margin:auto 0;padding:10px 0}
+.karte footer{margin-top:0}
+@media (max-width:1280px) and (pointer:coarse){.mensch>img,.kachel>img,.saal,.lupe,.papier{will-change:transform}}
 /* 23.12: alles antwortet auf die Maus. Dieselben Regeln gelten am Handy bei einer Berührung (Skript am Ende der Seite) */
 a,button,.ton,.chip,.farbe{-webkit-tap-highlight-color:transparent}
 /* Wochentage: gleiche Form wie heute, nur blasser */
@@ -729,9 +737,12 @@ a,button,.ton,.chip,.farbe{-webkit-tap-highlight-color:transparent}
 .logo:hover img{transform:scale(1.04)}
 .skizze:hover .papier{transform:rotate(-1.2deg)}
 .finger .kn{transition:background .25s,color .25s,box-shadow .25s,transform .22s var(--ruhig)}
-.finger .kn.jr-beruehrt{transform:scale(.96)}
 .finger .bild.jr-beruehrt .lupe{transform:scale(1.22);transition-duration:.25s}
 .finger .mensch.jr-beruehrt>img,.finger .kachel.jr-beruehrt>img,.finger .saalbox.jr-beruehrt .saal,.finger .karte.an.jr-beruehrt,.finger .skizze.jr-beruehrt .papier{transition-duration:.2s}
+/* Berührung: Text und Zeichen bleiben stehen und antworten mit Farbe, Fotos machen eine einzige ruhige Bewegung */
+.finger .karte.an,.finger .rund svg,.finger .insta svg,.finger .logo img{transform:none!important}
+.finger .logo.jr-beruehrt img{opacity:.6}.logo img{transition:transform .3s var(--ruhig),opacity .2s}
+.finger .skizze.jr-beruehrt .papier{transform:scale(1.02)}
 }
 </style><script>/* eingebettete Schriften sofort bereit */document.fonts&&document.fonts.forEach(function(f){if(/^U\+20/i.test(f.unicodeRange))f.load().catch(function(){})})</script>
 </head>
@@ -774,7 +785,7 @@ a,button,.ton,.chip,.farbe{-webkit-tap-highlight-color:transparent}
         <a class="fach" href="#farbe" data-ton="kupfer" style="--n:2" aria-label="Kupfer: glattes, langes Haar, weitere Arbeiten ansehen"><span>Kupfer <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/f_vorhang-kupfer-m.webp"><img fetchpriority="low" src="img/f_vorhang-kupfer.webp" width="400" height="960" alt=""></picture></div></a>
         <a class="fach" href="#farbe" data-ton="cherry" style="--n:3" aria-label="Cherry: gewelltes Haar in Kirschrot, weitere Arbeiten ansehen"><span>Cherry <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/f_vorhang-cherry-m.webp"><img fetchpriority="low" src="img/f_vorhang-cherry.webp" width="400" height="960" alt=""></picture></div></a>
         <a class="fach" href="#farbe" data-ton="dunkel" style="--n:4" aria-label="Dunkel: gewelltes Haar in Schwarz, weitere Arbeiten ansehen"><span>Dunkel <i aria-hidden="true">→</i></span><div class="haar" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/f_vorhang-dunkel-m.webp"><img fetchpriority="low" src="img/f_vorhang-dunkel.webp" width="400" height="960" alt=""></picture></div></a>
-        <span class="ruhe" aria-hidden="true"><picture><source media="(max-width:560px)" srcset="img/f_still-m.webp"><source media="(max-width:860px)" srcset="img/f_still-klein.webp"><img src="img/f_still-gross.webp" width="1524" height="1602" alt="" decoding="sync" fetchpriority="high" onload="this.className='da';window.haltWeg&&haltWeg()"></picture></span><script>/* ein einziges Standbild, nichts wird ausgetauscht. Die Fassung bleibt auch nach dem Drehen */
+        <span class="haarbild" aria-hidden="true"><span class="ruhe"><picture><source media="(max-width:560px)" srcset="img/f_still-m.webp"><source media="(max-width:860px)" srcset="img/f_still-klein.webp"><img src="img/f_still-gross.webp" width="1524" height="1602" alt="" decoding="sync" fetchpriority="high" onload="this.className='da';window.haltWeg&&haltWeg()"></picture></span></span><script>/* ein einziges Standbild, nichts wird ausgetauscht. Die Fassung bleibt auch nach dem Drehen */
 (function(){var p=document.querySelector('.ruhe'),q0=p.querySelector('img');if(q0.complete&&q0.naturalWidth)q0.onload();var z=getComputedStyle(p),i=p.querySelector('img'),n=innerWidth<561?'m':innerWidth<861?'klein':'gross',s=z.getPropertyValue('--s'),h=z.getPropertyValue('--h');p.style.setProperty('--s',s);p.style.setProperty('--h',h);i.parentNode.querySelectorAll('source').forEach(function(q){q.media=q.srcset.indexOf('-'+n+'.')>0?'all':'not all'})})()</script>
         <div class="schiene" aria-hidden="true"></div>
       </div>
@@ -901,7 +912,7 @@ a,button,.ton,.chip,.farbe{-webkit-tap-highlight-color:transparent}
   <div class="wrap">
     <div class="fachwand sagt"><div>
     <h2 id="h-stimmen">Was unsere<br> <span class="rot">Kundschaft</span> sagt</h2>
-    <p class="unter"><a href="https://www.google.com/maps/search/?api=1&amp;query=Roger+Bieri+Hairstyling+Obere+Bahnhofstrasse+11+9500+Wil" target="_blank" rel="noopener">Alle Rezensionen auf Google ansehen</a></p>
+    <p class="unter"><a href="https://www.google.com/maps/search/?api=1&amp;query=Roger+Bieri+Hairstyling+Obere+Bahnhofstrasse+11+9500+Wil" target="_blank" rel="noopener" class="google">Auf Google ansehen <span>oder bewerten</span></a></p>
     <p class="zaehler" id="s-zahl" aria-live="polite">1 von 6</p>
     </div>
     <div class="stimmen">
@@ -1037,8 +1048,8 @@ function wechsel(src,alt,d){
   n.onload=function(){if(ziel!==z)return;z.da=1;legAuf(src,d);var los=function(){if(ziel===z)fahre(.1,1,900,fertig)};if(nimg.decode)nimg.decode().then(los,los);else los()};
   n.onerror=function(){if(ziel===z){z.da=1;fertig()}};n.src=src}
 var zug=null;
-bild.addEventListener('pointerdown',function(e){if(e.button)return;lupe.classList.remove('an');fertig();zug={x:e.clientX,d:0,p:0}});
-addEventListener('pointermove',function(e){if(!zug)return;var dx=e.clientX-zug.x,d=dx<0?1:-1,B=T[ti].b;if(!zug.d&&Math.abs(dx)<8)return;
+bild.addEventListener('pointerdown',function(e){if(e.button)return;lupe.classList.remove('an');fertig();zug={x:e.clientX,y:e.clientY,d:0,p:0}});
+addEventListener('pointermove',function(e){if(!zug)return;var dx=e.clientX-zug.x,d=dx<0?1:-1,B=T[ti].b,dy=Math.abs(e.clientY-zug.y);if(!zug.d&&e.pointerType==='touch'&&dy>8&&dy>=Math.abs(dx)){zug=null;return}if(!zug.d&&Math.abs(dx)<8)return;
   if(zug.d!==d){var nb=B[(bi+d+B.length)%B.length];hol(nb);if(!(geholt[nb].complete&&geholt[nb].naturalWidth)){zug.w=dx;if(zug.d){zug.d=zug.p=0;neu.classList.remove('an')}return}zug.w=0;zug.d=d;legAuf('img/w'+B[(bi+d+B.length)%B.length]+'-880.webp',d);try{bild.setPointerCapture(e.pointerId)}catch(x){}}
   zug.p=Math.min(1,Math.abs(dx)/bild.clientWidth*1.15);kante(zug.p)},{passive:true});
 function los(ab){if(!zug)return;var z=zug;zug=null;if(!z.d){if(!ab&&Math.abs(z.w||0)>40)schritt(z.w<0?1:-1);return}var B=T[ti].b,j=(bi+z.d+B.length)%B.length;
@@ -1209,7 +1220,7 @@ var ty=0,tx=0,zu=false,m0=null,echt=false;function zeiger(e){if(e.pointerType===
   A.forEach(function(a,i){var n=NB[Math.abs(i-k)],ny=Math.max(.05,Math.min(.85,(y-U[i*4+2])/U[i*4+3]));if(a.b2<.0005&&a.b1<.0005){a.y=ny;a.p=0}a.zy=ny;a.zb=e.type==='pointerdown'&&e.pointerType==='touch'?(a.b1=Math.max(a.b1,.12*n),.12*n):Math.min(.085*n,a.zb+Math.min(.02,vx*.012)*n)});weiter()}
 function weg(){akt=-1;mx=null;weiter()}
 function stopp(){A.forEach(function(a){a.zb=0;a.b1*=.3});weg()}
-R.addEventListener('pointermove',zeiger,{passive:true});R.addEventListener('pointerdown',zeiger,{passive:true});R.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')weg()});
+sanft(R,zeiger);['pointermove','pointerdown'].forEach(function(n){R.addEventListener(n,function(e){if(e.pointerType!=='touch')zeiger(e)},{passive:true})});R.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')weg()});
 R.addEventListener('pointercancel',stopp);R.addEventListener('pointerup',function(e){if(e.pointerType==='touch'){clearTimeout(fe);fe=setTimeout(weg,600)}});
 var T=19,alt=0,lauf=0,da=false,rf=0,langsam=0,bilder=0;
 function malen(){g.uniform4fv(u.M,M);g.uniform1fv(u.N,N);g.uniform1f(u.T,T);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);
@@ -1235,7 +1246,7 @@ Promise.all(B.map(function(b){return b.complete&&b.naturalWidth?b:new Promise(fu
   function mittel(i,y,a,z){var o=[0,0,0],w=0,m=Math.max(0,Math.min(62.99,y*64-.5)),j=Math.floor(m);for(var d=0;d<2;d++)for(var x=a;x<z;x++){var k=((j+d)*100+i*20+x)*4,q=D[k+3]/255*(d?m-j:1-m+j);if(D[k+3]<150)continue;w+=q;for(var c=0;c<3;c++)o[c]+=D[k+c]*q}return w>.4?o.map(function(v){return v/w}):null}
   for(var i=0;i<5;i++){var alt0=[1,1,1];for(var y=0;y<32;y++){var h=(y+.5)/32,v=h*(1.25-.25*h)*(i<1?.72:i>2?.80:.755),ziel=mittel(i,h*.975+.02,1,19),ist=mittel(i,v,3,17),f=ziel&&ist&&h<.84?ziel.map(function(z,c){return Math.max(.6,Math.min(1.4,z/Math.max(4,ist[c])))}):alt0;alt0=f;for(var c2=0;c2<3;c2++)G[(y*8+i)*4+c2]=Math.round(f[c2]*127.5);G[(y*8+i)*4+3]=255}}
   g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,8,32,0,g.RGBA,g.UNSIGNED_BYTE,G);[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]].forEach(function(q){g.texParameteri(g.TEXTURE_2D,q[0],q[1])});g.uniform1i(u.Y,1);g.activeTexture(g.TEXTURE0);
-  R.appendChild(C);mass();if(window.ResizeObserver)new ResizeObserver(mass).observe(R);else addEventListener('resize',mass);
+  ($('.haarbild',R)||R).appendChild(C);mass();if(window.ResizeObserver)new ResizeObserver(mass).observe(R);else addEventListener('resize',mass);
   C.addEventListener('webglcontextlost',function(e){e.preventDefault();aus()});
   document.addEventListener('visibilitychange',an);new IntersectionObserver(function(e){sicht=e[e.length-1].isIntersecting&&C.isConnected;an()}).observe(R)}).catch(function(){});
 })();
@@ -1288,7 +1299,7 @@ function bild(t){rf=0;if(!da||document.hidden)return;var f=(alt?Math.min(50,t-al
   A.forEach(function(a,i){var z=nah(i),ruht=!z&&!a.w2&&!a.b2&&!a.w1&&!a.b1;if(ruht)return;var v=1-Math.exp(-f*(z>a.w2?5.5:3)),k=1-Math.exp(-f*5);a.w1+=(z-a.w1)*v;a.w2+=(a.w1-a.w2)*v;a.zb*=Math.exp(-f*1.8);a.b1+=(a.zb-a.b1)*k;a.b2+=(a.b1-a.b2)*k;a.y+=(a.zy-a.y)*(1-Math.exp(-f*4));a.p+=f*3.6;
     if(!z&&a.w1<.001&&a.w2<.001&&a.b1<.0004&&a.b2<.0004&&a.zb<.0004)a.w1=a.w2=a.b1=a.b2=a.zb=a.t=a.p=0;else{a.t+=f*1.75;wach=true}L.push(i)});for(var j=0;j<L.length;j+=4)malen(L.slice(j,j+4));
   if(wach)rf=requestAnimationFrame(bild)}
-R.addEventListener('pointermove',hin,{passive:true});R.addEventListener('pointerdown',hin,{passive:true});R.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')weg()});R.addEventListener('pointercancel',stopp);
+sanft(R,hin);['pointermove','pointerdown'].forEach(function(n){R.addEventListener(n,function(e){if(e.pointerType!=='touch')hin(e)},{passive:true})});R.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')weg()});R.addEventListener('pointercancel',stopp);
 R.addEventListener('pointerup',function(e){if(e.pointerType==='touch'){clearTimeout(fe);fe=setTimeout(weg,900)}});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)weiter()});
 var o=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){o.disconnect();los()}},{rootMargin:'700px 0px'});o.observe(R);
@@ -1325,7 +1336,7 @@ function los(){
     if(window.ResizeObserver){var ro=new ResizeObserver(mass);F.forEach(function(f){ro.observe(f)})}else addEventListener('resize',mass);
     var io=new IntersectionObserver(function(e){e.forEach(function(q){E[F.indexOf(q.target)].s=q.isIntersecting});weiter()},{rootMargin:'60px'});F.forEach(function(f){io.observe(f)});
     if(!ruhe)E.forEach(function(e){function los(){clearTimeout(e.fe);e.ziel=1;weiter()}function aus(){clearTimeout(e.fe);e.ziel=0;weiter()}
-      e.f.addEventListener('pointerenter',los,{passive:true});e.f.addEventListener('pointerdown',los,{passive:true});e.f.addEventListener('pointercancel',aus);
+      sanft(e.f,los);['pointerenter','pointerdown'].forEach(function(n){e.f.addEventListener(n,function(q){if(q.pointerType!=='touch')los()},{passive:true})});e.f.addEventListener('pointercancel',aus);
       e.f.addEventListener('pointerleave',function(q){if(q.pointerType!=='touch')aus()});e.f.addEventListener('pointerup',function(q){if(q.pointerType==='touch'){clearTimeout(e.fe);e.fe=setTimeout(aus,900)}})});
     document.addEventListener('visibilitychange',weiter);
     G.addEventListener('webglcontextlost',function(e){e.preventDefault();da=false;F.forEach(function(f){f.classList.remove('fliesst')});standbilder()})}).catch(standbilder)}
@@ -1350,7 +1361,7 @@ var o=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){o.di
 /* Grosse Schrift am Handy: umbrechen nur, wenn Text wirklich übersteht */
 (function(){var r=document.createRange(),w=document.documentElement;function re(e){r.selectNodeContents(e);return r.getBoundingClientRect().right}
 function mess(){w.classList.remove('gross');if(innerWidth<341||innerWidth>407)return;var u=$$('.note span').some(function(e){return re(e)>innerWidth-2})||$$('.chips[data-feld=was] .chip').some(function(e){return re(e)>e.getBoundingClientRect().right+1});w.classList.toggle('gross',u)}
-mess();addEventListener('load',mess);addEventListener('resize',mess);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mess)})();
+mess();addEventListener('load',mess);var br=innerWidth;addEventListener('resize',function(){if(innerWidth!==br){br=innerWidth;mess()}});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mess)})();
 
 /* Öffnungszeiten: Lichtleisten von 8 bis 20 Uhr, heutiger Tag und Uhrzeit von Wil */
 var N=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],Z={};
@@ -1374,6 +1385,11 @@ function jetzt(){
 }
 jetzt();setInterval(jetzt,60000);
 
+/* 23.12: Finger auf Strähnen: erst wenn er 0,16 s ruht, ohne Bewegung abhebt oder quer streicht. Beim Scrollen bewegt sich nichts */
+function sanft(el,f){var w=0,ev=null,x=0,y=0,an=false,zu=true,o={passive:true};function los(){clearTimeout(w);if(an||zu)return;an=true;f(ev)}
+  el.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch')return;clearTimeout(w);ev=e;x=e.clientX;y=e.clientY;an=zu=false;w=setTimeout(los,160)},o);
+  el.addEventListener('pointermove',function(e){if(e.pointerType!=='touch'||zu)return;if(!an){var a=Math.abs(e.clientX-x),b=Math.abs(e.clientY-y);if(a+b<=8)return;if(b>=a){zu=true;clearTimeout(w);return}los()}f(e)},o);
+  el.addEventListener('pointerup',function(e){if(e.pointerType==='touch'){los();zu=true}},o);el.addEventListener('pointercancel',function(){zu=true;clearTimeout(w)},o)}
 /* Stimmen: eine nach der anderen, ohne Automatik */
 var K=$$('.karte'),ki=0;
 function stimme(d){K[ki].classList.remove('an');ki=(ki+d+K.length)%K.length;K[ki].classList.add('an');$('#s-zahl').textContent=(ki+1)+' von '+K.length}
@@ -1482,16 +1498,17 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 })();
 </script>
 <script>
-/* tippen_v2: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
+/* tippen_v4: Listen und Bilder zucken beim Scrollen nicht mehr. Die Wirkung beginnt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. (wie v3 und v2, dazu: nach dem Tippen bleibt :hover nicht kleben, auch beim Samsung mit S Pen): Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
-  var K='jr-beruehrt',MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
+  var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null,warte=null,ziel=null,WARTEN=160;
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i];
       if(r.selectorText){
         if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
         var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
         css+=s+'{'+r.style.cssText+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} /* gilt nur, solange kein Finger im Spiel ist */
       }else if(r.cssRules){
         var m=r.media&&r.media.mediaText;
         if(m&&/hover|pointer/.test(m)){ /* Maus-Block: nur die Breite weiter beachten */
@@ -1505,15 +1522,17 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
   }
   function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
     var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
-  function weg(){clearTimeout(ab);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
   function an(e){if(e.touches.length>1)return weg();
-    weg();var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];
-    for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
-  function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+    weg();H.classList.add(F);var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;zeit=Date.now();alt=[];
+    for(var n=ziel;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
-    addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
-    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o)}
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)} /* echte Maus: wieder wie am Computer */
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();
 /* 23.12: Handy und Tablet, was der Zeiger sonst per Skript bewegt. Scrollen (mehr als 8 px) löst nichts aus */
@@ -1530,9 +1549,11 @@ addEventListener('pointermove',function(e){if(e.pointerType==='mouse')H.classLis
 addEventListener('touchend',function(e){var li=still&&e.target.closest&&e.target.closest('.tag:not(.zu)');if(!li)return;var an=li.classList.contains('licht');
   [].forEach.call(document.querySelectorAll('.tag.licht'),function(q){q.classList.remove('licht')});if(!an)li.classList.add('licht')},o);
 /* Vorhang: erst schwingt die Strähne sichtbar, dann geht es zur Farbe. Ein Tipp genügt */
-[].forEach.call(document.querySelectorAll('.fach'),function(a){a.addEventListener('click',function(e){var rest=520-(Date.now()-t);if(ruhig||!H.classList.contains('finger')||rest<30||rest>520||e.detail===0)return;
+[].forEach.call(document.querySelectorAll('.fach'),function(a){a.addEventListener('click',function(e){var rest=660-(Date.now()-t);if(ruhig||!H.classList.contains('finger')||rest<30||rest>660||e.detail===0)return;
   e.preventDefault();setTimeout(function(){var h=a.getAttribute('href');if(location.hash===h)document.querySelector(h).scrollIntoView();else location.hash=h},rest)})});
 })();
 </script>
+<style id="keinblau">img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}</style>
+<script>document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});</script>
 </body>
 </html>
