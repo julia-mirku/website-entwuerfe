@@ -13,7 +13,7 @@
       gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.viewport(0,0,cv.width,cv.height);
     }catch(e){gl=null;tot=true;return false}
     cv.addEventListener('webglcontextlost',function(e){e.preventDefault();cancelAnimationFrame(anim);anim=0;cv.remove();cv=gl=null;tot=true});
-    cv.style.visibility='hidden';box.appendChild(cv);return true}
+    cv.style.visibility='hidden';im.parentNode.appendChild(cv);return true}
   function bild(t){anim=0;if(!gl)return;var dt=Math.min(.04,(t-letzt)/1000||.016),i=0,mx=0,x,y,n,a,b,f,l,s;letzt=t;ruhe+=dt;var k=Math.exp(-dt*(.35+2.1*Math.min(1,ruhe/.9)));
     for(y=0;y<NY;y++)for(x=0;x<NX;x++,i++){a=X[i];b=Y[i];for(n=0;n<strich.length;n++){s=strich[n];f=(x+.5)/NX-s[0];l=((y+.5)/NY-s[1])*1.35;f=f*f+l*l;if(f<.03){f=Math.exp(-f/.0058)*.8;a-=s[2]*f;b-=s[3]*f}}
       a*=k;b*=k;l=Math.hypot(a,b);if(l>.055){a*=.055/l;b*=.055/l;l=.055}X[i]=a;Y[i]=b;if(l>mx)mx=l;n=i*4;B[n]=128.5+a*2116|0;B[n+1]=128.5+b*2116|0;B[n+3]=255}

@@ -216,7 +216,7 @@ dialog{margin:auto;border:0;border-radius:18px;padding:32px 34px;width:min(560px
 </section>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="st" viewBox="0 0 20 20" width="20" height="20"><path d="M10 .8l2.8 6 6.5.8-4.8 4.5 1.3 6.5L10 15.4l-5.8 3.2 1.3-6.5L.7 7.6l6.5-.8z"/></symbol></svg>
 <section class="stimmen" id="stimmen">
- <div class="becher stueck" data-nest=".44"><img src="img/frei-becher2.webp" width="1100" height="1116" alt="Der gesprenkelte Becher mit einem Blatt aus Milchschaum" loading="lazy"></div>
+ <div class="becher stueck" data-nest=".44"><span class="heb"><img src="img/frei-becher2.webp" width="1100" height="1116" alt="Der gesprenkelte Becher mit einem Blatt aus Milchschaum" loading="lazy"></span></div>
  <div class="zitate"><div class="kopfzeile" data-milch><h2>Was Gäste sagen</h2><p class="note">4,9 bei 295 Google-Bewertungen</p></div>
  <blockquote class="haupt"><svg class="sterne" viewBox="0 0 112 20" role="img" aria-label="5 von 5 Sternen"><use href="#st" x="0"/><use href="#st" x="23"/><use href="#st" x="46"/><use href="#st" x="69"/><use href="#st" x="92"/></svg><p class="gross">«Man kommt für den Kaffee und bleibt wegen allem anderen.»</p><cite>Chris Mang</cite></blockquote>
     <blockquote><svg class="sterne" viewBox="0 0 112 20" role="img" aria-label="5 von 5 Sternen"><use href="#st" x="0"/><use href="#st" x="23"/><use href="#st" x="46"/><use href="#st" x="69"/><use href="#st" x="92"/></svg><p>«Super nette Bedienung, präziser und leidenschaftlicher Umgang mit&nbsp;Kaffee.»</p><cite>Yunus</cite></blockquote>
@@ -531,6 +531,11 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
   if(document.readyState==='complete')los();else addEventListener('load',los);
 })();
 </script>
-<script src="latte.js?v=1" defer></script>
+<script src="latte.js?v=2" defer></script>
+<style id="becherruhig">/* 24.12 Julia: die Tasse hebt sich nur ganz wenig und sehr langsam, waechst nicht und sinkt ebenso ruhig zurueck; Foto und Schaum in einer Huelle */
+.becher .heb{display:block;position:relative;transition:transform 1.9s cubic-bezier(.45,.05,.35,1) .35s}
+.becher.an .heb{transform:translateY(-5px);transition-delay:.05s}
+.becher.stueck img,.becher.stueck canvas,.becher.stueck.an img,.becher.stueck.an canvas{transform:none!important;transition:none!important}
+</style>
 </body>
 </html>
