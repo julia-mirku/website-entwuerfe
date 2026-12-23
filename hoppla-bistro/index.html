@@ -421,11 +421,11 @@ else Promise.all([lade('img/glas_v2.webp'),lade('img/raum_klein.webp')]).then(fu
   box.addEventListener('pointerleave',function(){lx=null});box.addEventListener('pointercancel',function(){lx=null});
   box.addEventListener('click',function(e){if(!g)return;var r=box.getBoundingClientRect();g.stoss((e.clientX-r.left)/r.width)});
 }).catch(standbild);
-/* Untere Fotos: vor dem ersten Scrollen nur, was im Fenster steht, danach 700 px voraus */
+/* Untere Fotos: zuerst nur, was im Fenster steht; sobald der erste Bildschirm geladen ist, 1700 px voraus */
 function hole(i){var s=i.dataset.src;if(!s)return;i.removeAttribute('data-src');i.addEventListener('load',function(){if(i.currentSrc.slice(0,5)!=='data:')i.da=true});if(i.dataset.srcset)i.srcset=i.dataset.srcset;i.src=s}
-function wacht(L,f){function an(r){var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){o.unobserve(x.target);f(x.target)}})},{rootMargin:r+'px 0px'});L.forEach(function(x){o.observe(x)})}
-  an(0);addEventListener('scroll',function(){an(700)},{passive:true,once:true})}
-wacht($$('img[data-src]').filter(function(i){return!i.closest('#re')}),hole);
+function wacht(L,f,weit){function an(r){var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){o.unobserve(x.target);f(x.target)}})},{rootMargin:r+'px 0px'});L.forEach(function(x){o.observe(x)})}
+  an(0);var los=0;function vor(){if(!los){los=1;an(weit||700)}}addEventListener('scroll',vor,{passive:true,once:true});if(weit){if(document.readyState==='complete')setTimeout(vor,300);else addEventListener('load',function(){setTimeout(vor,300)})}}
+wacht($$('img[data-src]').filter(function(i){return!i.closest('#re')}),hole,1700);
 /* Bilder ineinander blenden, ohne dass der Grund durchscheint */
 function mischer(){var L=[],an=null,lauf=false,l=0;
   function rad(t){var dt=Math.min(.05,(t-l)/1000||.016),f=ruhig?1:1-Math.exp(-dt*5.5),s=0,fertig=true;l=t;
