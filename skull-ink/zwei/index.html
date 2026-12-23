@@ -126,7 +126,7 @@ dialog.recht .blatt{background:var(--hell);color:var(--tinte);padding:30px 32px;
  .leiste{border-width:12px}.drei{gap:16px}.drei{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.drei .bild:first-child{grid-column:1/-1;grid-row:1}.drei .bild .leiste i{aspect-ratio:4/5}
  .drei .bild:first-child .leiste i{aspect-ratio:1/1.08}.stechen{gap:24px}.ohrspiegel{margin:0 -8px;width:calc(100% + 16px)!important}.ohrspiegel .gold{--b:42px;aspect-ratio:.92;flex:none}.ohrspiegel>span{padding-left:8px}
  .schmuck{flex-direction:column}.rat,.kontakt{grid-template-columns:minmax(0,1fr)}
- .stimmen{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px;scroll-padding:0 20px;scrollbar-width:none;gap:26px}.stimmen::-webkit-scrollbar{display:none}.stimmen figure{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}}
+ .stimmen{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px;scroll-padding:0 20px;scrollbar-width:none;gap:26px}.stimmen::-webkit-scrollbar{display:none}.stimmen figure{flex:0 0 100%;scroll-snap-align:start}@media(pointer:coarse){.stimmen figure{scroll-snap-stop:always}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 .ohrspiegel{align-items:center;justify-content:center;text-align:center}
 @media(min-width:1500px){:root{--bahn:max(var(--rand),calc((100vw - 1760px)/2 + var(--rand)))}.spiegel .gold{height:min(calc(100svh - clamp(14px,2.6vh,28px) - 66px),43vw,800px)}}
@@ -191,7 +191,7 @@ function zeige(){var j=z(window.__JETZT?new Date(window.__JETZT):new Date()),p=p
 <div class="preise"><p><em>Jedes Piercing</em><b>70 CHF</b><span>ohne Termin</span></p><p><em>Tattoo</em><b>ab 120 CHF</b><span>mit Termin</span></p></div>
 <div class="knoepfe"><a class="knopf" href="https://wa.me/message/NGLULPR2LYLQG1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.300-4A8.200 8.200 0 1 1 8.300 18.900z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.700-2-1-1 .9a5 5 0 0 1-2.400-2.400l.9-1-1-2z" fill="currentColor" stroke="none"/></svg>WhatsApp</a><a class="knopf zwei" href="tel:+41791775000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l1.600 4.400-2.200 1.500a12 12 0 0 0 5.700 5.700l1.500-2.200L20 15v4a1.500 1.500 0 0 1-1.600 1.500C10.600 20 4 13.400 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></svg>079 177 50 00</a></div>
 <div class="status"><span class="offen" data-status></span><span><b>4,9</b> bei 185 Google-Bewertungen</span></div></div></div>
-<div class="spiegel"><div class="gold"><div class="glas" id="haut"><img src="../img/held_stencil.webp" srcset="../img/held_stencil_m.webp 900w, ../img/held_stencil.webp 1512w" sizes="(max-width:900px) 100vw, 47vw" alt="Im Spiegel: Stencil eines Tattoos auf dem Nacken eines Kunden, darauf ein Auge in gotischem Rahmen"><img class="fertigbild" src="../img/held_tattoo.webp" srcset="../img/held_tattoo_m.webp 900w, ../img/held_tattoo.webp 1512w" sizes="(max-width:900px) 100vw, 47vw" alt=""><canvas aria-hidden="true"></canvas></div><div class="glanz"></div><div class="werkzeug"><svg class="nadel" viewBox="0 0 100 350" aria-hidden="true"><defs>
+<div class="spiegel"><div class="gold"><div class="glas" id="haut"><img fetchpriority="high" src="../img/held_stencil.webp" srcset="../img/held_stencil_m.webp 900w, ../img/held_stencil.webp 1512w" sizes="(max-width:900px) 100vw, 47vw" alt="Im Spiegel: Stencil eines Tattoos auf dem Nacken eines Kunden, darauf ein Auge in gotischem Rahmen"><img fetchpriority="low" class="fertigbild" src="../img/held_tattoo.webp" srcset="../img/held_tattoo_m.webp 900w, ../img/held_tattoo.webp 1512w" sizes="(max-width:900px) 100vw, 47vw" alt=""><canvas aria-hidden="true"></canvas></div><div class="glanz"></div><div class="werkzeug"><svg class="nadel" viewBox="0 0 100 350" aria-hidden="true"><defs>
 <linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#0c0a0c"/><stop offset=".2" stop-color="#77727a"/><stop offset=".36" stop-color="#2c292e"/><stop offset=".8" stop-color="#141216"/><stop offset="1" stop-color="#4b474e"/></linearGradient>
 <linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#6b4c17"/><stop offset=".3" stop-color="#ffe9b0"/><stop offset=".55" stop-color="#c0923c"/><stop offset="1" stop-color="#5d4112"/></linearGradient>
 <linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#7f8088"/><stop offset=".3" stop-color="#fff"/><stop offset=".55" stop-color="#a7a8b0"/><stop offset="1" stop-color="#5a5b63"/></linearGradient>
@@ -433,14 +433,16 @@ function zeig(e){if(tot||fertig)return;var o=ort(e);if(!o){letzt=null;return}if(
 function an(){H.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;letzt=null;zeig(e)});
  H.addEventListener("pointermove",function(e){if(e.target.closest("button"))return;(e.getCoalescedEvents?e.getCoalescedEvents():[]).concat([e]).slice(-8).forEach(zeig)});
  ["pointerleave","pointercancel","pointerup"].forEach(function(n){H.addEventListener(n,function(e){letzt=null;if(e.pointerType!=="mouse"&&e.isPrimary&&!e.target.closest("button"))selbst()})})}
-var w=innerWidth*Math.min(devicePixelRatio||1,2)*(innerWidth>760?.47:1)>900?"":"_m",A,B,Z,offen=3;
+var A,B,Z,offen=3;
 function bereit(){if(--offen)return;if(!bau()){gl=null;einfach();return}tex(0,A);tex(1,B);tex(2);tex(3,Z);mass();
  var c=document.createElement("canvas");c.width=MW;c.height=MH;var x=c.getContext("2d",{willReadFrequently:true});function px(i){x.drawImage(i,0,0,MW,MH);return x.getImageData(0,0,MW,MH).data}function zaehle(v){var a=px(A).slice(),b=px(B);motiv=new Uint8Array(MW*MH);motivN=0;for(var i=0;i<motiv.length;i++){var d=(a[i*4]+a[i*4+1]+a[i*4+2]-b[i*4]-b[i*4+1]-b[i*4+2])/3;if(d>32){motiv[i]=1;motivN++}}if(!motivN&&v<6)setTimeout(function(){zaehle(v+1)},400)}zaehle(0);
  male();H.classList.add("gl");an();
  new IntersectionObserver(function(l){sichtbar=l[0].isIntersecting;if(sichtbar)los()}).observe(H);
  new ResizeObserver(function(){mass();male();los()}).observe(H);
  C.addEventListener("webglcontextlost",function(e){e.preventDefault();H.classList.remove("gl");H.classList.toggle("fertig",fertig);N.classList.remove("da");sichtbar=false;tot=true;einfach();text(fertig)});start()}
-lade("../img/held_stencil"+w+".webp",function(i){A=i;bereit()});lade("../img/held_tattoo"+w+".webp",function(i){B=i;bereit()});
+/* die Leinwand nimmt die Fotos, die schon in der Seite geladen sind, statt sie ein zweites Mal zu holen */
+function ausSeite(q,n,cb){var i=$(q,H),f=0;function ok(){if(f||!i.naturalWidth)return;f=1;lade(i.currentSrc||i.src,cb)}if(i.complete&&i.naturalWidth)ok();else{i.addEventListener("load",ok);i.addEventListener("error",function(){if(!f){f=1;lade("../img/"+n+".webp",cb)}})}}
+ausSeite("img","held_stencil",function(i){A=i;bereit()});ausSeite(".fertigbild","held_tattoo",function(i){B=i;bereit()});
 lade("../img/held_folge.webp",function(i){Z=i;bereit()});
 window.__nadel={anteil:anteil,fertig:function(){return fertig}}})();
 })();
