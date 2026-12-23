@@ -538,11 +538,18 @@ function maschine(bild,cv,M,aus,BR,HO,foto){
     ['u','r','w','t','h','k','z','art','px'].forEach(function(n){U[n]=gl.getUniformLocation(P,n)});tex=gl.createTexture()}
   try{start()}catch(e){return null}
   Object.keys(M).forEach(function(k){var an=!!aus[k];zu[k]={h:0,k:0,z:0,vz:0,an:an,w:99,t:0}});
-  function laden(){if(!bild.naturalWidth)return;gl.bindTexture(gl.TEXTURE_2D,tex);
+  /* WebKit meldet load, bevor das Foto entpackt ist, drawImage malt dann nichts. Darum erst decode(), dann pruefen, ob im Glas wirklich etwas steht, sonst noch einmal */
+  var ladeNr=0;
+  function laden(){if(!bild.naturalWidth)return;var nr=++ladeNr,mal=0,fertig=false;
+    function los(){if(nr!==ladeNr||fertig||!bild.naturalWidth)return;if(malen()){fertig=true;return}if(++mal<30)mal<6?requestAnimationFrame(los):setTimeout(los,Math.min(1000,mal*50))}
+    if(bild.decode){bild.decode().then(los,function(){los();requestAnimationFrame(los)});setTimeout(los,2500)}else{los();requestAnimationFrame(los)}}
+  function malen(){if(gl.isContextLost())return false;
     var q=document.createElement('canvas'),mx=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),BR);q.width=mx;q.height=Math.round(mx*HO/BR);q.getContext('2d').drawImage(bild,0,0,mx,mx*bild.naturalHeight/bild.naturalWidth);
-    try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,q)}catch(e){return}
+    try{var ks=Object.keys(M),px=q.getContext('2d');if([ks[0],ks[ks.length-1]].some(function(k){return px.getImageData(Math.round(M[k].g[0]*mx/BR),Math.round(M[k].g[1]*mx/BR),1,1).data[3]<9}))return false}catch(e){}
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,q)}catch(e){return true}
     [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(x){gl.texParameteri(gl.TEXTURE_2D,x[0],x[1])});
-    bereit=true;groesse()}
+    bereit=true;groesse();return true}
   function groesse(){var b=cv.clientWidth,d=Math.min(devicePixelRatio||1,2),B=Math.min(BR,Math.round(b*d));if(!b)return;if(cv.width!==B){cv.width=B;cv.height=Math.round(B*HO/BR)}weck()}
   function weck(){if(uhr){clearTimeout(uhr);uhr=0}if(!roh&&bereit&&sicht&&!document.hidden){letzt=0;roh=requestAnimationFrame(bildchen)}}
   function bildchen(j){roh=0;var dt=letzt?Math.min(.1,(j-letzt)/1000):.016;letzt=j;var weiter=false,leise=false;
