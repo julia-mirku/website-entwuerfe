@@ -212,9 +212,9 @@ var Q=new URLSearchParams(location.search).get('jetzt');
 function jetzt(){if(Q){var m=Q.match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);if(m)return{j:+m[1],m:+m[2],t:+m[3],min:+m[4]*60+ +m[5]}}
   var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(p){o[p.type]=+p.value});
   return{j:o.year,m:o.month,t:o.day,min:o.hour*60+o.minute}}
-var TG=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],FT={'12-25':1,'12-26':1,'1-1':1,'1-2':1},
+var TG=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],
 /* laut Setmore des Salons, geprüft 22.12.2026 */SM={'2026-12-25':'zu','2026-12-26':'zu','2027-1-1':'zu','2027-1-2':'auf'};
-function tag(n,k){var d=new Date(Date.UTC(n.j,n.m-1,n.t+k)),w=d.getUTCDay(),md=(d.getUTCMonth()+1)+'-'+d.getUTCDate(),s=SM[d.getUTCFullYear()+'-'+md],f=w!==0&&!s&&FT[md];
+/* feiertage-2027: Feiertage Bezirk Baden AG und 02.01., Ostern berechnet */function feierTag(j,m,t){var a=j%19,b=j/100|0,c=j%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,q=h+l-7*((a+11*h+22*l)/451|0)+114,x=Math.round((Date.UTC(j,m-1,t)-Date.UTC(j,(q/31|0)-1,q%31+1))/864e5);return [101,102,801,1225,1226].indexOf(m*100+t)>=0||[-2,0,1,39,49,50,60].indexOf(x)>=0}function tag(n,k){var d=new Date(Date.UTC(n.j,n.m-1,n.t+k)),w=d.getUTCDay(),md=(d.getUTCMonth()+1)+'-'+d.getUTCDate(),s=SM[d.getUTCFullYear()+'-'+md],f=w!==0&&!s&&feierTag(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());
   return{n:TG[w],dt:d.getUTCDate()+'.'+(d.getUTCMonth()+1)+'.',f:!!f,zu:w===0||s==='zu',bis:w===6?18:19}}
 var held;
 function zeiten(){
