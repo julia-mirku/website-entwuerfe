@@ -597,7 +597,7 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 <nav class="wahl" aria-label="Variante"><span>Variante</span><a href="./" aria-current="page" aria-label="Variante 1">1</a><a href="2.html" aria-label="Variante 2">2</a></nav>
 <script>(function(){var k=document.querySelector('.wahl'),f=document.querySelector('footer'),q=matchMedia('(max-width:760px),(max-height:500px)'),h=matchMedia('(max-width:760px)');
 function s(){k.style.top=k.style.left=k.style.transform='';if(q.matches){var t=document.querySelector(h.matches?'.motive':'.tun').getBoundingClientRect(),u=document.getElementById('heute').getBoundingClientRect();if(h.matches)k.style.top=t.top+scrollY-52+'px';else{k.style.top=t.top+scrollY+2+'px';k.style.left=u.right+18+'px'}}else k.style.transform='translateY('+-Math.max(0,innerHeight-f.getBoundingClientRect().top)+'px)'}
-s();addEventListener('scroll',s,{passive:true});addEventListener('resize',s);addEventListener('load',s);if(document.fonts)document.fonts.ready.then(s)})()</script>
+s();addEventListener('scroll',s,{passive:true});function n(){s();requestAnimationFrame(s)}addEventListener('resize',n);[q,h].forEach(function(m){if(m.addEventListener)m.addEventListener('change',n)});addEventListener('load',s);if(document.fonts)document.fonts.ready.then(s)})()</script>
 <script id="menue-zu-22-12">
 /* Tipp daneben 22.12.2026: Safari auf dem iPhone meldet beim Tippen auf Fotos und Flaechen keinen Klick, deshalb blieb das Menue offen.
    Kommt nach einem kurzen Tipp kein Klick, wird genau einer nachgereicht. Wischen, Links, Knoepfe und Felder bleiben unberuehrt, die Maus auch. */
