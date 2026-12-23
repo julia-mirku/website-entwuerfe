@@ -242,6 +242,18 @@ main .haelften{--matt:#d9e3f2}
 main .pfeile button{background:#2b4270;color:#fff}
 @media(max-width:640px){body{background-size:320px;background-position:0 0}
 footer .b>span:first-child,footer .b>a{display:none}footer .b::before{display:none}footer .b{gap:0 24px}footer .wir{line-height:1.5}footer .wir [data-t=wi2]{white-space:nowrap}}
+/* Programme starten die Trommel, wie in der früheren Variante 2 */
+.preise{grid-template-columns:.82fr 1.18fr}
+.display{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr;gap:0 26px;padding:22px 24px 24px;background:#2b4270;box-shadow:0 16px 30px -22px #12294a80}
+.display h3{grid-column:1/-1;color:#fff}
+.prog{grid-template-columns:1fr}.prog div{cursor:pointer;min-height:68px;background:#0b0e14;color:#f4f7fb}.prog div:hover{background:#1a2130}
+.prog div[aria-pressed=true]{background:#1a2130;box-shadow:0 0 0 2px var(--f)}
+.luke{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;--f:#7d92bb}
+@media(max-width:1020px){.preise{grid-template-columns:1fr}}
+@media(max-width:640px){.display{display:flex;padding:16px 14px 14px}.luke{gap:14px;margin:6px 0 12px}.prog{grid-template-columns:1fr 1fr}}
+main .note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.mk{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:12px;padding:8px 14px;font-weight:600;white-space:nowrap;box-shadow:0 8px 18px -12px #0a1630}.mk i{font-style:normal;color:#e39a12;font-size:18px;line-height:1}.mk b{margin:0}
+@media(max-width:640px){main .note>span:first-child{flex-basis:100%}.mk{padding:8px 11px;gap:6px}}
 </style>
 </head>
 <body><script>/* 23.12 Schriften sofort bereitstellen, bevor der erste Text steht */try{document.fonts.forEach(function(f){f.load()})}catch(e){}</script>
@@ -269,7 +281,7 @@ footer .b>span:first-child,footer .b>a{display:none}footer .b::before{display:no
   <div class="schild" id="schild" aria-hidden="true"></div>
 </div>
  <div class="haelften" id="haelften"><button data-h="l" aria-pressed="false">Nr. 1–4, 9–12</button><button data-h="r" aria-pressed="true">Nr. 5–8, 13–16</button></div>
- <div class="unterfoto"><span id="status1"><span class="punkt"></span><b></b></span><span data-t="z1">Karte, Apple Pay und Google Pay, kein Bargeld</span><span data-t="z2">Keine Reservation nötig</span><span data-t="z3">Google 4,8 bei 789 Bewertungen (West)</span></div>
+ <div class="unterfoto"><span id="status1"><span class="punkt"></span><b></b></span><span data-t="z1">Karte, Apple Pay und Google Pay, kein Bargeld</span><span data-t="z2">Keine Reservation nötig</span><span data-t="z3">Filiale West: 4,8 bei Google</span></div>
 </div>
 
 <section class="b" id="ablauf">
@@ -286,7 +298,7 @@ footer .b>span:first-child,footer .b>a{display:none}footer .b::before{display:no
  <h2 data-t="p0">Preise und Programme</h2>
  <div class="preise">
   <div class="schildpreis stahl"><div><i data-t="t1" style="font-style:normal">Waschen</i><span><small>CHF</small>14</span></div><div><i data-t="t2" style="font-style:normal">Trocknen</i><span><small>CHF</small>8</span></div><p data-t="p1">Pro Maschine, in beiden Filialen. Für die Maschinen Nr. 7 und 14 in der Filiale Ost gelten eigene Preise, sie stehen am Kassenautomaten. American Express wird nicht akzeptiert. Das Waschmittel ist inklusive, Sie bringen nur Ihre Wäsche mit.</p></div>
-  <div class="display"><h3 data-t="p2">Programme an der Waschmaschine</h3><div class="prog" id="prog"></div></div>
+  <div class="display"><h3 data-t="p2">Programme an der Waschmaschine</h3><div class="luke" id="luke"><div class="tuer"><img loading="lazy" src="luke16_neu.webp" width="900" height="900" alt="Tür der Waschmaschine Nr. 16 mit Paris" data-ta="al"><canvas aria-hidden="true"></canvas></div><p aria-live="polite"><b></b><span></span></p></div><div class="prog" id="prog"></div></div>
  </div>
 </section>
 
@@ -296,7 +308,7 @@ footer .b>span:first-child,footer .b>a{display:none}footer .b::before{display:no
 </section>
 
 <section class="b" id="gaeste">
- <div class="gkopf"><h2 data-t="g0">Das sagen unsere Gäste</h2><p class="note">Google <b data-z>4,8</b>West <span aria-hidden="true">·</span> <b data-z>4,9</b>Ost</p></div>
+ <div class="gkopf"><h2 data-t="g0">Das sagen unsere Gäste</h2><p class="note"><span data-t="g7">Google-Bewertung</span><span class="mk"><span data-t="g8">Filiale West</span> <i aria-hidden="true">★</i> <b data-z>4,8</b></span><span class="mk"><span data-t="g9">Filiale Ost</span> <i aria-hidden="true">★</i> <b data-z>4,9</b></span></p></div>
  <div class="gaeste" tabindex="0" role="group" aria-label="Google">
   <article class="gast"><i aria-label="5/5">★★★★★</i><q lang="en">Absolutely one of the cleanest and best operated laundry mats my wife and I have ever been to!! Very friendly and willing to help us tourists out. Thank you and we wish you nothing but success my friend</q><p>Jeff Fordyce<span>Google, West</span></p></article>
   <article class="gast"><i aria-label="5/5">★★★★★</i><q lang="en">After traveling around Switzerland, it was nice to find a place that made getting laundry done so easy and stress-free.</q><p>Dustin Lake<span>Google, Ost</span></p></article>
@@ -329,30 +341,30 @@ footer .b>span:first-child,footer .b>a{display:none}footer .b::before{display:no
 <script>
 var TX={
 en:{wi:'Website by',wi2:'Visit our website',wi3:'for preview only',sp:'Language',md:'Self-service laundrette. Washing CHF 14, drying CHF 8, detergent included. Two laundrettes, open daily.',n1:'How it works',n2:'Prices',n3:'Guests',n4:'Winter service',n5:'Locations',h1:'Laundry with a view',u1:'Self-service laundrette. Tap a washing machine and a dryer at the West location. You see the number and the price straight away.',
-t0:'Your laundry',t1:'Washing',t2:'Drying',t3:'Total',z1:'Card, Apple Pay and Google Pay, no cash',z2:'No reservation needed',z3:'Google 4.8 from 789 reviews (West)',
+t0:'Your laundry',t1:'Washing',t2:'Drying',t3:'Total',z1:'Card, Apple Pay and Google Pay, no cash',z2:'No reservation needed',z3:'West location: 4.8 on Google',
 a0:'Clean in three steps',a1:'Load',a2:'Pay',a3:'Dry',a1t:'Empty the pockets, put your laundry in an empty drum and close the door. Then choose the programme. The display shows “Bitte zahlen” (please pay).',
 d1:'Bitte zahlen',d2:'Bezahlt',d3:'Fertig',m1:'Only open the dryer once “Fertig” (finished) appears, or you may lose your money',m2:'Separate lights and darks, no laundry bags',m3:'No pets, no clothes covered in pet hair',
 al:'Door of washing machine No. 16 with Paris',p0:'Prices and programmes',p1:'Per machine, at both locations. Machines 7 and 14 at the Ost location have their own prices, shown on the payment terminal. American Express is not accepted. Detergent is included, so just bring your laundry.',p2:'Programmes on the washing machine',
 w0:'Room to wait and fold',w1:'Take a seat while the drum is turning.',w2:'Seating area with sofa',w3:'Tables for folding laundry',w4:'Laundry baskets',w5:'Wheelchair-accessible entrance at both locations',
-g0:'What our guests say',g1:'Previous review',g2:'Next review',v0:'Winter laundry service for locals',v1:'We collect your laundry, wash and dry it and bring it back.',v2:'Ask on WhatsApp',v3:'per bag, 7 to 8 kg',v4:'2 duvets washed and dried',v5:'Pick-up and delivery included',v6:'Back within 24 hours',v7:'Detergent included',v8:'Card or Twint',
+g0:'What our guests say',g7:'Google rating',g8:'West location',g9:'Ost location',g1:'Previous review',g2:'Next review',v0:'Winter laundry service for locals',v1:'We collect your laundry, wash and dry it and bring it back.',v2:'Ask on WhatsApp',v3:'per bag, 7 to 8 kg',v4:'2 duvets washed and dried',v5:'Pick-up and delivery included',v6:'Back within 24 hours',v7:'Detergent included',v8:'Card or Twint',
 f0:'Our locations',f1:'Bus 21, 102, 103, 108 to Jungfraustrasse',f2:'Bus to Drei Tannen',f3:'Get directions',f4:'Both locations are open daily from 06:30 to midnight. On 25 and 26 December and on 1 and 2 January: hours on request',
 i0:'Legal notice',i1:'Privacy',i2:'Close',i3:'This page sets no cookies and does not track your visit. Google Maps and WhatsApp only open when you tap them.',aw:'The wall with 16 machines at the West location',ar:'Seating area and tables for folding laundry'},
 fr:{wi:'Site web de',wi2:'Visitez notre site',wi3:'aperçu uniquement',sp:'Langue',md:'Laverie en libre-service. Lavage CHF 14, séchage CHF 8, lessive comprise. Deux laveries, ouvertes tous les jours.',n1:'Mode d’emploi',n2:'Prix',n3:'Avis',n4:'Service d’hiver',n5:'Adresses',h1:'Laver son linge avec vue',u1:'Laverie en libre-service. Touchez une machine à laver et un sèche-linge de la laverie West. Le numéro et le prix s’affichent aussitôt.',
-t0:'Votre linge',t1:'Lavage',t2:'Séchage',t3:'Total',z1:'Carte, Apple Pay et Google Pay, pas d’espèces',z2:'Sans réservation',z3:'Google 4,8 pour 789 avis (West)',
+t0:'Votre linge',t1:'Lavage',t2:'Séchage',t3:'Total',z1:'Carte, Apple Pay et Google Pay, pas d’espèces',z2:'Sans réservation',z3:'Laverie West: 4,8 sur Google',
 a0:'Propre en trois étapes',a1:'Remplir',a2:'Payer',a3:'Sécher',a1t:'Videz les poches, mettez le linge dans un tambour vide et fermez la porte. Choisissez ensuite le programme. L’écran affiche «Bitte zahlen» (veuillez payer).',
 d1:'Bitte zahlen',d2:'Bezahlt',d3:'Fertig',m1:'N’ouvrez le sèche-linge que lorsque «Fertig» (terminé) s’affiche, sinon vous risquez de perdre votre argent',m2:'Séparer le linge clair et foncé, pas de sacs à linge',m3:'Pas d’animaux, pas de vêtements couverts de poils',
 al:'Porte de la machine à laver n° 16 avec Paris',p0:'Prix et programmes',p1:'Par machine, aux deux adresses. À la laverie Ost, les machines n° 7 et 14 ont leurs propres prix, affichés à la borne. American Express n’est pas acceptée. La lessive est comprise, vous n’apportez que votre linge.',p2:'Programmes de la machine à laver',
 w0:'De la place pour attendre et plier',w1:'Asseyez-vous pendant que le tambour tourne.',w2:'Coin salon avec canapé',w3:'Tables pour plier le linge',w4:'Paniers à linge',w5:'Entrée accessible en fauteuil roulant aux deux adresses',
-g0:'L’avis de nos clients',g1:'Avis précédent',g2:'Avis suivant',v0:'Service de blanchisserie d’hiver pour les habitants',v1:'Nous venons chercher votre linge, nous le lavons, le séchons et vous le rapportons.',v2:'Écrire sur WhatsApp',v3:'par sac, 7 à 8 kg',v4:'2 duvets lavés et séchés',v5:'Collecte et livraison comprises',v6:'De retour en 24 heures',v7:'Lessive comprise',v8:'Carte ou Twint',
+g0:'L’avis de nos clients',g7:'Note Google',g8:'Laverie West',g9:'Laverie Ost',g1:'Avis précédent',g2:'Avis suivant',v0:'Service de blanchisserie d’hiver pour les habitants',v1:'Nous venons chercher votre linge, nous le lavons, le séchons et vous le rapportons.',v2:'Écrire sur WhatsApp',v3:'par sac, 7 à 8 kg',v4:'2 duvets lavés et séchés',v5:'Collecte et livraison comprises',v6:'De retour en 24 heures',v7:'Lessive comprise',v8:'Carte ou Twint',
 f0:'Nos adresses',f1:'Bus 21, 102, 103, 108 jusqu’à Jungfraustrasse',f2:'Bus jusqu’à Drei Tannen',f3:'Ouvrir l’itinéraire',f4:'Les deux adresses sont ouvertes tous les jours de 06h30 à minuit. Les 25 et 26 décembre ainsi que les 1er et 2 janvier: horaires sur demande',
 i0:'Mentions légales',i1:'Protection des données',i2:'Fermer',i3:'Cette page ne pose aucun cookie et n’analyse pas votre visite. Google Maps et WhatsApp ne s’ouvrent que si vous les touchez.',aw:'Le mur de 16 machines à la laverie West',ar:'Coin salon et tables pour plier le linge'},
 it:{wi:'Sito web di',wi2:'Visiti il nostro sito',wi3:'solo in visione',sp:'Lingua',md:'Lavanderia self-service. Lavaggio CHF 14, asciugatura CHF 8, detersivo incluso. Due lavanderie, aperte ogni giorno.',n1:'Come funziona',n2:'Prezzi',n3:'Recensioni',n4:'Servizio invernale',n5:'Sedi',h1:'Il bucato con vista',u1:'Lavanderia self-service. Tocchi una lavatrice e un’asciugatrice della sede West. Numero e prezzo appaiono subito.',
-t0:'Il Suo bucato',t1:'Lavaggio',t2:'Asciugatura',t3:'Totale',z1:'Carta, Apple Pay e Google Pay, niente contanti',z2:'Senza prenotazione',z3:'Google 4,8 su 789 recensioni (West)',
+t0:'Il Suo bucato',t1:'Lavaggio',t2:'Asciugatura',t3:'Totale',z1:'Carta, Apple Pay e Google Pay, niente contanti',z2:'Senza prenotazione',z3:'Sede West: 4,8 su Google',
 a0:'Pulito in tre passi',a1:'Caricare',a2:'Pagare',a3:'Asciugare',a1t:'Svuoti le tasche, metta il bucato in un cestello vuoto e chiuda lo sportello. Poi scelga il programma. Sul display appare «Bitte zahlen» (pagare, prego).',
 d1:'Bitte zahlen',d2:'Bezahlt',d3:'Fertig',m1:'Apra l’asciugatrice solo quando appare «Fertig» (finito), altrimenti il denaro può andare perso',m2:'Separare i capi chiari da quelli scuri, niente sacchi per il bucato',m3:'Niente animali, niente vestiti pieni di peli',
 al:'Oblò della lavatrice n. 16 con Parigi',p0:'Prezzi e programmi',p1:'Per macchina, in entrambe le sedi. Nella sede Ost le macchine n. 7 e 14 hanno prezzi propri, indicati alla cassa automatica. American Express non è accettata. Il detersivo è incluso, Lei porta solo il bucato.',p2:'Programmi della lavatrice',
 w0:'Spazio per aspettare e piegare',w1:'Si sieda mentre il cestello gira.',w2:'Angolo con divano',w3:'Tavoli per piegare il bucato',w4:'Cesti per il bucato',w5:'Ingresso accessibile in sedia a rotelle in entrambe le sedi',
-g0:'Cosa dicono i nostri clienti',g1:'Recensione precedente',g2:'Recensione successiva',v0:'Servizio bucato invernale per i residenti',v1:'Ritiriamo il Suo bucato, lo laviamo, lo asciughiamo e lo riportiamo.',v2:'Scrivere su WhatsApp',v3:'per sacco, da 7 a 8 kg',v4:'2 piumini lavati e asciugati',v5:'Ritiro e consegna inclusi',v6:'Riconsegna entro 24 ore',v7:'Detersivo incluso',v8:'Carta o Twint',
+g0:'Cosa dicono i nostri clienti',g7:'Valutazione Google',g8:'Sede West',g9:'Sede Ost',g1:'Recensione precedente',g2:'Recensione successiva',v0:'Servizio bucato invernale per i residenti',v1:'Ritiriamo il Suo bucato, lo laviamo, lo asciughiamo e lo riportiamo.',v2:'Scrivere su WhatsApp',v3:'per sacco, da 7 a 8 kg',v4:'2 piumini lavati e asciugati',v5:'Ritiro e consegna inclusi',v6:'Riconsegna entro 24 ore',v7:'Detersivo incluso',v8:'Carta o Twint',
 f0:'Le nostre sedi',f1:'Bus 21, 102, 103, 108 fino a Jungfraustrasse',f2:'Bus fino a Drei Tannen',f3:'Indicazioni stradali',f4:'Entrambe le sedi sono aperte ogni giorno dalle 06.30 a mezzanotte. Il 25 e il 26 dicembre, il 1° e il 2 gennaio: orari su richiesta',
 i0:'Note legali',i1:'Protezione dei dati',i2:'Chiudi',i3:'Questa pagina non usa cookie e non analizza la Sua visita. Google Maps e WhatsApp si aprono solo se Lei li tocca.',aw:'La parete con 16 macchine nella sede West',ar:'Angolo con divano e tavoli per piegare il bucato'},
 de:{sp:'Sprache',ar:'Sitzecke und Tische zum Falten im Waschsalon'}};
@@ -432,10 +444,10 @@ $$('.spr button').forEach(function(b){b.onclick=function(){sprache(b.dataset.l);
 
 /* Programme; in Variante 2 startet ein Programm die Tuer der Nr. 16 */
 var luke=$('#luke'),lauf=-1,laus={},trommel=null;
-function programme(){var l=L,an=false;
+function programme(){var l=L,an=!!luke;
   $('#prog').innerHTML=JT[l].p.map(function(p,i){return '<div'+(an?' role="button" tabindex="0" data-i="'+i+'" aria-pressed="'+(i===lauf)+'"':'')+' style="--f:'+FARBE[i]+'"><svg viewBox="0 0 42 42" fill="none" stroke="'+FARBE[i]+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11c4-4 7 3 11.5 0s7 3 11.5 0 7 3 11 0M4 11l5 25h24l5-25"/></svg><span>'+p+'<small>'+GRAD[i]+' °C</small></span></div>'}).join('');
   if(!an)return;
-  if(!trommel)trommel=window.__trommel=maschine(luke.querySelector('img'),luke.querySelector('canvas'),{16:{g:[360,372,262,271,0]}},laus,720,720,luke);
+  if(!trommel)trommel=window.__trommel=maschine(luke.querySelector('img'),luke.querySelector('canvas'),{16:{g:[450,465,327.5,338.75,0]}},laus,900,900,luke);
   schrift()}
 function schrift(){luke.querySelector('b').textContent=lauf<0?'':JT[L].p[lauf];luke.querySelector('span').textContent=lauf<0?JT[L].pl:GRAD[lauf]+' °C'}
 function starten(i){lauf=i;laus[16]=1;luke.style.setProperty('--f',FARBE[i]);$$('#prog div').forEach(function(d){d.setAttribute('aria-pressed',+d.dataset.i===i)});schrift();trommel&&trommel.stoss(16)}
