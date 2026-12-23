@@ -690,22 +690,24 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
-<script id="wisch-22-12">/* Ruhiges Wischen mit dem Finger blaettert eine Karte weiter, statt zurueckzuspringen */
-(()=>{let b=null,lauf=0,ziel=null;
-const rund=(P,x)=>{let k=0;P.forEach((p,i)=>{if(Math.abs(p-x)<Math.abs(P[k]-x))k=i});return k};
-const spur=e=>{for(;e&&e.nodeType===1&&e!==document.body;e=e.parentElement){if(e.matches('input,select,textarea'))return null;if(e.scrollWidth-e.clientWidth<9)continue;const c=getComputedStyle(e);if(!/auto|scroll/.test(c.overflowX))continue;return /^(x|inline|both) mandatory/.test(c.scrollSnapType)&&c.direction!=='rtl'?e:null}return null};
-const punkte=t=>{const c=getComputedStyle(t),r=t.getBoundingClientRect(),w=t.clientWidth,m=t.scrollWidth-w,px=v=>/%$/.test(v)?parseFloat(v)*w/100:parseFloat(v)||0,l=px(c.scrollPaddingLeft),q=px(c.scrollPaddingRight),P=[];
-const geh=e=>{for(const k of e.children){const s=getComputedStyle(k),a=s.scrollSnapAlign.split(' ').pop();if(a==='none'){geh(k);continue}const z=k.getBoundingClientRect();if(!z.width)continue;const x=z.left-r.left-t.clientLeft+t.scrollLeft-px(s.scrollMarginLeft),y=x+z.width+px(s.scrollMarginLeft)+px(s.scrollMarginRight);
-P.push(Math.max(0,Math.min(m,a==='center'?(x+y)/2-(l+w-q)/2:a==='end'?y-w+q:x-l)))}};geh(t);
-return P.sort((x,y)=>x-y).filter((p,i)=>!i||p-P[i-1]>2)};
-const o={passive:true,capture:true};
-addEventListener('touchstart',e=>{lauf++;b=null;if(e.touches.length!==1||(window.visualViewport&&visualViewport.scale>1.05))return;const t=spur(e.target);if(!t)return;const f=e.touches[0],s=t.scrollLeft,u=ziel&&ziel.t===t&&performance.now()-ziel.z<900;b={t,s,a:u?ziel.p:s,x:f.clientX,y:f.clientY};ziel=null},o);
-addEventListener('touchcancel',()=>{b=null},o);
-addEventListener('touchend',e=>{const g=b;b=null;if(!g||e.touches.length)return;const t=g.t,f=e.changedTouches[0],dx=f.clientX-g.x,dy=f.clientY-g.y,d=dx<0?1:-1;
-if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return;/* nur wenn der Browser die Spur selbst mitgezogen hat */
-const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
-const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
-const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
+<script id="wischen-23-12">/* Bewertungen: Wischen blättert nach der Richtung des Fingers. Zieht der Browser zurück, führt die Seite die Karte selbst zu Ende */
+(()=>{const t=document.querySelector('.gaeste');if(!t)return;let b=null,lauf=0,frei=false,ziel=null;
+const P=()=>{const m=t.scrollWidth-t.clientWidth,k=[...t.children],w=k[1].offsetLeft-k[0].offsetLeft;return k.map((_,i)=>Math.min(m,i*w))};
+const nah=(p,x)=>p.reduce((k,v,i)=>Math.abs(v-x)<Math.abs(p[k]-x)?i:k,0);
+const fuehr=z=>{const n=++lauf,a=t.scrollLeft,t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:340;let ruhe=0;frei=true;t.style.scrollSnapType='none';
+const f=()=>{if(n!==lauf)return;const u=Math.min(1,(performance.now()-t0)/D),x=a+(z-a)*(1-Math.pow(1-u,3));ruhe=u===1&&Math.abs(t.scrollLeft-z)<1?ruhe+1:0;t.scrollTo({left:x,behavior:'instant'});ziel={p:z,z:performance.now()};
+if(ruhe>9){frei=false;t.style.scrollSnapType='';return}requestAnimationFrame(f)};f()};
+const o={passive:true};
+t.addEventListener('touchstart',e=>{if(e.touches.length!==1||(window.visualViewport&&visualViewport.scale>1.05)){b=null;return}lauf++;const f=e.touches[0],s=t.scrollLeft;b={s,a:ziel&&performance.now()-ziel.z<900?ziel.p:s,x:f.clientX,y:f.clientY}},o);
+const ende=(e,ab)=>{const g=b;b=null;if(!g)return;const p=P(),f=e.changedTouches[0],dx=f.clientX-g.x,dy=f.clientY-g.y,d=dx<0?1:-1,i=nah(p,g.a),z=p[i+d];
+if(ab||Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8||z===undefined){if(frei)fuehr(p[ab?nah(p,t.scrollLeft):i]);return}
+if(frei){fuehr(z);return}
+ziel={p:z,z:performance.now()};const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
+const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(Math.abs(x-z)<2)return;still=h>1?0:still+1;if(h<-.4||still>7){fuehr(z);return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)};
+t.addEventListener('touchend',e=>{if(!e.touches.length)ende(e,false)},o);t.addEventListener('touchcancel',e=>ende(e,true),o);
+/* Pfeile und Tastatur behalten Vorrang */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.pfeile button')){lauf++;frei=false;t.style.scrollSnapType='';ziel=null}},true)})();
+</script>
 <script id="tippen-23-12">/* tippen_v2: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
