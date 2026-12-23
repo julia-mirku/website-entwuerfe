@@ -291,6 +291,7 @@ dialog h2{font-size:30px;margin-bottom:14px}dialog h2:focus{outline:0}dialog p+p
 .pl li.an .n{transform:translateX(6px) scale(1.035);transform-origin:0 50%}
 #reihe figure{transition:background-color .35s,box-shadow .35s,transform .35s}#reihe figure.an{transform:scale(1.012)}
 .k{transition:background .2s,box-shadow .2s,transform .3s}.k.an{transform:scale(1.04)}
+.pfeile button{transition:background-color .35s,color .35s,transform .35s}.pfeile button.an{background:var(--kruste);color:#FFF9EC;transform:scale(1.06)}
 </style>
 <style id="v16">/* 23.12.2026: Pita ganz im ersten Bildschirm, nach Breite und Hoehe des Fensters */
 @media(min-width:821px){
@@ -738,7 +739,7 @@ const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
 <script>/* Finger: was mit der Maus beim Darueberfahren lebt, antwortet beim Beruehren sofort. Wischen bleibt frei. */
-(function(){var W='.bild,.tafel .foto,.pl li,.anlass li,#reihe figure,.k,.t,.ganz,.hund,.kopfzeile,.kopf nav a,.kopf .tel,.kopf .ig,.fuss button,.jr-fuss a',L=[],x=0,y=0,t=0;
+(function(){var W='.bild,.tafel .foto,.pl li,.anlass li,#reihe figure,.k,.t,.ganz,.hund,.kopfzeile,.kopf nav a,.kopf .tel,.kopf .ig,.fuss button,.jr-fuss a,.pfeile button:not(:disabled)',L=[],x=0,y=0,t=0;
 function weg(q){var l=L;L=[];if(l.length)setTimeout(function(){l.forEach(function(e){if(L.indexOf(e)<0)e.classList.remove('an')})},q?0:Math.max(0,320-(performance.now()-t)))}
 var o={passive:true};
 document.addEventListener('touchstart',function(e){weg(1);if(e.touches.length>1)return;var f=e.touches[0],n=e.target;x=f.clientX;y=f.clientY;t=performance.now();
