@@ -238,7 +238,7 @@ section{padding:0 0 46px;position:relative;scroll-margin-top:14px}
 .fuss .hinweis{flex-basis:100%;color:var(--tinte2);font-size:14px}
 dialog{border:0;border-radius:4px;padding:28px;max-width:min(560px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.45)}
 dialog::backdrop{background:rgba(48,28,8,.6)}
-dialog h2{font-size:20px}
+dialog h2{font-size:20px}dialog h2:focus{outline:0}
 dialog p{margin-top:6px}
 dialog .kn{margin-top:22px}
 .leiste{display:none}
@@ -978,8 +978,8 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
   <a class="kn hell" href="https://www.google.com/maps/dir/?api=1&amp;destination=Roger+Bieri+Hairstyling+Obere+Bahnhofstrasse+11+9500+Wil" target="_blank" rel="noopener">Route</a>
 </div>
 
-<dialog id="imp"><h2>Impressum</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku, info@webstudio-mirku.ch, und nicht die offizielle Website des Betriebs.<br>Gezeigter Betrieb: Roger Bieri Hairstyling, Obere Bahnhofstrasse 11, 9500 Wil SG. Telefon 071 911 55 66.<br>Fotos und Texte: Website und Instagram-Profil des Betriebs, öffentliche Verzeichnisse. Kundenstimmen: Google-Rezensionen.</p><button class="kn" type="button">Schliessen</button></dialog>
-<dialog id="dat"><h2>Datenschutz</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies und lädt nichts von anderen Servern. Der Merkzettel bleibt nur in Ihrem Browser gespeichert. Ein Klick auf eine Telefonnummer oder auf die Route öffnet Ihre Telefon-App oder Google Maps.</p><button class="kn" type="button">Schliessen</button></dialog>
+<dialog id="imp"><h2 tabindex="-1" autofocus>Impressum</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku, <span style="white-space:nowrap">info@webstudio-mirku.ch,</span> und nicht die offizielle Website des Betriebs.<br>Gezeigter Betrieb: Roger Bieri Hairstyling, Obere Bahnhofstrasse 11, 9500 Wil SG. Telefon 071 911 55 66.<br>Fotos und Texte: Website und Instagram-Profil des Betriebs, öffentliche&nbsp;Verzeichnisse. <span style="white-space:nowrap">Kundenstimmen: Google-Rezensionen.</span></p><button class="kn" type="button">Schliessen</button></dialog>
+<dialog id="dat"><h2 tabindex="-1" autofocus>Datenschutz</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies und lädt nichts von anderen Servern. Der Merkzettel bleibt nur in Ihrem Browser gespeichert. Ein Klick auf eine Telefonnummer oder auf die Route öffnet Ihre Telefon-App oder Google&nbsp;Maps.</p><button class="kn" type="button">Schliessen</button></dialog>
 
 <script>
 (function(){
@@ -1288,7 +1288,7 @@ var N=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'
 function uhr(h){var m=Math.round((h%1)*60);return ('0'+Math.floor(h)).slice(-2)+'.'+('0'+m).slice(-2)}
 $$('.tag').forEach(function(li){var t=+li.getAttribute('data-t'),v=li.getAttribute('data-von');if(v){var a=+v,b=+li.getAttribute('data-bis'),i=$('.spur i',li);i.style.left=((a-8)/12*100)+'%';i.style.width=((b-a)/12*100)+'%';Z[t]=[a,b]}});
 /* Variante 2: aus der Wahl entsteht ein ganzer Satz zum Vorlesen, neue Woerter erscheinen nacheinander */
-var FEST=['25.12','26.12','01.01','02.01'];
+var FEST=/* feiertage-2027 */['25.12','26.12','01.01','02.01','01.08','01.11'];
 function bew(j){var a=j%19,b=Math.floor(j/100),c=j%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114,o=Date.UTC(j,Math.floor(n/31)-1,n%31+1);return [-2,1,39,50].map(function(k){var d=new Date(o+k*864e5);return (d.getUTCMonth()+1)*100+d.getUTCDate()})}
 function jetzt(){
   var p={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',year:'numeric',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value})}catch(e){return}
