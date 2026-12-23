@@ -53,7 +53,7 @@ header .k{min-height:42px;padding:0 18px}
 .sl .la{position:absolute;left:50%;top:0;width:76px;height:52px;margin:-26px 0 0 -38px;will-change:transform;padding:0;border:0;background:none;color:inherit}
 .sl .la svg{display:block;width:100%;height:100%;overflow:visible}
 .sl button.la,.sl .la.zieh{cursor:grab;touch-action:none}.sl .la.zieh:active{cursor:grabbing}
-.sl .la.zieh:hover svg{filter:drop-shadow(0 0 8px rgba(255,224,172,.7))}
+
 /* Erster Bildschirm */
 .auf{position:relative;min-height:max(540px,100svh);padding-top:68px;padding-bottom:0;display:flex;overflow:hidden}
 .auf .in{width:100%;display:grid;grid-template-columns:minmax(330px,.72fr) 92px minmax(0,1.28fr);gap:clamp(26px,3.6vw,60px);align-items:center}
@@ -167,7 +167,62 @@ section{padding:36px 18px}.auf{padding:62px 18px 0}.auf .sl{margin:0;width:44px;
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:620px){.ko{grid-template-columns:minmax(0,1fr)!important}.ho div{flex-wrap:wrap!important;gap:0 8px!important}.ho .st1{flex-wrap:nowrap!important}}
 @media(max-width:620px){.grossnur{display:none}}
-</style><style id="jr-fuss-css">.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;white-space:nowrap}.jr-fuss a:hover{opacity:.75}</style><style>@media(min-width:981px){.pk small{text-wrap:balance}}</style></head><body>
+</style><style id="jr-fuss-css">.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;white-space:nowrap}.jr-fuss a:hover{opacity:.75}</style><style>@media(min-width:981px){.pk small{text-wrap:balance}}</style><style id="v2-css">
+header .in{position:relative}
+.v12{position:absolute;left:80px;top:50%;height:44px;margin-top:-22px;display:flex}
+.v12 button{width:28px;padding:0;border:0;background:none;color:var(--leise);font:600 14px/44px "Hanken Grotesk","HG Ersatz",sans-serif;cursor:pointer;transition:color .2s}
+.v12 button span{display:inline-block;line-height:20px;padding:0 5px;box-shadow:0 2px 0 transparent;transition:box-shadow .2s}
+.v12 button:hover,.v12 [aria-pressed=true]{color:var(--licht)}.v12 [aria-pressed=true] span{box-shadow:0 2px 0 var(--messing)}
+/* Drei Schilder unten auf dem ersten Bildschirm, nur Telefon */
+.schi{display:none}
+.sa .fl{display:none}
+@media(max-width:620px){.v12{left:72px}
+.v2 .auf .t{padding-bottom:16px}
+.v2 .schi{display:flex;gap:6px;margin-top:24px}
+.schi button{flex:1 1 auto;min-width:0;min-height:66px;padding:8px 5px 7px;border:0;border-radius:3px;cursor:pointer;color:var(--text);font:600 13px/17px "Hanken Grotesk","HG Ersatz",sans-serif;background:linear-gradient(#0d2a2c,#0a2123);box-shadow:inset 0 0 0 1px #a98a5c,inset 0 0 0 3px #0b2527,0 0 12px rgba(255,206,130,.1);transition:box-shadow .25s,background .25s;-webkit-tap-highlight-color:transparent}
+.schi b{display:block;margin-top:2px;font:400 23px/25px "Antic Didone","AD Ersatz",serif;color:var(--licht)}
+.schi button:active,.schi button.an{background:#3b2c17;box-shadow:inset 0 0 0 1.5px var(--licht),0 0 18px rgba(255,206,130,.35)}}
+@media(min-width:400px) and (max-width:620px){.schi button{font-size:13.5px}}
+@media(max-width:620px) and (max-height:800px){.v2 .inf{margin-top:12px;gap:2px}.v2 .schi{margin-top:10px}.schi button{min-height:48px;padding:3px 5px 2px}.schi b{margin-top:0;font-size:21px;line-height:23px}.v2 .auf .t{padding-bottom:0}}
+@media(max-width:385px){.v2 .inf{margin-top:9px;gap:1px;font-size:13.5px;line-height:20px}.v2 .inf .st{font-size:12px;letter-spacing:.5px}.v2 .inf span{gap:6px}.v2 .schi{margin-top:8px}.schi button{min-height:54px;padding:3px 3px 2px;line-height:15px}.schi b{margin-top:0;font-size:20px;line-height:21px}.v2 .auf .t{padding-bottom:0}}
+/* Lampe fuehren: Licht wandert ueber das Foto */
+.auf .f{position:relative}
+.lh{position:absolute;inset:3px;z-index:2;overflow:hidden;pointer-events:none;opacity:0;--c:42px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.lh i{position:absolute;left:-110%;top:0;width:220%;height:1200px;margin-top:-600px;will-change:transform}
+.lh.wm{mix-blend-mode:overlay}
+.lh.wm i{background:radial-gradient(38% 30% at 50% 50%,rgba(255,220,156,.76),rgba(255,206,132,.5) 38%,rgba(255,200,120,.16) 72%,rgba(255,200,120,0) 100%)}
+@media(max-width:980px){.lh{--c:24px}.lh i{height:760px;margin-top:-380px}}
+@media(max-width:620px){.f .lh{top:21px}}
+/* Flakon */
+.v2 .pa>svg{display:none}
+.v2 .pa .fl{display:block;position:relative;width:62px;height:78px;padding:0;margin:-2px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v2 .pa .fl svg{display:block;width:62px;height:78px;overflow:visible}
+.fl .kp{transition:transform .16s}.fl.sp1 .kp{transform:translateY(2.5px)}
+.fl i{position:absolute;left:48px;top:14px;width:30px;height:30px;margin:-15px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(226,250,249,.5),rgba(190,238,239,.2) 50%,rgba(150,225,228,0))}
+.v2 .pa h3,.v2 .pa p{position:relative}
+@media(max-width:1180px){.v2 .pa .fl{grid-row:1/3;align-self:center}}
+
+/* Julia 23.12.: Foto kommt beim Darueberfahren sanft naeher, der Rahmen steht */
+.sp>span{position:relative}
+.zo{position:absolute;inset:3px;display:block;overflow:hidden;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.sp .zo img{position:absolute!important;inset:0;width:100%!important;height:100%!important;min-height:0!important;clip-path:none;transition:transform .55s cubic-bezier(.25,.6,.3,1)}
+.tr .zo img{transform-origin:50% 12%}
+@media(hover:hover){.sp:hover .zo img{transform:scale(1.055)}}
+/* Leuchte: heller, ihr Licht laeuft weich auf die Wand */
+.sl .la svg{position:relative;transition:filter .4s}
+.sl .la::before{content:"";position:absolute;left:50%;top:50%;width:360px;height:300px;margin:-150px 0 0 -180px;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(closest-side,rgba(255,220,156,.62),rgba(255,208,134,.3) 34%,rgba(255,202,124,.1) 68%,rgba(255,200,120,0))}
+.auf .sl .la::before{width:620px;height:520px;margin:-260px 0 0 -310px}
+@media(hover:hover){.sl .la:hover::before{opacity:1}.sl .la:hover svg{filter:brightness(1.2) drop-shadow(0 0 12px rgba(255,226,170,.85))}}
+/* Bewertungen: jede im eigenen Rahmen */
+.bw{gap:12px;align-content:stretch}
+.bw blockquote{position:relative;isolation:isolate;padding:13px 18px 12px;font-size:15.5px;line-height:1.4;background:#8c744c;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);transition:background .35s}
+.bw blockquote::before{content:"";position:absolute;inset:1.5px;z-index:-1;background:#0f2f32;clip-path:polygon(11.400px 0,calc(100% - 11.400px) 0,100% 11.400px,100% calc(100% - 11.400px),calc(100% - 11.400px) 100%,11.400px 100%,0 calc(100% - 11.400px),0 11.400px);transition:background .35s}
+.bw cite{font-size:14.5px;margin-top:3px}
+@media(hover:hover){.bw blockquote:hover{background:var(--licht)}.bw blockquote:hover::before{background:#1b4344}}
+@media(max-width:620px){.bw{gap:12px}.bw blockquote{grid-column:1/3;padding:14px 16px 13px;font-size:16px}}
+</style><style id="start-css">.auf .sl,.auf .f{transition:opacity .3s}.warte-s .auf .sl,.warte-f .auf .f{opacity:0}@media(prefers-reduced-motion:reduce){.auf .sl,.auf .f{transition:none}}</style>
+<script>document.documentElement.classList.add('warte-s','warte-f')</script>
+</head><body>
 <header><div class="in"><a href="#top" aria-label="Baden Hairlounge, nach oben"><img src="logo.webp" alt="Baden Hairlounge" width="269" height="193"></a>
 <nav><a href="#preise">Preise</a><a href="#team">Team</a><a href="#salon">Salon</a><a href="#kontakt">Kontakt</a></nav>
 <a class="kon" href="https://www.instagram.com/baden_hairlounge" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg><span>Instagram</span></a><a class="kon" href="tel:+41562104954" aria-label="Telefon 056 210 49 54"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.700 4.500-2.200 1.600a12 12 0 0 0 5.400 5.400l1.600-2.200L20 15v4a1.500 1.500 0 0 1-1.600 1.500C10.500 20 4 13.500 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></svg><span>056 210 49 54</span></a><a class="k" href="https://badenhairlounge.setmore.com/" target="_blank" rel="noopener"><span>Termin<span class="grossnur"> buchen</span></span></a></div></header>
@@ -175,20 +230,32 @@ section{padding:36px 18px}.auf{padding:62px 18px 0}.auf .sl{margin:0;width:44px;
 <div class="kn"><a class="k" href="https://badenhairlounge.setmore.com/" target="_blank" rel="noopener">Termin buchen</a><a class="k k2" href="#preise">Preise ansehen</a></div>
 <div class="inf"><span class="status"><span class="dot"></span><i style="font-style:normal"></i></span><span><span class="st" aria-label="5 Sterne">★★★★★</span> 5,0 · 201 Google-Bewertungen</span></div></div>
 <div class="sl" aria-hidden="true"><div class="wl"></div><div class="met"><div class="win"><div class="hell"></div></div></div><div class="la"></div></div>
-<div class="f"><span class="sp"><span><img src="lounge.webp" srcset="lounge_t1260.webp 1260w, lounge.webp 1800w" sizes="(max-width:620px) calc(133.4vw - 131px), 1800px" alt="Wartebereich der Baden Hairlounge mit Ledersofa, türkiser Säule und Empfang" width="1800" height="1013" fetchpriority="high"></span></span></div></div></section>
+<div class="f"><span class="sp"><span><i class="zo"><img src="lounge.webp" srcset="lounge_t1260.webp 1260w, lounge.webp 1800w" sizes="(max-width:620px) calc(133.4vw - 131px), 1800px" alt="Wartebereich der Baden Hairlounge mit Ledersofa, türkiser Säule und Empfang" width="1800" height="1013" fetchpriority="high"></i></span></span></div></div></section>
+<script id="start-js">
+/* Erster Bildschirm: Rahmen, Foto und Saeule erscheinen zusammen, wenn die Bilder da sind. Fehlt das Foto oder dauert es ueber 4 s, kommt die Saeule allein und das Foto, sobald es da ist */
+(function(){
+var c=document.documentElement.classList,b=document.querySelector('.auf .f img'),foto=0,weg=0,offen=2,um=0;
+function pruef(){if(!offen&&(foto||weg)||um)c.remove('warte-s');if(foto&&(!offen||um))c.remove('warte-f')}
+function da(){if(foto||!b.naturalWidth)return;var f=function(){foto=1;pruef()};setTimeout(f,900);if(b.decode)b.decode().then(f,f);else f()}
+['messing_dunkel.webp','messing_hell.webp'].forEach(function(u){var i=new Image();i.onload=i.onerror=function(){offen--;pruef()};i.src=u});
+b.addEventListener('load',da);b.addEventListener('error',function(){weg=1;pruef()});
+if(b.complete){if(b.naturalWidth)da();else if(b.currentSrc)weg=1}
+setTimeout(function(){um=1;pruef()},4000);
+})();
+</script>
 <section id="preise"><div class="in"><h2>Was darf es sein?</h2><div class="pg" data-r="0"><div class="reiter"><button type="button" aria-pressed="true">Haar</button><button type="button" aria-pressed="false">Bart und Extras</button></div>
 <fieldset class="gr h" data-g="haar" aria-label="Haar"><div class="sl" aria-hidden="true"><div class="met"><div class="win"><div class="hell"></div></div></div><div class="la zieh"></div></div><h3>Haar</h3><div class="li"><label><input type="radio" name="haar" value=""><span>Ohne Haarschnitt</span><b></b></label><label><input type="radio" name="haar" value="fade" checked><span>Fade Haircut</span><b>28</b></label><label><input type="radio" name="haar" value="lang"><span>Schulterlang</span><b>35</b></label><label><input type="radio" name="haar" value="masch"><span>Maschine, eine Länge</span><b>25</b></label><label><input type="radio" name="haar" value="farbe"><span>Haare färben</span><b>ab 35</b></label><label><input type="radio" name="haar" value="stud"><span>Studenten und Lehrlinge</span><b>25</b></label><label><input type="radio" name="haar" value="jug"><span>Jugendliche bis 16</span><b>25</b></label><label><input type="radio" name="haar" value="kind"><span>Kinder bis 12</span><b>25</b></label></div></fieldset><fieldset class="gr " data-g="bart" aria-label="Bart"><div class="sl" aria-hidden="true"><div class="met"><div class="win"><div class="hell"></div></div></div><div class="la zieh"></div></div><h3>Bart</h3><div class="li"><label><input type="radio" name="bart" value="" checked><span>Ohne Bart</span><b></b></label><label><input type="radio" name="bart" value="pflege"><span>Pflege und Trimmung</span><b>20</b></label><label><input type="radio" name="bart" value="nass"><span>Nassrasur</span><b>20</b></label><label><input type="radio" name="bart" value="kont"><span>Haar- und Bartkonturen</span><b>25</b></label></div></fieldset><fieldset class="gr x" data-g="extra" aria-label="Extras"><div class="sl" aria-hidden="true"><div class="met"><div class="win"><div class="hell"></div></div></div><div class="la zieh"></div></div><h3>Extras</h3><div class="li"><label><input type="radio" name="extra" value="" checked><span>Ohne Extras</span><b></b></label><label><input type="radio" name="extra" value="wasch"><span>Waschen</span><b>5</b></label><label><input type="radio" name="extra" value="braue"><span>Augenbrauen mit Faden</span><b>10</b></label><label><input type="radio" name="extra" value="beide"><span>Beides</span><b>15</b></label></div></fieldset>
 <div class="th"><div class="pk" role="group" aria-label="Pakete"><button type="button" data-p="komplett"><span>Komplettpaket<small>Schnitt, Bart, Augenbrauen, Haarwäsche</small></span><b>59</b></button><button type="button" data-p="bart">Haircut &amp; Bart<b>48</b></button><button type="button" data-p="braue">Schnitt, Haarwäsche, Augenbrauen<b>43</b></button><button type="button" data-p="styl">Schnitt, Haarwäsche, Styling<b>33</b></button></div>
 <div class="su" aria-live="polite"><div class="n" id="sn">Fade Haircut</div><div class="z"><b id="sz">CHF 28</b><small id="sd">30 Min.</small></div><a class="k" href="https://badenhairlounge.setmore.com/" target="_blank" rel="noopener">Termin buchen</a><small>Freie Zeiten sehen Sie bei Setmore</small></div></div></div></div></section>
-<section id="team"><div class="in"><h2>Hussein, Adam und Ali</h2><div class="tm"><div class="tr"><figure><span class="sp"><span><img src="hussein.webp" srcset="hussein_t350.webp 350w, hussein.webp 660w" sizes="(max-width:620px) calc(33.3vw - 26px), 660px" alt="Hussein, Barber" width="660" height="844" loading="lazy"></span></span><figcaption><b>Hussein</b>Barber seit 2015</figcaption></figure><figure><span class="sp"><span><img src="adam.webp" srcset="adam_t350.webp 350w, adam.webp 660w" sizes="(max-width:620px) calc(33.3vw - 26px), 660px" alt="Adam, Barber" width="660" height="844" loading="lazy"></span></span><figcaption><b>Adam</b>Barber seit 2018</figcaption></figure><figure><span class="sp"><span><img src="ali.webp" srcset="ali_t350.webp 350w, ali.webp 660w" sizes="(max-width:620px) calc(33.3vw - 26px), 660px" alt="Ali, Barber" width="660" height="844" loading="lazy"></span></span><figcaption><b>Ali</b>Barber seit 2018</figcaption></figure></div>
+<section id="team"><div class="in"><h2>Hussein, Adam und Ali</h2><div class="tm"><div class="tr"><figure><span class="sp"><span><i class="zo"><img src="hussein_b.webp" srcset="hussein_b350.webp 350w, hussein_b.webp 960w" sizes="(max-width:620px) calc(33.3vw - 26px), 660px" alt="Hussein, Barber" width="660" height="844" loading="lazy"></i></span></span><figcaption><b>Hussein</b>Barber seit 2015</figcaption></figure><figure><span class="sp"><span><i class="zo"><img src="adam_b.webp" srcset="adam_b350.webp 350w, adam_b.webp 960w" sizes="(max-width:620px) calc(33.3vw - 26px), 660px" alt="Adam, Barber" width="660" height="844" loading="lazy"></i></span></span><figcaption><b>Adam</b>Barber seit 2018</figcaption></figure><figure><span class="sp"><span><i class="zo"><img src="ali_b.webp" srcset="ali_b350.webp 350w, ali_b.webp 960w" sizes="(max-width:620px) calc(33.3vw - 26px), 660px" alt="Ali, Barber" width="660" height="844" loading="lazy"></i></span></span><figcaption><b>Ali</b>Barber seit 2018</figcaption></figure></div>
 <div class="bw"><div class="g"><b>5,0</b><span><span class="st" aria-label="5 Sterne">★★★★★</span><br>201 Bewertungen bei Google</span></div>
 <blockquote class="w">Mein absoluter Stammcoiffeur in Baden! Ich gehe immer hierher zum Haareschneiden und bin jedes Mal top zufrieden. Die Übergänge sitzen perfekt, der Service ist mega freundlich und man fühlt sich einfach wohl. Klare Empfehlung!<cite>azad Isa</cite></blockquote>
 <blockquote>Sehr beeindruckt von diesem Laden. Der Friseur Hussein macht seinen Job richtig gut.<cite>B B</cite></blockquote>
 <blockquote lang="en">The best barbershop in town, and the staff are all so friendly!<cite>Azmir Pane</cite></blockquote>
 <blockquote class="w">Top Haarschnitt vom Huseyn.<br>Hat sich Mühe gegeben und man sieht es das er schneiden kann&nbsp;. Gerne wieder<cite>Fabio Pantaleo</cite></blockquote></div></div></div></section>
-<section id="salon"><div class="in"><h2>So sieht es bei uns aus</h2><div class="sa"><button type="button" aria-label="Foto vergrössern: Salon"><span class="sp"><span><img src="raum.webp" srcset="raum_t360.webp 360w, raum_t660.webp 660w, raum.webp 900w" sizes="(max-width:620px) calc(33.3vw - 22px), (max-width:1100px) 28vw, 320px" alt="Barberstuhl, Spiegel mit Lichtrahmen und Kristallleuchten" width="900" height="1199" loading="lazy"></span></span></button><button type="button" aria-label="Foto vergrössern: Arbeit"><span class="sp"><span><img src="arbeit.webp" srcset="arbeit_t360.webp 360w, arbeit_t660.webp 660w, arbeit.webp 900w" sizes="(max-width:620px) calc(33.3vw - 22px), (max-width:1100px) 28vw, 320px" alt="Ein Barber schneidet einem Kunden die Haare" width="900" height="1200" loading="lazy"></span></span></button><button type="button" aria-label="Foto vergrössern: Haarschnitt"><span class="sp"><span><img src="schnitt.webp" srcset="schnitt_t360.webp 360w, schnitt_t660.webp 660w, schnitt.webp 900w" sizes="(max-width:620px) calc(33.3vw - 22px), (max-width:1100px) 28vw, 320px" alt="Fertiger Haarschnitt mit Bart im Profil" width="900" height="1199" loading="lazy"></span></span></button>
+<section id="salon"><div class="in"><h2>So sieht es bei uns aus</h2><div class="sa"><button type="button" aria-label="Foto vergrössern: Salon"><span class="sp"><span><i class="zo"><img src="raum.webp" srcset="raum_t360.webp 360w, raum_t660.webp 660w, raum.webp 900w" sizes="(max-width:620px) calc(33.3vw - 22px), (max-width:1100px) 28vw, 320px" alt="Barberstuhl, Spiegel mit Lichtrahmen und Kristallleuchten" width="900" height="1199" loading="lazy"></i></span></span></button><button type="button" aria-label="Foto vergrössern: Arbeit"><span class="sp"><span><i class="zo"><img src="arbeit.webp" srcset="arbeit_t360.webp 360w, arbeit_t660.webp 660w, arbeit.webp 900w" sizes="(max-width:620px) calc(33.3vw - 22px), (max-width:1100px) 28vw, 320px" alt="Ein Barber schneidet einem Kunden die Haare" width="900" height="1200" loading="lazy"></i></span></span></button><button type="button" aria-label="Foto vergrössern: Haarschnitt"><span class="sp"><span><i class="zo"><img src="schnitt.webp" srcset="schnitt_t360.webp 360w, schnitt_t660.webp 660w, schnitt.webp 900w" sizes="(max-width:620px) calc(33.3vw - 22px), (max-width:1100px) 28vw, 320px" alt="Fertiger Haarschnitt mit Bart im Profil" width="900" height="1199" loading="lazy"></i></span></span></button>
 <div class="pa"><svg viewBox="0 0 58 74" fill="none" stroke="#d3a45d" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true"><path d="M7 32h44v36a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4z"/><path d="M13 48h32v18H13z" fill="rgba(57,188,198,.35)" stroke="none"/><path d="M18 32v-6h22v6M23 26V12h12v14M35 17h7"/><path d="M48 10h.01M54 6h.01M54 14h.01" stroke-width="3.500" stroke-linecap="round" stroke="#ffe0ac"/></svg><h3>Parfum auffrischen</h3><p>In unserem Salon können Sie sich kostenlos mit einem hochwertigen Duft auffrischen.</p></div></div></div></section>
-<section id="kontakt"><div class="in"><h2>Öffnungszeiten und Anfahrt</h2><div class="ko"><div class="f"><span class="sp"><span><img src="front.webp" srcset="front_t1130.webp 1130w, front.webp 1400w" sizes="(max-width:620px) calc(100vw - 42px), (max-width:1100px) 90vw, 500px" alt="Schaufenster und Eingang der Baden Hairlounge am Abend" width="1400" height="1050" loading="lazy"></span></span></div>
+<section id="kontakt"><div class="in"><h2>Öffnungszeiten und Anfahrt</h2><div class="ko"><div class="f"><span class="sp"><span><i class="zo"><img src="front.webp" srcset="front_t1130.webp 1130w, front.webp 1400w" sizes="(max-width:620px) calc(100vw - 42px), (max-width:1100px) 90vw, 500px" alt="Schaufenster und Eingang der Baden Hairlounge am Abend" width="1400" height="1050" loading="lazy"></i></span></span></div>
 <div class="ho"><div class="status st1"><span class="dot"></span><i style="font-style:normal"></i></div><div id="tage" style="display:block;padding:0;background:none"></div></div>
 <div class="ad"><address><b>Baden Hairlounge</b><br>Stadtturmstrasse 1<br>5400 Baden</address><div><a class="kon" href="tel:+41562104954"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.700 4.500-2.200 1.600a12 12 0 0 0 5.400 5.400l1.600-2.200L20 15v4a1.500 1.500 0 0 1-1.600 1.500C10.500 20 4 13.500 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></svg>056 210 49 54</a><br><a class="kon" href="mailto:badenhairlounge@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>badenhairlounge@gmail.com</a><br><a class="kon" href="https://www.instagram.com/baden_hairlounge" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>Instagram</a>&emsp;<a class="kon" href="https://www.tiktok.com/@baden_hairlounge" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.500a3.800 3.800 0 1 1-3.800-3.800M14 4c.3 2.600 2 4.300 4.700 4.500"/></svg>TikTok</a></div><p>Parkhaus: Gstühlplatz 3</p><a class="k" href="https://www.google.com/maps/dir/?api=1&destination=Baden+Hairlounge%2C+Stadtturmstrasse+1%2C+5400+Baden" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Route planen</a></div></div></div></section></main>
 <footer><div class="in"><span>Baden Hairlounge Inh. Omar</span><span class="re"><button type="button" data-d="imp">Impressum</button><button type="button" data-d="dat">Datenschutz</button></span><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur&nbsp;zur&nbsp;Ansicht</span></div></footer>
@@ -234,8 +301,8 @@ function zeiten(){
   var H='';for(var k=0;k<7;k++){var d=tag(n,k);H+='<div'+(k?'':' class="he"')+'><span>'+(k?d.n:'Heute, '+d.n)+' '+d.dt+'</span><span>'+(d.f?'Zeiten auf Anfrage':d.zu?'Geschlossen':'9:00 bis '+d.bis+':00')+'</span></div>'}
   $('#tage').innerHTML=H;return offen}
 /* Erster Bildschirm: die Leuchte geht einmal sanft an */
-held=Saeule($('.auf .sl'));var wl=$('.wl');
-function heldY(){held.mass();var y=held.hoehe()*(innerWidth>980?.46:.5);held.nach(y,true);wl.style.transform='translate3d(0,'+y+'px,0)'}
+held=Saeule($('.auf .sl'));var wl=$('.wl'),hz=null;
+function heldY(){held.mass();var y=held.hoehe()*(hz===null?(innerWidth>980?.46:.5):hz);held.nach(y,true);wl.style.transform='translate3d(0,'+y+'px,0)'}
 var offen=zeiten(),ende=offen?1:.75;
 heldY();
 if(ruhig){held.licht(ende);wl.style.opacity=ende}else{held.licht(0);wl.style.opacity=0;
@@ -286,6 +353,59 @@ var dl=$('#foto');$$('.sa button').forEach(function(b){b.addEventListener('point
 dl.addEventListener('click',function(){dl.close()});
 $$('footer button').forEach(function(b){b.addEventListener('click',function(){document.getElementById(b.dataset.d).showModal()})});
 $$('dialog.tx').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.closest('button'))d.close()})});
+/* Ansicht 2: Schilder, Licht auf dem Foto, Flakon */
+(function(){
+var H=document.documentElement,auf=$('.auf'),f=$('.auf .f'),la=$('.auf .la');
+function neu(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e}
+/* 1 Schilder */
+var sc=neu('div','schi','<button type="button" data-p="fade" aria-label="Fade Haircut, CHF 28">Fade Haircut<b>28</b></button><button type="button" data-p="bart" aria-label="Haircut &amp; Bart, CHF 48">Haircut &amp;&nbsp;Bart<b>48</b></button><button type="button" data-p="komplett" aria-label="Komplettpaket, CHF 59">Komplett&shy;paket<b>59</b></button>');
+sc.setAttribute('role','group');sc.setAttribute('aria-label','Beliebt');$('.auf .t').appendChild(sc);
+var wt;
+$$('button',sc).forEach(function(b){b.addEventListener('click',function(){
+  var p=PK[b.dataset.p]||['fade','',''],z=$('#preise'),r=$$('.reiter button')[b.dataset.p==='fade'?0:1],n=0,vor=-1;
+  b.classList.add('an');setTimeout(function(){b.classList.remove('an')},450);
+  r.click();z.scrollIntoView({behavior:ruhig?'auto':'smooth'});clearInterval(wt);
+  /* erst ankommen, dann gleiten die Leuchten */
+  wt=setInterval(function(){var y=scrollY;n++;if((y===vor&&n>3)||n>25){clearInterval(wt);W={haar:p[0],bart:p[1],extra:p[2]};zeige();G.forEach(function(g){stelle(g)})}vor=y},70)})});
+/* 2 Licht */
+var wm=neu('div','lh wm','<i></i>');f.appendChild(wm);wm.setAttribute('aria-hidden','true');
+var akt=0,ziel=0,raf=0,zug=false,hov=0,off=0,yy=0,ft=0,fh=1;
+function ort(){var a=$('.auf .sl').getBoundingClientRect(),b=wm.getBoundingClientRect();ft=b.top-a.top;fh=b.height}
+function mal(){var v=yy-ft,d=v<0?-v:v>fh?v-fh:0,n=Math.max(0,1-d/150),o=akt*n*n*(3-2*n);
+  $('i',wm).style.transform='translate3d(0,'+v.toFixed(1)+'px,0)';wm.style.opacity=o.toFixed(3)}
+function lauf(){akt+=(ziel-akt)*.14;if(Math.abs(ziel-akt)<.01)akt=ziel;mal();raf=akt===ziel?0:requestAnimationFrame(lauf)}
+function an(z){ziel=z;if(ruhig){akt=z;mal();return}if(!raf)raf=requestAnimationFrame(lauf)}
+function richt(){an(hz!==null&&H.classList.contains('v2')?1:hov?.75:0)}
+function ruhe(){return held.hoehe()*(innerWidth>980?.46:.5)}
+function zu(y){yy=y;held.nach(y,true);wl.style.transform='translate3d(0,'+y+'px,0)';mal()}
+la.addEventListener('pointerdown',function(e){if(e.button||!H.classList.contains('v2'))return;zug=true;ort();yy=held.wert();off=e.clientY-yy;la.setPointerCapture(e.pointerId);e.preventDefault()});
+la.addEventListener('pointermove',function(e){if(!zug)return;var h=held.hoehe(),y=Math.max(34,Math.min(h-44,e.clientY-off));hz=y/h;richt();zu(y)});
+function los(){if(!zug)return;zug=false;if(Math.abs(yy-ruhe())<14){hz=null;richt();zu(ruhe())}}
+la.addEventListener('pointerup',los);la.addEventListener('pointercancel',los);la.addEventListener('lostpointercapture',los);
+la.addEventListener('pointerenter',function(e){if(e.pointerType==='touch')return;hov=1;ort();yy=held.wert();richt()});
+la.addEventListener('pointerleave',function(){hov=0;richt()});
+function setz(){ort();yy=held.wert();mal()}
+addEventListener('resize',function(){setTimeout(setz,140)});addEventListener('load',setz);
+/* 3 Flakon */
+var pa=$('.pa'),fl=neu('button','fl','<svg viewBox="0 0 62 78" aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#e6fbfa" stop-opacity=".62"/><stop offset=".14" stop-color="#bfe9ea" stop-opacity=".2"/><stop offset=".8" stop-color="#9fdfe2" stop-opacity=".14"/><stop offset="1" stop-color="#e6fbfa" stop-opacity=".5"/></linearGradient><linearGradient id="ff" x1="0" x2="1"><stop offset="0" stop-color="#137c86"/><stop offset=".25" stop-color="#4fd3da"/><stop offset=".6" stop-color="#2bb0ba"/><stop offset="1" stop-color="#0f6b75"/></linearGradient><linearGradient id="fm" x1="0" x2="1"><stop offset="0" stop-color="#5a3816"/><stop offset=".2" stop-color="#b98444"/><stop offset=".38" stop-color="#ffedc0"/><stop offset=".52" stop-color="#d6a157"/><stop offset=".8" stop-color="#87571f"/><stop offset="1" stop-color="#c99650"/></linearGradient></defs>'
++'<ellipse cx="31" cy="75" rx="23" ry="2.500" fill="#04181a" opacity=".55"/>'
++'<path d="M13 32h36q4 0 4 4v34q0 4-4 4H13q-4 0-4-4V36q0-4 4-4z" fill="#0c3134"/><path d="M13 32h36q4 0 4 4v34q0 4-4 4H13q-4 0-4-4V36q0-4 4-4z" fill="url(#fg)"/>'
++'<path d="M13 45h36v22q0 3-3 3H16q-3 0-3-3z" fill="url(#ff)"/><ellipse cx="31" cy="45" rx="18" ry="2.200" fill="#9beef0"/><path d="M31 27v38" stroke="#dff8f7" stroke-opacity=".5" stroke-width="1.500"/>'
++'<path d="M14.500 37v31" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/><path d="M47.500 39v16" stroke="#fff" stroke-opacity=".35" stroke-width="1.500" stroke-linecap="round"/><path d="M13 32h36q4 0 4 4v34q0 4-4 4H13q-4 0-4-4V36q0-4 4-4z" fill="none" stroke="#d8f4f3" stroke-opacity=".6" stroke-width="1.200"/>'
++'<rect x="20" y="26" width="22" height="6.500" rx="1.200" fill="url(#fm)"/><path d="M20 28.600h22" stroke="#6b451c" stroke-width=".8"/><g class="kp"><rect x="24" y="8" width="14" height="17" rx="2" fill="url(#fm)"/><ellipse cx="31" cy="8.800" rx="6.800" ry="1.700" fill="#ffeec8"/><rect x="37" y="12.500" width="7" height="3.600" rx="1.200" fill="url(#fm)"/></g></svg>');
+fl.type='button';fl.setAttribute('aria-label','Duft versprühen');pa.insertBefore(fl,pa.firstChild);
+fl.addEventListener('click',function(){
+  fl.classList.add('sp1');setTimeout(function(){fl.classList.remove('sp1')},220);if(ruhig||!fl.animate)return;
+  for(var k=0;k<22;k++)(function(k){var i=neu('i'),t=k<13,x=t?34+Math.random()*52:16+k*3+Math.random()*16,y=(Math.random()-.5)*(t?46:26)*(x/60)-6,g=t?.1+Math.random()*.1:.6+Math.random()*.7;fl.appendChild(i);
+    i.animate([{opacity:0,transform:'translate(0,0) scale('+g*.2+')'},{opacity:t?1:.55,transform:'translate('+x*.7+'px,'+y*.7+'px) scale('+g*.8+')',offset:.25},{opacity:0,transform:'translate('+x*1.2+'px,'+(y*1.2-(t?0:9))+'px) scale('+g*(t?1:1.7)+')'}],{duration:850+Math.random()*450,delay:Math.random()*150,easing:'cubic-bezier(.12,.7,.35,1)',fill:'backwards'}).onfinish=function(){i.remove()}})(k)});
+/* Schalter 1 und 2 */
+var v=neu('div','v12','<button type="button" aria-label="Ansicht 1"><span>1</span></button><button type="button" aria-label="Ansicht 2"><span>2</span></button>');
+v.setAttribute('role','group');v.setAttribute('aria-label','Ansicht');$('header .in').appendChild(v);
+function wahl(k){H.classList.toggle('v2',k===2);la.classList.toggle('zieh',k===2);$$('button',v).forEach(function(b,i){b.setAttribute('aria-pressed',i+1===k)});
+  if(k===1){hz=null;akt=ziel=0}mass();setz()}
+$$('button',v).forEach(function(b,i){b.addEventListener('click',function(){wahl(i+1);var u=new URL(location.href);if(i)u.searchParams.set('v','2');else u.searchParams.delete('v');try{history.replaceState(null,'',u)}catch(x){}})});
+wahl(new URLSearchParams(location.search).get('v')==='2'?2:1);
+})();
 })();
 </script>
 <script id="bild-nachladen-js">
