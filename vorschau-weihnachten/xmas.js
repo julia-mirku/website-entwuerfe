@@ -457,7 +457,7 @@ function crop(src) {
   return 'background-size:' + (W * 100).toFixed(1) + '% ' + (H * 100).toFixed(1) + '%;background-position:' + (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%';
 }
 /* 21.12: gemalte Kugeln, eine pro Muster; ohne eigene Kugel bleibt der runde Ausschnitt */
-var XKUGEL = ' kalvaro uferlicht kiku lindengarten linea9 vernis chaesi_karte aurin velin bunstube bubblecut kardelen narhof sonnenberg kumo ';
+var XKUGEL = ' kalvaro uferlicht kiku lindengarten linea9 vernis seeglas chaesi_karte aurin velin bunstube bubblecut kardelen narhof sonnenberg kumo ';
 function kugel(src) {
   var m = /([\w-]+)\.jpg/.exec(src || '');
   if (m && XKUGEL.indexOf(' ' + m[1] + ' ') > -1) return '<img class="xb-b" src="kugeln/' + m[1] + '.webp" width="248" height="312" alt="" decoding="async" fetchpriority="low" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:100%">';
