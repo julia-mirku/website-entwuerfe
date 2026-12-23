@@ -201,22 +201,21 @@ nav a{transition:background-size .3s,scale .4s cubic-bezier(.2,.8,.2,1)}
 .pf{transition:background .25s,transform .25s,opacity .25s,scale .4s cubic-bezier(.2,.8,.2,1)}
 .logo,.logo .z,.mm summary,.mm a,.halt,.abzug,.mini,#tage li,.gut li svg,.duft li,.duft li::before,.schildm,.pk{transition:scale .4s cubic-bezier(.2,.8,.2,1),rotate .4s cubic-bezier(.2,.8,.2,1),background-color .4s,box-shadow .4s}
 .logo,.mm a,.duft li,footer a,footer button{transform-origin:0 50%}
-.btn.jr-beruehrt{scale:1.05}.logo.jr-beruehrt{scale:1.05}.logo.jr-beruehrt .z{rotate:-7deg}
-nav a.jr-beruehrt,.mm a.jr-beruehrt,footer span a.jr-beruehrt,footer button.jr-beruehrt{scale:1.06}
-.mm summary.jr-beruehrt{scale:1.12;background-color:#d4a84573}.pf.jr-beruehrt:not(:disabled){scale:1.15}
-.halt.jr-beruehrt{scale:1.02}
-.abzug.jr-beruehrt{scale:1.05;rotate:-1.2deg;position:relative;z-index:3}.hochf.jr-beruehrt,.oel .abzug.jr-beruehrt{scale:1.025;rotate:none}
-.pk.jr-beruehrt{background-color:#ffe6a0}.pk.jr-beruehrt .mini{scale:1.28;rotate:-9deg}
-#tage li.jr-beruehrt{scale:1.04;position:relative;z-index:1}#tage li.jr-beruehrt:not(.heute){background-color:#dfeafa42}
-.gut li.jr-beruehrt svg{scale:1.3;rotate:-9deg}
-.duft li.jr-beruehrt{scale:1.03}.duft li.jr-beruehrt::before{scale:1.5 1.25}
-.schildm.jr-beruehrt{scale:1.08;rotate:3deg}
-.logo.jr-beruehrt,.logo.jr-beruehrt .z,.btn.jr-beruehrt,nav a.jr-beruehrt,.mm .jr-beruehrt,.pf.jr-beruehrt,.halt.jr-beruehrt,.abzug.jr-beruehrt,.pk.jr-beruehrt,.pk.jr-beruehrt .mini,#tage li.jr-beruehrt,.gut li.jr-beruehrt svg,.duft li.jr-beruehrt,.duft li.jr-beruehrt::before,.schildm.jr-beruehrt{transition-duration:.18s}
+/* Finger: Text bleibt stehen und antwortet mit Farbe, Bilder wachsen in einem weichen Zug auf eigener Ebene */
+.jr-finger :is(.logo .z,.abzug img,.halt,.schildm,.pk .mini,.gut li svg){will-change:transform;transition:scale .45s cubic-bezier(.3,0,.2,1)}
+.jr-finger .jr-beruehrt .z{scale:1.1}.jr-finger .halt.jr-beruehrt{scale:1.02}.jr-finger .schildm.jr-beruehrt{scale:1.06}
+.jr-finger .abzug.jr-beruehrt img{scale:1.04}.jr-finger .hochf.jr-beruehrt img,.jr-finger .oel .abzug.jr-beruehrt img{scale:1.02}
+.jr-finger .pk.jr-beruehrt{background-color:#ffe6a0}.jr-finger .pk.jr-beruehrt .mini{scale:1.18}.jr-finger .gut li.jr-beruehrt svg{scale:1.25}
+.jr-finger .btn.jr-beruehrt,.jr-finger .pf.jr-beruehrt{transform:none}.jr-finger .rot.jr-beruehrt{background:#6d081d}.jr-finger .mm summary.jr-beruehrt{background-color:#d4a84573}
+.jr-finger #tage li{transition:color .3s,background-color .4s}.jr-finger #tage li.jr-beruehrt{color:#1f45b8}.jr-finger #tage li.jr-beruehrt:not(.heute){background-color:#dfeafa42}
+.jr-finger .duft li{transition:background-color .35s}.jr-finger .duft li.jr-beruehrt{background-color:#d4a84573}
 /* Dasselbe unter der Maus */
 @media(hover:hover){.logo:hover{scale:1.05}.logo:hover .z{rotate:-7deg}.mm summary:hover{scale:1.12;background-color:#d4a84573}.halt:hover{scale:1.02}.abzug:hover{scale:1.05;rotate:-1.2deg;position:relative;z-index:3}.hochf:hover,.oel .abzug:hover{scale:1.025;rotate:none}.pk:hover{background-color:#ffe6a0}.pk:hover .mini{scale:1.28;rotate:-9deg}#tage li:hover{scale:1.04;position:relative;z-index:1}#tage li:hover:not(.heute){background-color:#dfeafa42}.gut li:hover svg{scale:1.3;rotate:-9deg}.duft li:hover{scale:1.03}.duft li:hover::before{scale:1.5 1.25}.schildm:hover{scale:1.08;rotate:3deg}}
-/* Preiszeile unter dem Finger: gleicher Ton wie unter der Maus, Streifen und Einzug kommen aus der :hover-Regel */
-.jr-finger .zeile{transition:background-size .45s cubic-bezier(.2,.8,.3,1),padding .3s,background-color .35s}
-.jr-finger .zeile.jr-beruehrt{background-color:#d4a84573;transition-duration:.45s,.15s,.06s}
+/* Preiszeile unter dem Finger: gleicher Ton wie unter der Maus, der Streifen kommt aus der :hover-Regel */
+.jr-finger .zeile{transition:background-size .45s cubic-bezier(.2,.8,.3,1),background-color .35s}
+.jr-finger .zeile.jr-beruehrt{background-color:#d4a84573;padding-left:14px;transition-duration:.45s,.06s}
+@media(max-width:1180px){.jr-finger .zeile.jr-beruehrt{padding-left:10px}}
+.jr-finger .zeile[aria-pressed=true].jr-beruehrt{background-image:linear-gradient(#e3bd62,#e3bd62)}
 /* Verweis auf Google: am Computer rechts neben der Überschrift, sonst unter den Karten */
 .goog{background:none;white-space:normal;text-align:center;line-height:1.25;min-height:50px;height:auto;padding-block:8px}
 @media(min-width:941px){.stimmen{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.stimmen .kar{grid-area:2/1/auto/-1}.goog{grid-area:1/2;margin-bottom:26px}}
@@ -467,18 +466,15 @@ const marke=$('.halt'),gl=$('#glanz'),glanz=v=>gl.setAttribute('gradientTransfor
 const blitz=()=>{cancelAnimationFrame(gr);if(ruhig)return;const t0=performance.now(),z=t=>{const q=Math.min(1,Math.max(0,(t-t0)/1100));glanz(-70+140*q);if(q<1)gr=requestAnimationFrame(z)};gr=requestAnimationFrame(z)};
 marke.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;cancelAnimationFrame(gr);const r=marke.getBoundingClientRect();glanz(((e.clientX-r.left)/r.width-.464)*110)});
 setTimeout(blitz,700);
-// Finger auf der Marke: der Glanz läuft über die Krone. Finger auf der Krone am Haken oder dem Werkzeug: es schaukelt.
+// Finger auf der Krone am Haken oder dem Werkzeug: ein ruhiger Zug und sanft zurück, kein Pendeln (auf dem Samsung sah das wie Zittern aus).
 // Erst wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde: beim Scrollen bewegt sich nichts
 {let x=0,y=0,w=null,u=0,f=null;const o={passive:true},weit=e=>Math.hypot(e.touches[0].clientX-x,e.touches[0].clientY-y)>8,
-los=()=>{clearTimeout(u);const g=f;f=null;if(g)g()},nichts=()=>{clearTimeout(u);f=null},warte=(e,g)=>{nichts();x=e.touches[0].clientX;y=e.touches[0].clientY;f=g;u=setTimeout(los,160)};
-marke.addEventListener('touchstart',e=>{if(e.touches.length>1)return nichts();warte(e,blitz)},o);
-marke.addEventListener('touchmove',e=>{if(weit(e)){if(!f){cancelAnimationFrame(gr);glanz(-80)}nichts()}},o);
-const wand=$('.preise');wand.addEventListener('touchstart',e=>{if(ruhig||e.touches.length>1||e.target.closest('#kglas,.re'))return nichts();x=e.touches[0].clientX;y=e.touches[0].clientY;
- const n=[krone,...$$('.ablage svg')].find(n=>{const r=n.getBoundingClientRect();return x>r.left-10&&x<r.right+10&&y>r.top-12&&y<r.bottom+12});if(!n||n.matches('.auf,.faehrt'))return nichts();
- warte(e,()=>{if(n.matches('.auf,.faehrt'))return;if(w)w.cancel();
- const h=n==krone?'35%':'0%',d=g=>({transform:'translate(0,-'+h+') rotate('+g+'deg) translate(0,'+h+')'});w=n.animate((n==krone?[0,14,-11,7,-4,0]:[0,-9,6,-4,2,0]).map(d),{duration:n==krone?1100:700,easing:'ease-in-out',composite:'add'})})},o);
-wand.addEventListener('touchmove',e=>{if(weit(e)){nichts();if(w){w.cancel();w=null}}},o);
-for(const e of [marke,wand]){e.addEventListener('touchend',los,o);e.addEventListener('touchcancel',nichts,o)}}
+los=()=>{clearTimeout(u);const g=f;f=null;if(g)g()},nichts=()=>{clearTimeout(u);f=null};
+const wand=$('.preise');wand.addEventListener('touchstart',e=>{nichts();if(ruhig||e.touches.length>1||e.target.closest('#kglas,.re'))return;x=e.touches[0].clientX;y=e.touches[0].clientY;
+ const n=[krone,...$$('.ablage svg')].find(n=>{const r=n.getBoundingClientRect();return x>r.left-10&&x<r.right+10&&y>r.top-12&&y<r.bottom+12});if(!n||n.matches('.auf,.faehrt'))return;
+ f=()=>{if(n.matches('.auf,.faehrt')||w&&w.playState=='running')return;
+ const h=n==krone?'35%':'0%',d=g=>({transform:'translate(0,-'+h+') rotate('+g+'deg) translate(0,'+h+')',easing:'cubic-bezier(.45,0,.35,1)'});w=n.animate([d(0),d(n==krone?11:-8),d(0)],{duration:n==krone?1100:900,composite:'add'})};u=setTimeout(los,160)},o);
+wand.addEventListener('touchmove',e=>{if(f&&weit(e))nichts()},o);wand.addEventListener('touchend',los,o);wand.addEventListener('touchcancel',nichts,o)}
 
 
 // Stimmen: nur der Gast blättert
@@ -609,7 +605,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
       if(r.selectorText){
         if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
         var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
-        css+=s+'{'+r.style.cssText+'}\n';
+        css+=s+'{'+r.style.cssText.replace(/(^|;)\s*(scale|rotate|transform|translate)\s*:[^;]*/g,'$1')+'}\n'; /* vom Finger nur Farbe, Bewegung steht in den eigenen Regeln */
         if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} /* gilt nur, solange kein Finger im Spiel ist */
       }else if(r.cssRules){
         var m=r.media&&r.media.mediaText;
