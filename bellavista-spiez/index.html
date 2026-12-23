@@ -215,11 +215,12 @@ dialog h2:focus{outline:0}dialog h2{font-size:26px;margin-bottom:12px}dialog p{m
 @media (max-width:599px){.held{min-height:min(100svh,1000px)}.held .w{margin:0 auto;align-content:space-between}.tisch{--d:max(min(316px,100vw - 60px),min(100svh - 485px,100vw - 40px))}}
 /* 4 Bellavista, вид 1 */
 @media(max-width:900px){.held .kn .knopf{text-align:center!important;padding:6px 10px!important}}
-.v12{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;gap:2px;padding:3px;border-radius:99px;background:#FBF6EC;box-shadow:0 4px 16px rgba(20,12,50,.4)}
-.v12 a{display:grid;place-items:center;width:42px;height:38px;border-radius:99px;font:600 16px/1 "Instrument Sans",sans-serif;color:#2B2350;text-decoration:none}.v12 a[aria-current]{background:#2B2350;color:#FBF6EC}
-@media(max-width:600px){.v12{bottom:auto;top:68px}}@media(max-width:380px){.v12{right:6px}.v12 a{width:32px}}/* 23.12 am Telefon oben rechts, sonst liegt er auf «Neuer Teller» */
+/* Umschalter in der Kopfzeile, liegt auf keinem Inhalt mehr */
+.v12{display:flex;gap:2px;flex:none}
+.v12 a{display:grid;place-items:center;width:40px;height:42px;border-radius:10px;font:600 16px/1 "Instrument Sans",sans-serif;color:#FBF6EC;text-decoration:none}.v12 a:hover{box-shadow:inset 0 0 0 1.5px rgba(251,246,236,.5)}.v12 a[aria-current]{background:#FBF6EC;color:#2B2350;box-shadow:none}
+@media(max-width:400px){.kopf .w{gap:6px}.kopf .knopf{padding:0 8px}.v12 a{width:36px}.kopf .logo{padding-left:7px;padding-right:7px}}
 @media print{.v12{display:none}}
-@media(min-width:640px){.fuss .w{box-sizing:border-box;padding-right:max(0px,112px - (100vw - min(1280px,100vw - 40px))/2)}}
+
 </style>
 <style id="umbruch-22-12">/* 22.12 Umbruch: keine ein bis zwei Wörter allein in der letzten Zeile */p,.kueche p,.g small{text-wrap:balance}blockquote p{text-wrap:balance}.heute{min-height:24px}.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:3px!important;white-space:nowrap}.jr-fuss a:hover{opacity:.75}</style>
 <script>/* 23.12 Schriften sofort bereitstellen, bevor der erste Text steht */try{document.fonts.forEach(function(f){f.load()})}catch(e){}</script>
@@ -227,6 +228,7 @@ dialog h2:focus{outline:0}dialog h2{font-size:26px;margin-bottom:12px}dialog p{m
 <body>
 <header class="kopf" id="kopf"><div class="w">
  <a class="logo" href="#start" aria-label="Bellavista, zum Anfang"><img src="img/logo_320.webp" width="320" height="184" alt="Ristorante Pizzeria Bella Vista, Cucina tipica italiana"></a>
+ <div class="v12" role="group" aria-label="Ansicht wählen"><a href="index.html" aria-label="Variante 1" aria-current="page">1</a><a href="2.html" aria-label="Variante 2">2</a></div>
  <nav id="nav"><a href="#karte">Speisekarte</a><a href="#kueche">Küche</a><a href="#gaeste">Gäste</a><a href="#kontakt">Kontakt</a><a href="https://www.instagram.com/bellavistaspiez/" target="_blank" rel="noopener">Instagram</a></nav>
  <a class="knopf" href="#kontakt">Reservieren</a>
  <button class="menuk" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><i></i></button>
@@ -297,7 +299,6 @@ dialog h2:focus{outline:0}dialog h2{font-size:26px;margin-bottom:12px}dialog p{m
 <footer class="fuss"><div class="w"><span>Bellavista Spiez GmbH</span><span class="links"><button type="button" data-d="impressum">Impressum</button><button type="button" data-d="datenschutz">Datenschutz</button></span><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur zur Ansicht</span></div></footer>
 <dialog id="impressum"><h2 tabindex="-1" autofocus>Impressum</h2><p>Bellavista Spiez GmbH<br>Oberlandstrasse 37, 3700 Spiez<br>UID CHE-413.377.338</p><p>031 991 99 99<br>bellavistaspiez@gmail.com</p><button class="knopf" type="button">Schliessen</button></dialog>
 <dialog id="datenschutz"><h2 tabindex="-1" autofocus>Datenschutz</h2><p>Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies. Ihre Angaben zur Reservation bleiben in Ihrem Browser, bis Sie die E-Mail selbst senden.</p><button class="knopf" type="button">Schliessen</button></dialog>
-<div class="v12" role="group" aria-label="Ansicht wählen"><a href="index.html" aria-label="Variante 1" aria-current="page">1</a><a href="2.html" aria-label="Variante 2">2</a></div>
 <script>
 (function(){"use strict";
 var $=function(i){return document.getElementById(i)},ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -484,7 +485,9 @@ $('neu').onclick=frisch;
 masse();new ResizeObserver(masse).observe(te);
 new IntersectionObserver(function(e){sicht=e[0].isIntersecting;if(sicht&&(luft.length||fuehrung))los()}).observe(te);
 function hol(b,u,n){b.onerror=function(){if(n<3)setTimeout(function(){hol(b,u,n+1)},[1500,4000,10000][n])};b.src=u+(n?'?r='+n:'')}
-sp.onload=function(){toene();setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700)};schat=new Image();hol(schat,'img/spaene_schatten.webp',0);hol(sp,'img/spaene.webp',0);
+/* Kaese erst zeichnen, wenn Spaene und Teller fertig dekodiert sind, hoechstens 2,5 s warten */
+function dekod(b){return b&&b.decode?b.decode().catch(function(){}):Promise.resolve()}
+sp.onload=function(){Promise.race([Promise.all([sp,schat,te.querySelector('img')].map(dekod)),new Promise(function(j){setTimeout(j,2500)})]).then(function(){toene();setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700)})};schat=new Image();hol(schat,'img/spaene_schatten.webp',0);hol(sp,'img/spaene.webp',0);
 window.__reibe=function(){return{zahl:zahl,luft:luft.length,lauf:lauf,x:P.x/D,y:P.y/D}};
 })();
 </script>
