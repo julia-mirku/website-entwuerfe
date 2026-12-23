@@ -62,7 +62,7 @@ h1{font-size:clamp(42px,min(4.1vw,8.6svh),61px)}.links>p{color:var(--leise);max-
 @media(hover:hover){.daz button:hover{box-shadow:inset 0 0 0 2px var(--sand)}}
 .daz button.da{background:var(--sand);color:#17150f}.daz button.da small{color:#4a432f}
 .liste.eng{grid-template-columns:1fr 1fr;column-gap:10px}.liste.eng h3{font-size:18px;line-height:1.2}.liste.eng .zeile{padding-block:9px}.liste.eng .daz button{min-height:44px;min-width:62px;font-size:17px}
-.bild{position:sticky;top:26px;aspect-ratio:1.25;pointer-events:none}.bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .4s}.bild img.foto{object-fit:cover;border-radius:18px;inset:4% 6%;width:88%;height:92%}.bild img.aus{opacity:0}
+.bild{position:sticky;top:26px;aspect-ratio:1.25;pointer-events:none}.bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .4s}.bild img.foto{object-fit:cover;border-radius:18px;inset:4% 6%;width:88%;height:92%}.bild img.aus{opacity:0}.bild img[data-n=dip]{object-position:50% 42%}
 .fuss{font-size:15.5px;color:var(--leise);margin-top:16px}
 /* Truck */
 .truck{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
@@ -404,8 +404,8 @@ if(!S)ersatz();else{
 addEventListener("load",function(){setTimeout(function(){Object.keys(G).forEach(function(k){vor(G[k].b[1])});vor("pita")},900)});
 /* ---- Karte ---- */
 var bild=$(".bild");
-function gross(z){if(!z||z.classList.contains("an"))return;$$(".zeile.an").forEach(function(x){x.classList.remove("an")});z.classList.add("an");var n=z.dataset.b;if(!n){wart(bild);$$("img:not(.aus)",bild).forEach(function(a){a.classList.add("aus");setTimeout(function(){a.remove()},450)});return}var alt=$$("img:not(.aus)",bild);if(alt.length&&alt[alt.length-1].dataset.n===n){wart(bild);return}
-  var i=new Image();i.dataset.n=n;i.alt="";i.className="aus"+(z.dataset.foto?" foto":"");i.src="img/"+n+".webp";noch(i,function(){return z.classList.contains("an")});wart(bild,1);i.onload=function(){if(!z.classList.contains("an"))return;wart(bild);$$("img:not(.aus)",bild).forEach(function(a){a.classList.add("aus");setTimeout(function(){a.remove()},450)});bild.appendChild(i);i.getBoundingClientRect();i.classList.remove("aus")}}
+function gross(z){if(!z||z.classList.contains("an"))return;$$(".zeile.an").forEach(function(x){x.classList.remove("an")});z.classList.add("an");var n=z.dataset.b||"dip";var alt=$$("img:not(.aus)",bild);if(alt.length&&alt[alt.length-1].dataset.n===n){wart(bild);return}
+  var i=new Image();i.dataset.n=n;i.alt=n==="dip"?"Fladenbrot mit Sauce":"";i.className="aus"+(z.dataset.foto||n==="dip"?" foto":"");i.src="img/"+n+".webp";noch(i,function(){return z.classList.contains("an")});wart(bild,1);i.onload=function(){if(!z.classList.contains("an"))return;wart(bild);$$("img:not(.aus)",bild).forEach(function(a){a.classList.add("aus");setTimeout(function(){a.remove()},450)});bild.appendChild(i);i.getBoundingClientRect();i.classList.remove("aus")}}
 $$(".zeile").forEach(function(z){z.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")gross(z)});z.addEventListener("focusin",function(){gross(z)})});
 var R=$$(".reiter button");R.forEach(function(b,i){b.addEventListener("click",function(){R.forEach(function(x,j){var s=i===j;x.setAttribute("aria-selected",s);x.tabIndex=s?0:-1;$("#"+x.getAttribute("aria-controls")).hidden=!s});gross($("#"+b.getAttribute("aria-controls")+" .zeile"));
     var w=b.parentNode;w.scrollTo&&w.scrollTo({left:b.offsetLeft-w.clientWidth/2+b.offsetWidth/2,behavior:"smooth"})});
