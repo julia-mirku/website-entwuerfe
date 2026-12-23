@@ -729,8 +729,10 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 #probe i::before,.blatt .notiz i::before{content:"";position:absolute;inset:auto;left:-40%;top:0;width:180%;height:105%;border:0;border-radius:0;background:var(--w,none) 0 0/100% 100% no-repeat}
 #probe i.fliesst::before,.blatt .notiz i.fliesst::before{content:none}
 @media (max-width:560px){.blatt .notiz i::before{background-image:var(--wf,none)}}
-/* erster Bildschirm erst zeigen, wenn er vollstaendig da ist: sonst rutscht der Titel unter das Foto */
-#inhalt:not(:has(>#farbe)) #oben .raster{display:none}
+/* Platz des Vorhangs steht sofort fest: der Titel erscheint gleich an seiner Stelle, nichts rutscht, der naechste Abschnitt blitzt nicht oben auf */
+@media (max-width:860px){.erst .raster{grid-template-rows:minmax(348.5px,auto) auto}.erst .wandteil{grid-row:1}.erst .wort{grid-row:2}}
+@media (max-width:350px){.erst .raster{grid-template-rows:minmax(371px,auto) auto}}
+@media (min-width:861px){#oben .raster:not(:has(>.wandteil)) .wort>*{visibility:hidden}}
 </style><script>/* eingebettete Schriften sofort bereit */document.fonts&&document.fonts.forEach(function(f){if(/^U\+20/i.test(f.unicodeRange))f.load().catch(function(){})})</script>
 </head>
 <body>
