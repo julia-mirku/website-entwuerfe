@@ -771,82 +771,74 @@ function gassenKugel() {
 }
 function snowGlobe(g) {
   if (!g) return;
-  var wrap = g.parentNode, k = [g.querySelector('.xsk-c1'), g.querySelector('.xsk-c2')], x = [k[0].getContext('2d'), k[1].getContext('2d')];
-  var hin = g.querySelector('.xsk-h'), gas = g.querySelector('.xsk-g'), vor = g.querySelector('.xsk-v'), gla = g.querySelector('.xsk-glanz'), neb = g.querySelector('.xsk-nebel'), nz = 0, ny = 30, seit = 9, licht = [].slice.call(g.querySelectorAll('.xsk-l'));
-  var S = 0, P = [], N = innerWidth < 901 ? 110 : 190, ruhig = 26, vis = false, raf = 0, last = 0, T = 0, hub = 0, H1 = 0, wach = 0, wi = 0, wv = 0, neig = 0, zieh = null, seite = 1, tm = [], mx = 0, my = 0, zx = 0, zy = 0;
-  /* Koordinaten: Mitte 0/0, Radius 1; vorn = grössere Flocken vor den Häusern */
-  function neu(p, oben) { var a = Math.random() * 6.2832, r = Math.sqrt(Math.random()) * 0.92; p.x = Math.cos(a) * r; p.y = oben ? -Math.sqrt(Math.max(0, 0.86 - p.x * p.x)) : Math.sin(a) * r; p.vx = 0; p.vy = 0.1; return p; }
-  for (var i = 0; i < N; i++) P.push(neu({ v: i % 5 < 2 || i % 10 === 3 ? 1 : 0, n: i % 10 === 3, g: i % 8 === 0, r: 0.5 + Math.random(), ph: Math.random() * 6.28, f: 0.7 + Math.random() * 0.6, a: i < ruhig ? 1 : 0, an: i < ruhig, dauer: i < ruhig, hoch: 0.15 - Math.random() * 0.95, auf: 0.7 + Math.random() * 0.6, boden: 0.5 + Math.random() * 0.36 }));
+  var k = [g.querySelector('.xsk-c1'), g.querySelector('.xsk-c2')], x = [k[0].getContext('2d'), k[1].getContext('2d')], neb = g.querySelector('.xsk-nebel'), licht = [].slice.call(g.querySelectorAll('.xsk-l'));
+  var S = 0, P = [], N = innerWidth < 901 ? 155 : 230, R = innerWidth < 901 ? 45 : 70, vis = false, raf = 0, last = 0, T = Math.random() * 50, hub = 0, W = 0, dreh = 0, seite = 1, tm = [];
+  /* 23.12.2026 (Julia): die Kugel steht still, bei Maus, Druck und Zug bewegt sich nur der Schnee. Er fällt ununterbrochen:
+     jede Flocke hat eine Tiefe z (0 hinten, 1 vorn), daraus folgen Grösse, Tempo und Helligkeit. Koordinaten: Mitte 0/0, Radius 1 */
+  function oben(x) { return -Math.sqrt(Math.max(0.02, 0.89 - x * x)); }
+  function unten1(p) { return Math.min(p.boden, Math.sqrt(Math.max(0.02, 0.86 - p.x * p.x))); }
+  function neu(p) { p.x = (Math.random() * 2 - 1) * 0.92; p.y = oben(p.x); p.vx = 0; p.vy = p.f; p.a = 0; p.liegt = 0; p.an = true; return p; }
+  function art(p) { var z = p.z; p.v = z > 0.5 ? 1 : 0; p.q = p.n ? 4.2 + Math.random() * 2.2 : 0.75 + 1.75 * z * z + Math.random() * 0.55; p.f = (0.125 + 0.17 * z) * (0.85 + Math.random() * 0.3); p.h = p.n ? 0.6 : 0.62 + 0.33 * z;
+    p.ph = Math.random() * 6.28; p.w1 = 0.7 + Math.random() * 0.9; p.w2 = 1.7 + Math.random() * 1.3; p.s = 0.018 + Math.random() * 0.03; p.boden = 0.5 + 0.34 * z + Math.random() * 0.06; p.ruh = 1.2 + Math.random() * 2.2; return p; }
+  for (var i = 0; i < N + R; i++) { var p0 = art({ z: i % 16 === 5 ? 1 : (i * 0.618034) % 1, n: i % 16 === 5, g: i % 11 === 0, extra: i >= N }); neu(p0); if (p0.extra) p0.an = false; else { p0.y += Math.random() * (unten1(p0) - p0.y); p0.a = 1; } P.push(p0); }
   /* weiche Flocken als Vorlage: klein mit zartem Rand, gross und unscharf direkt am Glas, golden */
   function flocke(rgb, st) { var c = document.createElement('canvas'), n = c.width = c.height = 48, y = c.getContext('2d'), v = y.createRadialGradient(24, 24, 0, 24, 24, 24); st.forEach(function (s) { v.addColorStop(s[0], 'rgba(' + rgb + ',' + s[1] + ')'); }); y.fillStyle = v; y.fillRect(0, 0, n, n); return c; }
   var fein = flocke('255,255,255', [[0, 1], [0.45, 0.95], [1, 0]]), nah = flocke('255,255,255', [[0, 0.75], [0.35, 0.6], [0.7, 0.22], [1, 0]]), gold = flocke('255,216,115', [[0, 1], [0.45, 0.95], [1, 0]]);
   function size() { var s = g.clientWidth; if (!s || s === S) return; S = s; var d = Math.min(2, window.devicePixelRatio || 1); k.forEach(function (c, i) { c.width = c.height = Math.round(S * d); x[i].setTransform(d * S / 2, 0, 0, d * S / 2, d * S / 2, d * S / 2); }); paint(); }
-  /* 22.12.2026 (Julia): nichts zittert. Die Kugel neigt sich langsam, schwingt einmal weich nach und steht; der Schnee hebt sich vom Boden und sinkt still.
-     Ein neuer Druck setzt immer dort fort, wo Kugel und Flocken gerade sind */
+  /* Ein Druck hebt den Schnee weich in einen Wirbel (W steigt und fällt ohne Sprung), dann sinkt er wieder ruhig */
   function step(dt) {
-    T += dt; hub = Math.max(0, hub - dt); wach = Math.max(0, wach - dt); H1 += ((hub > 0 ? 1 : 0) - H1) * (1 - Math.exp(-dt * 2.2));
-    for (var i = 0; i < N; i++) { var p = P[i]; if (p.a <= 0 && !p.an) continue;
-      p.a = p.an ? Math.min(1, p.a + dt * 0.9) : p.a - dt * 0.8;
-      var zug = H1 * Math.max(0, Math.min(1, (p.y - p.hoch) * 2.5));
-      p.vx += (Math.sin(T * 0.9 + p.ph) * 0.16 + Math.sin(p.ph * 3) * 0.22 * H1) * dt; p.vy += (0.31 * p.f * (1 - H1) - 1.15 * p.auf * zug) * dt;
-      var br = Math.exp(-1.7 * dt); p.vx *= br; p.vy *= br; p.x += p.vx * dt; p.y += p.vy * dt;
-      var d = Math.sqrt(p.x * p.x + p.y * p.y); if (d > 0.95) { var nx = p.x / d, nyy = p.y / d, vn = p.vx * nx + p.vy * nyy; p.x = nx * 0.95; p.y = nyy * 0.95; if (vn > 0) { p.vx -= vn * nx; p.vy -= vn * nyy; } }
-      if (p.an && p.y > p.boden && H1 < 0.25) p.an = false;
-      if (!p.an && p.a <= 0) { p.a = 0; if (p.dauer) { neu(p, true); p.an = true; } }
+    T += dt; hub = Math.max(0, hub - dt); W += ((hub > 0 ? 1 : 0) - W) * (1 - Math.exp(-dt * (hub > 0 ? 2.6 : 0.95))); if (!hub && W < 0.002) W = 0; dreh += (seite - dreh) * (1 - Math.exp(-dt * 1.5));
+    var wind = 0.026 * Math.sin(T * 0.23) + 0.018 * Math.sin(T * 0.41 + 1.3);
+    for (var i = 0; i < P.length; i++) { var p = P[i]; if (!p.an) continue;
+      if (p.liegt > 0) { /* liegt weich am Boden und vergeht */
+        p.liegt -= dt; if (p.liegt < 1.1) p.a = Math.max(0, p.liegt / 1.1); if (p.liegt <= 0) { p.a = 0; if (p.extra) p.an = false; else neu(p); } continue; }
+      p.a = Math.min(1, p.a + dt * 1.6);
+      var x = p.x, y = p.y, m = 1 - x * x - y * y, zx = wind * (0.5 + p.z) + p.s * Math.sin(T * p.w1 + p.ph) + p.s * 0.4 * Math.sin(T * p.w2 + p.ph * 2), zy = p.f * (1 + 0.12 * Math.sin(T * p.w2 + p.ph));
+      if (W) { /* Strömung läuft am Glas entlang, nichts prallt ab */
+        var k = 0.62 * W, c = x + 0.55 * dreh + 0.25 * Math.sin(T * 0.8);
+        zx += k * (-2 * y * c) + 0.16 * W * Math.sin(T * 1.7 + y * 4 + p.ph) * m; zy += -k * (m - 2 * x * c) + 0.16 * W * Math.cos(T * 1.5 + x * 4 + p.ph) * m - p.f * W * 0.6; }
+      var t = 1 - Math.exp(-dt * 3.2); p.vx += (zx - p.vx) * t; p.vy += (zy - p.vy) * t; p.x += p.vx * dt; p.y += p.vy * dt;
+      var d = Math.sqrt(p.x * p.x + p.y * p.y); if (d > 0.945) { p.x *= 0.945 / d; p.y *= 0.945 / d; }
+      if (W < 0.3 && p.vy > 0 && p.y >= unten1(p)) { p.liegt = p.ruh; p.vx = p.vy = 0; }
     }
   }
-  /* Neigung: weiche Feder, beim Ziehen folgt sie dem Finger gedämpft */
-  function neige(dt) {
-    neig = Math.max(0, neig - dt); var ziel = zieh === null ? (neig > 0 ? 3.6 * seite : 0) : zieh, o = zieh === null ? 2.7 : 5, z = zieh === null ? 0.42 : 1;
-    if (!ziel && zieh === null && Math.abs(wi) < 0.015 && Math.abs(wv) < 0.03) { if (wi) { wi = wv = 0; wrap.style.transform = ''; } return; }
-    /* der Zug setzt weich ein */
-    zk += (ziel - zk) * (1 - Math.exp(-dt * 5)); wv += ((zk - wi) * o * o - 2 * z * o * wv) * dt; wi += wv * dt; wrap.style.transform = 'rotate(' + wi.toFixed(3) + 'deg)';
-  }
-  var zk = 0;
   function paint() {
     if (!S) return; var u = 2 / S;
     x.forEach(function (c) { c.clearRect(-1, -1, 2, 2); });
-    for (var i = 0; i < N; i++) { var p = P[i]; if (p.a <= 0) continue; var c = x[p.v]; c.globalAlpha = Math.max(0, p.a) * (p.g ? 0.6 + 0.4 * Math.sin(T * 3 + p.ph) : p.n ? 0.8 : p.v ? 0.95 : 0.7); var q = u * (p.n ? 4.5 + p.r * 2.5 : p.v ? 1.1 + p.r * 1.2 : 0.8 + p.r * 0.8); c.drawImage(p.n ? nah : p.g ? gold : fein, p.x - q, p.y - q, 2 * q, 2 * q); }
+    for (var i = 0; i < P.length; i++) { var p = P[i]; if (!p.an || p.a <= 0) continue; var c = x[p.v], q = u * p.q * S / 280; c.globalAlpha = p.a * (p.g ? 0.72 + 0.23 * Math.sin(T * 1.3 + p.ph) : p.h); c.drawImage(p.n ? nah : p.g ? gold : fein, p.x - q, p.y - q, 2 * q, 2 * q); }
   }
-  function schieb() { function s(e, n) { e.style.transform = 'translate3d(' + (zx * n).toFixed(2) + 'px,' + (zy * n * 0.5).toFixed(2) + 'px,0)'; } s(hin, -3); s(gas, 1.5); s(vor, 4.5); s(gla, -6); }
-  /* zarter Dunst steigt mit dem Schnee auf und vergeht langsam */
-  function nebel(dt) { seit += dt; if (seit > 1.3 && !nz) return; if (nz < 0.01 && seit < 0.1) ny = 26; nz += ((seit < 1.3 ? 0.55 : 0) - nz) * (1 - Math.exp(-dt * (seit < 1.3 ? 1.8 : 1.1))); ny += -ny * (1 - Math.exp(-dt * 1.3)); if (seit > 1.3 && nz < 0.004) nz = 0; neb.style.opacity = nz.toFixed(3); neb.style.transform = 'translate3d(' + (Math.sin(T * 0.9) * 2).toFixed(2) + '%,' + ny.toFixed(2) + '%,0)'; }
+  /* zarter Dunst über dem Boden, nur solange der Schnee wirbelt; er steht am Platz */
+  var nz = -1; function nebel() { var n = Math.round(W * 22) / 100; if (n !== nz) { nz = n; neb.style.opacity = n; } }
   function loop(ts) {
     raf = 0; if (!vis) { last = 0; return; }
-    var dt = last ? (ts - last) / 1000 : 0.016;
-    /* in Ruhe genügt halbe Bildrate */
-    if (wach || wi || dt > 0.03 || !last) { last = ts; dt = Math.min(0.05, dt); step(dt); neige(dt); paint(); nebel(dt); if (Math.abs(mx - zx) + Math.abs(my - zy) > 0.004) { zx += (mx - zx) * 0.16; zy += (my - zy) * 0.16; schieb(); } }
+    var dt = last ? Math.min(0.05, Math.max(0, (ts - last) / 1000)) : 0.016; last = ts; step(dt); paint(); nebel();
     raf = requestAnimationFrame(loop);
   }
   function an(on) { licht.forEach(function (l) { l.classList.toggle('aus', !on); }); }
-  function schuetteln(kraft, still) {
+  function schuetteln() {
     if (RM) return; tm.forEach(clearTimeout); tm = []; an(false);
     /* Zeiten in ms: Bäckerei, Barber, Café, Garage, Juwelier, zuletzt die Laterne */
     [2600, 3100, 3600, 4100, 4600, 5300].forEach(function (z, i) { tm.push(setTimeout(function () { licht[i].classList.remove('aus'); }, z)); });
-    if (!hub && Math.abs(wi) < 0.3 && zieh === null) seite = -seite;
-    hub = 1.5; wach = 9; seit = 0; if (!still) neig = 0.75 * kraft;
-    P.forEach(function (p) { if (p.a <= 0) { p.x = (Math.random() * 2 - 1) * 0.72; p.y = 0.45 + Math.random() * 0.4 * (1 - p.x * p.x); p.vx = p.vy = 0; } p.an = true; });
+    hub = 1.5;
+    P.forEach(function (p) { if (!p.an) { p.x = (Math.random() * 2 - 1) * 0.7; p.y = unten1(p); p.vx = p.vy = 0; p.a = 0; p.an = true; } p.liegt = 0; });
   }
   /* Schütteln: waagrecht ziehen; senkrechtes Wischen scrollt die Seite (touch-action: pan-y) */
   var unten = false, x0 = 0, y0 = 0, lx = 0, weg = 0, ri = 0, zog = false;
   g.addEventListener('pointerdown', function (e) { if (RM || e.button) return; unten = true; zog = false; x0 = lx = e.clientX; y0 = e.clientY; weg = 0; ri = 0; });
   g.addEventListener('pointermove', function (e) {
     if (RM) return;
-    if (e.pointerType === 'mouse') { var r = g.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; }
     if (!unten) return; var d = e.clientX - lx; lx = e.clientX; weg += Math.abs(d);
     if (!zog && Math.abs(e.clientX - x0) > 6) { zog = true; try { g.setPointerCapture(e.pointerId); } catch (_) {} }
     if (!zog) return;
-    zieh = Math.max(-5, Math.min(5, (e.clientX - x0) * 0.06)); wach = 9;
-    var s = d > 0 ? 1 : d < 0 ? -1 : 0; if (weg > 46 && s && s !== ri) { ri = s; schuetteln(1, true); }
+    var s = d > 0 ? 1 : d < 0 ? -1 : 0; if (weg > 46 && s && s !== ri) { ri = seite = s; schuetteln(); }
   });
-  function los(e) { if (!unten) return; unten = false; if (zog) { zieh = null; if (!ri) schuetteln(1, true); } else if (e.type === 'pointerup' && Math.abs(e.clientY - y0) < 10) schuetteln(1); }
+  function los(e) { if (!unten) return; unten = false; if (zog) { if (!ri) schuetteln(); } else if (e.type === 'pointerup' && Math.abs(e.clientY - y0) < 10) { seite = -seite; schuetteln(); } }
   g.addEventListener('pointerup', los); g.addEventListener('pointercancel', function (e) { los(e); });
-  g.addEventListener('pointerleave', function () { mx = my = 0; });
-  g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); schuetteln(1); } });
+  g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); seite = -seite; schuetteln(); } });
   size(); if (window.ResizeObserver) new ResizeObserver(size).observe(g); else addEventListener('resize', size);
   if (RM || !window.IntersectionObserver) return;
   new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; if (vis && !raf) { last = 0; raf = requestAnimationFrame(loop); } }).observe(g);
-  var io = new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { io.disconnect(); setTimeout(function () { schuetteln(0.8); }, 500); } }, { threshold: 0.6 }); io.observe(g);
+  var io = new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { io.disconnect(); setTimeout(function () { schuetteln(); }, 500); } }, { threshold: 0.6 }); io.observe(g);
 }
 
 /* ---------- 7. Über uns: Kugel am Zweig statt Herz ---------- */
