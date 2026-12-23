@@ -18,6 +18,7 @@
 body{font:500 17px/1.5 Hanken,HankenE,sans-serif;color:var(--ink);--b:48px;background:linear-gradient(90deg,#d7dee700 18%,#d7dee74d 32%,#d7dee74d 68%,#d7dee700 82%) 0 0/var(--b) 64px,#eeebe4 url(img/bg_putz_koenig_perl.webp) 0 0/640px 640px;overflow-x:hidden}
 a{color:inherit}button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+dialog [autofocus]:focus,dialog[autofocus]:focus{outline:0}
 .w{width:min(1300px,100% - 80px);margin-inline:auto}
 /* Kante eines Luftpostbriefs, zugleich die Barberstange */
 .kante{height:8px;background:repeating-linear-gradient(-55deg,var(--karmin) 0 17px,var(--papier) 17px 34px,#1f45b8 34px 51px,var(--papier) 51px 68px)}
@@ -229,8 +230,8 @@ zeiten()}</script><p class="offen" id="st3">Dienstag bis Samstag offen</p><scrip
 </section>
 </main>
 <footer><div class="w"><span>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><i> · </i><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur&nbsp;zur&nbsp;Ansicht</span><nav aria-label="Rechtliches"><button type="button" data-auf="imp">Impressum</button><button type="button" data-auf="dat">Datenschutz</button></nav></div></footer>
-<dialog id="imp"><h2>Impressum</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku, info@webstudio-mirku.ch, und nicht die offizielle Website des Betriebs.<br>Gezeigter Betrieb: Coiffeur König GmbH, Birmensdorferstrasse 53, 8004 Zürich. Telefon 043 541 81 61.<br>Fotos, Texte und Preise: bisherige Website, öffentliches Google-Profil sowie Instagram und Facebook des Betriebs. Preise Stand März 2025. Kundenstimmen: Google-Bewertungen.</p><button class="btn rot" type="button">Schliessen</button></dialog>
-<dialog id="dat"><h2>Datenschutz</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies und lädt nichts von anderen Servern. Ein Klick auf eine Telefonnummer oder auf die Route öffnet Ihre Telefon-App oder Google Maps.</p><button class="btn rot" type="button">Schliessen</button></dialog>
+<dialog id="imp"><h2 tabindex="-1" autofocus>Impressum</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku, <span style="white-space:nowrap">info@webstudio-mirku.ch,</span> und nicht die offizielle Website des&nbsp;Betriebs.<br>Gezeigter Betrieb: Coiffeur König GmbH, Birmensdorferstrasse 53, 8004 Zürich. Telefon 043 541 81 61.<br>Fotos, Texte und Preise: bisherige Website, öffentliches Google-Profil sowie Instagram und Facebook des&nbsp;Betriebs. Preise Stand März 2025. Kundenstimmen: Google-Bewertungen.</p><button class="btn rot" type="button">Schliessen</button></dialog>
+<dialog id="dat"><h2 tabindex="-1" autofocus>Datenschutz</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies und lädt nichts von anderen Servern. Ein Klick auf eine Telefonnummer oder auf die Route öffnet Ihre Telefon-App oder Google Maps.</p><button class="btn rot" type="button">Schliessen</button></dialog>
 <script>
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // Stempel: Öffnungszeit in Zürich
