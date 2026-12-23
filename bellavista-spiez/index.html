@@ -289,7 +289,7 @@ dialog h2:focus{outline:0}dialog h2{font-size:26px;margin-bottom:12px}dialog p{m
   <p class="klein">Ihre Reservation gilt, sobald wir sie bestätigt haben.</p>
  </div>
  <div><h2>Öffnungszeiten</h2>
-  <table class="zeiten"><tr><th>Dienstag bis Freitag</th><td>11:30 bis 14:30<br>17:30 bis 22:00</td></tr><tr><th>Samstag</th><td>12:00 bis 15:00<br>17:30 bis 22:00</td></tr><tr><th>Sonntag und Montag</th><td>geschlossen</td></tr><tr><th>25. und 26. Dezember<br>1. und 2. Januar</th><td>Zeiten auf Anfrage</td></tr></table>
+  <table class="zeiten"><tr><th>Dienstag bis Freitag</th><td>11:30 bis 14:30<br>17:30 bis 22:00</td></tr><tr><th>Samstag</th><td>12:00 bis 15:00<br>17:30 bis 22:00</td></tr><tr><th>Sonntag und Montag</th><td>geschlossen</td></tr><tr id="festz"><th>25. und 26. Dezember<br>1. und 2. Januar</th><td>Zeiten auf Anfrage</td></tr></table>
   <address class="adr"><b>Bellavista</b><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Bellavista+Restaurant+Pizzeria+Oberlandstrasse+37+3700+Spiez" target="_blank" rel="noopener">Oberlandstrasse 37, 3700 Spiez</a><br><a href="mailto:bellavistaspiez@gmail.com">bellavistaspiez@gmail.com</a><br>Speisen vor Ort oder zum Mitnehmen</address>
  </div>
 </div></section>
@@ -396,10 +396,10 @@ new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();se
 /* ---------- Zeiten, immer Zuercher Uhr ---------- */
 var MI=[690,870],AB=[1050,1320],SA=[720,900],W=[[],[],[MI,AB],[MI,AB],[MI,AB],[MI,AB],[SA,AB]],TN=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],TK=['So','Mo','Di','Mi','Do','Fr','Sa'],MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 function jetzt(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(window.__jetzt||new Date()).forEach(function(x){p[x.type]=+x.value});return{d:new Date(Date.UTC(p.year,p.month-1,p.day)),m:p.hour*60+p.minute}}
-function fest(d){return [1225,1226,101,102].indexOf((d.getUTCMonth()+1)*100+d.getUTCDate())>=0}
+/* feiertage-2027: Feiertage Kanton Bern und 02.01., Ostern berechnet */function feierTag(j,m,t){var a=j%19,b=j/100|0,c=j%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,q=h+l-7*((a+11*h+22*l)/451|0)+114,x=Math.round((Date.UTC(j,m-1,t)-Date.UTC(j,(q/31|0)-1,q%31+1))/864e5);return [101,102,801,1225,1226].indexOf(m*100+t)>=0||[-2,0,1,39,49,50].indexOf(x)>=0}function fest(d){return feierTag(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}
 function uhr(m){return ('0'+(m/60|0)).slice(-2)+':'+('0'+m%60).slice(-2)}
-function status(){var n=jetzt(),z=W[n.d.getUTCDay()],el=$('heute'),auf=false,t;
- if(fest(n.d))t='Heute: Zeiten auf Anfrage';
+function status(){var n=jetzt();if(+n.d>Date.UTC(2027,0,2)){var fz=$('festz'),fj=W[n.d.getUTCDay()].length&&fest(n.d);fz.style.display=fj?'':'none';if(fj)fz.cells[0].textContent=n.d.getUTCDate()+'. '+MN[n.d.getUTCMonth()]}var z=W[n.d.getUTCDay()],el=$('heute'),auf=false,t;
+ if(z.length&&fest(n.d))t='Heute: Zeiten auf Anfrage';
  else if(!z.length)t='Heute geschlossen';
  else{t='';z.forEach(function(x){if(t)return;if(n.m>=x[0]&&n.m<x[1]){auf=true;t='Jetzt geöffnet bis '+uhr(x[1])}else if(n.m<x[0])t='Heute ab '+uhr(x[0])+' geöffnet'});if(!t)t='Für heute geschlossen'}
  el.textContent=t;el.classList.toggle('auf',auf)}
