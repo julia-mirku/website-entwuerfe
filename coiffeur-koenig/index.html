@@ -207,13 +207,16 @@ nav a.jr-beruehrt,.mm a.jr-beruehrt,footer span a.jr-beruehrt,footer button.jr-b
 .halt.jr-beruehrt{scale:1.02}
 .abzug.jr-beruehrt{scale:1.05;rotate:-1.2deg;position:relative;z-index:3}.hochf.jr-beruehrt,.oel .abzug.jr-beruehrt{scale:1.025;rotate:none}
 .pk.jr-beruehrt{background-color:#ffe6a0}.pk.jr-beruehrt .mini{scale:1.28;rotate:-9deg}
-#tage li.jr-beruehrt{scale:1.04;position:relative;z-index:1}#tage li.jr-beruehrt:not(.heute){background-color:#dfeafa80;box-shadow:inset 0 3px #d4a84566}
+#tage li.jr-beruehrt{scale:1.04;position:relative;z-index:1}#tage li.jr-beruehrt:not(.heute){background-color:#dfeafa42}
 .gut li.jr-beruehrt svg{scale:1.3;rotate:-9deg}
 .duft li.jr-beruehrt{scale:1.03}.duft li.jr-beruehrt::before{scale:1.5 1.25}
 .schildm.jr-beruehrt{scale:1.08;rotate:3deg}
 .logo.jr-beruehrt,.logo.jr-beruehrt .z,.btn.jr-beruehrt,nav a.jr-beruehrt,.mm .jr-beruehrt,.pf.jr-beruehrt,.halt.jr-beruehrt,.abzug.jr-beruehrt,.pk.jr-beruehrt,.pk.jr-beruehrt .mini,#tage li.jr-beruehrt,.gut li.jr-beruehrt svg,.duft li.jr-beruehrt,.duft li.jr-beruehrt::before,.schildm.jr-beruehrt{transition-duration:.18s}
 /* Dasselbe unter der Maus */
-@media(hover:hover){.logo:hover{scale:1.05}.logo:hover .z{rotate:-7deg}.mm summary:hover{scale:1.12;background-color:#d4a84573}.halt:hover{scale:1.02}.abzug:hover{scale:1.05;rotate:-1.2deg;position:relative;z-index:3}.hochf:hover,.oel .abzug:hover{scale:1.025;rotate:none}.pk:hover{background-color:#ffe6a0}.pk:hover .mini{scale:1.28;rotate:-9deg}#tage li:hover{scale:1.04;position:relative;z-index:1}#tage li:hover:not(.heute){background-color:#dfeafa80;box-shadow:inset 0 3px #d4a84566}.gut li:hover svg{scale:1.3;rotate:-9deg}.duft li:hover{scale:1.03}.duft li:hover::before{scale:1.5 1.25}.schildm:hover{scale:1.08;rotate:3deg}}
+@media(hover:hover){.logo:hover{scale:1.05}.logo:hover .z{rotate:-7deg}.mm summary:hover{scale:1.12;background-color:#d4a84573}.halt:hover{scale:1.02}.abzug:hover{scale:1.05;rotate:-1.2deg;position:relative;z-index:3}.hochf:hover,.oel .abzug:hover{scale:1.025;rotate:none}.pk:hover{background-color:#ffe6a0}.pk:hover .mini{scale:1.28;rotate:-9deg}#tage li:hover{scale:1.04;position:relative;z-index:1}#tage li:hover:not(.heute){background-color:#dfeafa42}.gut li:hover svg{scale:1.3;rotate:-9deg}.duft li:hover{scale:1.03}.duft li:hover::before{scale:1.5 1.25}.schildm:hover{scale:1.08;rotate:3deg}}
+/* Preiszeile unter dem Finger: gleicher Ton wie unter der Maus, Streifen und Einzug kommen aus der :hover-Regel */
+.jr-finger .zeile{transition:background-size .45s cubic-bezier(.2,.8,.3,1),padding .3s,background-color .35s}
+.jr-finger .zeile.jr-beruehrt{background-color:#d4a84573;transition-duration:.45s,.15s,.06s}
 </style><script>/* eingebettete Schriften sofort bereit */document.fonts&&document.fonts.forEach(f=>{if(/Rozha$|Hanken$|SofiaC$/.test(f.family.replace(/["']/g,"")))f.load().catch(()=>{})})</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0ad"/><stop offset=".35" stop-color="#f3bd3a"/><stop offset=".7" stop-color="#c98a14"/><stop offset="1" stop-color="#f2cf6d"/></linearGradient>
@@ -587,16 +590,17 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
-<script>/* tippen_v2: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
+<script>/* tippen_v3 (wie v2, dazu: nach dem Tippen bleibt :hover nicht kleben, auch beim Samsung mit S Pen): Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
-  var K='jr-beruehrt',MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
+  var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i];
       if(r.selectorText){
         if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
         var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
         css+=s+'{'+r.style.cssText+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} /* gilt nur, solange kein Finger im Spiel ist */
       }else if(r.cssRules){
         var m=r.media&&r.media.mediaText;
         if(m&&/hover|pointer/.test(m)){ /* Maus-Block: nur die Breite weiter beachten */
@@ -611,14 +615,15 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
   function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
     var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
   function weg(){clearTimeout(ab);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
-  function an(e){if(e.touches.length>1||e.target.closest&&e.target.closest('.zeile,#kglas'))return weg(); /* Preise und Spiegel antworten selbst */
-    weg();var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];
+  function an(e){H.classList.add(F);zeit=Date.now();if(e.touches.length>1||e.target.closest&&e.target.closest('#kglas'))return weg(); /* der Spiegel antwortet selbst */
+    weg();H.classList.add(F);var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];
     for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
   function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
     addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
-    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o)}
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)} /* echte Maus: wieder wie am Computer */
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();
 </script>
