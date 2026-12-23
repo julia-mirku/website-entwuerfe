@@ -196,11 +196,12 @@ dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2:focus{outline:0}dialog h
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
 /* Erster Bildschirm fuellt das Fenster, der Platz geht an das Fass */
 @media (min-width:1251px){.held{--h:clamp(640px,100svh,1000px);--u:min(var(--h),53.5vw,860px);--s:calc(var(--h) - var(--u));height:var(--h)}.text{top:calc(var(--u)*.235 + var(--s)*.6)}.buehne{position:absolute;inset:min(var(--s),var(--u)*.2) 0 0}}
-.v12{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;gap:2px;padding:3px;border-radius:99px;background:#FBF6EC;box-shadow:0 4px 16px rgba(20,12,50,.4)}
-.v12 a{display:grid;place-items:center;width:42px;height:38px;border-radius:99px;font:600 16px/1 "Instrument Sans",sans-serif;color:#2B2350;text-decoration:none}.v12 a[aria-current]{background:#2B2350;color:#FBF6EC}
-@media(max-width:600px){.v12{bottom:auto;top:68px}}@media(max-width:380px){.v12{right:6px}.v12 a{width:32px}}/* 23.12 am Telefon oben rechts, sonst liegt er auf «Neuer Teller» */
+/* Umschalter in der Kopfzeile, liegt auf keinem Inhalt mehr */
+.v12{display:flex;gap:2px;flex:none}
+.v12 a{display:grid;place-items:center;width:40px;height:42px;border-radius:10px;font:600 16px/1 "Instrument Sans",sans-serif;color:#FBF6EC;text-decoration:none}.v12 a:hover{box-shadow:inset 0 0 0 1.5px rgba(251,246,236,.5)}.v12 a[aria-current]{background:#FBF6EC;color:#2B2350;box-shadow:none}
+@media(max-width:400px){.kopf .w{gap:6px}.kopf .knopf{padding:0 8px}.v12 a{width:36px}}
 @media print{.v12{display:none}}
-@media(min-width:640px){.fuss .w{box-sizing:border-box;padding-right:max(0px,112px - (100vw - min(1280px,100vw - 40px))/2)}}
+
 </style>
 <style id="umbruch-22-12">/* 22.12 Umbruch: keine ein bis zwei Wörter allein in der letzten Zeile */p,.kueche p,.g small{text-wrap:balance}blockquote p{text-wrap:balance}.heute{min-height:24px}.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:3px!important;white-space:nowrap}.jr-fuss a:hover{opacity:.75}</style>
 <script>/* 23.12 Schriften sofort bereitstellen, bevor der erste Text steht */try{document.fonts.forEach(function(f){f.load()})}catch(e){}</script>
@@ -209,6 +210,7 @@ dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2:focus{outline:0}dialog h
 <header class="kopf" id="kopf"><div class="w">
  <a class="logo" href="#start" aria-label="Bellavista, zum Anfang"><img src="img2/logo_hell_320.webp" width="320" height="184" alt="Ristorante Pizzeria Bella Vista, Cucina tipica italiana"></a>
  <nav id="nav"><a href="#karte">Speisekarte</a><a href="#kueche">Küche</a><a href="#gaeste">Gäste</a><a href="#kontakt">Kontakt</a><a href="https://www.instagram.com/bellavistaspiez/" target="_blank" rel="noopener">Instagram</a></nav>
+ <div class="v12" role="group" aria-label="Ansicht wählen"><a href="index.html" aria-label="Variante 1">1</a><a href="2.html" aria-label="Variante 2" aria-current="page">2</a></div>
  <a class="knopf" href="#kontakt">Reservieren</a>
  <button class="menuk" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><i></i></button>
 </div></header>
@@ -271,7 +273,6 @@ dialog::backdrop{background:rgba(12,8,34,.65)}dialog h2:focus{outline:0}dialog h
 <footer class="fuss"><div class="w"><div><span>Bellavista Spiez GmbH</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Bellavista+Restaurant+Pizzeria+Oberlandstrasse+37+3700+Spiez" target="_blank" rel="noopener">Oberlandstrasse 37, 3700 Spiez</a><a href="mailto:bellavistaspiez@gmail.com">bellavistaspiez@gmail.com</a><span>Speisen vor Ort oder zum Mitnehmen</span></div><div><span class="links"><button type="button" data-d="impressum">Impressum</button><button type="button" data-d="datenschutz">Datenschutz</button></span><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur zur Ansicht</span></div></div></footer>
 <dialog id="impressum"><h2 tabindex="-1" autofocus>Impressum</h2><p>Bellavista Spiez GmbH<br>Oberlandstrasse 37, 3700 Spiez<br>UID CHE-413.377.338</p><p>031 991 99 99<br>bellavistaspiez@gmail.com</p><button class="knopf" type="button">Schliessen</button></dialog>
 <dialog id="datenschutz"><h2 tabindex="-1" autofocus>Datenschutz</h2><p>Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies. Ihre Angaben zur Reservation bleiben in Ihrem Browser, bis Sie die E-Mail selbst senden.</p><button class="knopf" type="button">Schliessen</button></dialog>
-<div class="v12" role="group" aria-label="Ansicht wählen"><a href="index.html" aria-label="Variante 1">1</a><a href="2.html" aria-label="Variante 2" aria-current="page">2</a></div>
 <script>
 (function(){"use strict";
 var $=function(i){return document.getElementById(i)},ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -480,21 +481,30 @@ $('neu').onclick=frisch;
 masse();new ResizeObserver(masse).observe(te);
 new IntersectionObserver(function(e){sicht=e[0].isIntersecting;if(sicht&&(luft.length||fuehrung))los()}).observe(te);
 function hol(b,u,n){b.onerror=function(){if(n<3)setTimeout(function(){hol(b,u,n+1)},[1500,4000,10000][n])};b.src=u+(n?'?r='+n:'')}
-sp.onload=function(){toene();setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700)};schat=new Image();hol(schat,'img/spaene_schatten.webp',0);hol(sp,'img/spaene.webp',0);
+/* Kaese erst zeichnen, wenn Spaene und Teller fertig dekodiert sind, hoechstens 2,5 s warten */
+function dekod(b){return b&&b.decode?b.decode().catch(function(){}):Promise.resolve()}
+sp.onload=function(){Promise.race([Promise.all([sp,schat,te.querySelector('img')].map(dekod)),new Promise(function(j){setTimeout(j,2500)})]).then(function(){toene();setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700)})};schat=new Image();hol(schat,'img/spaene_schatten.webp',0);hol(sp,'img/spaene.webp',0);
 /* ---------- Der gedeckte Tisch: so viele Gaeste, so viele Teller ---------- */
 var TE=['carbonara','caprese','risotto','amatriciana','totani','gamberi','pesto','cinghiale'],PL=[],gedeckt=false,peA=0;
+/* Ein Teller erscheint erst, wenn sein Foto geladen und dekodiert ist: sonst sieht man nur Schatten und Kaese */
+function tellerDa(i,f){var d=0;function g(){if(!d){d=1;f()}}function v(){if(!i.naturalWidth)return;if(!i.decode)return g();setTimeout(g,2500);i.decode().then(g,function(){})}i.addEventListener('load',v);if(i.complete)v()}
+var TVOR=null;function tellerVor(){if(TVOR)return;TVOR=[];function hole(n){var i=new Image();i.src='img2/'+n+'.webp';TVOR.push(i);return i}/* zuerst die Teller der gewaehlten Gaeste, dann die uebrigen */
+ var z=Math.min(pe,8),o=z;TE.slice(0,z).forEach(function(n){tellerDa(hole(n),function(){if(!--o)TE.slice(z).forEach(hole)})})}
 function runde(){if(!gedeckt||pe===peA)return;peA=pe;var ro=$('runde'),aus=pe<=8?pe:Math.min(13,Math.ceil(pe*.66)),inn=pe-aus,g=[0,34,28,26,26,26,25.5,25,22.5][pe]||(pe<14?18:14.5),r1=42.5-g/2,r2=r1-g-1;
  ro.querySelector('.brand').style.opacity=inn>0||pe===1?0:.9;
  function platz(e,r,a,s){e.style.transform='translate('+(r*Math.cos(a)/34*100).toFixed(2)+'%,'+(r*Math.sin(a)/34*100).toFixed(2)+'%) scale('+(s/34).toFixed(4)+')'}
  function winkel(i){return (i<aus?-90+(pe===2?-90:pe===4?45:0)+i*360/aus:-70+(i-aus)*360/inn)*Math.PI/180}
  while(PL.length>pe){(function(e){platz(e.e,64,e.a,g);e.e.style.opacity=0;setTimeout(function(){e.e.remove()},700)})(PL.pop())}
- while(PL.length<pe){var n=PL.length,e=document.createElement('div'),i=new Image();e.className='pl';i.alt='';i.src='img2/'+TE[(n+(n>>3)*3)%8]+'.webp';e.appendChild(i);
+ while(PL.length<pe){var n=PL.length,e=document.createElement('div'),i=new Image();e.className='pl';i.alt='';i.decoding='sync';i.src='img2/'+TE[(n+(n>>3)*3)%8]+'.webp';e.appendChild(i);
   if(!n){var c=document.createElement('canvas');c.width=c.height=440;e.appendChild(c)}
-  platz(e,64,winkel(n),g);e.style.opacity=0;ro.appendChild(e);PL.push({e:e,a:0})}
- ro.offsetWidth;PL.forEach(function(p,i){p.a=winkel(i);platz(p.e,pe===1?0:i<aus?r1:r2,p.a,g);p.e.style.opacity=1});kaeseMit()}
+  platz(e,64,winkel(n),g);e.style.opacity=0;ro.appendChild(e);(function(p){PL.push(p);tellerDa(i,function(){p.ok=1;if(p.los){p.e.offsetWidth;p.los()}})})({e:e,a:0})}
+ ro.offsetWidth;PL.forEach(function(p,i){p.a=winkel(i);p.los=function(){if(PL.indexOf(p)<0)return;platz(p.e,pe===1?0:i<aus?r1:r2,p.a,g);p.e.style.opacity=1};if(p.ok)p.los()});kaeseMit()}
 /* Der Teller, den der Gast oben bestreut hat, steht mit seinem Kaese auf dem Tisch */
 function kaeseMit(){var c=PL[0]&&PL[0].e.querySelector('canvas');if(!c)return;var x=c.getContext('2d');x.clearRect(0,0,440,440);if(zahl&&bak.width)x.drawImage(bak,0,0,440,440)}
 new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!gedeckt){gedeckt=true;runde()}else kaeseMit()}},{threshold:.15}).observe($('runde'));
+/* Tellerfotos vorab holen: wenn der Tisch naeher kommt oder jemand auf «Reservieren» geht, nie beim ersten Bild */
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();tellerVor()}},{rootMargin:'1400px 0px'}).observe($('runde'));
+document.querySelectorAll('a[href="#kontakt"]').forEach(function(a){['pointerenter','pointerdown','focus','click'].forEach(function(n){a.addEventListener(n,tellerVor)})});
 
 window.__reibe=function(){return{zahl:zahl,luft:luft.length,lauf:lauf,x:P.x/D,y:P.y/D}};
 })();

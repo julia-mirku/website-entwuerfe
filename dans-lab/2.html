@@ -31,6 +31,7 @@ a{color:inherit}
 h1,h2,.gross{font-family:Titel,TitelErsatz,"Arial Narrow",sans-serif;font-weight:800;line-height:.92;letter-spacing:-.005em}
 h2{font-size:clamp(50px,5.6vw,84px)}
 :focus-visible{outline:3px solid var(--kobalt);outline-offset:3px}
+dialog [autofocus]:focus,dialog[autofocus]:focus{outline:0}
 main>section{position:relative;z-index:0}
 /* Ruhezone: unter Text bleibt die Glasur ohne Sprenkel */
 .frei{position:relative}
@@ -271,7 +272,7 @@ dialog .knopf{margin-top:8px}
     <ul class="brote">
       <li><b>Demeter Dinkel Baguette</b><span class="preis"><i>CHF</i> 8.50</span><small>Brie mit hausgemachtem Mandelpesto, Honig und Salz</small></li>
       <li><b>Demeter Focaccia</b><span class="preis"><i>CHF</i> 9.50</span><small>Burrata, Tomaten, Mandelpesto, Zucchini, Zitronenöl</small></li>
-      <li><b>Bio Dinkel Fougasse,&nbsp;vegetarisch</b><span class="preis"><i>CHF</i> 9.50</span><small>Aubergine, Zucchini, Süsskartoffel, Hummus, Mandelpesto, Salat</small></li>
+      <li><b>Bio&nbsp;Dinkel&nbsp;Fougasse, vegetarisch</b><span class="preis"><i>CHF</i> 9.50</span><small>Aubergine, Zucchini, Süsskartoffel, Hummus, Mandelpesto, Salat</small></li>
       <li><b>Bio Dinkel Fougasse mit Fleisch</b><span class="preis"><i>CHF</i> 10.50</span><small>Wie die vegetarische, dazu Rohschinken oder Mortadella</small></li>
     </ul>
   </div>
@@ -326,10 +327,10 @@ dialog .knopf{margin-top:8px}
 </main>
 <div class="auslauf" aria-hidden="true"></div>
 <footer><span>Dan’s LAB GmbH</span><span class="recht"><button type="button" data-auf="impressum">Impressum</button><button type="button" data-auf="datenschutz">Datenschutz</button></span><span>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur&nbsp;zur&nbsp;Ansicht</span></footer>
-<dialog id="impressum" aria-labelledby="i1"><h2 id="i1">Impressum</h2>
+<dialog id="impressum" aria-labelledby="i1"><h2 id="i1" tabindex="-1" autofocus>Impressum</h2>
   <p>Dan’s LAB GmbH<br>Totentanz 10<br>4051 Basel</p><p>Telefon <a href="tel:+41768228223">076 822 82 23</a><br>UID CHE-311.423.725</p>
   <form method="dialog"><button class="knopf">Schliessen</button></form></dialog>
-<dialog id="datenschutz" aria-labelledby="d1"><h2 id="d1">Datenschutz</h2>
+<dialog id="datenschutz" aria-labelledby="d1"><h2 id="d1" tabindex="-1" autofocus>Datenschutz</h2>
   <p>Diese Website setzt keine Cookies und hat kein Formular. Beim Aufruf verarbeitet der Hoster technische Daten wie die IP-Adresse, damit die Seite angezeigt werden kann.</p>
   <p>Die Links zu Google Maps und Instagram öffnen die Seiten dieser Anbieter. Dort gelten deren Bestimmungen.</p>
   <form method="dialog"><button class="knopf">Schliessen</button></form></dialog>
@@ -457,7 +458,7 @@ document.querySelectorAll('[data-auf]').forEach(function(b){var d=document.getEl
 
   var m=M.schwan,bereit=false,g=0,giesst=false,fertig=false,selbst=false,maus=false,px=.5,py=.5,zx=.5,zy=.5,kopfY=0,fussY=0,welle=0,anim=0,letzt=0,uhr=0,sicht=true,warte=0,finger=null,schnitt=[1,1,0,0],oben=.1,tipp=false,DAUER=3.7;
   function mass(){var w=box.clientWidth,h=box.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w||!h)return;
-    var ob=Math.max(0,Math.ceil(box.getBoundingClientRect().top-box.parentNode.getBoundingClientRect().top));cv.style.top=-ob+'px';cv.style.height=h+ob+'px';oben=ob/h+.03;
+    var ob=Math.max(0,Math.ceil(box.getBoundingClientRect().top-(innerWidth>760?box.parentNode.getBoundingClientRect().top:h1.getBoundingClientRect().bottom)));/* Telefon: Strahl beginnt unter dem Titel, sonst ist er dort unterbrochen */cv.style.top=-ob+'px';cv.style.height=h+ob+'px';oben=ob/h+.03;
     cv.width=Math.round(w*d);cv.height=Math.round((h+ob)*d);gl.viewport(0,0,cv.width,cv.height);schnitt=[1,(h+ob)/h,0,-ob/h];weiter()}
   function leeren(){R.fill(0);S.fill(0);g=0;fertig=false;giesst=false;selbst=false;kopfY=fussY=0;noch.classList.remove('da');grund.alt='Kaffeetasse bei Dan’s LAB'}
   function pfad(t){var p=m.p,i=0;while(i<p.length-2&&t>p[i+1][2])i++;var a=p[i],b=p[i+1],k=Math.max(0,Math.min(1,(t-a[2])/(b[2]-a[2])));k=k*k*(3-2*k);return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}

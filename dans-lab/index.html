@@ -29,6 +29,7 @@ a{color:inherit}
 h1,h2,.gross{font-family:Titel,TitelErsatz,"Arial Narrow",sans-serif;font-weight:800;line-height:.92;letter-spacing:-.005em}
 h2{font-size:clamp(46px,5vw,72px)}
 :focus-visible{outline:3px solid var(--kobalt);outline-offset:3px}
+dialog [autofocus]:focus,dialog[autofocus]:focus{outline:0}
 
 /* Kopf */
 .kopf{position:sticky;top:0;z-index:20;height:var(--kopf);background:var(--kobalt);color:#fff;display:flex;align-items:center;gap:30px;padding:0 var(--rand);transition:transform .38s cubic-bezier(.3,.7,.2,1)}
@@ -243,7 +244,7 @@ dialog .knopf{margin-top:8px}
     <ul class="brote">
       <li><b>Demeter Dinkel Baguette</b><span class="preis"><i>CHF</i> 8.50</span><small>Brie mit hausgemachtem Mandelpesto, Honig und Salz</small></li>
       <li><b>Demeter Focaccia</b><span class="preis"><i>CHF</i> 9.50</span><small>Burrata, Tomaten, Mandelpesto, Zucchini, Zitronenöl</small></li>
-      <li><b>Bio Dinkel Fougasse,&nbsp;vegetarisch</b><span class="preis"><i>CHF</i> 9.50</span><small>Aubergine, Zucchini, Süsskartoffel, Hummus, Mandelpesto, Salat</small></li>
+      <li><b>Bio&nbsp;Dinkel&nbsp;Fougasse, vegetarisch</b><span class="preis"><i>CHF</i> 9.50</span><small>Aubergine, Zucchini, Süsskartoffel, Hummus, Mandelpesto, Salat</small></li>
       <li><b>Bio Dinkel Fougasse mit Fleisch</b><span class="preis"><i>CHF</i> 10.50</span><small>Wie die vegetarische, dazu Rohschinken oder Mortadella</small></li>
     </ul>
     <h3>Kaffee und Tee</h3>
@@ -294,10 +295,10 @@ dialog .knopf{margin-top:8px}
 </section>
 </main>
 <footer><span>Dan’s LAB GmbH</span><span class="recht"><button type="button" data-auf="impressum">Impressum</button><button type="button" data-auf="datenschutz">Datenschutz</button></span><span>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur&nbsp;zur&nbsp;Ansicht</span></footer>
-<dialog id="impressum" aria-labelledby="i1"><h2 id="i1">Impressum</h2>
+<dialog id="impressum" aria-labelledby="i1"><h2 id="i1" tabindex="-1" autofocus>Impressum</h2>
   <p>Dan’s LAB GmbH<br>Totentanz 10<br>4051 Basel</p><p>Telefon <a href="tel:+41768228223">076 822 82 23</a><br>UID CHE-311.423.725</p>
   <form method="dialog"><button class="knopf">Schliessen</button></form></dialog>
-<dialog id="datenschutz" aria-labelledby="d1"><h2 id="d1">Datenschutz</h2>
+<dialog id="datenschutz" aria-labelledby="d1"><h2 id="d1" tabindex="-1" autofocus>Datenschutz</h2>
   <p>Diese Website setzt keine Cookies und hat kein Formular. Beim Aufruf verarbeitet der Hoster technische Daten wie die IP-Adresse, damit die Seite angezeigt werden kann.</p>
   <p>Die Links zu Google Maps und Instagram öffnen die Seiten dieser Anbieter. Dort gelten deren Bestimmungen.</p>
   <form method="dialog"><button class="knopf">Schliessen</button></form></dialog>

@@ -1032,9 +1032,11 @@ bild.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||zug)
 bild.addEventListener('pointerleave',function(){lupe.classList.remove('an')});
 
 /* erste Bilder jedes Farbtons und die Nachbarbilder vorab holen, damit der Wechsel sofort beginnt */
-var geholt={};function hol(n){if(geholt[n])return;var h=geholt[n]=new Image();h.onerror=function(){delete geholt[n]};h.src='img/w'+n+'-880.webp'}
+var geholt={},dauBilder=[];function hol(n){if(geholt[n])return;var h=geholt[n]=new Image();h.onerror=function(){delete geholt[n]};h.src='img/w'+n+'-880.webp'}
 function nachbarn(){var B=T[ti].b;hol(B[(bi+1)%B.length]);hol(B[(bi+B.length-1)%B.length])}
-if('IntersectionObserver' in window){var vor=new IntersectionObserver(function(e){if(!e.some(function(x){return x.isIntersecting}))return;vor.disconnect();T.forEach(function(t){hol(t.b[0])})});vor.observe($('#toene'));var nah=new IntersectionObserver(function(e){if(!e.some(function(x){return x.isIntersecting}))return;nah.disconnect();nachbarn()});nah.observe($('.buehne'))}
+if('IntersectionObserver' in window){var vor=new IntersectionObserver(function(e){if(!e.some(function(x){return x.isIntersecting}))return;vor.disconnect();T.forEach(function(t){hol(t.b[0])})});vor.observe($('#toene'));var nah=new IntersectionObserver(function(e){if(!e.some(function(x){return x.isIntersecting}))return;nah.disconnect();nachbarn()});nah.observe($('.buehne'));
+/* 23.12: kleine Bilder unter dem Foto holen, sobald der Abschnitt naht, damit die Rahmen beim schnellen Farbwechsel nicht leer stehen */
+var dauNah=new IntersectionObserver(function(e){if(!e.some(function(x){return x.isIntersecting}))return;dauNah.disconnect();/* zuerst das grosse Foto jedes Farbtons */var off=T.length,ab=function(){if(--off)return;T.forEach(function(t){t.b.forEach(function(n){var h=new Image();h.src='img/w'+n+'-440.webp';dauBilder.push(h)})})};T.forEach(function(t){hol(t.b[0]);var g=geholt[t.b[0]];if(g.complete)ab();else{g.addEventListener('load',ab);g.addEventListener('error',ab)}})},{rootMargin:'900px 0px'}),dauLos=function(){dauNah.observe($('#toene'))};if(document.readyState==='complete')dauLos();else addEventListener('load',dauLos)}
 var toene=$('#toene'),ti=2,bi=0,img=$('#b-img');
 T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='ton';b.style.setProperty('--f','url(img/c_straehne-'+t.k+'.webp)');b.setAttribute('aria-pressed',i===ti);b.innerHTML='<i><s></s></i><span>'+t.n.replace('&','&amp;')+'</span>';b.addEventListener('click',function(){ton(i)});toene.appendChild(b)});
 function zeig(){
@@ -1044,7 +1046,7 @@ function zeig(){
   $('#b-ok').innerHTML=gem?'Steht auf Ihrem Merkzettel. <a href="#zettel">Zum Merkzettel</a>':'';
   $('#b-merk').hidden=t.k==='kurz';$('#b-merk').textContent=gem?'Gemerkt':tech?'Balayage merken':'Diesen Farbton merken';
   wechsel(src,t.n+', Bild '+(bi+1),richt);if(geholt[T[0].b[0]])nachbarn();
-  var dm=$('#daumen');if(dm.getAttribute('data-k')!==t.k){dm.setAttribute('data-k',t.k);dm.innerHTML='';t.b.forEach(function(id,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',t.n+', Bild '+(j+1));b.innerHTML='<img src="img/w'+id+'-440.webp" width="54" height="68" alt="" loading="lazy">';b.addEventListener('click',function(){richt=j>bi?1:-1;bi=j;zeig()});dm.appendChild(b)})}
+  var dm=$('#daumen');if(dm.getAttribute('data-k')!==t.k){dm.setAttribute('data-k',t.k);dm.innerHTML='';t.b.forEach(function(id,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',t.n+', Bild '+(j+1));b.innerHTML='<img src="img/w'+id+'-440.webp" width="54" height="68" alt=""'+(dauBilder.length?'':' loading="lazy"')+'>';b.addEventListener('click',function(){richt=j>bi?1:-1;bi=j;zeig()});dm.appendChild(b)})}
   $$('button',dm).forEach(function(b,j){b.setAttribute('aria-pressed',j===bi)});
 }
 function ton(i,still){if(i!==ti)richt=i>ti?1:-1;ti=i;bi=0;$$('.ton').forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});zeig();if(!still){var b=$$('.ton')[i],p=toene;p.scrollTo({left:b.offsetLeft-p.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}}
@@ -1211,7 +1213,7 @@ function bild(t){rf=0;if(!lauf)return;var d=alt?Math.min(50,t-alt):16,f=d/1000,w
   if(wach)rf=requestAnimationFrame(bild);else alt=0}
 function aus(){lauf=0;sicht=false;R.classList.remove('lebt');C.remove()}
 var sicht=false;function an(){var s=sicht&&!document.hidden;if(s&&!lauf){lauf=1;bilder=langsam=0;weiter()}else if(!s)lauf=0}
-Promise.all(B.map(function(b){return b.complete&&b.naturalWidth?b:new Promise(function(j,n){b.addEventListener('load',j);b.addEventListener('error',n)})})).then(function(){
+Promise.all(B.map(function(b){return b.complete&&b.naturalWidth?b:new Promise(function(j,n){b.addEventListener('load',j);b.addEventListener('error',n)})})).then(function(){return Promise.race([Promise.all(B.map(function(b){return b.decode?b.decode().catch(function(){}):0})),new Promise(function(j){setTimeout(j,2500)})])}).then(function(){
   var k=document.createElement('canvas'),bb=klein?1024:2048,hh=klein?512:1024,c=k.getContext('2d');k.width=bb;k.height=hh;B.forEach(function(b,i){c.drawImage(b,i*bb/5,0,bb/5,hh)});
   g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,k);g.generateMipmap(g.TEXTURE_2D);
   g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
@@ -1247,7 +1249,7 @@ function los(){
   g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(P),g.STATIC_DRAW);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),g.STATIC_DRAW);
   var l=g.getAttribLocation(p,'q');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
   g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
-  Promise.all(B.map(function(b){return new Promise(function(j,no){var m=new Image();m.onload=function(){j(m)};m.onerror=no;m.src=b.style.getPropertyValue('--f').replace(/^\s*url\(["']?|["']?\)\s*$/g,'')})})).then(function(L){
+  Promise.all(B.map(function(b){return new Promise(function(j,no){var m=new Image();m.onload=function(){var ok=function(){j(m)};m.decode?(m.decode().then(ok,ok),setTimeout(ok,2500)):ok()};m.onerror=no;m.src=b.style.getPropertyValue('--f').replace(/^\s*url\(["']?|["']?\)\s*$/g,'')})})).then(function(L){
     L.forEach(function(m,i){var c=document.createElement('canvas'),z=c.getContext('2d');c.width=256;c.height=512;z.imageSmoothingQuality='high';z.drawImage(m,0,0,256,512);
       X[i]=g.createTexture();g.bindTexture(g.TEXTURE_2D,X[i]);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,c);g.generateMipmap(g.TEXTURE_2D);
       g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
