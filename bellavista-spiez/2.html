@@ -385,7 +385,11 @@ function rollen(sofort){var A=ba.parentNode.clientWidth?RO[0].b.offsetWidth:276,
  if(wisch)re.scrollTo({left:Math.max(0,RO[akt].x-W/2),behavior:sofort||ruhig?'auto':'smooth'})}
 function waehle(n){if(n===akt)return;akt=n;K.forEach(function(k,i){var a=i===n;RO[i].b.setAttribute('aria-selected',a);RO[i].b.tabIndex=a?0:-1;RO[i].oben(RO[i].k);$('t'+i).classList.toggle('an',a)});
  document.querySelectorAll('.g.an').forEach(function(g){g.classList.remove('an')});$('dazu').hidden=n!==2&&n!==3;rollen(!voll);voll=true;clearTimeout(rz);wo=null;requestAnimationFrame(pruefe)}
-waehle(1);vorab(function(){RO.forEach(function(o){for(var f in o.g)lade(o.g[f])})});var rb0=re.clientWidth;addEventListener('resize',function(){if(re.clientWidth!==rb0){rb0=re.clientWidth;rollen(true)}});
+waehle(1);vorab(function(){RO.forEach(function(o){for(var f in o.g)lade(o.g[f])})});
+/* Fotos der Gerichte: erst wenn die Seite fertig geladen ist und die Karte naht, dann alle auf einmal, damit beim Antippen nichts mehr laedt */
+(function(){var k=$('karte'),da=false;function sieh(){if(da||document.readyState!=='complete')return;var r=k.getBoundingClientRect();if(r.top<innerHeight+(scrollY>0?700:0)&&r.bottom>-700){da=true;removeEventListener('scroll',sieh);removeEventListener('resize',sieh);RO.forEach(function(o){for(var f in o.g)lade(o.g[f])})}}
+addEventListener('scroll',sieh,{passive:true});addEventListener('resize',sieh);addEventListener('load',function(){setTimeout(sieh,0)});sieh()})();
+var rb0=re.clientWidth;addEventListener('resize',function(){if(re.clientWidth!==rb0){rb0=re.clientWidth;rollen(true)}});
 
 /* ---------- Zeiten, immer Zuercher Uhr ---------- */
 var MI=[690,870],AB=[1050,1320],SA=[720,900],W=[[],[],[MI,AB],[MI,AB],[MI,AB],[MI,AB],[SA,AB]],TN=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],TK=['So','Mo','Di','Mi','Do','Fr','Sa'],MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
