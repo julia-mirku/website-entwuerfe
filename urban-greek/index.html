@@ -81,7 +81,7 @@ h1{font-size:clamp(42px,min(4.1vw,8.6svh),61px)}.links>p{color:var(--leise);max-
 .pfeil{width:48px;height:48px;border-radius:50%;background:#306950;display:grid;place-items:center;transition:background .25s,opacity .25s}.pfeil:disabled{opacity:.3;cursor:default}.pfeil svg{width:20px}
 @media(hover:hover){.pfeil:not(:disabled):hover{background:var(--sand);color:#17150f}}
 .bahn{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.bahn::-webkit-scrollbar{display:none}
-.bahn blockquote{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;margin:0;background:#306950;border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:14px;font-size:16.5px;line-height:1.48}
+.bahn blockquote{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;scroll-snap-stop:always;margin:0;background:#306950;border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:14px;font-size:16.5px;line-height:1.48}
 .bahn cite{font:650 16px Fig;margin-top:auto;display:flex;justify-content:space-between;gap:10px}.bahn cite span{color:#FFD974;letter-spacing:1px}
 /* Kontakt */
 .kontakt{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:clamp(24px,3.6vw,56px);align-items:stretch;margin-top:26px}
