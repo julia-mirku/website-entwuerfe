@@ -792,7 +792,7 @@ var flach=null,ruck=null,mk=null,bilder={};
 function rgb(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)/255})}
 function stoffbau(){var im=bilder[stoff],s=ST[stoff];if(!im)return;flach=bahn(im);ruck=besatz(im);mk=maske();if(gl){lade(0,flach);lade(1,ruck);lade(2,mk);lade(3,stoff==='jeans'?kehrseite(im):neu(1,1));gl.uniform1f(U.J,stoff==='jeans'?1:0);gl.uniform3fv(U.B,rgb(s.band));gl.uniform3fv(U.F,rgb(s.naht));gl.uniform3fv(U.G,rgb(s.futter));gl.uniform1f(U.L,s.glanz);gl.uniform1f(U.K,s.korn)}innen();male();we.classList.add('steht')}
 /* Stoffbild holen, bei Aussetzer bis zu drei Mal neu */
-function hol(n,fertig){if(bilder[n])return fertig&&fertig();var v=0;(function los(){var i=new Image();i.onload=function(){var f=0,ok=function(){if(f)return;f=1;bilder[n]=i;if(fertig)fertig()};i.decode?(i.decode().then(ok,ok),setTimeout(ok,2500)):ok()};i.onerror=function(){if(++v<4)setTimeout(los,[1500,4000,10000][v-1])};i.src='neu/'+(n==='leder'?'leder_v2':n)+'.webp'+(v?'?r='+v:'')})()}
+function hol(n,fertig){if(bilder[n])return fertig&&fertig();var v=0;(function los(){var i=new Image();i.onload=function(){bilder[n]=i;if(fertig)fertig()};i.onerror=function(){if(++v<4)setTimeout(los,[1500,4000,10000][v-1])};i.src='neu/'+(n==='leder'?'leder_v2':n)+'.webp'+(v?'?r='+v:'')})()}
 function waehle(n){stoff=n;hol(n,function(){if(stoff===n)stoffbau()})}
 var zahnbild=null;
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
