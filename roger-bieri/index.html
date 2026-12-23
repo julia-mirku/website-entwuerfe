@@ -714,7 +714,11 @@ html[data-v="2"] .satz{display:block}html[data-v="2"] .zettel dl,html[data-v="2"
 .toene.lebt .ton:not([aria-pressed=true]):hover i{transform:translateY(5px)}
 .probe i .welle,.notiz i .welle{position:absolute;pointer-events:none;max-width:none}
 .probe i.voll.fliesst,.blatt.mit .notiz i.fliesst{pointer-events:auto}
-.probe i.fliesst,.probe i.voll.fliesst,.blatt .notiz i.fliesst{background-image:none}
+.probe i,.probe i.voll,.blatt .notiz i{background-image:none}
+/* Standbild: dieselbe ruhende Welle, bis die Leinwand da ist oder wenn es keine gibt */
+#probe i::before,.blatt .notiz i::before{content:"";position:absolute;inset:auto;left:-40%;top:0;width:180%;height:105%;border:0;border-radius:0;background:var(--w,none) 0 0/100% 100% no-repeat}
+#probe i.fliesst::before,.blatt .notiz i.fliesst::before{content:none}
+@media (max-width:560px){.blatt .notiz i::before{background-image:var(--wf,none)}}
 /* erster Bildschirm erst zeigen, wenn er vollstaendig da ist: sonst rutscht der Titel unter das Foto */
 #inhalt:not(:has(>#farbe)) #oben .raster{display:none}
 </style><script>/* eingebettete Schriften sofort bereit */document.fonts&&document.fonts.forEach(function(f){if(/^U\+20/i.test(f.unicodeRange))f.load().catch(function(){})})</script>
@@ -1106,7 +1110,7 @@ if('IntersectionObserver' in window)(function(){
 function unten(kurz){
   var b=$('#haken .blatt'),p=$('p',b),k='';T.forEach(function(t){if(t.n===M.ton)k=t.k});
   b.classList.toggle('foto',!kurz);b.classList.toggle('lang',M.was.length>3);b.classList.toggle('mit',!!k);b.parentNode.classList.toggle('mit',!!k);
-  if(k)$('.notiz i',b).style.setProperty('--f','url(img/c_straehne-'+k+'.webp)');
+  if(k){var wi=$('.notiz i',b);wi.style.setProperty('--w','url(img/c_welle-'+k+'.webp)');wi.style.setProperty('--wf','url(img/c_welle-'+k+'-flach.webp)')}
   p.textContent='';$$('#satz>*').forEach(function(x){var e=document.createElement(x.tagName);e.textContent=x.textContent;p.appendChild(e);p.appendChild(document.createTextNode(' '))})}
 function ansicht(n){document.documentElement.setAttribute('data-u',n);$$('[data-u-wahl]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-u-wahl')===n)})}
 (function(){var n='1',h=$('#haken');try{n=localStorage.getItem('rb-unten')||n}catch(e){}ansicht(n==='2'?'2':'1');
@@ -1123,9 +1127,9 @@ function mal(){
   try{localStorage.setItem('rb-merk',JSON.stringify(M))}catch(e){}
   $$('.farbe').forEach(function(b,j){b.setAttribute('aria-pressed',FT[j].n===M.ton)});$('.zettel').classList.toggle('mit',!!M.ton);if(M.ton)$('#probe b').textContent=M.ton;
   var ps=$('#probe i'),kt='';T.forEach(function(t){if(t.n===M.ton)kt=t.k});
-  if(ps.getAttribute('data-k')!==kt){var erst=!ps.hasAttribute('data-k');ps.setAttribute('data-k',kt);ps.classList.toggle('voll',!!kt);if(kt)ps.style.setProperty('--f','url(img/c_straehne-'+kt+'.webp)');
+  if(ps.getAttribute('data-k')!==kt){var erst=!ps.hasAttribute('data-k');ps.setAttribute('data-k',kt);ps.classList.toggle('voll',!!kt);if(kt)ps.style.setProperty('--w','url(img/c_welle-'+kt+'.webp)');
     if(typeof welle==='function')welle();
-    if(kt&&!erst&&!ruhe&&ps.animate)wennDa($('#probe'),function(){if(ps.classList.contains('fliesst'))return welle(1);ps.animate([{transform:'rotate(7deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(2deg)'},{transform:'rotate(0)'}],{duration:1700,easing:'ease-in-out'})})}
+    if(kt&&!erst&&!ruhe)wennDa($('#probe'),function(){if(ps.classList.contains('fliesst'))welle(1)})}
   zeig();
 }
 $$('.chips').forEach(function(c){var f=c.getAttribute('data-feld');$$('.chip',c).forEach(function(b){b.addEventListener('click',function(){var v=b.textContent;if(f==='wer')M.wer=M.wer===v?'':v;else if(f==='bei')M.bei=M.bei===v?'':v;else{var i=M.was.indexOf(v);if(i>-1)M.was.splice(i,1);else M.was.push(v)}mal()})})});
@@ -1290,11 +1294,12 @@ var o=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){o.di
 var welle=null;
 (function(){
 var F=[$('#probe i'),$('#haken .notiz i')].filter(Boolean),wo=$('#zettel');if(!F.length||!wo||!window.IntersectionObserver)return;
-var G=document.createElement('canvas'),g=null,u={},X={},E=[],HX=1.8,HY=1.05,NX=16,NY=60,I=[],P=[],x,y,da=false,rf=0,alt=0,neu='',vor='',mix=1;
+var G=document.createElement('canvas'),g=null,u={},X={},E=[],HX=1.8,HY=1.05,NX=16,NY=60,I=[],P=[],x,y,da=false,rf=0,alt=0,neu='',vor='',mix=1,still=[];
+function standbilder(){FT.forEach(function(t){var m=new Image();still.push(m);m.src='img/c_welle-'+t.k+'.webp'})}
 function gewaehlt(){var k='';T.forEach(function(t){if(t.n===M.ton)k=t.k});return k}
 function los(){
   try{g=G.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:true})}catch(e){}
-  if(!g)return;
+  if(!g)return standbilder();
   var VS='attribute vec2 q;uniform vec2 h;uniform float t,a,w;varying vec2 uv;varying float li;'
   +'vec2 b(float t){float p=t*1.3-q.y*7.4-q.x*.9;return vec2(sin(p)+.20*sin(t*.73-q.y*3.1-q.x*2.4)+.07*sin(t*1.9-q.y*11.+q.x*8.),cos(p+.5));}'
   +'void main(){float e=smoothstep(0.,.42,q.y)*(.72+.38*q.y);vec2 z=e*mix(b(4.8),b(4.8+t),w);float d=a*z.x;li=z.y;uv=q;'
@@ -1320,7 +1325,7 @@ function los(){
       e.f.addEventListener('pointerenter',los,{passive:true});e.f.addEventListener('pointerdown',los,{passive:true});e.f.addEventListener('pointercancel',aus);
       e.f.addEventListener('pointerleave',function(q){if(q.pointerType!=='touch')aus()});e.f.addEventListener('pointerup',function(q){if(q.pointerType==='touch'){clearTimeout(e.fe);e.fe=setTimeout(aus,900)}})});
     document.addEventListener('visibilitychange',weiter);
-    G.addEventListener('webglcontextlost',function(e){e.preventDefault();da=false;F.forEach(function(f){f.classList.remove('fliesst')})})}).catch(function(){})}
+    G.addEventListener('webglcontextlost',function(e){e.preventDefault();da=false;F.forEach(function(f){f.classList.remove('fliesst')});standbilder()})}).catch(standbilder)}
 /* eigene Leinwand an der Klemme, breiter als das Foto, damit keine Welle abgeschnitten wird */
 function mass(){if(!da)return;var gw=0,gh=0;E.forEach(function(e){var w=e.f.clientWidth,h=e.f.clientHeight,d=Math.min(devicePixelRatio||1,2)*1.1;e.w=w&&h?Math.round(w*HX*d):0;e.h=Math.round(h*HY*d);if(!e.w)return;e.c.width=e.w;e.c.height=e.h;e.c.style.cssText='width:'+w*HX+'px;height:'+h*HY+'px;left:'+-w*(HX-1)/2+'px;top:0';gw=Math.max(gw,e.w);gh=Math.max(gh,e.h)});
   if(gw&&(G.width<gw||G.height<gh)){G.width=Math.max(gw,G.width);G.height=Math.max(gh,G.height)}malen()}
