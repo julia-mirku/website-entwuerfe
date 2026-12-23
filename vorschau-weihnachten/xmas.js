@@ -460,7 +460,7 @@ function crop(src) {
 var XKUGEL = ' kalvaro uferlicht kiku lindengarten linea9 vernis seeglas chaesi_karte aurin velin bunstube bubblecut kardelen narhof sonnenberg kumo ';
 function kugel(src) {
   var m = /([\w-]+)\.jpg/.exec(src || '');
-  if (m && XKUGEL.indexOf(' ' + m[1] + ' ') > -1) return '<img class="xb-b" src="kugeln/' + m[1] + '.webp" width="248" height="312" alt="" decoding="async" fetchpriority="low" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:100%">';
+  if (m && XKUGEL.indexOf(' ' + m[1] + ' ') > -1) return '<img class="xb-b" src="kugeln/' + (m[1] === 'seeglas' ? 'vernis' : m[1]) + '.webp" width="248" height="312" alt="" decoding="async" fetchpriority="low" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:100%">';
   return '<span class="xb-g" style="background-image:url(\'' + src + '\');' + crop(src) + '"></span><span class="xb-c"></span>';
 }
 /* ---------- Päckchen mit Deckel, Licht und Funken (21.12.2026) ---------- */
