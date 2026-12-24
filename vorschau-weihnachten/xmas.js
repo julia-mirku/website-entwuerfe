@@ -29,7 +29,7 @@ de: {
   pr_g: 'Google-Profil gratis', pr_gd: 'Wir richten Ihr Google-Profil ein, ohne Kosten.',
   pr_s: 'Spezial-Block gratis', pr_sd: 'Eine Animation, ein Rechner oder ein Baukasten für Ihre' + NB + 'Website',
   small1: 'Gültig, wenn Sie den Code bis 31.01.2027 an uns' + NB + 'senden. Ein Geschenk pro Betrieb. Der Code gilt nur für den angegebenen Betrieb.',
-  small2: 'Mit Empfehlung zusätzlich 5' + NB + '%, zusammen max. 15' + NB + '%.',
+  small2: 'Mit Empfehlung zusätzlich 5' + NB + '%, zusammen max.' + NB + '15' + NB + '%.',
   m_gift: 'Mein Geschenk', m_code: 'Code', m_b: 'Betrieb', m_ref: 'Empfohlen von', m_subj: 'Mein Weihnachtsgeschenk',
   a_h: 'Adventskalender', a_l: 'Jeden Tag ein Türchen mit einem kleinen Tipp für Ihren Betrieb.<br>Die Türchen der vergangenen Tage können Sie nachlesen.',
   a_today: 'Heute', a_door: 'Türchen', a_fut: 'Dieses Türchen öffnet sich am {d}.', a_past: 'Dieses Türchen war am {d} dran.',
@@ -565,13 +565,12 @@ function treeAndGifts() {
   var sec = document.getElementById('muster'); if (!sec) return;
   var cards = [].slice.call(sec.querySelectorAll('a.mcard')); if (!cards.length) return;
   var items = cards.map(function (a) { var im = a.querySelector('img'), nm = a.querySelector('.mbody strong'); return { href: a.getAttribute('href'), name: nm ? nm.textContent : '', img: im ? im.getAttribute('src') : '' }; });
-  var rowsY = [25.4, 40.4, 54.6, 68.6, 81.4], perRow = [1, 2, 3, 4, 5], balls = '', k = 0;
-  for (var r = 0; r < rowsY.length && k < items.length; r++) {
-    for (var j = 0; j < perRow[r] && k < items.length; j++, k++) {
-      var it = items[k], xp = 50 + (j - (perRow[r] - 1) / 2) * 17;
-      balls += '<a class="xball" href="' + it.href + '" target="_blank" rel="noopener" style="left:' + xp.toFixed(1) + '%;top:' + rowsY[r] + '%" aria-label="' + it.name.replace(/"/g, '&quot;') + '"><span class="xb-sw"><i class="xb-s"></i>' + kugel(it.img) + '</span><em class="xb-n">' + it.name + '</em></a>';
-    }
-  }
+  /* 24.12.2026: fünf Arbeiten und einfache Kugeln, alle übrigen Arbeiten stehen im Städtchen. Volle Tanne: xmas_alle15.js */
+  var X5 = {'kalvaro':[50,29],'lindengarten':[37,49],'kiku':[63,49],'aurin':[24.5,71.5],'seeglas':[50,71.5],'bunstube':[75.5,71.5]}, XS = [['gold',50,43],['rot',50,56.5],['gold',37,63.5],['gruen',63,63.5],['gold',14.5,82.5],['rot',85.5,82.5],['gruen',39.5,84],['gold',60.5,84],['rot',42,37],['gruen',58.5,37]], balls = XS.map(function (s) { return '<img class="xs-k" src="jw_schmuck_' + s[0] + '.webp" width="124" height="156" alt="" decoding="async" draggable="false" style="left:' + s[1] + '%;top:' + s[2] + '%">'; }).join('');
+  items.forEach(function (it) {
+    var m = /([\w-]+)\.jpg/.exec(it.img || ''), p = m && X5[m[1]]; if (!p) return;
+    balls += '<a class="xball" href="' + it.href + '" target="_blank" rel="noopener" style="left:' + p[0] + '%;top:' + p[1] + '%" aria-label="' + it.name.replace(/"/g, '&quot;') + '"><span class="xb-sw"><i class="xb-s"></i>' + kugel(it.img) + '</span><em class="xb-n">' + it.name + '</em></a>';
+  });
   var wrap = el('<div class="xtg' + (GIFT ? ' xtg-solo' : '') + '">' +
     (GIFT ? '' : '<div class="xtree-col"><p class="xhint" data-xt="tree_hint"></p><div class="xtree">' + treeSvg() + balls + '</div></div>') +
     '<div class="xgifts" id="geschenk"><h3 data-xt="g_h"></h3><p class="xg-l" data-xt="g_l"></p>' +
