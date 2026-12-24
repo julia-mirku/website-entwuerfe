@@ -189,14 +189,15 @@ dialog{margin:auto;border:0;border-radius:18px;padding:32px 34px;width:min(560px
 }
 @media(min-width:700px) and (max-width:800px) and (orientation:portrait){.held .wort{height:326.77px}}
 @media(min-width:801px) and (max-width:1100px) and (orientation:portrait){
-.held .wort{width:calc(5.62*clamp(64px,7vw,112px));height:calc(1.86*clamp(64px,7vw,112px) + 227.1px)}.held h1{margin-top:-26px}.held .unter{font-size:clamp(23px,2.85vw,28px)}
+.held .wort{width:calc(5.62*clamp(64px,7vw,112px));height:calc(1.86*clamp(64px,7vw,112px) + 227.1px)}.held h1{margin-top:-20px;font-size:clamp(60px,6.55vw,105px)}.held .unter{font-size:clamp(23px,2.85vw,28px)}
 .held .wahl{gap:18px}.held .wahl button{font-size:clamp(23px,2.8vw,28px)}
 .held .tun{flex-direction:column-reverse;align-items:flex-start;gap:18px}.held .heute{font-size:clamp(23px,2.8vw,28px)}
 }
+@media(min-width:481px) and (max-width:800px) and (orientation:landscape){html.ohne .held .wort{right:auto;background:#F7F4E3;border-radius:26px;box-shadow:0 0 0 14px #F7F4E3}}
 </style>
 </head>
 <body>
-<picture class="grund"><source media="(max-width:480px) and (min-height:800px)" srcset="img/grund-412.webp" width="824" height="2000"><source media="(max-width:480px) and (min-height:740px)" srcset="img/grund-412k.webp" width="824" height="1800"><source media="(max-width:480px)" srcset="img/grund-440.webp" width="880" height="1600"><source media="(max-width:800px)" srcset="img/grund-800.webp" width="1200" height="1950"><source media="(max-width:1380px)" srcset="img/grund-1280.webp" width="1280" height="900"><source media="(min-width:1381px) and (max-width:1621px) and (max-height:700px)" srcset="img/grund-1470f.webp" width="1470" height="740"><source media="(min-width:1622px)" srcset="img/grund-1920.webp" width="1920" height="1150"><img id="still" onload="this.classList.add('da')" src="img/grund-1470.webp" width="1470" height="1000" alt="" fetchpriority="high"></picture>
+<picture class="grund"><source media="(max-width:480px) and (min-height:800px)" srcset="img/grund-412.webp?v=2" width="824" height="2000"><source media="(max-width:480px) and (min-height:740px)" srcset="img/grund-412k.webp?v=2" width="824" height="1800"><source media="(max-width:480px)" srcset="img/grund-440.webp?v=2" width="880" height="1600"><source media="(max-width:800px)" srcset="img/grund-800.webp" width="1200" height="1950"><source media="(max-width:1380px)" srcset="img/grund-1280.webp" width="1280" height="900"><source media="(min-width:1381px) and (max-width:1621px) and (max-height:700px)" srcset="img/grund-1470f.webp" width="1470" height="740"><source media="(min-width:1622px)" srcset="img/grund-1920.webp" width="1920" height="1150"><img id="still" onload="this.classList.add('da')" src="img/grund-1470.webp" width="1470" height="1000" alt="" fetchpriority="high"></picture>
 <canvas id="grund" aria-hidden="true"></canvas>
 <header class="kopf"><a class="marke" href="#oben">Dan’s LAB</a><nav aria-label="Hauptnavigation"><a href="#karte">Karte</a><a href="#suesses">Süsses</a><a href="#raum">Raum</a><a href="#stimmen">Bewertungen</a><a href="#besuch">Zeiten und Adresse</a><a href="https://www.instagram.com/dans.lab.coffee/" target="_blank" rel="noopener">Instagram</a></nav><a class="ruf" href="tel:+41768228223">Anrufen</a><button class="mk" id="mk" type="button" aria-expanded="false" aria-controls="blatt">Menü</button><div class="blatt" id="blatt"><a href="#karte">Karte</a><a href="#suesses">Süsses</a><a href="#raum">Raum</a><a href="#stimmen">Bewertungen</a><a href="#besuch">Zeiten und Adresse</a><a href="https://www.instagram.com/dans.lab.coffee/" target="_blank" rel="noopener">Instagram</a></div></header>
 <main id="oben">
@@ -334,7 +335,7 @@ function oben(W,H){var o=[],T=mitteVon($('tasse')),w=mitteVon(document.querySele
  function farn(x,y,a,n,r,st){var A=a*Math.PI/180,X=Math.cos(A),Y=Math.sin(A);for(var i=0;i<n;i++){var q=1-i/n*.5;D(x+X*i*st,y+Y*i*st,r*q,1);D(x+X*(i*st+r*.18),y+Y*(i*st+r*.18),r*q*.74,0)}D(x+X*n*st,y+Y*n*st,r*.42,1);Zg(x+X*(n*st+r*1.6),y+Y*(n*st+r*1.6),r*.13,a+180,r*1.7,n*st+r*3.6)}
  if(!k){
   ringe(B[0],B[1],B[2]*.40,[26,9,17],0);
-  ringe(L[0],L[1],Math.hypot(L[2],L[3])*.5+34,[22,30],1);
+  if(W<=1100&&innerHeight>W)ringe(L[0]-34,L[1]-46,Math.hypot(L[2],L[3])*.5+96,[22,30],1);else ringe(L[0],L[1],Math.hypot(L[2],L[3])*.5+34,[22,30],1);
   ringe(w[0]-20,w[1],Math.hypot(w[2],w[3])*.5+52,[],1);
   farn(T[0]-T[2]*.62,T[1]+T[3]*.70,-12,9,T[2]*.20,T[2]*.115);
   farn(T[0]+T[2]*.10,T[1]-T[3]*.60,20,7,T[2]*.17,T[2]*.11);
@@ -356,21 +357,24 @@ function tropfen(W,H){var o=[],k=W<=800,T=mitteVon($('tasse')),gr=[],ruhe=[];
  function F(x,y,w,n,r,st){dazu(x,y,farn(x,y,w,n,r,st))}
  function Ri(x,y,R,d,i){dazu(x,y,ringe(x,y,R,d,i))}
  /* Blaetter am Rand zwischen den Abschnitten */
- var S=[].slice.call(document.querySelectorAll('main>section')),naht=S[2].offsetTop-(k?W>480?16:70:110);
+ var S=[].slice.call(document.querySelectorAll('main>section')),naht=S[2].offsetTop-(k?W>480?16:70:W<=1100&&innerHeight>W?50:110);
  S.slice(2).forEach(function(s,i){var y=s.offsetTop,re=i%2===0;if(k){F(re?W*.96:W*.04,y+30,re?-100:-80,6,34,23)}else F(re?W-150:150,y-10,re?198:-18,7,82,52)});
  document.querySelectorAll('[data-nest]').forEach(function(e){if(!e.closest('section')||S.indexOf(e.closest('section'))<2)return;var b=mitteVon(e);Ri(b[0],b[1],Math.min(b[2],b[3]*1.1)*e.dataset.nest*(k?.98:1),k?[8,5,6]:[16,8,12],0)});
  document.querySelectorAll('[data-milch]').forEach(function(e){if(!e.closest('section')||S.indexOf(e.closest('section'))<2)return;var b=mitteVon(e),p=k?30:52,R=Math.min(Math.hypot(b[2],b[3])*.5+p,Math.min(b[2],b[3])*.5+(k&&W<=480?70:190));Ri(b[0],b[1],R,k?[12,14]:[20,26],1);ruhe.push([b[0],b[1],b[2]/2+(k?64:p),b[3]/2+p])});
  function zurueck(x,y){for(var i=o.length-1;i>=0;i--){var q=o[i];if(q[3]===2)continue;var dx=x-q[0],dy=y-q[1],d=dx*dx+dy*dy;if(d<=q[2]*q[2]*1.02)continue;var f=Math.sqrt(1-q[2]*q[2]/d);x=q[0]+dx*f;y=q[1]+dy*f}return[x,y]}
  for(var i=gr.length-1;i>=0;i--){var z=zurueck(gr[i][0],gr[i][1]);o=gr[i][2](z[0],z[1]).concat(o)}
  var A=oben(W,H),m=A.length;A.naht=naht;A.erste=m;A=A.concat(o);var p=k?14:34,w=mitteVon(document.querySelector('.wort')),L=mitteVon(document.querySelector('.liste')),fh=document.querySelector('footer').offsetHeight;ruhe.push([L[0]+(k?0:40),L[1],L[2]/2+p+(k?50:40),L[3]/2+p+(k?16:0)]);ruhe.push([w[0]-(k?0:60),w[1],w[2]/2+p+(k?10:60),w[3]/2+p]);
+ /* Handy: die Zeile Milch trifft steht ganz auf Milch */if(W<=480){var h=mitteVon($('titel')),ho=h[1]-h[3]/2,hr=22+h[3]*2.62+30;ruhe.push([hr/2-20,ho+h[3]*.25+5,hr/2+20,h[3]*.25+5+30])}
  ruhe.push([W/2,-60,W*.8,k?118:128],[W/2,H+60,W*.8,60+fh+(k?34:40)]);
  A.ruhe=ruhe;A.naht=naht;A.erste=m;return A}
 var fl=null,gu=null,tm=null;addEventListener('resize',function(){tm=null});
 /* Text, Knopf und Tasse stehen schon. Muster und Milchstrahl kommen dazu, sobald sie bereit sind */
 var giesser=false;
 function guss(){if(giesser)return;giesser=true;try{gu=Guss($('guss'),{start:jetzt,tasse:$('tasse'),noch:$('nochmal'),leer:function(){},voll:function(n){tasse(n,true)}})}catch(e){console.log(e)}if(!gu)tasse(jetzt,true);window.gu=gu}
-function ganz(g){var i=$('ganz')||document.createElement('img');i.id='ganz';i.alt='';i.onload=function(){document.documentElement.classList.add('fertig')};var B=innerWidth,T=innerHeight>B&&B>=700&&B<=1100;ganz.T=T;i.style.objectFit=T?'fill':'';i.src='img/ganz-'+(T?(B<=800?800:834):B<=800?412:1470)+'-'+g+'.webp';if(!i.parentNode)document.body.prepend(i)}
-addEventListener('resize',function(){if($('ganz')&&ganz.T!==(innerHeight>innerWidth&&innerWidth>=700&&innerWidth<=1100))ganz(jetzt)});
+/* Standbild ohne lebendes Muster: je Breite, am Handy auch je Hoehe des ersten Bildschirms */
+function art(){var B=innerWidth,q=innerHeight>B,h=document.querySelector('.held').offsetHeight;return q&&B<=480?'412'+(h<710?'s':h<770?'k':''):q&&B<=1100?B<650?'600':B<=800?'800':'834':B<=800?'412':'1470'}
+function ganz(g){var i=$('ganz')||document.createElement('img'),a=art();ganz.T=a;i.id='ganz';i.alt='';i.onload=function(){document.documentElement.classList.add('fertig')};i.style.objectFit=innerHeight>innerWidth&&innerWidth<=1100?'fill':'';i.src='img/ganz-'+a+'-'+g+'.webp?v=2';if(!i.parentNode)document.body.prepend(i)}
+addEventListener('resize',function(){if($('ganz')&&ganz.T!==art())ganz(jetzt)});
 function ohne(){fl=window.fl=null;$('grund').style.display='none';document.documentElement.classList.remove('fertig');document.documentElement.classList.add('ohne');ganz(jetzt)}
 function start(){try{fl=Fluss($('grund'),{hoehe:function(){return document.body.offsetHeight},tropfen:tropfen,jeBild:schwimmen,tasse:function(){return tm||(tm=mitteVon($('tasse')).slice(0,3))},farben:F,start:jetzt,radius:innerWidth<800?46:64,aus:ohne,
  da:function(){requestAnimationFrame(function(){$('grund').classList.add('da');setTimeout(guss,350);setTimeout(function(){if(fl)document.documentElement.classList.add('fertig')},1100)})}})}catch(e){console.log(e);fl=null}
@@ -488,9 +492,15 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 })();
 </script>
 <script id="tippen-js">/* tippen_v4: Listen und Bilder zucken beim Scrollen nicht mehr. Die Wirkung beginnt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. (wie v3 und v2, dazu: nach dem Tippen bleibt :hover nicht kleben, auch beim Samsung mit S Pen): Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
+/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
-  var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null,warte=null,ziel=null,WARTEN=160;
+  var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null,warte=null,ziel=null,rollt=0,sy=0,WARTEN=160;
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i];
       if(r.selectorText){
@@ -513,15 +523,17 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
     var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
   function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
   function an(e){if(e.touches.length>1)return weg();
-    weg();H.classList.add(F);var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
-  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;zeit=Date.now();alt=[];
+    weg();H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen (24.12.) */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}for(var q=ziel;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType)){ziel=null;return} /* Karten in einer Leiste mit scroll-snap bekommen nichts, sonst springt sie zurueck (Holly 23.12) */zeit=Date.now();alt=[];
     for(var n=ziel;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
   function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
     addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
-    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)} /* echte Maus: wieder wie am Computer */
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (BA Barber 24.12) */ /* echte Maus: wieder wie am Computer */
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();
 /* Handy und Tablet, 23.12.: Tasse, Gebäck, Fotos und Knöpfe antworten auf eine Berührung. Am Computer ändert sich nichts */
