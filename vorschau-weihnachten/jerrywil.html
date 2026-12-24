@@ -111,7 +111,7 @@ function leben3(s){var art=s.classList.contains('breit')?'breit':'hoch',q=PL[art
  if(RM||!('animate'in s))return;
  /* Fahrzeuge */
  var hu=l;if(q.kante){hu=D.createElement('div');hu.className='huelle';hu.style.cssText='width:'+q.kante+'px;height:1700px;z-index:1';l.appendChild(hu)}
- function wagen(n,hin){var P=hin?q.weg.slice().reverse():q.weg,e=neu('w3',1,hu),b=q.wb[n],bi=n+(hin?'_hin':'_her'),r=q.quer?-1:1;e.style.zIndex=q.quer?2150:1;e.innerHTML='<img alt="" src="jw_'+bi+'.webp" style="width:'+b+'px;height:'+b/AR[bi]+'px;left:'+(-b/2)+'px">';var S=spur(P,q,130,r);if(s.offsetWidth)WEGE.push(S);e.style.transform=S.k[0].transform;return function(){return ANIM(e,S.k,{duration:S.ms})}}
+ function wagen(n,hin){var P=hin?q.weg.slice().reverse():q.weg,e=neu('w3',1,hu),b=q.wb[n],bi=n+(hin?'_hin':'_her'),r=q.quer?-1:1;e.style.zIndex=q.quer?2150:1;e.innerHTML='<img alt="" src="jw_'+bi+'.webp" style="width:'+b+'px;height:'+b/AR[bi]+'px;left:'+(-b/2)+'px">';var S=spur(P,q,130,r);if(s.offsetWidth)WEGE.push(S);e.style.transform=S.k[0].transform;e.style.visibility='hidden';return function(){e.style.visibility='';return ANIM(e,S.k,{duration:S.ms}).then(function(){e.style.visibility='hidden'})}}
  /* immer nur ein Wagen auf der Strasse, der nächste fährt erst los, wenn der vorige verschwunden ist */
  var W=[['bus',0],['wagen_blau',1],['wagen_blau',0],['bus',1]],kp=[];if(xm)W.splice(2,0,['auto_rot',1]);W.forEach(function(a){kp.push(wagen(a[0],a[1]),function(){return warte(hu,900)})});kette(kp);
  /* die Laterne steht vor der Strasse */
