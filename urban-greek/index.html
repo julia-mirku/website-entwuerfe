@@ -131,7 +131,7 @@ footer button.jr-beruehrt{scale:1.08}footer a.jr-beruehrt{text-decoration-thickn
 /* Weg zu den Google-Bewertungen */
 .goog{margin-top:14px}@media(max-width:640px){.goog{margin-top:8px}.goog .btn{display:flex;justify-content:center;text-align:center}}
 /* Speisen kommen bei jedem Tempo gleich weich herein: ein kurzer Weg, einmal */
-.js .mob{height:auto;transform:translateX(44px);transition:opacity .45s ease-out,transform .6s cubic-bezier(.22,.7,.25,1),scale .45s cubic-bezier(.3,.6,.3,1)}.js .mob.da{transform:none}.js .mob.nah{will-change:transform,opacity}.js .mob.still,.js .pitas.still img{transition:none!important}
+.js .mob{height:auto;transform:translateX(44px);transition:opacity .45s ease-out,transform .6s cubic-bezier(.22,.7,.25,1),scale .45s cubic-bezier(.3,.6,.3,1)}.js .mob.da{transform:none}.js .mob.kommt{will-change:transform,opacity}.js .mob.still,.js .pitas.still img{transition:none!important}
 .pitas img{height:auto}.js .pitas img{transform:translateX(44px)}
 /* Pitareihe auf Handy und Tablet: mit dem Finger zur Seite ziehen */
 @media(max-width:1100px),(any-pointer:coarse){.pitas{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;padding:40px 0;margin-top:-40px;margin-bottom:calc(clamp(-24px,-1vw,-8px) - 40px);transform:translateY(calc(-22% + 17.6px))}.pitas::-webkit-scrollbar{display:none}.pitas img:first-child{margin-left:calc(var(--pw)*-.0889 + var(--rand))}.pitas img:last-child{margin-right:calc(var(--pw)*-.0889 + var(--rand))}}
@@ -297,10 +297,10 @@ q.addEventListener("scroll",stand,{passive:true});addEventListener("resize",stan
 var ziele=$$(".pitas,.mob");if(window.IntersectionObserver&&!ruhig){
 /* Bilder frueh holen und entpacken. Je schneller geblaettert wird, desto frueher beginnt der Weg; was schon oben vorbei ist, steht still an seinem Platz */
 var nah=[],yA=scrollY,tA=performance.now(),tempo=0,wart=0;
-var fertigDa=function(e,still){nah.splice(nah.indexOf(e),1);io.unobserve(e);if(still)e.classList.add("still");e.classList.add("da");setTimeout(function(){e.classList.remove("nah","still")},1300)};
+var fertigDa=function(e,still){nah.splice(nah.indexOf(e),1);io.unobserve(e);if(still)e.classList.add("still");e.classList.add("da");setTimeout(function(){e.classList.remove("kommt","still")},1300)};
 var pruef=function(){wart=0;var h=innerHeight,vor=Math.min(h*1.1,Math.max(0,tempo)*320);nah.map(function(e){return [e,e.getBoundingClientRect()]}).forEach(function(q){var e=q[0],r=q[1];if(!r.height)return;if(r.bottom<0)fertigDa(e,true);else if(e.geladen&&r.top+r.height*.12<h*.94+vor)fertigDa(e)})};
 var bald=function(){if(!wart)wart=requestAnimationFrame(pruef)};
-var io=new IntersectionObserver(function(x){x.forEach(function(q){var e=q.target;if(!q.isIntersecting||nah.indexOf(e)>=0)return;nah.push(e);e.classList.add("nah");var B=e.tagName==="IMG"?[e]:$$("img",e);Promise.all(B.map(function(i){i.loading="eager";return i.decode?i.decode().catch(function(){}):0})).then(function(){e.geladen=true;bald()})})},{rootMargin:"1500px 400px"});
+var io=new IntersectionObserver(function(x){x.forEach(function(q){var e=q.target;if(!q.isIntersecting||nah.indexOf(e)>=0)return;nah.push(e);e.classList.add("kommt");var B=e.tagName==="IMG"?[e]:$$("img",e);Promise.all(B.map(function(i){i.loading="eager";return i.decode?i.decode().catch(function(){}):0})).then(function(){e.geladen=true;bald()})})},{rootMargin:"1500px 400px"});
 ziele.forEach(function(e){io.observe(e)});
 addEventListener("scroll",function(){var t=performance.now(),d=t-tA;if(d>4){tempo=d>160?0:tempo*.4+(scrollY-yA)/d*.6;yA=scrollY;tA=t}if(nah.length)bald()},{passive:true})
 }else ziele.forEach(function(e){e.classList.add("da")});
