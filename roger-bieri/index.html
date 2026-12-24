@@ -792,6 +792,24 @@ a,button,.ton,.chip,.farbe{-webkit-tap-highlight-color:transparent}
 }
 @media (max-width:480px){.fuss .t1{display:none}.fuss .hinweis a:first-child::after{content:"\A";white-space:pre}}
 </style>
+<style id="fusstelefon">
+.fuss .fz,.fuss .na2{display:none}
+@media (max-width:480px){
+  /* drei Zeilen. Fotonachweis steht am Telefon unter den Bildern und im Impressum */
+  .fuss,.fuss .hinweis{font-size:clamp(12px,3.13vw,13.5px)}
+  .fuss .fachwand{padding:12px 9px 7px;letter-spacing:-.012em}
+  .fuss .nb{display:inline}.fuss .pkt{display:inline}
+  .fuss .links{align-items:center;gap:0 14px}
+  .fuss .links a,.fuss .links button{padding:7px 0;letter-spacing:inherit}
+  .fuss .links a{padding:7px 3px;margin:0 -3px}
+  .fuss .fz{display:block}.fuss .wt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .fuss .na2{display:inline;color:var(--tinte2)}
+  .fuss .na,.fuss .t2,.fuss .t3,.fuss .foto{display:none}
+  .fuss .t1{display:inline}.fuss .hinweis a:first-child::after,.fuss .besuch::after{content:none}
+}
+@media (max-width:380px){.fuss .nb{display:block}.fuss .pkt,.fuss .t1{display:none}.fuss .hinweis a:first-child::after{content:"\A";white-space:pre}}
+@media (scripting:none){.leiste.ruht{transform:none;visibility:visible}}
+</style>
 </head>
 <body>
 <a class="sr" href="#inhalt">Zum Inhalt springen</a>
@@ -1039,17 +1057,18 @@ a,button,.ton,.chip,.farbe{-webkit-tap-highlight-color:transparent}
   <div class="wrap"><div class="fachwand">
     <span><span class="nb">Roger Bieri Hairstyling</span><span class="pkt"> · </span><span class="nb">Obere Bahnhofstrasse 11 · 9500 Wil SG</span></span>
     <span class="links">
-      <a href="https://www.instagram.com/rogerbierihairstyling/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.facebook.com/rogerbierihairstyling/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/rogerbierihairstyling/" target="_blank" rel="noopener"><svg class="fz" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor"/></svg><span class="wt">Instagram</span></a>
+      <a href="https://www.facebook.com/rogerbierihairstyling/" target="_blank" rel="noopener"><svg class="fz" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M13 21v-9.2c0-1.700.9-2.800 2.800-2.800H17M10.200 13.400h5.800" stroke-linecap="round"/></svg><span class="wt">Facebook</span></a>
       <button type="button" data-auf="imp">Impressum</button>
       <button type="button" data-auf="dat">Datenschutz</button>
+      <span class="na2">nur zur Ansicht</span>
     </span>
-    <p class="hinweis"><span>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><span class="t1"> · </span><a class="besuch" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a><span class="t2"> · </span>nur zur Ansicht</span><span class="t3"> · </span><span>Fotos: Roger Bieri Hairstyling</span></p>
+    <p class="hinweis"><span>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><span class="t1"> · </span><a class="besuch" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a><span class="t2"> · </span><span class="na">nur zur Ansicht</span></span><span class="t3"> · </span><span class="foto">Fotos: Roger Bieri Hairstyling</span></p>
   </div></div>
 </footer>
 
 <a class="streifen" id="streifen" href="#zettel" aria-label="Zum Merkzettel"><span class="worte"><span><i></i><b></b></span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-<div class="leiste">
+<div class="leiste ruht">
   <a class="kn" href="tel:+41719115566">Anrufen</a>
   <a class="kn hell" href="https://www.google.com/maps/dir/?api=1&amp;destination=Roger+Bieri+Hairstyling+Obere+Bahnhofstrasse+11+9500+Wil" target="_blank" rel="noopener">Route</a>
 </div>
@@ -1449,7 +1468,10 @@ var K=$$('.karte'),ki=0;
 function stimme(d){K[ki].classList.remove('an');ki=(ki+d+K.length)%K.length;K[ki].classList.add('an');$('#s-zahl').textContent=(ki+1)+' von '+K.length}
 $('#s-zur').addEventListener('click',function(){stimme(-1)});$('#s-vor').addEventListener('click',function(){stimme(1)});
 
-if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('.leiste').classList.toggle('ruht',e[0].isIntersecting)},{rootMargin:'0px 0px -70px'}).observe($('.zettel .ruf'));
+/* 24.12: Leiste unten erst, wenn der Knopf «Termin» oben hinaus ist, und nicht über dem Knopf am Merkzettel */
+(function(){var l=$('.leiste'),A={oben:true,ruf:false};function z(){l.classList.toggle('ruht',A.oben||A.ruf)}if(!('IntersectionObserver' in window)){l.classList.remove('ruht');return}
+function b(q,n,m){new IntersectionObserver(function(e){A[n]=e[e.length-1].isIntersecting;z()},{rootMargin:m}).observe($(q))}
+b('.erst .knoepfe .kn','oben','0px 0px 100000px 0px');b('.zettel .ruf','ruf','0px 0px -70px')})();
 (function(){var k=$('#karten'),x0=null,y0=0;k.addEventListener('pointerdown',function(e){x0=e.button?null:e.clientX;y0=e.clientY});
 addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4&&String(getSelection())==='')stimme(dx<0?1:-1)});addEventListener('pointercancel',function(){x0=null})})();
 
