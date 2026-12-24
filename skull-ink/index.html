@@ -101,7 +101,9 @@ html .karten figure.jr-beruehrt{transform:rotate(-1.7deg) scale(1.015);filter:br
 html:not(.ohrda) .z:not(.z-ohr) b,.eins .ohr:not(.voll) .z-ohr b,html:not(.ohrda) .karten figure{background-image:none!important}html .eins:not(.bereit) .z-ohr b{clip-path:inset(100% 0 0 0)}
 </style><style>/* Fotos nach Stil: Finger gibt Farbe, nichts waechst */
 .bild span{position:relative}.bild span::after{content:'';position:absolute;inset:0;border-radius:4px;box-shadow:inset 0 0 0 3px var(--gold);opacity:0;transition:opacity .15s;pointer-events:none}.bild b{transition:color .15s}
-.bild.farbe span::after{opacity:1}.bild.farbe b{color:var(--gold)}.bild.farbe img{filter:brightness(1.12)}</style></head><body>
+.bild.farbe span::after{opacity:1}.bild.farbe b{color:var(--gold)}.bild.farbe img{filter:brightness(1.12)}</style><style>/* Bewertungen: Finger gibt Rahmen, nichts waechst */
+.karten figure{position:relative}.karten figure::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px #8a5a00;opacity:0;transition:opacity .15s;pointer-events:none}
+.karten figure.farbe::after{opacity:1}</style><style>/* Bewertungen: beim Finger nur der Rahmen, keine Neigung */html .karten figure.jr-beruehrt{transform:none!important;filter:none!important}</style></head><body>
 <header class="kopf"><a class="name" href="#oben">Skull Ink</a><nav id="nav"><a href="#tattoo">Tattoo</a><a href="#piercing">Piercing</a><a href="#stimmen">Bewertungen</a><a href="#kontakt">Kontakt</a></nav><a class="ig" href="https://www.instagram.com/skullink_aarau/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".9" fill="currentColor"/></svg><span>Instagram</span></a><button class="menue" type="button" aria-expanded="false" aria-controls="nav">Menü</button></header>
 <main><section class="eins" id="oben"><div class="txt"><h1>Ein Ohr, viele Möglichkeiten</h1><p class="zahl" aria-live="polite" data-zahl>3 Piercings, 210 CHF</p><p class="klein">70 CHF pro Piercing, ohne Termin</p><div class="kn"><a class="b g" href="https://wa.me/message/NGLULPR2LYLQG1" target="_blank" rel="noopener">WhatsApp</a><a class="b" href="tel:+41791775000">079 177 50 00</a></div><p class="stand" data-status></p></div>
 <div class="sicht"><div class="ohr" data-ohr><img class="o" src="img3/ohr_echt.webp" srcset="img3/ohr_echt_m.webp 1000w, img3/ohr_echt.webp 1400w" sizes="(max-width:900px) 160vw, 52vw" width="1400" height="1738" alt="Ohr mit Schmuck" draggable="false" fetchpriority="high"><i class="punkt" data-punkt></i></div></div>
@@ -379,9 +381,15 @@ l.addEventListener('touchstart',function(e){s=e.touches.length===1?l.scrollLeft:
 l.addEventListener('touchend',function(e){if(s===null||l.scrollWidth<=l.clientWidth+8)return;var t=e.changedTouches[0],dx=x-t.clientX,a=Math.abs(dx),s0=s;s=null;if(a<32||a<1.5*Math.abs(t.clientY-y))return;
 var K=[].map.call(l.children,ort),i=0,m=l.scrollWidth-l.clientWidth;K.forEach(function(v,n){if(Math.abs(v-s0)<Math.abs(K[i]-s0))i=n});if(s0>=m-8)i=K.length-1;
 var z=K[i+(dx>0?1:-1)];if(z===undefined)return;z=Math.max(0,Math.min(m,z));if(Math.abs(l.scrollLeft-s0)<Math.abs(z-s0)*.55)l.scrollTo({left:z,behavior:'smooth'})},o)})})();</script><script>/* Fotos nach Stil: Farbe beim Antippen, beim Wischen nicht */
-(function(){var l=document.querySelector('.drei'),z=null,x,y,w,o={passive:true};
+(function(){var l=document.querySelector('.drei'),z=null,x,y,w,r=0,o={passive:true};addEventListener('scroll',function(){r=Date.now();aus()},o);
 function weg(b){setTimeout(function(){b.classList.remove('farbe')},450)}
 function aus(){clearTimeout(w);if(z)z.classList.remove('farbe');z=null}
-l.addEventListener('touchstart',function(e){aus();if(e.touches.length>1||l.scrollWidth<=l.clientWidth+8)return;z=e.target.closest('.bild');if(!z)return;x=e.touches[0].clientX;y=e.touches[0].clientY;var b=z;w=setTimeout(function(){b.classList.add('farbe')},160)},o);
+l.addEventListener('touchstart',function(e){aus();if(Date.now()-r<90||e.touches.length>1||l.scrollWidth<=l.clientWidth+8)return;z=e.target.closest('.bild');if(!z)return;x=e.touches[0].clientX;y=e.touches[0].clientY;var b=z;w=setTimeout(function(){b.classList.add('farbe')},160)},o);
+l.addEventListener('touchmove',function(e){if(z&&Math.hypot(e.touches[0].clientX-x,e.touches[0].clientY-y)>8)aus()},o);
+l.addEventListener('touchend',function(){clearTimeout(w);if(z){z.classList.add('farbe');weg(z)}z=null},o);l.addEventListener('touchcancel',aus,o);l.addEventListener('scroll',aus,o)})();</script><script>/* Bewertungen: Rahmen beim Antippen, beim Wischen nicht */
+(function(){var l=document.querySelector('.karten'),z=null,x,y,w,r=0,o={passive:true};addEventListener('scroll',function(){r=Date.now();aus()},o);
+function weg(b){setTimeout(function(){b.classList.remove('farbe')},450)}
+function aus(){clearTimeout(w);if(z)z.classList.remove('farbe');z=null}
+l.addEventListener('touchstart',function(e){aus();if(Date.now()-r<90||e.touches.length>1)return;z=e.target.closest('figure');if(!z)return;x=e.touches[0].clientX;y=e.touches[0].clientY;var b=z;w=setTimeout(function(){b.classList.add('farbe')},160)},o);
 l.addEventListener('touchmove',function(e){if(z&&Math.hypot(e.touches[0].clientX-x,e.touches[0].clientY-y)>8)aus()},o);
 l.addEventListener('touchend',function(){clearTimeout(w);if(z){z.classList.add('farbe');weg(z)}z=null},o);l.addEventListener('touchcancel',aus,o);l.addEventListener('scroll',aus,o)})();</script></body></html>
