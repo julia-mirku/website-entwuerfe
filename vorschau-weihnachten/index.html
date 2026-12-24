@@ -39,7 +39,15 @@
 #xload.two .xl-t1{opacity:0}
 #xload.two .xl-t2{opacity:1}</style>
 <script id="xmas-frueh">(function(){var on=false;try{var q=new URLSearchParams(location.search).get("xmas");if(q==="1"||q==="0")sessionStorage.setItem("jr-xmas",q);var f=sessionStorage.getItem("jr-xmas");if(f==="1")on=true;else if(f==="0")on=false;else{var d=new Date(),m=d.getMonth()+1,t=d.getDate();/* 01.12.–14.01., Zürcher Datum */try{var c=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit"}).format(d).split("-");if(c.length===3){m=+c[1];t=+c[2];}}catch(e){}on=(m===12)||(m===1&&t<=14);if(d>=new Date("2027-01-15T00:00:00+01:00"))on=false;}}catch(e){}if(on){document.documentElement.classList.add("xmas");}})();</script>
-</head>
+<style id="stoff-24-12">/* Weicher Stoff (Julia 24.12.2026): Farben bleiben, nur Struktur */
+html:root:not(.xvor){background-color:#FAF7EF}
+html:root body{background:#FAF7EF url(stoff/filz_weiss_v2.webp) 0 0/512px!important}
+html:root body header.top,html:root body header.top::before,html:root body section.swirl,html:root body #splash,html:root body .drawer,html:root body .steps.pin:not(.nopin) .stk .wrap>h2{background:#FAF7EF url(stoff/filz_weiss_v2.webp) 0 0/512px!important}
+html.xmas:root body section.hero,html:root body #xload,html:root body #xpv,html:root body section#advent.xadv{background:#1E5E3F url(stoff/filz_gruen_v2.webp) 0 0/512px!important}
+html:root body.wwpage :is(#zz1#zz2#zz3,section.ww-s),html:root body.wwpage #sicherheit-google:not(#zz1#zz2#zz3){background:none!important}
+html:root body #branchen article.card{background-color:#fff!important}
+@media print{html:root body,html:root body *{background-image:none!important}}
+</style></head>
 <body><style id="schrift-ruhe-23-12">/* 23.12.2026: Text erscheint erst mit seiner Schrift (hoechstens 1,6 s spaeter), nichts springt beim Oeffnen */html.sw header,html.sw main,html.sx #xload .xl-t{opacity:0!important}</style><script id="schrift-ruhe-23-12-js">(function(){var H=document.documentElement,F=document.fonts,da=false;window.schriftDa=function(){return da};if(!F||!F.load){da=true;return}
 H.classList.add('sw','sx');setTimeout(function(){H.classList.remove('sx')},1600);setTimeout(auf,4000);function auf(){da=true;H.classList.remove('sw')}
 var einmal=0;function steht(){if(einmal++)return;if(window.__titelFest)__titelFest();setTimeout(function(){if(window.__titelFest)__titelFest();requestAnimationFrame(function(){requestAnimationFrame(auf)})},60)}
