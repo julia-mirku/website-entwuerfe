@@ -61,8 +61,41 @@ html.xmas:root body section.hero,html:root body #xload,html:root body #xpv,html:
 html:root body.wwpage :is(#zz1#zz2#zz3,section.ww-s),html:root body.wwpage #sicherheit-google:not(#zz1#zz2#zz3){background:none!important}
 html:root body #branchen article.card{background-color:#fff!important}
 @media print{html:root body,html:root body *{background-image:none!important}}
-</style></head>
-<body><style id="schrift-ruhe-23-12">/* 23.12.2026: Text erscheint erst mit seiner Schrift (hoechstens 1,6 s spaeter), nichts springt beim Oeffnen */html.sw header,html.sw main,html.sx #xload .xl-t{opacity:0!important}</style><script id="schrift-ruhe-23-12-js">(function(){var H=document.documentElement,F=document.fonts,da=false;window.schriftDa=function(){return da};if(!F||!F.load){da=true;return}
+</style><style id="neun-24-12">
+/* 24.12.2026: Durchsicht am Handy. Finger: Antwort mit Farbe, Trefferfläche mindestens 44 */
+@media (hover:none),(pointer:coarse){
+html body footer a:not(#zz),html body footer .totop:not(#zz){min-height:44px;min-width:44px;justify-content:center}
+html body .uwhy:not(#zz),html body .z-kn:not(#zz),html body .j612b:not(#zz){min-height:44px!important}
+html body .j134ma:not(#zz){min-height:44px;display:inline-flex;align-items:center}
+html body .wab:not(#zz):not(#zy),html body .chatb:not(#zz):not(#zy){min-width:44px!important;height:44px!important;min-height:44px!important}
+html body .lang button:not(#zz){min-height:44px}
+html body :is(.j122al,.j122p0l,.cut04lnk,.ww-lnk,.j134ma,.j134cp,.xpv a):not(#zz){position:relative}
+html body :is(.xstar,.j122al,.j122p0l,.cut04lnk,.ubar,.cut04cp,.ww-lnk,.j134cp,.xpv a):not(#zz)::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%);min-width:44px;background:none;border:0;box-shadow:none;opacity:1}
+html body .xstar:not(#zz)::after{left:50%;right:auto;width:44px;transform:translate(-50%,-50%)}
+html body .xpv a:not(#zz)::after{top:auto;bottom:-6px;transform:none;height:44px}
+html body summary.fgr:not(#zz):not(#zy){background-color:#FFE9A8!important}
+html body :is(.xball,.xbox,.xstar).fgr:not(#zz):not(#zy){filter:brightness(1.18) saturate(1.1)!important}
+html body .xpv a.fgr:not(#zz){background:#ffffff33;border-radius:6px}
+html body .j134ma.fgr:not(#zz){background-color:#FFE08A;border-radius:6px}
+html body .j122sc.fgr:not(#zz):not(#zy){filter:brightness(1.07) saturate(1.1)!important}
+html body.recht :is(footer a,.back,main a).fgr:not(#zz){background-color:#FFE08A;border-radius:6px}
+html body.recht .brand.fgr:not(#zz){color:#1E5E3F}
+html body.recht .lang button.fgr:not(#zz):not([aria-pressed=true]){background-color:#FFE08A}
+html body.recht .lang button[aria-pressed=true].fgr:not(#zz){filter:brightness(1.5)}
+html body .wwk a:not(#zz){display:inline-flex;align-items:center;min-height:44px}
+}
+/* Preis und Zusatz bleiben zusammen */
+html body #preise .kpc b:not(#zz):not(#zy),html body .pcard .pv:not(#zz):not(#zy),html body .pcard .pv span{white-space:nowrap!important}
+@media (min-width:641px) and (max-width:1100px){html body #preise .kpc b:not(#zz):not(#zy){font-size:clamp(15px,2.05vw,24px)!important}html body .pcard .pv:not(#zz):not(#zy){font-size:clamp(20px,2.7vw,30px)}}
+/* «Mehr über uns» rechts vom Faden der Kugel */
+@media (max-width:1100px){html body .usw .ubar:not(#zz){justify-content:flex-end}html body .usw .ubar:not(#zz) span{font-size:12px;padding:4px 3px}}
+@media (min-width:641px) and (max-width:900px){html body .usimg .usw:not(#zz){width:300px;min-width:300px;max-width:300px}html body .usimg .usw .usart:not(#zz){width:100%;max-width:none}}
+/* kein einzelner Punkt am Zeilenende */
+html body ul.pkn li[data-t="pv3n2"]:not(#zz):not(#zy)::after{content:none!important}html body ul.pkn li[data-t="pv3n3"]:not(#zz):not(#zy)::before{content:" "!important;white-space:pre;margin:0!important}
+@media (max-width:1100px){html body footer .dot.zuletzt:not(#zz){display:none}}
+</style>
+</head>
+<body class="recht"><style id="schrift-ruhe-23-12">/* 23.12.2026: Text erscheint erst mit seiner Schrift (hoechstens 1,6 s spaeter), nichts springt beim Oeffnen */html.sw header,html.sw main,html.sx #xload .xl-t{opacity:0!important}</style><script id="schrift-ruhe-23-12-js">(function(){var H=document.documentElement,F=document.fonts,da=false;window.schriftDa=function(){return da};if(!F||!F.load){da=true;return}
 H.classList.add('sw','sx');setTimeout(function(){H.classList.remove('sx')},1600);setTimeout(auf,4000);function auf(){da=true;H.classList.remove('sw')}
 function steht(){if(window.__titelFest)__titelFest();setTimeout(function(){if(window.__titelFest)__titelFest();requestAnimationFrame(function(){requestAnimationFrame(auf)})},160)}
 var t0=Date.now();
@@ -198,5 +231,17 @@ html body footer:not(#zz):not(#zy):not(#zx):not(#zw){padding-top:8px!important}h
 @media(min-width:901px) and (max-width:1300px){html body footer:not(#zz):not(#zy):not(#zx):not(#zw){padding-bottom:16px!important}}
 @media(max-width:600px){html body footer .wrap{row-gap:0!important}html body footer .j121a{font-size:14px;text-wrap:balance}}
 </style>
+<script id="neun-js">(function(){/* Sprachwechsel mitten auf der Seite: gleiche Stelle behalten */
+function marken(){var r=[];document.querySelectorAll('main h1,main h2,section,footer').forEach(function(e){if(e.closest('aside,[role=dialog],header.top,#xload'))return;var b=e.getBoundingClientRect();if(!b.height)return;if(e.tagName!=='SECTION'&&e.tagName!=='FOOTER'&&e.closest('.steps.pin,.swirl'))return;r.push([e,b.top+scrollY])});r.push([document.body,document.documentElement.scrollHeight]);return r}
+document.addEventListener('click',function(ev){var k=ev.target.closest&&ev.target.closest('.lang button');if(!k||scrollY<40)return;var kopf=document.querySelector('header'),l=scrollY+Math.min(160,(kopf?kopf.offsetHeight:0)+30),M=marken(),a=null,b=null;M.forEach(function(m){if(m[1]<=l&&(!a||m[1]>=a[1]))a=m});M.forEach(function(m){if(m[1]>l&&(!b||m[1]<b[1]))b=m});if(!a){a=[document.body,0];b=b||M[0]}if(!b)return;var ia=M.indexOf(a),ib=M.indexOf(b),t=(l-a[1])/(b[1]-a[1]),d=l-scrollY,frei=false;
+/* sichtbarer Absatz an der Leseline: genauer als der Anteil */
+var fein=null;[.5,.3,.7].some(function(x){var n=document.elementFromPoint(innerWidth*x,Math.min(innerHeight-60,d+90));n=n&&n.closest('[data-t],li,p,h2,h3');if(n&&!n.closest('header,.steps.pin,.swirl,[role=dialog]')&&getComputedStyle(n).position!=='fixed'&&n.getAttribute('data-l')==null&&!n.closest('[data-l]')){fein=n;return true}});var fy=fein?fein.getBoundingClientRect().top:0;
+function hin(){if(frei)return;var y;if(fein&&fein.getClientRects().length)y=scrollY+fein.getBoundingClientRect().top-fy;else{var N=marken();if(N.length!==M.length)return;var A=ia<0?0:N[ia][1],B=N[ib][1];y=A+(B-A)*t-d}if(Math.abs(y-scrollY)>1)scrollTo({top:y,behavior:'instant'})}
+['wheel','touchmove','keydown'].forEach(function(e){addEventListener(e,function(){frei=true},{passive:true,once:true})});setTimeout(hin,0);requestAnimationFrame(function(){hin();requestAnimationFrame(hin)});setTimeout(hin,250);setTimeout(function(){hin();frei=true},700)},true);
+/* Trennpunkt, der am Zeilenende allein stehen würde */
+function punkte(){document.querySelectorAll('footer .dot').forEach(function(p){p.classList.remove('zuletzt')});document.querySelectorAll('footer .dot').forEach(function(p){var n=p.nextElementSibling;if(n&&p.offsetHeight&&n.getBoundingClientRect().top>p.getBoundingClientRect().bottom-4)p.classList.add('zuletzt')})}
+punkte();addEventListener('load',punkte);addEventListener('resize',punkte);document.fonts&&document.fonts.ready.then(punkte);new MutationObserver(function(){setTimeout(punkte,60)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();</script>
+<script id="finger-js">(function(){/* Finger: Farbe sofort, kurz nachleuchten, beim Wischen weg */var S='summary,.xball,.xbox,.xstar,.logo,.j134ma,.j122sc,.xpv a,.recht footer a,.recht .brand,.recht .back,.recht .lang button,.recht main a',e=null,y=0,t=0;function aus(d){var z=e;e=null;clearTimeout(t);if(z)setTimeout(function(){z.classList.remove('fgr')},d)}
+addEventListener('touchstart',function(v){aus(0);var z=v.target.closest&&v.target.closest(S);if(!z||v.touches.length>1)return;e=z;y=v.touches[0].clientY;t=setTimeout(function(){z.classList.add('fgr')},50)},{passive:true,capture:true});addEventListener('touchmove',function(v){if(e&&Math.abs(v.touches[0].clientY-y)>10)aus(0)},{passive:true,capture:true});addEventListener('touchend',function(){if(e){e.classList.add('fgr');aus(220)}},{passive:true,capture:true});addEventListener('touchcancel',function(){aus(0)},{passive:true,capture:true})})();</script>
 </body>
 </html>
