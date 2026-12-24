@@ -218,7 +218,11 @@ html.xmas:root body section.hero,html:root body #xload,html:root body #xpv,html:
 html:root body.wwpage :is(#zz1#zz2#zz3,section.ww-s),html:root body.wwpage #sicherheit-google:not(#zz1#zz2#zz3){background:none!important}
 html:root body #branchen article.card{background-color:#fff!important}
 @media print{html:root body,html:root body *{background-image:none!important}}
-</style></head>
+</style><style id="neun-24-12">
+/* 24.12.2026: Finger: Antwort mit Farbe, Trefferfläche mindestens 44 */
+@media (hover:none),(pointer:coarse){html body footer a:not(#zz){display:inline-flex;align-items:center;min-height:44px}html body summary.fgr:not(#zz):not(#zy){background-color:#FFE9A8!important}html body .logo.fgr:not(#zz){color:#1E5E3F}html body header a:not(#zz){min-width:44px}}
+</style>
+</head>
 <body>
 
 <header class="top">
@@ -416,5 +420,7 @@ html:root body #branchen article.card{background-color:#fff!important}
 })();
 </script>
 <script defer src="../tippen.js?v=5"></script>
+<script id="finger-js">(function(){/* Finger: Farbe sofort, kurz nachleuchten, beim Wischen weg */var S='summary,.xball,.xbox,.xstar,.logo,.j134ma,.j122sc,.xpv a,.recht footer a,.recht .brand,.recht .back,.recht .lang button,.recht main a',e=null,y=0,t=0;function aus(d){var z=e;e=null;clearTimeout(t);if(z)setTimeout(function(){z.classList.remove('fgr')},d)}
+addEventListener('touchstart',function(v){aus(0);var z=v.target.closest&&v.target.closest(S);if(!z||v.touches.length>1)return;e=z;y=v.touches[0].clientY;t=setTimeout(function(){z.classList.add('fgr')},50)},{passive:true,capture:true});addEventListener('touchmove',function(v){if(e&&Math.abs(v.touches[0].clientY-y)>10)aus(0)},{passive:true,capture:true});addEventListener('touchend',function(){if(e){e.classList.add('fgr');aus(220)}},{passive:true,capture:true});addEventListener('touchcancel',function(){aus(0)},{passive:true,capture:true})})();</script>
 </body>
 </html>
