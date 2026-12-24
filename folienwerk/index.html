@@ -2,10 +2,14 @@
 <html lang="de" translate="no">
 <head>
 <meta charset="utf-8"><style id="grund-22-12">html{background:#c3c3c7}html.da{background:none}html.vor body{visibility:hidden}.halle h1{-webkit-hyphens:none;hyphens:none}@media(max-width:620px){html.wortlang .halle h1{-webkit-hyphens:manual;hyphens:manual}}</style><script>/* zuerst ein leichtes Bild im Grundton, dann die ganze Seite auf einmal, sobald Foto und Schrift da sind, spaetestens nach 250 ms */window.__auf=new Promise(r=>{const h=document.documentElement,f=()=>{h.classList.remove("vor");r()};h.classList.add("vor");requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=document.querySelector("#bu img"),s=document.fonts;Promise.all([b&&b.decode?b.decode():0,s?s.load("400 17px Mona Sans"):0,s?s.load("500 90px Smooch Sans"):0]).then(f,f)}));setTimeout(f,250)})</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<script id="jr-frueh">/* 24.12: zuerst das Hauptbild, alles weiter unten danach */document.documentElement.classList.add("frueh");window.jrDa=()=>{const c=document.documentElement.classList;if(c.contains("frueh")){c.remove("frueh");dispatchEvent(new Event("jrda"))}};window.jrNach=()=>new Promise(r=>document.documentElement.classList.contains("frueh")?addEventListener("jrda",r,{once:true}):r());window.jrG=(i,h)=>{const f=()=>{i.classList.add("da");h&&jrDa()};i.decode?i.decode().then(f,f):f()};setTimeout(jrDa,4000)</script>
+<script id="jr-textur">/* Texturen ganz laden, dann einsetzen */(()=>{const c=document.documentElement.classList;c.add("ohnetx");const z=()=>c.remove("ohnetx");jrNach().then(()=>Promise.all(["falten.webp"].map(u=>{const i=new Image;(window.jrHalt=window.jrHalt||[]).push(i);i.src=u;return i.decode()})).then(z,z));setTimeout(z,7000)})()</script><style id="jr-textur-css">html.ohnetx{--jrt0:none;}html:not(.ohnetx){--jrt0:url(falten.webp);}</style>
+<style id="jr-frueh-css">#stimmen .sg{grid-auto-rows:1fr}#stimmen .sg>figure{height:100%;box-sizing:border-box}html.frueh .halle~*,html.frueh .halle~*::before,html.frueh .halle~*::after,html.frueh .halle~* *,html.frueh .halle~* *::before,html.frueh .halle~* *::after,html.frueh main~*,html.frueh main~*::before,html.frueh main~*::after,html.frueh main~* *,html.frueh main~* *::before,html.frueh main~* *::after{background-image:none!important;-webkit-mask-image:none!important;mask-image:none!important}html.frueh .halle~* img,html.frueh main~* img{display:none!important}.jr-g{opacity:0;transition:opacity .35s}.jr-g.da{opacity:1}.flaeche i:after{transition:opacity .5s}html.frueh .flaeche i:after,html.ohnebg .flaeche i:after{background:none!important;opacity:0!important}</style>
+
 <meta name="google" content="notranslate"><meta name="robots" content="noindex,nofollow">
 <title>Folienwerk Heilbronn</title>
 <meta name="description" content="Vollfolierung, Teilfolierung, Scheibentönung und Sternenhimmel bei Folienwerk Heilbronn.">
-<link rel="preload" href="auto_s_silber.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="auto_s_silber.avif" as="image" type="image/avif" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="mona-sans.woff2" crossorigin>
 <style>
 @font-face{font-family:"Mona Sans";src:url(mona-sans.woff2) format("woff2");font-weight:400 700;font-display:block}
 :root{--tinte:#1a1326;--grau:#5d5669;--vio:#4a1fc4;--mag:#cf1f8d;--ora:#ff7a1a;--hell:#f5f3f7}
@@ -94,7 +98,7 @@ main{position:relative}
 .grund{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .lage{position:absolute;inset:0;overflow:hidden}
 .schimmer{position:absolute;left:0;right:0;top:-1636px;bottom:0;background:repeating-linear-gradient(168deg,var(--s1) 0,var(--s2) 400px,var(--s3) 800px,var(--s2) 1200px,var(--s1) 1600px);will-change:transform}
-.lage:after{content:"";position:absolute;inset:0;background:url(falten.webp) 50% 0/1500px 1800px}
+.lage:after{content:"";position:absolute;inset:0;background:var(--jrt0) 50% 0/1500px 1800px}
 .walze{position:absolute;top:0;bottom:0;left:0;width:54px;margin-left:-3px;display:none;background:linear-gradient(90deg,#0005 0,#0000 22%,#ffffffb8 36%,#fff3 44%,#0000 60%,#0006 100%),linear-gradient(90deg,var(--r1),var(--r2) 55%,var(--r3));box-shadow:16px 0 30px -6px #1a132666}
 
 /* Folienwahl noch einmal neben der Ueberschrift */
@@ -108,7 +112,7 @@ main{position:relative}
 .lk li{position:relative;overflow:hidden;background:#fffffff0;padding:30px 52px 32px 28px;cursor:pointer;min-height:148px;isolation:isolate;-webkit-user-select:none;user-select:none}
 .lk li>i{display:none}
 .lk .neu{position:absolute;inset:0;padding:inherit;margin:0;color:var(--kt);background:var(--k);clip-path:inset(0 0 0 100%);transition:clip-path .75s cubic-bezier(.45,.05,.25,1)}
-.lk .neu span{color:inherit}.lk .voll .neu:before,.lk .teil .neu:before,.lk .schrift .neu:before{content:"";position:absolute;inset:0;z-index:-1;background:url(falten.webp) 30% 20%/760px 912px;opacity:.24}
+.lk .neu span{color:inherit}.lk .voll .neu:before,.lk .teil .neu:before,.lk .schrift .neu:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--jrt0) 30% 20%/760px 912px;opacity:.24}
 .lk .rolle{position:absolute;inset:0;margin:0;pointer-events:none;transition:transform .75s cubic-bezier(.45,.05,.25,1)}
 .lk .rolle:after{content:"";position:absolute;right:0;top:0;bottom:0;width:22px;background:linear-gradient(90deg,#0004 0,#0000 24%,#ffffffb0 40%,#ffffff2e 50%,#0000 64%,#0005 100%),var(--rf,linear-gradient(var(--r1),var(--r2) 55%,var(--r3)));box-shadow:-7px 0 14px -3px #1a132638}
 .lk li.an .neu{clip-path:inset(0)}.lk li.an .rolle{transform:translateX(-101%)}
@@ -138,7 +142,7 @@ main{position:relative}
 h1,h2{font-family:"Smooch Sans",sans-serif;font-weight:500;letter-spacing:-.012em;line-height:.92}
 h2{font-size:clamp(46px,5.1vw,78px)}.blatt h2{font-size:38px}
 .halle{display:grid;grid-template:var(--kopfh) minmax(0,1fr) auto auto/minmax(0,44.500%) minmax(0,1fr);grid-template-areas:"k k" "w f" "r f" "t f";height:100svh;min-height:690px;max-height:1060px;overflow:hidden;color:var(--kt);isolation:isolate;transition:color .5s .25s}
-.flaeche{position:absolute;inset:0;z-index:-1;background:var(--pa)}.flaeche:after{content:"";position:absolute;inset:0;background:url(falten.webp) 62% 40%/1350px 1620px;opacity:.26}
+.flaeche{position:absolute;inset:0;z-index:-1;background:var(--pa)}.flaeche:after{content:"";position:absolute;inset:0;background:var(--jrt0) 62% 40%/1350px 1620px;opacity:.26}
 .kopf{position:static;grid-area:k;padding:0 44px;display:flex;align-items:center;gap:20px;z-index:3}
 .marke{font:500 30px/1 "Smooch Sans",sans-serif;white-space:nowrap}.kopf nav a{color:inherit}.kopf .ig,.kopf .men{background:#ffffff26;color:inherit}
 .wort{position:static;grid-area:w;width:auto;padding:0 44px;align-self:center;z-index:2}
@@ -213,7 +217,7 @@ html:has(dialog[open]){overflow:hidden}dialog:focus,dialog:focus-visible{outline
 <style id="runde2-17-12">
 .flaeche{overflow:hidden;background:none;will-change:transform}.flaeche:after{content:none}
 .flaeche i{position:absolute;inset:0;background:linear-gradient(115deg,#d3d3d6,#a9a9ae 70%);will-change:transform}
-.flaeche i:after{content:"";position:absolute;inset:0;background:url(falten.webp) 62% 40%/1350px 1620px;opacity:.26}
+.flaeche i:after{content:"";position:absolute;inset:0;background:var(--jrt0) 62% 40%/1350px 1620px;opacity:.26}
 .z{display:block;text-wrap:balance}.g{display:inline-block}.schild{background:#fff}
 #kontakt .lead{text-wrap:balance}
 /* erster Block laesst sich nicht in sich verschieben; Menue ohne runde Ecken; Pfeile der Grossansicht bleiben stehen */
@@ -261,6 +265,15 @@ dialog.ersatz[open]{display:block;position:fixed;z-index:50;left:0;right:0;top:0
 @media(max-width:620px){footer .von{white-space:normal!important}}
 @media(min-width:621px){.wort h1{-webkit-hyphens:none;hyphens:none}}
 </style>
+<style id="jr-google">
+.jr-google{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--mag);transition:color .2s}
+@media (hover:hover){.jr-google:hover{color:var(--vio)}}
+.jr-note{color:inherit;text-decoration:none}
+@media (hover:hover){.jr-note:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}}
+.jr-google{display:flex;width:max-content;max-width:100%;margin-top:12px}
+.jr-kurz{position:relative}
+.jr-kurz::after{content:"";position:absolute;inset:-11px 0}
+</style>
 </head>
 <body>
 <main>
@@ -268,9 +281,9 @@ dialog.ersatz[open]{display:block;position:fixed;z-index:50;left:0;right:0;top:0
  <header class="kopf"><a class="marke" href="#folierung">Folienwerk Heilbronn</a><nav><a href="#leistung">Leistungen</a><a href="#sternenhimmel">Sternenhimmel</a><a href="#kontakt">Kontakt</a><a href="tel:+491773860166">0177 3860166</a></nav><a class="ig" href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a><button class="men" data-auf="menue" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></button></header>
  <div class="flaeche" aria-hidden="true"><i></i></div>
  <div class="wort"><h1>Neu<br>ange&shy;zogen</h1><p><span class="z">Eine Folie ändert die Farbe und schützt den Lack darunter.</span><span class="z">Wer sich daran sattgesehen hat, <span class="g">lässt sie wieder abziehen.</span></span></p></div>
- <div class="foto" id="bu"><img src="auto_s_silber.webp" fetchpriority="high" decoding="sync" width="1000" height="1196" alt="Mercedes S-Klasse mit Folie im Studio von Folienwerk"><canvas id="c" aria-hidden="true"></canvas></div>
+ <div class="foto" id="bu"><picture><source type="image/avif" srcset="auto_s_silber.avif"><img onload="jrG(this,1)" onerror="jrG(this,1)" class="jr-g" src="auto_s_silber.webp" fetchpriority="high" decoding="sync" width="1000" height="1196" alt="Mercedes S-Klasse mit Folie im Studio von Folienwerk"></picture><canvas id="c" aria-hidden="true"></canvas></div>
  <div class="regal" id="fo" role="group" aria-label="Folie"><button class="rl" aria-label="Eisblau" aria-pressed="true"><i style="--f:linear-gradient(#a3c2d2,#86aabd)"></i><span>Eisblau</span></button><button class="rl" aria-label="Satin Schwarz" aria-pressed="false"><i style="--f:linear-gradient(#34353a,#222327)"></i><span>Satin Schwarz</span></button><button class="rl" aria-label="Glanz Rot" aria-pressed="false"><i style="--f:linear-gradient(#b3141f,#8a0c15)"></i><span>Glanz Rot</span></button><button class="rl" aria-label="Steingrau" aria-pressed="false"><i style="--f:linear-gradient(#7d8286,#63686c)"></i><span>Stein&shy;grau</span></button><button class="rl" aria-label="Farbwechsel" aria-pressed="false"><i style="--f:linear-gradient(#4a3a86,#8a4480 50%,#c98468)"></i><span>Farb&shy;wechsel</span></button><button class="rl" aria-label="Satin Oliv" aria-pressed="false"><i style="--f:linear-gradient(#85866a,#6f7055)"></i><span>Satin Oliv</span></button></div>
- <div class="tat"><a class="kn" href="tel:+491773860166">Folierung anfragen</a><div class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei<br>71 Google-Bewertungen</div></div>
+ <div class="tat"><a class="kn" href="tel:+491773860166">Folierung anfragen</a><div class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <a class="jr-note" href="https://www.google.com/maps/search/?api=1&amp;query=Folienwerk+Heilbronn+Amsterdamer+Str.+13%2F2+74081+Heilbronn" target="_blank" rel="noopener"><b>4,9</b> bei<br>71 Google-Bewertungen</a></div></div>
  <div class="hwalze" id="wz"><div class="griff" id="gr" role="slider" tabindex="0" aria-label="Folie über das Auto ziehen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div></div>
 </section>
 
@@ -285,11 +298,12 @@ dialog.ersatz[open]{display:block;position:fixed;z-index:50;left:0;right:0;top:0
 <section class="bl" id="arbeiten"><div class="in"><div class="hk"><h2>Frisch aus dem Studio</h2><a class="zeile" href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">Mehr Autos auf Instagram</a></div>
  <div class="hg" id="hg"><button aria-label="Mercedes C-Klasse größer ansehen"><span class="r"><img src="werk_c_ganz.webp" data-g="werk_c_ganz_gross.webp" srcset="werk_c_ganz_k.webp 400w, werk_c_ganz.webp 1000w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="Mercedes C-Klasse"></span><em>Mercedes C-Klasse</em></button><button aria-label="BMW M2 größer ansehen"><span class="r"><img src="werk_2.webp" srcset="werk_2_k.webp 320w, werk_2.webp 640w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="BMW M2"></span><em>BMW M2</em></button><button aria-label="Mercedes GLE größer ansehen"><span class="r"><img src="werk_3.webp" srcset="werk_3_k.webp 320w, werk_3.webp 640w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="Mercedes GLE"></span><em>Mercedes GLE</em></button></div></div></section>
 
-<section class="bl" id="stimmen"><div class="in"><h2>Was Kunden erzählen</h2><div class="sg"><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Der Innenraum ist jetzt kühler und die Optik sehr cool.“</blockquote><figcaption><b>Marlene Schneider</b>Scheibentönung</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Ich habe meine Chrom-Teile in Schwarz folieren lassen und das Ergebnis ist wirklich top.“</blockquote><figcaption><b>Jason M</b>Chrom in Schwarz</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Mein Hund zerkratzt jetzt die Stoßstange nicht mehr.“</blockquote><figcaption><b>Jenny Wahl-Henschel</b>Ladekantenschutz</figcaption></figure></div><a class="zeile" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Folienwerk+Heilbronn">4,9 bei 71 Bewertungen auf Google</a></div></section>
+<section class="bl" id="stimmen"><div class="in"><h2>Was Kunden erzählen</h2><div class="sg"><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Der Innenraum ist jetzt kühler und die Optik sehr cool.“</blockquote><figcaption><b>Marlene Schneider</b>Scheibentönung</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Ich habe meine Chrom-Teile in Schwarz folieren lassen und das Ergebnis ist wirklich top.“</blockquote><figcaption><b>Jason M</b>Chrom in Schwarz</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Mein Hund zerkratzt jetzt die Stoßstange nicht mehr.“</blockquote><figcaption><b>Jenny Wahl-Henschel</b>Ladekantenschutz</figcaption></figure></div><a class="zeile" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Folienwerk+Heilbronn+Amsterdamer+Str.+13%2F2+74081+Heilbronn">4,9 bei 71 Bewertungen auf Google</a>
+<a class="jr-google" href="https://www.google.com/maps/search/?api=1&amp;query=Folienwerk+Heilbronn+Amsterdamer+Str.+13%2F2+74081+Heilbronn" target="_blank" rel="noopener">Auf Google ansehen oder bewerten</a></div></section>
 
 <section class="bl" id="kontakt"><div class="in sv"><div class="bi"><img src="werk_1_v2.webp" srcset="werk_1_v2_k.webp 900w, werk_1_v2.webp 1500w" sizes="(max-width:700px) 110vw, 50vw" loading="lazy" alt="Schwarzer BMW 5er im Studio von Folienwerk"><div class="schild"><div><b>Folienwerk Heilbronn</b>Amsterdamer Str. 13/2<br>74081 Heilbronn</div><a class="kn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Folienwerk+Heilbronn+Amsterdamer+Str.+13%2F2+74081+Heilbronn">Route</a></div></div>
  <div class="ok"><h2>Bis bald im Studio</h2><p class="lead">Ein kurzer Anruf genügt, dann finden wir einen Termin.<br>Wir freuen uns auf Ihr Auto.</p>
- <table class="dt"><tbody><tr><td>Telefon</td><td><a href="tel:+491773860166">0177 3860166</a></td></tr><tr><td>Instagram</td><td><a href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">@folienwerkhn</a></td></tr><tr><td>Bewertung</td><td>4,9 bei 71 Google-Bewertungen</td></tr></tbody></table>
+ <table class="dt"><tbody><tr><td>Telefon</td><td><a href="tel:+491773860166">0177 3860166</a></td></tr><tr><td>Instagram</td><td><a href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">@folienwerkhn</a></td></tr><tr><td>Bewertung</td><td><a class="jr-note jr-kurz" href="https://www.google.com/maps/search/?api=1&amp;query=Folienwerk+Heilbronn+Amsterdamer+Str.+13%2F2+74081+Heilbronn" target="_blank" rel="noopener">4,9 bei 71 Google-Bewertungen</a></td></tr></tbody></table>
  <div class="tun"><a class="kn" href="tel:+491773860166">Termin anfragen</a><a class="kn hell" href="#folierung">Zurück zur Folie</a></div></div></div></section>
 </div>
 </main>
@@ -330,22 +344,24 @@ let erst=true;{const g='linear-gradient(115deg,#d3d3d6,#a9a9ae 70%)';fl.firstChi
 const cx=cv.getContext('2d',{alpha:false}),lade=s=>new Promise((r,x)=>{let n=0;const f=()=>{const i=new Image;i.onload=()=>{const ok=()=>r(i);i.decode?(i.decode().then(ok,ok),setTimeout(ok,2500)):ok()};i.onerror=()=>n<3?setTimeout(f,[1500,4000,1e4][n++]):x();i.src=n?s+(s.includes('?')?'&':'?')+'r='+n:s};f()});
 const BW=1000,BH=1196,bild=[];let C0=null,M0=null;const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},mx=(a,b,t)=>a+(b-a)*t;
 /* eine Folie als fertiges Bild: nur die Helligkeit des Fotos bleibt, dazu Farbe und Glanz der Folie */
-const foliere=(f,art)=>{const k=document.createElement('canvas');k.width=BW;k.height=BH;const x=k.getContext('2d'),D=x.createImageData(BW,BH),d=D.data;
+const foliereTeile=function*(f,art){const k=document.createElement('canvas');k.width=BW;k.height=BH;const x=k.getContext('2d'),D=x.createImageData(BW,BH),d=D.data;
  const T=new Float32Array(256*3);for(let i=0;i<256;i++){const L=i/255,t=L/.5;for(let c=0;c<3;c++)T[i*3+c]=art==2?mx(f[c]*(Math.pow(Math.min(t,1.6),1.45)*.95+.05),[1,.97,.96][c],ss(.6,.92,L)*.62):mx(f[c]*Math.pow(Math.min(t,1.7),1.1)+Math.max(L-.36,0)*.34,1,ss(.7,1.05,L)*.45)}
  const A=[.15,.13,.30],B=[.40,.20,.40],E=[.74,.46,.40],G=[1,.94,.9];
- for(let p=0,n=BW*BH;p<n;p++){const i=p*4,w=M0[i]/255;d[i+3]=255;if(w<.004||art==3){d[i]=C0[i];d[i+1]=C0[i+1];d[i+2]=C0[i+2];continue}
+ for(let p=0,n=BW*BH;p<n;p++){if(p%40000==39999)yield;const i=p*4,w=M0[i]/255;d[i+3]=255;if(w<.004||art==3){d[i]=C0[i];d[i+1]=C0[i+1];d[i+2]=C0[i+2];continue}
   const L=(C0[i]*.34+C0[i+1]*.5+C0[i+2]*.16)/255,l0=L*255,q=Math.min(254,l0|0),fr=l0-q;
   if(art==1){const k=Math.max(0,Math.min(1,L*1.25-.12+((p%BW)/BW-.45)*.3)),s1=ss(.05,.5,k),s2=ss(.45,.95,k),h=.25+.75*Math.min(L/.5,1.5),g=ss(.66,1.05,L)*.55;for(let c=0;c<3;c++)d[i+c]=mx(C0[i+c],mx(mx(mx(A[c],B[c],s1),E[c],s2)*h,G[c],g)*255,w)}
   else for(let c=0;c<3;c++)d[i+c]=mx(C0[i+c],mx(T[q*3+c],T[q*3+3+c],fr)*255,w)}
  x.putImageData(D,0,0);return k};
+const foliere=(f,art)=>{const g=foliereTeile(f,art);let r;do r=g.next();while(!r.done);return r.value};let rollt=-1e4,finger=0;addEventListener("scroll",()=>rollt=performance.now(),{passive:true});addEventListener("touchstart",()=>finger=1,{passive:true});["touchend","touchcancel"].forEach(n=>addEventListener(n,()=>{finger=0;rollt=performance.now()},{passive:true}));
+const holTeile=async i=>{if(bild[i+1])return;const g=i<0?foliereTeile([.68,.685,.69],2):foliereTeile(F[i][1],F[i][2]);let r;while(!(r=g.next()).done)do await new Promise(w=>setTimeout(w,finger||performance.now()-rollt<350?120:4));while(finger||performance.now()-rollt<350);bild[i+1]=bild[i+1]||r.value};
 const hol=i=>bild[i+1]??(bild[i+1]=i<0?foliere([.68,.685,.69],2):foliere(F[i][1],F[i][2]));
 malen=()=>{if(!bereit)return;const a=mass0.w/mass0.h,ia=BW/BH,q=a>ia?[0,oben(a),BW,BW/a]:[(BW-BH*a)/2,0,BH*a,BH],R=wz.offsetWidth*.5/mass0.w,w=cv.width,h=cv.height;
  cx.imageSmoothingQuality='high';const teil=(b,von,bis)=>{von=Math.max(0,von);bis=Math.min(1,bis);if(bis<=von)return;cx.save();cx.beginPath();cx.rect(Math.round(von*w),0,Math.round(bis*w)-Math.round(von*w),h);cx.clip();cx.drawImage(b,...q,0,0,w,h);cx.restore()};
  const X=u+R;teil(hol(akt),0,X);let v=X;for(const[i,a]of alte){const y=Math.max(v,a+R);teil(hol(i),v,y);v=y}teil(hol(-1),v,1)};
 mass();u=start();stell();
 const luft=()=>new Promise(r=>setTimeout(r,0)),gezeigt=window.__auf.then(()=>new Promise(r=>{requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,0)));setTimeout(r,1200)}));gezeigt.then(()=>{W0.classList.add('da');const h=$('h1'),m=()=>{const s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';s.setAttribute('aria-hidden','true');s.textContent='angezogen';h.append(s);const w=s.getBoundingClientRect().width,c=getComputedStyle(h);s.remove();W0.classList.toggle('wortlang',w>(h.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight))*1.03)};m();document.fonts&&document.fonts.ready.then(m);addEventListener('resize',m)});let hf;const himmel=new Promise(r=>{hf=r;setTimeout(r,2000)});
-Promise.all([lade('auto_s_hell.webp'),lade('auto_s_maske.webp')]).then(async([a,m])=>{await gezeigt;await himmel;await luft();const k=document.createElement('canvas');k.width=BW;k.height=BH;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(a,0,0,BW,BH);C0=x.getImageData(0,0,BW,BH).data;x.drawImage(m,0,0,BW,BH);M0=x.getImageData(0,0,BW,BH).data;await luft();hol(-1);await luft();hol(akt);await luft();bereit=true;malen();cv.style.opacity=1;setTimeout(()=>{if(erst&&!lauf){erst=false;zug(2300)}},ruhig?0:300);
- /* uebrige Folien in Ruhe vorbereiten */let n=1;let gebl=0;addEventListener('scroll',()=>gebl=performance.now(),{passive:true});const vor=()=>{if(performance.now()-gebl<350)return void setTimeout(vor,250);if(n<F.length){hol(n++);setTimeout(vor,250)}};setTimeout(vor,2900)}).catch(()=>{fest();kaputt=true;akt=5;fl.firstChild.style.background=F[5][4];farbe(5);fo.style.visibility='hidden';window.__seite&&window.__seite(5);const b=bu.querySelector('img');{const o=new Image;o.onload=()=>b.src=o.src;o.src='auto_s_hell.webp'}if(b.complete&&!b.naturalWidth)b.style.visibility='hidden';cv.remove();wz.style.display='none';b.addEventListener('load',()=>b.style.visibility='')});
+jrNach().then(()=>Promise.all([lade('auto_s_hell.webp'),lade('auto_s_maske.webp')])).then(async([a,m])=>{await gezeigt;await himmel;await luft();const k=document.createElement('canvas');k.width=BW;k.height=BH;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(a,0,0,BW,BH);C0=x.getImageData(0,0,BW,BH).data;x.drawImage(m,0,0,BW,BH);M0=x.getImageData(0,0,BW,BH).data;await luft();await holTeile(-1);await holTeile(akt);hol(akt);await luft();bereit=true;malen();cv.style.opacity=1;setTimeout(()=>{if(erst&&!lauf){erst=false;zug(2300)}},ruhig?0:300);
+ /* uebrige Folien in Ruhe vorbereiten */let n=1;let gebl=0;addEventListener('scroll',()=>gebl=performance.now(),{passive:true});const vor=()=>{if(performance.now()-gebl<350)return void setTimeout(vor,250);if(n<F.length)holTeile(n++).then(()=>setTimeout(vor,250))};setTimeout(vor,2900)}).catch(()=>{fest();kaputt=true;akt=5;fl.firstChild.style.background=F[5][4];farbe(5);fo.style.visibility='hidden';window.__seite&&window.__seite(5);const b=bu.querySelector('img');{const o=new Image;o.onload=()=>b.src=o.src;o.src='auto_s_hell.webp'}if(b.complete&&!b.naturalWidth)b.style.visibility='hidden';cv.remove();wz.style.display='none';b.addEventListener('load',()=>b.style.visibility='')});
 let zieht=false,x0=0,u0=0,wart=null;const los=(el,x)=>{if(lauf){cancelAnimationFrame(lauf);lauf=0}erst=false;fest();zieht=true;x0=x;if(el==cv){const r=cv.getBoundingClientRect();u=gz((x-r.left-wz.offsetWidth/2)/r.width)}u=gz(u);u0=u;stell()};const gz=v=>Math.max(.02,Math.min(1-wz.offsetWidth/mass0.w-.01,v));
 for(const el of[cv,wz]){el.addEventListener('pointerdown',e=>{if(!bereit)return;if(e.pointerType=='touch')wart=e.clientX;else los(el,e.clientX);try{el.setPointerCapture(e.pointerId)}catch{}});
  el.addEventListener('pointermove',e=>{if(wart!=null&&Math.abs(e.clientX-wart)>6){wart=null;los(el,e.clientX)}if(zieht){u=gz(u0+(e.clientX-x0)/mass0.w);stell()}});for(const n of['pointerup','pointercancel'])el.addEventListener(n,e=>{if(wart!=null&&n=='pointerup'&&el==cv)los(el,e.clientX);wart=null;zieht=false})}
@@ -584,4 +600,72 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
+<script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
+/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=160,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,rollt=0,sy=0,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
+  var BEWEGT=/^(transform|scale|translate|rotate|animation|transition|margin|padding|width|height|min-|max-|inset|top$|left$|right$|bottom$|letter-spacing|font|will-change|z-index|position|content|display)/;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i],v;
+      if(r.selectorText){
+        if(!r.style||!r.style.cssText)continue;
+        if(r.selectorText.indexOf(':active')>=0&&/(^|;)\s*(transform|scale|translate|rotate)\s*:/.test(r.style.cssText)&&r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:active/g,':active:where(html:not(.'+F+') *)')}catch(e){} /* kein Schrumpfen beim Drücken mit dem Finger */
+        if(r.selectorText.indexOf(':hover')<0)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}),d='';
+        r.style.cssText.split(/;(?![^(]*\))/).forEach(function(p){var n=p.split(':')[0].trim();if(!n||BEWEGT.test(n))return;d+=p.trim()+';'});
+        if(d)css+=s.map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',')+'{'+d+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} /* mit dem Finger bleibt :hover nicht hängen, auch beim Samsung mit S Pen */
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover:\s*none|pointer:\s*coarse|reduced-motion:\s*reduce|print/.test(m))continue;
+        if(m&&/hover|pointer/.test(m))m=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+        v=css;css='';regeln(r.cssRules);css=v+(css&&m?'@media '+m+'{'+css+'}\n':css);
+      }}}
+  function bauen(){[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css+(EIN.css||'');document.head.appendChild(t)}
+  function imBand(e){for(var q=e;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType))return true;return false}
+  /* Foto: nur im eigenen Rahmen grösser, der Rahmen und der Text daneben bleiben stehen */
+  function foto(e){
+    var b=e.matches('img,video')?e:e.querySelector('img,video');if(!b)return null;var br=b.getBoundingClientRect();if(br.width<60||br.height<60)return null;
+    for(var n=b.parentElement,i=0;n&&n!==document.body&&i<4;n=n.parentElement,i++){var q=n.getBoundingClientRect(),c=getComputedStyle(n);
+      if((c.overflowX!=='visible'||c.clipPath!=='none')&&q.width<=br.width*1.12&&q.height<=br.height*1.12)return b}
+    return null}
+  /* Sieht man die Farbe deutlich? Flaeche oder Schrift muss sich klar aendern, sonst wird zusaetzlich kurz abgedunkelt */
+  function zahl(c){var m=/^rgba?\(([^)]+)\)$/.exec(c);if(!m)return[0,0,0,0];m=m[1].split(/[ ,\/]+/).map(parseFloat);var a=m.length>3?m[3]:1;return[m[0]*a,m[1]*a,m[2]*a,a*128]}
+  function weit(a,b){a=zahl(a);b=zahl(b);return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])+Math.abs(a[3]-b[3])}
+  function farben(l){return l.map(function(e){var c=getComputedStyle(e);return[c.backgroundColor,c.color,c.filter]})}
+  function deutlich(l,a,b){var g=l[0].getBoundingClientRect(),f=g.width*g.height;return l.some(function(e,i){var r=e.getBoundingClientRect(),t=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.data.trim().length>2});
+    return r.width*r.height>f*.3&&(weit(a[i][0],b[i][0])>70||(t&&weit(a[i][1],b[i][1])>110)||a[i][2]!==b[i][2])})}
+  function klasse(an){alt.forEach(function(e){e.classList[an?'add':'remove'](K)})}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}var t=ziel;ziel=null;zeit=Date.now();alt=[];
+    for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement)alt.push(n);
+    if(EIN.nicht&&t.closest(EIN.nicht)){alt=null;return}
+    var e=t.closest('button,a[href],[role=button],summary,label'),o=e||t.closest('figure,picture,img,video,article,li,blockquote,tr');
+    if(o&&o.closest('dialog,[role=dialog],.lb')&&!e)o=null;
+    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),f0,f1;
+      l.forEach(function(q){q.style.transition='none'});f0=farben(l);klasse(1);f1=farben(l);klasse(0);farben(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=deutlich(l,f0,f1);
+      if(b&&b.animate){b.style.willChange='transform';ding={e:b,p:'scale',von:'1',a:b.animate({scale:['1','1.05']},{duration:320,easing:'ease-out',fill:'forwards'})}}
+      else if(!bunt&&o.animate&&o.getBoundingClientRect().height<innerHeight*.9){var v=blass;ding={e:o,p:'opacity',von:v,a:o.animate({opacity:[v,String(v*.72)]},{duration:140,easing:'ease-out',fill:'forwards'})}}}
+    klasse(1);
+    if(EIN.an)try{EIN.an(t,{clientX:x0,clientY:y0})}catch(f){}}
+  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;
+    if(ding){var k=ding,j=getComputedStyle(k.e)[k.p];ding=null;k.a.cancel();var f={};f[k.p]=[j==='none'?'1':j,k.von];var z=k.e.animate(f,{duration:300,easing:'ease-out'});if(k.p==='scale')z.onfinish=function(){if(!ding||ding.e!==k.e)k.e.style.willChange=''}}
+    if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){weg();if(e.touches.length>1||!e.target||e.target.nodeType!==1)return;H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;
+    leiste=imBand(ziel);if(!leiste)warte=setTimeout(zeigen,WARTEN)} /* in einer Leiste mit scroll-snap erst nach dem Loslassen, sonst springt sie zurück */
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)}
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();</script>
 </body></html>
