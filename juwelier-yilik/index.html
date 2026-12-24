@@ -216,6 +216,17 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}#schmuck :focus-v
 .sg figure:last-child blockquote{text-wrap:pretty}
 footer b,footer .von{white-space:nowrap}@media(max-width:900px){footer .in{flex-wrap:wrap;gap:8px 22px}footer b,footer .von{flex:1 1 100%}footer nav{margin:0;gap:22px}}
 </style>
+<style id="jr-google">
+.jr-google{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--gold);transition:color .2s}
+@media (hover:hover){.jr-google:hover{color:var(--indigo)}}
+.jr-note{color:inherit;text-decoration:none}
+@media (hover:hover){.jr-note:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}}
+.jr-google{display:flex;width:max-content;max-width:100%;margin-top:12px}
+.jr-kurz{position:relative}
+.jr-kurz::after{content:"";position:absolute;inset:-11px 0}
+</style>
+<script id="jr-ruhe">/* waehrend gescrollt wird, ruht die Grafik, danach laeuft sie weiter */window.jrRoll=-1e4;addEventListener("scroll",function(){jrRoll=performance.now()},{passive:true});/* schon das erste senkrechte Wischen zaehlt, bevor die Seite rollt */addEventListener("touchstart",function(e){var p=e.touches[0];window.jrT=[p.clientX,p.clientY]},{passive:true,capture:true});addEventListener("touchmove",function(e){var p=e.touches[0],x=Math.abs(p.clientX-jrT[0]),y=Math.abs(p.clientY-jrT[1]);if(y>4&&y>x)jrRoll=performance.now()},{passive:true,capture:true})</script>
+<style id="jr-gleich">#stimmen .sg{grid-auto-rows:1fr}#stimmen .sg>figure{height:100%;box-sizing:border-box}</style>
 </head>
 <body>
 <header class="kopf"><a class="logo" href="#ringe"><img src="logo_yilik.webp" width="256" height="184" alt="Juwelier Yilik"></a>
@@ -226,7 +237,7 @@ footer b,footer .von{white-space:nowrap}@media(max-width:900px){footer .in{flex-
  <canvas id="c" role="img" aria-label="Zwei Trauringe, innen mit den eingegebenen Namen graviert"></canvas>
  <div class="wort"><h1>Ihre Namen in&nbsp;Gold</h1>
   <p>Trauringe entstehen im Gespräch.<br>Ein erster Entwurf darf schon hier anfangen, die Gravur schreibt sich beim Tippen mit.</p>
-  <div class="st"><span><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei 3.257 Google-Bewertungen</span><span>Marienstraße 12, 70178 Stuttgart</span></div></div>
+  <div class="st"><span><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <a class="jr-note jr-kurz" href="https://www.google.com/maps/search/?api=1&amp;query=Juwelier+Yilik+Marienstra%C3%9Fe+12+70178+Stuttgart" target="_blank" rel="noopener"><b>4,9</b> bei 3.257 Google-Bewertungen</a></span><span>Marienstraße 12, 70178 Stuttgart</span></div></div>
  <div class="tisch">
   <label class="f"><span>Gravur im ersten Ring</span><input type="text" id="n1" maxlength="24" value="Elif" autocomplete="off" spellcheck="false"></label>
   <label class="f"><span>Gravur im zweiten Ring</span><input type="text" id="n2" maxlength="24" value="Daniel" autocomplete="off" spellcheck="false"></label>
@@ -250,7 +261,8 @@ footer b,footer .von{white-space:nowrap}@media(max-width:900px){footer .in{flex-
  <div><h2>In guten Händen</h2><p class="lead">Manches Schmuckstück wird neu ausgesucht.<br>Manches kommt zurück, weil es noch lange getragen werden soll.</p>
  <ul class="li"><li><b>Trauringe</b><span>Aus der Auswahl im Laden oder angefertigt nach Ihren Vorstellungen</span></li><li><b>Gravur</b><span>Namen, ein Datum oder ein kurzer Gruß im Inneren</span></li><li><b>Reparatur</b><span>Gerissene Ketten, verbogene Ringe und verlorene Steine</span></li><li><b>Ringweite</b><span>Enger oder weiter, bis der Ring wieder gut sitzt</span></li><li><b>Goldankauf</b><span>Für Schmuck, der nicht mehr getragen wird</span></li></ul></div></div></section>
 
-<section class="bl" id="stimmen"><div class="in"><h2>Was Kunden erzählen</h2><div class="sg"><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Wir haben uns sehr wohl gefühlt und sind glücklich, unsere Trauringe hier gekauft zu haben.“</blockquote><figcaption><b>Jens Schreiber</b>Trauringe</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Die Ringe haben wir innerhalb 10 Minuten gefunden und gravieren lassen.“</blockquote><figcaption><b>Cansel Sahin</b>Ringe mit Gravur</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Ich habe zwei Ringe erweitern und eine Kette reparieren lassen.<br>Alles wurde mit höchster Qualität umgesetzt und&nbsp;gereinigt.“</blockquote><figcaption><b>Thomas Samuel</b>Reparatur</figcaption></figure></div><a class="zeile" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Juwelier+Yilik+Marienstra%C3%9Fe+12+Stuttgart">4,9 bei 3.257 Bewertungen auf Google</a></div></section>
+<section class="bl" id="stimmen"><div class="in"><h2>Was Kunden erzählen</h2><div class="sg"><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Wir haben uns sehr wohl gefühlt und sind glücklich, unsere Trauringe hier gekauft zu haben.“</blockquote><figcaption><b>Jens Schreiber</b>Trauringe</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Die Ringe haben wir innerhalb 10 Minuten gefunden und gravieren lassen.“</blockquote><figcaption><b>Cansel Sahin</b>Ringe mit Gravur</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Ich habe zwei Ringe erweitern und eine Kette reparieren lassen.<br>Alles wurde mit höchster Qualität umgesetzt und&nbsp;gereinigt.“</blockquote><figcaption><b>Thomas Samuel</b>Reparatur</figcaption></figure></div><a class="zeile" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Juwelier+Yilik+Marienstra%C3%9Fe+12+70178+Stuttgart">4,9 bei 3.257 Bewertungen auf Google</a>
+<a class="jr-google" href="https://www.google.com/maps/search/?api=1&amp;query=Juwelier+Yilik+Marienstra%C3%9Fe+12+70178+Stuttgart" target="_blank" rel="noopener">Auf Google ansehen oder bewerten</a></div></section>
 
 <section class="bl" id="kontakt"><div class="in sv"><div class="bi"><img src="laden.webp" srcset="laden_k.webp 650w, laden.webp 1300w" sizes="(max-width:760px) 96vw, 46vw" loading="lazy" decoding="async" alt="Verkaufsraum mit Vitrinen und blauen Rahmen"><div class="schild"><div><b>Juwelier Yilik</b>Marienstraße 12<br>70178 Stuttgart</div><a class="kn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Juwelier+Yilik+Marienstra%C3%9Fe+12+70178+Stuttgart">Route</a></div></div>
  <div class="ok"><h2>Willkommen im Laden</h2><p class="lead">Für Trauringe nehmen wir uns gern Zeit.<br>Wir freuen uns auf Ihren Besuch <span style="white-space:nowrap">oder Ihre Nachricht.</span></p>
@@ -367,7 +379,7 @@ function male(){gl.disable(gl.DEPTH_TEST);gl.useProgram(pg);const L=(p,n)=>gl.ge
  for(let i=0;i<2;i++){const O=lage(i);at('p',Bp);at('n',Bn);at('t',Bu);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,Bi);gl.bindTexture(gl.TEXTURE_2D,tx[i]);gl.uniformMatrix4fv(L(pr,'O'),false,O);gl.uniform1f(L(pr,'st'),0);gl.uniform1f(L(pr,'dr'),.75);gl.uniform1f(L(pr,'sn'),i);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0);
   if(i){at('p',Dp);at('n',Dn);gl.disableVertexAttribArray(gl.getAttribLocation(pr,'t'));gl.vertexAttrib3f(gl.getAttribLocation(pr,'t'),0,0,0);gl.uniform1f(L(pr,'st'),1);for(const w of[-.17,0,.17]){const a=Math.PI/2+w;gl.uniformMatrix4fv(L(pr,'O'),false,mul(O,mul(ry(-a),mul(tr(R+DI-.018,0,0),mul(rz(-Math.PI/2),sk(.078))))));gl.drawArrays(gl.TRIANGLES,0,bp.length/3)}}}}
 let raf=0,ende=0;function los(ms=900){ende=Math.max(ende,performance.now()+ms);if(!raf)raf=requestAnimationFrame(bild)}
-function bild(n){raf=0;const k=ruhig?1:.085;for(let i=0;i<2;i++)dreh[i]+=(dz[i]-dreh[i])*k;kipp+=(kz-kipp)*k;for(let i=0;i<3;i++){met[i]+=(M[metZ][i]-met[i])*(ruhig?1:.09);obA[i]+=((i==ober?1:0)-obA[i])*(ruhig?1:.1)}
+function bild(n){raf=0;if(performance.now()-jrRoll<140){raf=requestAnimationFrame(bild);return}const k=ruhig?1:.085;for(let i=0;i<2;i++)dreh[i]+=(dz[i]-dreh[i])*k;kipp+=(kz-kipp)*k;for(let i=0;i<3;i++){met[i]+=(M[metZ][i]-met[i])*(ruhig?1:.09);obA[i]+=((i==ober?1:0)-obA[i])*(ruhig?1:.1)}
  if(auf<1){auf=Math.min(1,auf+.012);gravur(0,auf);gravur(1,auf)}male();if(n<ende||auf<1||[0,1].some(i=>Math.abs(dz[i]-dreh[i])>.004)||[0,1,2].some(i=>Math.abs(M[metZ][i]-met[i])>.004||Math.abs((i==ober?1:0)-obA[i])>.004))raf=requestAnimationFrame(bild)}
 function frei(){return $('#dt').value.trim()}
 function text(){const wert=i=>$(i).value.trim(),eig=i=>$(i).eigen||wert(i)!==$(i).defaultValue,d=eig('#dt')?wert('#dt'):'',na=eig('#n1')||eig('#n2')?[wert('#n1'),wert('#n2')].filter(Boolean):[],g=na.length?na.map(n=>[n,d].filter(Boolean).join(' ')):[d].filter(Boolean),u=[...new Set(g)];
@@ -696,4 +708,73 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
+<script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
+/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:text;user-select:text}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=200,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,rollt=0,sy=0,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
+  var BEWEGT=/^(transform|scale|translate|rotate|animation|transition|margin|padding|width|height|min-|max-|inset|top$|left$|right$|bottom$|letter-spacing|font|will-change|z-index|position|content|display)/;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i],v;
+      if(r.selectorText){
+        if(!r.style||!r.style.cssText)continue;
+        if(r.selectorText.indexOf(':active')>=0&&/(^|;)\s*(transform|scale|translate|rotate)\s*:/.test(r.style.cssText)&&r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:active/g,':active:where(html:not(.'+F+') *)')}catch(e){} /* kein Schrumpfen beim Drücken mit dem Finger */
+        if(r.selectorText.indexOf(':hover')<0)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}),d='';
+        r.style.cssText.split(/;(?![^(]*\))/).forEach(function(p){var n=p.split(':')[0].trim();if(!n||BEWEGT.test(n))return;d+=p.trim()+';'});
+        if(d)css+=s.map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',')+'{'+d+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} /* mit dem Finger bleibt :hover nicht hängen, auch beim Samsung mit S Pen */
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover:\s*none|pointer:\s*coarse|reduced-motion:\s*reduce|print/.test(m))continue;
+        if(m&&/hover|pointer/.test(m))m=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+        v=css;css='';regeln(r.cssRules);css=v+(css&&m?'@media '+m+'{'+css+'}\n':css);
+      }}}
+  function bauen(){[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css+(EIN.css||'');document.head.appendChild(t)}
+  function imBand(e){for(var q=e;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType))return true;return false}
+  /* Foto: nur im eigenen Rahmen grösser, der Rahmen und der Text daneben bleiben stehen */
+  function foto(e){
+    var b=e.matches('img,video')?e:e.querySelector('img,video');if(!b)return null;var br=b.getBoundingClientRect();if(br.width<60||br.height<60)return null;
+    for(var n=b.parentElement,i=0;n&&n!==document.body&&i<4;n=n.parentElement,i++){var q=n.getBoundingClientRect(),c=getComputedStyle(n);
+      if((c.overflowX!=='visible'||c.clipPath!=='none')&&q.width<=br.width*1.12&&q.height<=br.height*1.12)return b}
+    return null}
+  /* Sieht man die Farbe deutlich? Flaeche oder Schrift muss sich klar aendern, sonst wird zusaetzlich kurz abgedunkelt */
+  function zahl(c){var m=/^rgba?\(([^)]+)\)$/.exec(c);if(!m)return[0,0,0,0];m=m[1].split(/[ ,\/]+/).map(parseFloat);var a=m.length>3?m[3]:1;return[m[0]*a,m[1]*a,m[2]*a,a*128]}
+  function weit(a,b){a=zahl(a);b=zahl(b);return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])+Math.abs(a[3]-b[3])}
+  function farben(l){return l.map(function(e){var c=getComputedStyle(e);return[c.backgroundColor,c.color,c.filter]})}
+  function deutlich(l,a,b){var g=l[0].getBoundingClientRect(),f=g.width*g.height;return l.some(function(e,i){var r=e.getBoundingClientRect(),t=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.data.trim().length>2});
+    return r.width*r.height>f*.3&&(weit(a[i][0],b[i][0])>70||(t&&weit(a[i][1],b[i][1])>110)||a[i][2]!==b[i][2])})}
+  function klasse(an){alt.forEach(function(e){e.classList[an?'add':'remove'](K)})}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}var t=ziel;ziel=null;zeit=Date.now();alt=[];
+    for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement)alt.push(n);
+    if(EIN.nicht&&t.closest(EIN.nicht)){alt=null;return}
+    var e=t.closest('button,a[href],[role=button],summary,label'),o=e||t.closest('figure,picture,img,video,article,li,blockquote,tr');
+    if(o&&o.closest('dialog,[role=dialog],.lb')&&!e)o=null;
+    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),f0,f1;
+      l.forEach(function(q){q.style.transition='none'});f0=farben(l);klasse(1);f1=farben(l);klasse(0);farben(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=deutlich(l,f0,f1);
+      if(b&&b.animate){b.style.willChange='transform';ding={e:b,p:'scale',von:'1',a:b.animate({scale:['1','1.05']},{duration:320,easing:'ease-out',fill:'forwards'})}}
+      else if(!bunt&&o.animate&&o.getBoundingClientRect().height<innerHeight*.9){var v=blass;ding={e:o,p:'opacity',von:v,a:o.animate({opacity:[v,String(v*.72)]},{duration:140,easing:'ease-out',fill:'forwards'})}}}
+    klasse(1);
+    if(EIN.an)try{EIN.an(t,{clientX:x0,clientY:y0})}catch(f){}}
+  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;
+    if(ding){var k=ding,j=getComputedStyle(k.e)[k.p];ding=null;k.a.cancel();var f={};f[k.p]=[j==='none'?'1':j,k.von];var z=k.e.animate(f,{duration:300,easing:'ease-out'});if(k.p==='scale')z.onfinish=function(){if(!ding||ding.e!==k.e)k.e.style.willChange=''}}
+    if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){weg();if(e.touches.length>1||!e.target||e.target.nodeType!==1)return;H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;
+    leiste=imBand(ziel);if(!leiste)warte=setTimeout(zeigen,WARTEN)} /* in einer Leiste mit scroll-snap erst nach dem Loslassen, sonst springt sie zurück */
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();</script>
 </body></html>
