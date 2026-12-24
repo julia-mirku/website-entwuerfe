@@ -2,13 +2,16 @@
 <html lang="de" translate="no">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script id="jr-frueh">/* 24.12: zuerst das Hauptbild, alles weiter unten danach */document.documentElement.classList.add("frueh");window.jrDa=()=>document.documentElement.classList.remove("frueh");window.jrG=(i,h)=>{const f=()=>{i.classList.add("da");h&&jrDa()};i.decode?i.decode().then(f,f):f()};setTimeout(jrDa,4000)</script>
+<style id="jr-frueh-css">html.frueh .boden,html.frueh .boden::before,html.frueh .boden::after,html.frueh .boden *,html.frueh .boden *::before,html.frueh .boden *::after,html.frueh .boden~*,html.frueh .boden~*::before,html.frueh .boden~*::after,html.frueh .boden~* *,html.frueh .boden~* *::before,html.frueh .boden~* *::after{background-image:none!important;-webkit-mask-image:none!important;mask-image:none!important}html.frueh .boden img,html.frueh .boden~* img{display:none!important}.jr-g{opacity:0;transition:opacity .35s}.jr-g.da{opacity:1}html.frueh .lack{background-image:none}#stimmen .sg{grid-auto-rows:1fr}#stimmen .sg>figure{height:100%;box-sizing:border-box}.lack canvas{opacity:0;transition:opacity .4s}.lack canvas.da{opacity:1}</style>
+
 <meta name="google" content="notranslate"><meta name="robots" content="noindex,nofollow">
 <title>BlueDiamond Fahrzeugpflege</title>
 <meta name="description" content="Keramikversiegelung, Politur und Lackschutzfolie bei BlueDiamond Fahrzeugpflege.">
-<link rel="preload" as="image" href="lack_bd2.webp">
+<link rel="preload" as="image" href="lack_bd2.webp" fetchpriority="high"><link rel="preload" as="image" href="logo.svg" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="krona-one.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="schibsted-grotesk.woff2" crossorigin>
 <style>
-@font-face{font-family:"Krona One";src:url(krona-one.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Schibsted Grotesk";src:url(schibsted-grotesk.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Krona One";src:url(krona-one.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Schibsted Grotesk";src:url(schibsted-grotesk.woff2) format("woff2");font-weight:400 800;font-display:block}
 :root{--halle:#eceef0;--hell:#f7f8f9;--teer:#15181b;--grau:#565d64;--rot:#b81f1a;--lack:#0b5f86;--linie:#d3d8dc}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -185,6 +188,15 @@ br.gr{display:none}
 .sg figure>*{position:relative;z-index:1}.sg figure>canvas{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none}
 @media(max-width:760px){.lst{height:64px}}
 </style>
+<style id="jr-google">
+.jr-google{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--rotl);transition:color .2s}
+@media (hover:hover){.jr-google:hover{color:inherit}}
+.jr-note{color:inherit;text-decoration:none}
+@media (hover:hover){.jr-note:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}}
+.jr-google{display:flex;width:max-content;max-width:100%;margin-top:12px}
+.jr-kurz{position:relative}
+.jr-kurz::after{content:"";position:absolute;inset:-11px 0}
+</style>
 </head>
 <body>
 <main>
@@ -193,7 +205,7 @@ br.gr{display:none}
   <header class="kopf"><a class="logo" href="#versiegelung"><img src="logo.svg" width="302" height="48" alt="BlueDiamond"></a><nav><a href="#leistung">Leistungen</a><a href="#kontakt">Kontakt</a><a class="tl" href="tel:+4971112151233">0711 12151233</a></nav><a class="ig" href="https://www.instagram.com/bluediamond.fahrzeugpflege/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a><button class="men" data-auf="menue" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></button></header>
   <div class="wort"><h1>Da perlt<br>alles ab</h1>
    <p>Eine Keramikversiegelung legt sich schützend auf&nbsp;den&nbsp;Lack.<br>Wasser zieht sich zu Perlen zusammen und nimmt den Schmutz&nbsp;gleich&nbsp;mit.</p>
-   <div class="reihe"><a class="kn" href="tel:+4971112151233">Versiegelung anfragen</a><div class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei<br>192 Google-Bewertungen</div></div></div>
+   <div class="reihe"><a class="kn" href="tel:+4971112151233">Versiegelung anfragen</a><div class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <a class="jr-note" href="https://www.google.com/maps/search/?api=1&amp;query=BlueDiamond+Fahrzeugpflege+Robert-Bosch-Stra%C3%9Fe+39+73765+Neuhausen+auf+den+Fildern" target="_blank" rel="noopener"><b>4,9</b> bei<br>192 Google-Bewertungen</a></div></div></div>
   <figure class="schnitt" aria-label="Ein Tropfen im Schnitt"><svg viewBox="0 0 520 104" preserveAspectRatio="xMinYMax meet"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ef"/><stop offset="1" stop-color="#4f9dbb"/></linearGradient></defs>
    <g class="trz"><path d="M6 92C22 70 66 66 102 66s82 4 98 26z" fill="none" pointer-events="all"/><g class="tr"><path d="M6 92C22 70 66 66 102 66s82 4 98 26z" fill="url(#tg)"/><path d="M36 79c20-7 44-8 62-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g>
    <g class="trz"><path d="M291 92a42 42 0 1 1 46 0z" fill="none" pointer-events="all"/><g class="tr"><path d="M291 92a42 42 0 1 1 46 0z" fill="url(#tg)"/><path d="M286 48a30 30 0 0 1 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></g>
@@ -219,7 +231,8 @@ br.gr{display:none}
 <section class="bl" id="leistung"><div class="in sv"><div class="bi"><img src="innen_v3.webp" srcset="innen_v3_k.webp 600w, innen_v3.webp 1080w" sizes="(max-width:700px) 96vw, 46vw" loading="lazy" alt="Gereinigter Innenraum mit hellen Ledersitzen"></div><div><h2>Auch innen wie neu</h2><p class="lead">Glanz hört nicht an der Tür auf.<br>Diese Arbeiten übernehmen wir an&nbsp;Ihrem&nbsp;Auto.</p>
  <ul class="li"><li><b>Innenraum</b><span>Sitze, Fußmatten und Lenkrad werden gründlich gereinigt.</span></li><li><b>Leder</b><span>Reinigung und Pflege für alles aus Leder</span></li><li><b>Folierung</b><span>Chromteile in Schwarz, einzelne Teile oder das ganze Auto</span></li><li><b>Bremssättel</b><span>Lackierung in Ihrer Wunschfarbe</span></li><li><b>Felgen</b><span>Gründlich gereinigt und auf Wunsch mit Keramik versiegelt</span></li><li><b>Motorwäsche</b><span>Auch unter der Haube wird es wieder sauber.</span></li></ul></div></div></section>
 
-<section class="bl" id="stimmen"><div class="in"><h2>Was Fahrer erzählen</h2><div class="sg"><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Der Lack glänzt wieder richtig und alle kleinen Kratzer sind verschwunden.“</blockquote><figcaption><b>Müslüm</b>Politur</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Nach seiner Arbeit war das Auto wirklich sauber. Sitze wie neu. Lenkrad sauber.“</blockquote><figcaption><b>Marvin Leidl</b>Schutzfolie, Keramik&nbsp;und&nbsp;Innenraum</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Von der Termin-Vereinbarung bis zur Ausführung hat alles perfekt geklappt.“</blockquote><figcaption><b>Christian Mjörnell</b>Keramikversiegelung</figcaption></figure></div><a class="zeile" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=BlueDiamond+Fahrzeugpflege+Neuhausen+auf+den+Fildern">4,9 bei 192 Bewertungen auf Google</a></div></section>
+<section class="bl" id="stimmen"><div class="in"><h2>Was Fahrer erzählen</h2><div class="sg"><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Der Lack glänzt wieder richtig und alle kleinen Kratzer sind verschwunden.“</blockquote><figcaption><b>Müslüm</b>Politur</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Nach seiner Arbeit war das Auto wirklich sauber. Sitze wie neu. Lenkrad sauber.“</blockquote><figcaption><b>Marvin Leidl</b>Schutzfolie, Keramik&nbsp;und&nbsp;Innenraum</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Von der Termin-Vereinbarung bis zur Ausführung hat alles perfekt geklappt.“</blockquote><figcaption><b>Christian Mjörnell</b>Keramikversiegelung</figcaption></figure></div><a class="zeile" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=BlueDiamond+Fahrzeugpflege+Robert-Bosch-Stra%C3%9Fe+39+73765+Neuhausen+auf+den+Fildern">4,9 bei 192 Bewertungen auf Google</a>
+<a class="jr-google" href="https://www.google.com/maps/search/?api=1&amp;query=BlueDiamond+Fahrzeugpflege+Robert-Bosch-Stra%C3%9Fe+39+73765+Neuhausen+auf+den+Fildern" target="_blank" rel="noopener">Auf Google ansehen oder bewerten</a></div></section>
 
 <section class="bl" id="kontakt"><div class="in sv"><div class="bi ob"><img src="kontakt_v2.webp" srcset="kontakt_v2_k.webp 600w, kontakt_v2.webp 1080w" sizes="(max-width:700px) 96vw, 46vw" loading="lazy" alt="Dunkelgrauer Sportwagen vor der Halle mit dem Schriftzug BlueDiamond"><div class="schild"><div><b>BlueDiamond</b>Robert-Bosch-Straße&nbsp;39<br>73765 Neuhausen<br>auf den Fildern</div><a class="kn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=BlueDiamond+Fahrzeugpflege%2C+Robert-Bosch-Stra%C3%9Fe+39%2C+73765+Neuhausen+auf+den+Fildern">Route</a></div></div>
  <div class="ok"><h2>Platz in der Halle</h2><p class="lead">Ein kurzer Anruf genügt, dann finden wir den&nbsp;passenden&nbsp;Termin.<br>Wir freuen uns auf&nbsp;Ihr&nbsp;Auto.</p>
@@ -295,7 +308,7 @@ gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,ID.byteLength,gl
 const v2=gl.createVertexArray();gl.bindVertexArray(v2);gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
 const tx=(lin)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const a of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,a,gl.CLAMP_TO_EDGE);for(const a of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,a,gl.LINEAR);return t};
 const tf=tx(),tb=tx(),tc=tx(),fb=gl.createFramebuffer(),t1=tx(),t2=tx(),fg=gl.createFramebuffer();let bt=[1,1,0,0],fw=1,fh=1;
-const bild=new Image;bild.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tb);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,bild);bereit=true;mass();start()};/* kam das Bild nicht (z. B. 503), noch bis zu 3 Mal holen: nach 1,5 / 4 / 10 s mit ?r=N (Julia 20.12) */let bv=0;bild.onerror=()=>{if(bv<3){const n=++bv;setTimeout(()=>{bild.src='lack_bd2.webp?r='+n},[1500,4000,10000][n-1])}};bild.src='lack_bd2.webp';
+const bild=new Image;bild.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tb);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,bild);bereit=true;mass();start();requestAnimationFrame(()=>requestAnimationFrame(()=>{cv.classList.add("da");setTimeout(jrDa,450)}))};/* kam das Bild nicht (z. B. 503), noch bis zu 3 Mal holen: nach 1,5 / 4 / 10 s mit ?r=N (Julia 20.12) */let bv=0;bild.onerror=()=>{if(bv<3){const n=++bv;setTimeout(()=>{bild.src='lack_bd2.webp?r='+n},[1500,4000,10000][n-1])}};bild.src='lack_bd2.webp';
 function mass(){const r=box.getBoundingClientRect();const alt=W;W=r.width;H=r.height;S=Math.max(.62,Math.min(1.25,W/820));pultO=$('.pult').offsetTop;dpr=Math.min(devicePixelRatio||1,W>700?1.5:2)*qu;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
  fw=Math.round(cv.width*.75);fh=Math.round(cv.height*.75);gl.bindTexture(gl.TEXTURE_2D,tf);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,fw,fh,0,gl.RGBA,gl.HALF_FLOAT,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tf,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  const a=W/H,ia=1080/1300;bt=a>ia?[1,ia/a,0,0]:[a/ia,1,(1-a/ia)*.25,0];if(bt[1]<.85)bt[3]=Math.min(1-bt[1],.015);
@@ -326,7 +339,7 @@ function malen(){let n=0;const px=S;for(const d of dr){const dx=d.x+(d.ox||0),dy
  if(coatNeu){for(let i=0;i<cb.length;i++)cb[i]=coat[i]*255;gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tc);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,GX,GY,0,gl.RED,gl.UNSIGNED_BYTE,cb);coatNeu=false}
  [tf,tb,tc,t1,t2].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t)});gl.uniform1i(B.u('f'),0);gl.uniform1i(B.u('b'),1);gl.uniform1i(B.u('c'),2);gl.uniform1i(B.u('g1'),3);gl.uniform1i(B.u('g2'),4);gl.uniform1f(B.u('dp'),cv.width/W);gl.uniform2f(B.u('R'),cv.width,cv.height);gl.uniform1f(B.u('px'),dpr*S);gl.uniform4f(B.u('bt'),bt[0],bt[1],bt[2],bt[3]);
  gl.bindVertexArray(v2);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.activeTexture(gl.TEXTURE0)}
-function bildlauf(t){const ft=t-vt,dt=Math.min(.033,ft/1000||.016);vt=t;
+let rollt=-1e4;addEventListener("scroll",()=>rollt=performance.now(),{passive:true});function bildlauf(t){if(!zieht&&performance.now()-rollt<150){vt=t;lauf=sicht?requestAnimationFrame(bildlauf):0;return}const ft=t-vt,dt=Math.min(.033,ft/1000||.016);vt=t;
  /* Nur sparen, wenn es wirklich schneller wird, sonst volle Schaerfe zurueck */
  if(ft>0&&ft<400&&!fest){mitt+=(ft-mitt)*.12;if(++zaehl>20){if(vor&&mitt>vor*.86){qu=quv;fest=true;mass()}else if(mitt>27&&qu>.55){vor=mitt;quv=qu;qu=Math.max(.55,qu*.75);mass();if(dr.length>MAX()){dr.sort((a,b)=>b.r-a.r);dr.length=MAX()}}else if(++ruhe9>4)fest=true;zaehl=0}}
  abarb();const r=schritt(dt);malen();lauf=r&&!zieht||!sicht?0:requestAnimationFrame(bildlauf)}
@@ -611,4 +624,73 @@ footer{padding-top:8px;padding-bottom:8px}
 @media(max-width:620px){.zeile,footer .von{white-space:normal!important}}
 @media(min-width:701px){.mn{left:auto;width:400px;padding:88px 36px 30px;overflow-y:auto}.mn .kn{width:max-content;padding:0 26px}.mn::backdrop{background:#0d101299;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
+<script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
+/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:text;user-select:text}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=200,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,rollt=0,sy=0,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
+  var BEWEGT=/^(transform|scale|translate|rotate|animation|transition|margin|padding|width|height|min-|max-|inset|top$|left$|right$|bottom$|letter-spacing|font|will-change|z-index|position|content|display)/;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i],v;
+      if(r.selectorText){
+        if(!r.style||!r.style.cssText)continue;
+        if(r.selectorText.indexOf(':active')>=0&&/(^|;)\s*(transform|scale|translate|rotate)\s*:/.test(r.style.cssText)&&r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:active/g,':active:where(html:not(.'+F+') *)')}catch(e){} /* kein Schrumpfen beim Drücken mit dem Finger */
+        if(r.selectorText.indexOf(':hover')<0)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}),d='';
+        r.style.cssText.split(/;(?![^(]*\))/).forEach(function(p){var n=p.split(':')[0].trim();if(!n||BEWEGT.test(n))return;d+=p.trim()+';'});
+        if(d)css+=s.map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',')+'{'+d+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} /* mit dem Finger bleibt :hover nicht hängen, auch beim Samsung mit S Pen */
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover:\s*none|pointer:\s*coarse|reduced-motion:\s*reduce|print/.test(m))continue;
+        if(m&&/hover|pointer/.test(m))m=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+        v=css;css='';regeln(r.cssRules);css=v+(css&&m?'@media '+m+'{'+css+'}\n':css);
+      }}}
+  function bauen(){[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css+(EIN.css||'');document.head.appendChild(t)}
+  function imBand(e){for(var q=e;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType))return true;return false}
+  /* Foto: nur im eigenen Rahmen grösser, der Rahmen und der Text daneben bleiben stehen */
+  function foto(e){
+    var b=e.matches('img,video')?e:e.querySelector('img,video');if(!b)return null;var br=b.getBoundingClientRect();if(br.width<60||br.height<60)return null;
+    for(var n=b.parentElement,i=0;n&&n!==document.body&&i<4;n=n.parentElement,i++){var q=n.getBoundingClientRect(),c=getComputedStyle(n);
+      if((c.overflowX!=='visible'||c.clipPath!=='none')&&q.width<=br.width*1.12&&q.height<=br.height*1.12)return b}
+    return null}
+  /* Sieht man die Farbe deutlich? Flaeche oder Schrift muss sich klar aendern, sonst wird zusaetzlich kurz abgedunkelt */
+  function zahl(c){var m=/^rgba?\(([^)]+)\)$/.exec(c);if(!m)return[0,0,0,0];m=m[1].split(/[ ,\/]+/).map(parseFloat);var a=m.length>3?m[3]:1;return[m[0]*a,m[1]*a,m[2]*a,a*128]}
+  function weit(a,b){a=zahl(a);b=zahl(b);return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])+Math.abs(a[3]-b[3])}
+  function farben(l){return l.map(function(e){var c=getComputedStyle(e);return[c.backgroundColor,c.color,c.filter]})}
+  function deutlich(l,a,b){var g=l[0].getBoundingClientRect(),f=g.width*g.height;return l.some(function(e,i){var r=e.getBoundingClientRect(),t=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.data.trim().length>2});
+    return r.width*r.height>f*.3&&(weit(a[i][0],b[i][0])>70||(t&&weit(a[i][1],b[i][1])>110)||a[i][2]!==b[i][2])})}
+  function klasse(an){alt.forEach(function(e){e.classList[an?'add':'remove'](K)})}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}var t=ziel;ziel=null;zeit=Date.now();alt=[];
+    for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement)alt.push(n);
+    if(EIN.nicht&&t.closest(EIN.nicht)){alt=null;return}
+    var e=t.closest('button,a[href],[role=button],summary,label'),o=e||t.closest('figure,picture,img,video,article,li,blockquote,tr');
+    if(o&&o.closest('dialog,[role=dialog],.lb')&&!e)o=null;
+    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),f0,f1;
+      l.forEach(function(q){q.style.transition='none'});f0=farben(l);klasse(1);f1=farben(l);klasse(0);farben(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=deutlich(l,f0,f1);
+      if(b&&b.animate){b.style.willChange='transform';ding={e:b,p:'scale',von:'1',a:b.animate({scale:['1','1.05']},{duration:320,easing:'ease-out',fill:'forwards'})}}
+      else if(!bunt&&o.animate&&o.getBoundingClientRect().height<innerHeight*.9){var v=blass;ding={e:o,p:'opacity',von:v,a:o.animate({opacity:[v,String(v*.72)]},{duration:140,easing:'ease-out',fill:'forwards'})}}}
+    klasse(1);
+    if(EIN.an)try{EIN.an(t,{clientX:x0,clientY:y0})}catch(f){}}
+  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;
+    if(ding){var k=ding,j=getComputedStyle(k.e)[k.p];ding=null;k.a.cancel();var f={};f[k.p]=[j==='none'?'1':j,k.von];var z=k.e.animate(f,{duration:300,easing:'ease-out'});if(k.p==='scale')z.onfinish=function(){if(!ding||ding.e!==k.e)k.e.style.willChange=''}}
+    if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){weg();if(e.touches.length>1||!e.target||e.target.nodeType!==1)return;H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;
+    leiste=imBand(ziel);if(!leiste)warte=setTimeout(zeigen,WARTEN)} /* in einer Leiste mit scroll-snap erst nach dem Loslassen, sonst springt sie zurück */
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();</script>
 </body></html>
