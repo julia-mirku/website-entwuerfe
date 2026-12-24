@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script id="jr-frueh">/* 24.12: zuerst das Hauptbild, alles weiter unten danach */document.documentElement.classList.add("frueh");window.jrDa=()=>{const c=document.documentElement.classList;if(c.contains("frueh")){c.remove("frueh");dispatchEvent(new Event("jrda"))}};window.jrNach=()=>new Promise(r=>document.documentElement.classList.contains("frueh")?addEventListener("jrda",r,{once:true}):r());window.jrG=(i,h)=>{const f=()=>{i.classList.add("da");h&&jrDa()};i.decode?i.decode().then(f,f):f()};setTimeout(jrDa,4000)</script>
+<script id="jr-textur">/* Texturen ganz laden, dann einsetzen */(()=>{const c=document.documentElement.classList;c.add("ohnetx");const z=()=>c.remove("ohnetx");jrNach().then(()=>Promise.all(["img/leder_gruen.webp", "img/leder_beige.webp"].map(u=>{const i=new Image;(window.jrHalt=window.jrHalt||[]).push(i);i.src=u;return i.decode()})).then(z,z));setTimeout(z,7000)})()</script><style id="jr-textur-css">html.ohnetx{--jrt0:none;--jrt1:none;}html:not(.ohnetx){--jrt0:url(img/leder_gruen.webp);--jrt1:url(img/leder_beige.webp);}</style>
+<style id="jr-frueh-css">html.frueh .hero~*,html.frueh .hero~*::before,html.frueh .hero~*::after,html.frueh .hero~* *,html.frueh .hero~* *::before,html.frueh .hero~* *::after,html.frueh main~*,html.frueh main~*::before,html.frueh main~*::after,html.frueh main~* *,html.frueh main~* *::before,html.frueh main~* *::after{background-image:none!important;-webkit-mask-image:none!important;mask-image:none!important}html.frueh .hero~* img,html.frueh main~* img{display:none!important}.jr-g{opacity:0;transition:opacity .35s}.jr-g.da{opacity:1}.js .hero.hero.hero .buehne{clip-path:none;transition:none;background:none!important}.buehne img.jr-g:not(.da){opacity:0}.hero:not(.bild-da) .buehne img{transition-duration:.35s,.35s;transform:none}</style>
+
 <title>MT Autowerkstatt | Autogarage in St. Gallen</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Reparaturen und Service für alle Automarken, Diagnose, Reifen, MFK. MT Autowerkstatt, Brauerstrasse 40, 9016 St. Gallen.">
@@ -13,6 +17,7 @@
 <meta property="og:url" content="https://julia-mirku.github.io/website-entwuerfe/mt-autowerkstatt/">
 <meta property="og:image" content="https://julia-mirku.github.io/website-entwuerfe/mt-autowerkstatt/img/og.jpg">
 <link rel="icon" href="img/icon_gruen.png">
+<link rel="preload" as="image" type="image/webp" imagesrcset="img/hero_bmw_m.webp 1000w, img/hero_bmw_t1236.webp 1236w, img/hero_bmw_h.webp 1500w, img/hero_bmw.webp 2000w" imagesizes="(max-width:820px) 100vw, 60vw" fetchpriority="high"><link rel="preload" as="image" href="img/logo_mt.webp">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "MT Autowerkstatt", "telephone": "+41798185848", "address": {"@type": "PostalAddress", "streetAddress": "Brauerstrasse 40", "postalCode": "9016", "addressLocality": "St. Gallen", "addressCountry": "CH"}, "openingHours": ["Mo,Tu,Th,Fr 08:00-12:00", "Mo,Tu,Th,Fr 13:30-18:00", "We 08:00-12:00", "We 13:00-18:00"]}</script>
 <style>
@@ -231,23 +236,23 @@ dialog{border:0;color:var(--text);margin:auto;background:#ffffff;border-radius:1
 <style id="leder">
 /* Innenraum: genähtes Leder unter der ganzen Seite. Cremefarben mit blauer Naht, blau mit cremefarbener Naht */
 :root{--creme-leder-alt:#dbd0c4}
-body{background:var(--creme-leder) url(img/leder_beige.webp) 50% 0/400px}
+body{background:var(--creme-leder) var(--jrt1) 50% 0/400px}
 main{position:relative}
 .ablauf{background:none}
-.dunkel,.brett{background:var(--blau) url(img/leder_gruen.webp) 50% 0/400px}
+.dunkel,.brett{background:var(--blau) var(--jrt0) 50% 0/400px}
 .leder{position:absolute;left:0;right:0;top:0;bottom:-2px;z-index:-1;overflow:hidden;pointer-events:none}
 .leder>div,.leder>svg{position:absolute;left:0;top:0;width:100%;height:100%}
 .leder .l-wange{background:rgba(109,90,71,.15)}
-.leder .l-blau{background:url(img/leder_gruen.webp) 50% 0/400px}
+.leder .l-blau{background:var(--jrt0) 50% 0/400px}
 .leder .l-loch{background:radial-gradient(circle at 50% 50%,rgba(3,9,4,.85) 1.5px,rgba(3,9,4,0) 2.1px) 0 0/14px 14px,radial-gradient(circle at 50% 50%,rgba(3,9,4,.85) 1.5px,rgba(3,9,4,0) 2.1px) 7px 7px/14px 14px,radial-gradient(circle at 50% 58%,rgba(160,195,166,.3) 1.9px,rgba(160,195,166,0) 2.5px) 0 0/14px 14px,radial-gradient(circle at 50% 58%,rgba(160,195,166,.3) 1.9px,rgba(160,195,166,0) 2.5px) 7px 7px/14px 14px}
 .leder-an .dunkel,.leder-an .brett{background:none}
 .leder-an .brett::before{display:none}
 /* der erste Block liegt auch auf Leder */
-.hero{background:var(--blau) url(img/leder_gruen.webp) 50% 0/400px}
+.hero{background:var(--blau) var(--jrt0) 50% 0/400px}
 .leder-an .hero{background:none}
-.kopf{background:var(--blau) url(img/leder_gruen.webp) 50% 0/400px}
-.h-leiste{background:linear-gradient(rgba(5,17,7,.42),rgba(5,17,7,.42)),url(img/leder_gruen.webp) 50% 0/400px}
-.fuss{background:linear-gradient(rgba(5,17,7,.5),rgba(5,17,7,.5)),url(img/leder_gruen.webp) 50% 0/400px}
+.kopf{background:var(--blau) var(--jrt0) 50% 0/400px}
+.h-leiste{background:linear-gradient(rgba(5,17,7,.42),rgba(5,17,7,.42)),var(--jrt0) 50% 0/400px}
+.fuss{background:linear-gradient(rgba(5,17,7,.5),rgba(5,17,7,.5)),var(--jrt0) 50% 0/400px}
 /* Schrift und Flächen auf dem Leder */
 #leistungen,#ablauf{--grund:#f0ece8}
 #leistungen .zeile p,#platz .zeile p,#leistungen .seiten,#leistungen .stand,#ablauf .stu p,#ablauf .stu cite{color:#344a38}
@@ -261,7 +266,7 @@ main{position:relative}
 </style>
 <style id="nachtrag">
 /* Solange das Foto laedt, liegt auch rechts Leder */
-.hero .h-bild{background:var(--blau) url(img/leder_gruen.webp) 50% 0/400px}
+.hero .h-bild{background:var(--blau) var(--jrt0) 50% 0/400px}
 .hero .h-leiste{background-color:var(--tief)}
 /* Kopfzeile: feine Quernaht, der Lederrand faellt leicht ab */
 .kopf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%2211%22%3E%3Cpath%20d%3D%22M1.500%202.6h5%22%20stroke%3D%22%23030c05%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.700%22%2F%3E%3Cpath%20d%3D%22M1.500%201.7h5%22%20stroke%3D%22%23e6d9cb%22%20stroke-width%3D%221.300%22%2F%3E%3Cpath%20d%3D%22M1.500%201.2999999999999998h5%22%20stroke%3D%22%23f3ece4%22%20stroke-opacity%3D%22.6%22%20stroke-width%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M0%205h8%22%20stroke%3D%22%23020803%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.600%22%2F%3E%3Cpath%20d%3D%22M0%206.100h8%22%20stroke%3D%22%2352815a%22%20stroke-opacity%3D%22.4%22%20stroke-width%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M1.500%209.4h5%22%20stroke%3D%22%23030c05%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.700%22%2F%3E%3Cpath%20d%3D%22M1.500%208.5h5%22%20stroke%3D%22%23e6d9cb%22%20stroke-width%3D%221.300%22%2F%3E%3Cpath%20d%3D%22M1.500%208.1h5%22%20stroke%3D%22%23f3ece4%22%20stroke-opacity%3D%22.6%22%20stroke-width%3D%22.4%22%2F%3E%3C%2Fsvg%3E") 50% 8px/8px 11px repeat-x,linear-gradient(to bottom,rgba(3,10,4,0),rgba(3,10,4,.3) 65%,rgba(3,10,4,.12) 100%)}
@@ -343,7 +348,7 @@ main{position:relative}
 /* Lochung in dunklem Terrakotta, Muster und Groesse gleich */
 .leder .l-loch{background:radial-gradient(circle at 50% 50%,rgba(17,30,20,0.88) 1.5px,rgba(17,30,20,0) 2.1px) 0 0/14px 14px,radial-gradient(circle at 50% 50%,rgba(17,30,20,0.88) 1.5px,rgba(17,30,20,0) 2.1px) 7px 7px/14px 14px,radial-gradient(circle at 50% 58%,rgba(85,117,91,0.2) 1.9px,rgba(85,117,91,0) 2.5px) 0 0/14px 14px,radial-gradient(circle at 50% 58%,rgba(85,117,91,0.2) 1.9px,rgba(85,117,91,0) 2.5px) 7px 7px/14px 14px}
 /* 21.12.2026 Letzter Block: helles Polster, drei Karten in drei Tönen (Weiss, Tannengrün, Tiefgrün) */
-#kontakt{background:var(--creme-leder) url(img/leder_beige.webp) 50% 0/400px;color:var(--text)}
+#kontakt{background:var(--creme-leder) var(--jrt1) 50% 0/400px;color:var(--text)}
 .leder-an #kontakt{background:none}
 #kontakt .kk{box-shadow:0 16px 28px -12px rgba(38,40,28,.5)}
 #kontakt .kk:nth-child(1){background:#fbf9f6;color:var(--text)}
@@ -404,7 +409,7 @@ main{position:relative}
 html[data-v="2"]{--hl:#ece5db}
 html[data-v="2"] body{background:var(--hl) url(img/leder_hell.webp) 50% 0/400px}
 html[data-v="2"] :is(.hero,.brett){background:var(--hl) url(img/leder_hell.webp) 50% 0/400px;color:var(--text)}
-html[data-v="2"] #kontakt{background:var(--blau) url(img/leder_gruen.webp) 50% 0/400px;color:var(--hell)}
+html[data-v="2"] #kontakt{background:var(--blau) var(--jrt0) 50% 0/400px;color:var(--hell)}
 html[data-v="2"].leder-an :is(.hero,#termin,.brett,#kontakt){background:none}
 html[data-v="2"] .leder .l-wange{background:rgba(104,84,70,.075)}
 html[data-v="2"] .leder .l-loch{background:radial-gradient(circle at 50% 50%,rgba(96,82,66,.42) 1.3px,rgba(96,82,66,0) 1.9px) 0 0/14px 14px,radial-gradient(circle at 50% 50%,rgba(96,82,66,.42) 1.3px,rgba(96,82,66,0) 1.9px) 7px 7px/14px 14px,radial-gradient(circle at 50% 60%,rgba(255,255,255,.6) 1.9px,rgba(255,255,255,0) 2.6px) 0 0/14px 14px,radial-gradient(circle at 50% 60%,rgba(255,255,255,.6) 1.9px,rgba(255,255,255,0) 2.6px) 7px 7px/14px 14px}
@@ -485,7 +490,7 @@ html[data-v="2"] .fuss :is(button,a):hover{color:#3f6a48}
 </style>
 <style>#kontakt .navi g circle.o{fill:#e0d4c6;stroke:#56493c;stroke-width:2.5}</style>
 <style>/* Nachricht im Terminblock und Fotos in leeren Feldern */
-.brief{position:relative;isolation:isolate;background:var(--blau) url(img/leder_gruen.webp) 50% 0/400px;border-radius:14px 14px 14px 4px;padding:18px 22px 20px;color:#f5eee4;box-shadow:inset 0 2px 6px rgba(3,11,4,.45)}
+.brief{position:relative;isolation:isolate;background:var(--blau) var(--jrt0) 50% 0/400px;border-radius:14px 14px 14px 4px;padding:18px 22px 20px;color:#f5eee4;box-shadow:inset 0 2px 6px rgba(3,11,4,.45)}
 .brief::before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(240,232,221,.5);border-radius:9px 9px 9px 2px;pointer-events:none}
 .brief small{display:block;font-size:14.5px;color:#ddd3c6;margin-bottom:3px}
 .brief p{font-size:17px;line-height:1.45;font-weight:550;overflow-wrap:anywhere}
@@ -507,7 +512,14 @@ html[data-v="2"] .fuss :is(button,a):hover{color:#3f6a48}
 @media(min-width:1400px){.hero .h-text h1{font-size:min(4.5vw,70px,calc((46vw - max(64px,(100vw - 1240px)/2) - 40px)/8.25))}}
 @media(max-width:380px){.hero .h-text h1{font-size:min(40px,calc((100vw - 40px)/8.25))}}
 </style>
-<style id="schrift-23-12">.hero:not(:has(>script)) :is(.h-text,.h-leiste){visibility:hidden}</style></head>
+<style id="schrift-23-12">.hero:not(:has(>script)) :is(.h-text,.h-leiste){visibility:hidden}</style><style id="jr-google">
+.jr-google{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:#29472f;transition:color .2s}
+@media (hover:hover){.jr-google:hover{color:#3f6a48}}
+.jr-note{color:inherit;text-decoration:none}
+@media (hover:hover){.jr-note:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}}
+.jr-gwrap .jr-google{display:flex;width:max-content;margin-top:8px}
+</style>
+</head>
 <body>
 <script>document.documentElement.classList.add("js")</script>
 <header class="kopf"><div class="w">
@@ -520,14 +532,14 @@ html[data-v="2"] .fuss :is(button,a):hover{color:#3f6a48}
 
 <section class="hero" aria-label="MT Autowerkstatt">
   <div class="h-text">
-    <img class="schildl" src="img/logo_mt.webp" width="600" height="222" alt="Logo der MT Autowerkstatt">
+    <img onload="jrG(this)" onerror="jrG(this)" class="jr-g schildl" src="img/logo_mt.webp" width="600" height="222" alt="Logo der MT Autowerkstatt">
     <h1><span>Reparaturen</span><span>für alle Marken</span></h1>
     <p>Zuverlässig und bodenständig</p>
     <div class="reihe"><a class="k k1" href="#leistungen">Zu den Leistungen</a><a class="k k2" href="https://wa.me/41798185848?text=Gr%C3%BCezi%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20Termin%20in%20Ihrer%20Werkstatt." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.800zM9 8.600c-.6 2.600 3.800 7 6.400 6.400l.5-1.700-2-1-1 .9c-1-.5-1.600-1.100-2.100-2.100l.9-1-1-2z"/></svg> WhatsApp</a></div>
     <div class="fakten"><a href="#bewertungen"><b>5,0</b> <span class="st" aria-hidden="true">★★★★★</span> 90 Bewertungen</a><a class="stat" style="margin:0;font-weight:400" href="#kontakt"><i class="punktl"></i><span class="stx">Öffnungszeiten</span></a></div>
   </div>
   <div class="h-bild">
-    <div class="buehne" id="buehne"><img class="an" src="img/hero_bmw.webp" srcset="img/hero_bmw_m.webp 1000w, img/hero_bmw_t1236.webp 1236w, img/hero_bmw_h.webp 1500w, img/hero_bmw.webp 2000w" sizes="(max-width:820px) 100vw, 60vw" style="--y:60%" width="2000" height="1500" fetchpriority="high" alt="BMW in der Werkstatt"><button type="button" class="pf l" aria-label="Vorheriges Foto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pf r" aria-label="Nächstes Foto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="tupf" id="tupf"></div></div>
+    <div class="buehne" id="buehne"><img onload="jrG(this,1)" onerror="jrG(this,1)" class="jr-g an" src="img/hero_bmw.webp" srcset="img/hero_bmw_m.webp 1000w, img/hero_bmw_t1236.webp 1236w, img/hero_bmw_h.webp 1500w, img/hero_bmw.webp 2000w" sizes="(max-width:820px) 100vw, 60vw" style="--y:60%" width="2000" height="1500" fetchpriority="high" alt="BMW in der Werkstatt"><button type="button" class="pf l" aria-label="Vorheriges Foto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pf r" aria-label="Nächstes Foto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="tupf" id="tupf"></div></div>
     <a class="h-leiste" id="hleiste" href="#leistungen"><span><b>BMW in der Werkstatt</b><small>Reparaturen und Service für alle Automarken</small></span><span class="mehr"><span>Leistungen</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 <script>/* Zeile sofort fuellen, damit nichts nachrueckt */(function(){var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};var TG=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],Z=[[]];for(var i=1;i<6;i++)Z.push([[480,720],[i===3?780:810,1080]]);Z.push([]);
@@ -585,7 +597,8 @@ status();})()</script>
 </div></section>
 
 <section class="brett" id="bewertungen"><div class="w">
-  <div class="zeile rv"><div><p class="marke">Am Schlüsselbrett</p><h2>Was Kunden sagen</h2></div><a class="note" href="https://www.google.com/maps/search/?api=1&amp;query=MT-Autowerkstatt%2C+Brauerstrasse+40%2C+9016+St.+Gallen" target="_blank" rel="noopener"><b>5,0</b><span><span class="st" aria-hidden="true">★★★★★</span><small>90 Bewertungen auf Google</small></span></a></div>
+  <div class="zeile rv"><div><p class="marke">Am Schlüsselbrett</p><h2>Was Kunden sagen</h2></div><div class="jr-gwrap"><a class="note" href="https://www.google.com/maps/search/?api=1&amp;query=MT-Autowerkstatt%2C+Brauerstrasse+40%2C+9016+St.+Gallen" target="_blank" rel="noopener"><b>5,0</b><span><span class="st" aria-hidden="true">★★★★★</span><small>90 Bewertungen auf Google</small></span></a>
+<a class="jr-google" href="https://www.google.com/maps/search/?api=1&amp;query=MT-Autowerkstatt+Brauerstrasse+40+9016+St.+Gallen" target="_blank" rel="noopener">Auf Google ansehen oder bewerten</a></div></div>
   <div class="kar"><button type="button" class="pf l" aria-label="Vorherige Bewertung"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="haken">
 <article class="anh" style="--rest:-1.5deg"><div class="schild s1"><h3>Ehrlich</h3><blockquote>«Besonders schätze ich, dass er nur das repariert, was wirklich nötig ist, und einem nichts Unnötiges andreht. Dazu bekommt man immer eine ehrliche und sehr gute Beratung.»</blockquote><div class="wer">Aaliyah Zimmerli <span role="img" aria-label="Google, 5 von 5 Sternen">Google ★★★★★</span></div></div><i class="ring-v" aria-hidden="true"></i></article>
 <article class="anh" style="--rest:1.2deg"><div class="schild s2"><h3>Zweite Meinung</h3><blockquote>«[…] holte ich eine zweite Meinung bei der MT-Autowerkstatt ein. Dort stellte Milovan nach gründlicher Prüfung fest, dass der Motor vollständig intakt ist.»</blockquote><div class="wer">Aljo V <span role="img" aria-label="Google, 5 von 5 Sternen">Google ★★★★★</span></div></div><i class="ring-v" aria-hidden="true"></i></article>
@@ -646,14 +659,14 @@ $(".pf.l",bu_).onclick=function(){hz(hi-1)};$(".pf.r",bu_).onclick=function(){hz
 function leiste(){var m=0,b=$("b",hl),alt=b.textContent;hl.style.minHeight="";H.forEach(function(x){b.textContent=x[1];m=Math.max(m,hl.offsetHeight)});b.textContent=alt;hl.style.minHeight=m+"px"}leiste();if(document.fonts)document.fonts.ready.then(leiste);addEventListener("resize",leiste);
 function wisch(el,f){var x=0,y=0;el.addEventListener("touchstart",function(e){x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});el.addEventListener("touchend",function(e){var t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;if(Math.abs(dx)>40&&Math.abs(dx)>1.6*Math.abs(dy))f(dx<0?1:-1)},{passive:true})}
 wisch(bu_,function(d){hz(hi+d)});
-function auf(){hero.classList.add("da")}
+function auf(){hero.classList.add("da");setTimeout(function(){hero.classList.add("bild-da")},900)}
 /* erst das erste Foto ganz zeigen, dann die Werkstattfotos und die naechsten Autos holen, bevor jemand darauf tippt */
 /* dasselbe Foto an zwei Stellen: die zweite wartet auf die erste, sonst laedt Safari es doppelt */
 function holen(m){var u=m.getAttribute("data-src");if(u){m.removeAttribute("data-src");m.src=u}}
 var nachDa=false;function nach(){if(nachDa)return;nachDa=true;var da={};$$("img[data-src]").forEach(function(m){var u=m.getAttribute("data-src"),e=da[u];if(!e){da[u]=m;if($$('img[data-src="'+u+'"]').length>1)m.loading="eager";holen(m)}else["load","error"].forEach(function(t){e.addEventListener(t,function(){m.loading="eager";holen(m)},{once:true})})});setTimeout(function(){H.forEach(function(_,i){hbild(i)})},300)}
 function erstes(){var m=him[0];if(m.decode)m.decode().then(nach,nach);else nach()}
 if(him[0].complete&&him[0].naturalWidth)erstes();else{him[0].addEventListener("load",erstes);setTimeout(nach,6000)}
-if(him[0].complete)requestAnimationFrame(auf);else{him[0].onload=auf;setTimeout(auf,1500)}
+if(him[0].complete)requestAnimationFrame(auf);else{him[0].addEventListener("load",auf);setTimeout(auf,1500)}
 
 /* Leistungen */
 var L=[{"t": "Reparaturen und Service", "p": "für alle Automarken", "b": "Reparatur", "n": "Reparatur oder Service", "i": "M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.770-3.770a6 6 0 0 1-7.940 7.940l-6.910 6.910a2.120 2.120 0 0 1-3-3l6.910-6.910a6 6 0 0 1 7.940-7.940l-3.760 3.760z"}, {"t": "Diagnose", "p": "an Motor und Fahrzeugelektronik", "b": "Reparatur", "n": "Diagnose an Motor oder Fahrzeugelektronik", "i": "M3 12h4l3-8 4 16 3-8h4"}, {"t": "Ölwechsel", "p": "", "b": "Service", "n": "Ölwechsel", "i": "M12 3c3 4 5.500 6.800 5.500 10a5.500 5.500 0 0 1-11 0C6.500 9.800 9 7 12 3z"}, {"t": "Jahresinspektion", "p": "", "b": "Service", "n": "Jahresinspektion", "i": "M9 4h6v3H9zM15 5.500h3V21H6V5.500h3M9 14l2.200 2.200L15.500 12"}, {"t": "Frühlings- und Wintercheck", "p": "", "b": "Service", "n": "Frühlings- oder Wintercheck", "i": "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100l2.100-2.100M17 7l2.100-2.100"}, {"t": "Klimaservice", "p": "organisieren wir für Sie", "b": "Service", "n": "Klimaservice", "i": "M12 2v20M4 7l16 10M20 7L4 17M9 3.500l3 2.500 3-2.500M9 20.500l3-2.500 3 2.500"}, {"t": "Reifen- und Felgenservice", "p": "", "b": "Reifen", "n": "Reifen- und Felgenservice", "i": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v6M12 15v6M3 12h6M15 12h6"}, {"t": "MFK", "p": "Bereitstellung und Vorführen", "b": "MFK", "n": "MFK, Bereitstellung und Vorführen", "i": "M12 3l7.500 3v5.500c0 4.600-3.100 8-7.500 9.500-4.400-1.500-7.500-4.900-7.500-9.500V6zM9 12l2.200 2.200L15.200 10"}, {"t": "Abgastest", "p": "organisieren wir für Sie", "b": "MFK", "n": "Abgastest", "i": "M3 9h10a3 3 0 1 0-3-3M3 15h14a3 3 0 1 1-3 3M3 12h18"}, {"t": "Autolackbehandlung und Kosmetik", "p": "Gesamt-Polish", "b": "Pflege", "n": "Autolackbehandlung und Polish", "i": "M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800zM19 15l.8 2.200L22 18l-2.200.8L19 21l-.8-2.200L16 18l2.200-.8z"}, {"t": "Innenreinigung", "p": "inkl. Polstershampoo und Desinfektion", "b": "Pflege", "n": "Innenreinigung", "i": "M7 4h6l1 9H8zM8 13l-2 5h12l-2-5M6 18v3M18 18v3"}, {"t": "Fahrzeugstyling und Tuning", "p": "", "b": "Pflege", "n": "Fahrzeugstyling und Tuning", "i": "M4 17a8 8 0 1 1 16 0M12 17l4-6M12 5v2M5.500 9.500l1.600 1M18.500 9.500l-1.600 1"}, {"t": "Ersatzwagen", "p": "", "b": "Extras", "n": "Ersatzwagen", "i": "M8 11a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM11.300 12.300 20 3.600M16 7.600l3 3M13.600 10l2 2"}, {"t": "Mobilitätsgarantien", "p": "", "b": "Extras", "n": "Mobilitätsgarantie", "i": "M12 3l7.500 3v5.500c0 4.600-3.100 8-7.500 9.500-4.400-1.500-7.500-4.900-7.500-9.500V6z"}, {"t": "Gutscheine", "p": "", "b": "Extras", "n": "Gutschein", "i": "M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.500-3-5-3-5-.5S10 7 12 7zm0 0c1.500-3 5-3 5-.5S14 7 12 7z"}],B=["Service", "Reparatur", "Reifen", "MFK", "Pflege", "Extras"],N=B.length,F="",seite=0,merk=0,box=$("#autos"),gross=matchMedia("(min-width:1024px)"),breit=matchMedia("(min-width:1181px)");
@@ -959,5 +972,74 @@ if(m.complete)d();else{m.addEventListener("load",d,{once:true});m.addEventListen
 function los(){setTimeout(function(){ruhe(next,{timeout:1500})},600)}
 if(document.readyState==="complete")los();else addEventListener("load",los)})();
 </script>
+<script id="jr-tippen">window.JR_TIPP={css:'html{-webkit-tap-highlight-color:transparent}.h-leiste{transition:background .2s}.h-leiste.jr-beruehrt{background:#4b7f57!important}'};
+/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
+/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=160,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,rollt=0,sy=0,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
+  var BEWEGT=/^(transform|scale|translate|rotate|animation|transition|margin|padding|width|height|min-|max-|inset|top$|left$|right$|bottom$|letter-spacing|font|will-change|z-index|position|content|display)/;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i],v;
+      if(r.selectorText){
+        if(!r.style||!r.style.cssText)continue;
+        if(r.selectorText.indexOf(':active')>=0&&/(^|;)\s*(transform|scale|translate|rotate)\s*:/.test(r.style.cssText)&&r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:active/g,':active:where(html:not(.'+F+') *)')}catch(e){} /* kein Schrumpfen beim Drücken mit dem Finger */
+        if(r.selectorText.indexOf(':hover')<0)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}),d='';
+        r.style.cssText.split(/;(?![^(]*\))/).forEach(function(p){var n=p.split(':')[0].trim();if(!n||BEWEGT.test(n))return;d+=p.trim()+';'});
+        if(d)css+=s.map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',')+'{'+d+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} /* mit dem Finger bleibt :hover nicht hängen, auch beim Samsung mit S Pen */
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover:\s*none|pointer:\s*coarse|reduced-motion:\s*reduce|print/.test(m))continue;
+        if(m&&/hover|pointer/.test(m))m=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+        v=css;css='';regeln(r.cssRules);css=v+(css&&m?'@media '+m+'{'+css+'}\n':css);
+      }}}
+  function bauen(){[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css+(EIN.css||'');document.head.appendChild(t)}
+  function imBand(e){for(var q=e;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType))return true;return false}
+  /* Foto: nur im eigenen Rahmen grösser, der Rahmen und der Text daneben bleiben stehen */
+  function foto(e){
+    var b=e.matches('img,video')?e:e.querySelector('img,video');if(!b)return null;var br=b.getBoundingClientRect();if(br.width<60||br.height<60)return null;
+    for(var n=b.parentElement,i=0;n&&n!==document.body&&i<4;n=n.parentElement,i++){var q=n.getBoundingClientRect(),c=getComputedStyle(n);
+      if((c.overflowX!=='visible'||c.clipPath!=='none')&&q.width<=br.width*1.12&&q.height<=br.height*1.12)return b}
+    return null}
+  /* Sieht man die Farbe deutlich? Flaeche oder Schrift muss sich klar aendern, sonst wird zusaetzlich kurz abgedunkelt */
+  function zahl(c){var m=/^rgba?\(([^)]+)\)$/.exec(c);if(!m)return[0,0,0,0];m=m[1].split(/[ ,\/]+/).map(parseFloat);var a=m.length>3?m[3]:1;return[m[0]*a,m[1]*a,m[2]*a,a*128]}
+  function weit(a,b){a=zahl(a);b=zahl(b);return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])+Math.abs(a[3]-b[3])}
+  function farben(l){return l.map(function(e){var c=getComputedStyle(e);return[c.backgroundColor,c.color,c.filter]})}
+  function deutlich(l,a,b){var g=l[0].getBoundingClientRect(),f=g.width*g.height;return l.some(function(e,i){var r=e.getBoundingClientRect(),t=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.data.trim().length>2});
+    return r.width*r.height>f*.3&&(weit(a[i][0],b[i][0])>70||(t&&weit(a[i][1],b[i][1])>110)||a[i][2]!==b[i][2])})}
+  function klasse(an){alt.forEach(function(e){e.classList[an?'add':'remove'](K)})}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}var t=ziel;ziel=null;zeit=Date.now();alt=[];
+    for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement)alt.push(n);
+    if(EIN.nicht&&t.closest(EIN.nicht)){alt=null;return}
+    var e=t.closest('button,a[href],[role=button],summary,label'),o=e||t.closest('figure,picture,img,video,article,li,blockquote,tr');
+    if(o&&o.closest('dialog,[role=dialog],.lb')&&!e)o=null;
+    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),f0,f1;
+      l.forEach(function(q){q.style.transition='none'});f0=farben(l);klasse(1);f1=farben(l);klasse(0);farben(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=deutlich(l,f0,f1);
+      if(b&&b.animate){b.style.willChange='transform';ding={e:b,p:'scale',von:'1',a:b.animate({scale:['1','1.05']},{duration:320,easing:'ease-out',fill:'forwards'})}}
+      else if(!bunt&&o.animate&&o.getBoundingClientRect().height<innerHeight*.9){var v=blass;ding={e:o,p:'opacity',von:v,a:o.animate({opacity:[v,String(v*.72)]},{duration:140,easing:'ease-out',fill:'forwards'})}}}
+    klasse(1);
+    if(EIN.an)try{EIN.an(t,{clientX:x0,clientY:y0})}catch(f){}}
+  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;
+    if(ding){var k=ding,j=getComputedStyle(k.e)[k.p];ding=null;k.a.cancel();var f={};f[k.p]=[j==='none'?'1':j,k.von];var z=k.e.animate(f,{duration:300,easing:'ease-out'});if(k.p==='scale')z.onfinish=function(){if(!ding||ding.e!==k.e)k.e.style.willChange=''}}
+    if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){weg();if(e.touches.length>1||!e.target||e.target.nodeType!==1)return;H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;
+    leiste=imBand(ziel);if(!leiste)warte=setTimeout(zeigen,WARTEN)} /* in einer Leiste mit scroll-snap erst nach dem Loslassen, sonst springt sie zurück */
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)}
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();</script>
 </body>
 </html>
