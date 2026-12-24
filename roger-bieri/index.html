@@ -758,6 +758,40 @@ a,button,.ton,.chip,.farbe{-webkit-tap-highlight-color:transparent}
 .finger .skizze.jr-beruehrt .papier{transform:scale(1.02)}
 }
 </style><script>/* eingebettete Schriften sofort bereit */document.fonts&&document.fonts.forEach(function(f){if(/^U\+20/i.test(f.unicodeRange))f.load().catch(function(){})})</script>
+<style id="telefon">
+.zw{white-space:pre}
+@media (max-width:860px){
+  /* Merkzettel: ohne Farbton nur so hoch wie nötig, mit Strähne wie bisher */
+  .zettel:not(.mit){min-height:0}.zettel:not(.mit) .satz{min-height:86px}
+  .dazu p.t,.preise .preis{text-wrap:balance}
+  .skala div span:last-child{transform:translateX(-4px)}
+  /* Rezension: Text gleich unter den Sternen, Name unten */
+  .karte{justify-content:flex-start}.karte blockquote{margin:0 0 auto;padding:12px 0 14px}
+}
+@media (min-width:561px) and (max-width:860px){.stimmen{margin:0;gap:10px}}
+@media (max-width:480px){.fuss .nb{display:block}.fuss .pkt{display:none}}
+@media (max-width:560px){
+  .stimmen{grid-template-columns:1fr 1fr;gap:16px 14px;margin:0}
+  .karten{grid-column:1/-1;grid-row:1}#s-zur{grid-row:2;justify-self:end}#s-vor{grid-row:2;justify-self:start}
+  .karte{padding:18px 18px 16px}.karte.kurz blockquote{font-size:27px;line-height:1.38}.karte.mittel blockquote{font-size:21px;line-height:1.45}
+}
+@media (max-width:430px){
+  .erst .note{display:block}.erst .note .sterne{vertical-align:-2px;margin-right:8px}.erst .note b{margin-right:6px}
+  .erst .note .zw{display:none}.erst .note .rz{display:block;margin-top:5px}
+  .gruppe .chip{font-size:14.4px;letter-spacing:-.015em;padding:0 8px;gap:7px}
+  .zettel .unten{gap:12px}.zettel .ruf{font-size:16.5px;padding:0 8px}
+}
+</style>
+<style id="fusslink">
+.fuss .t3{display:none}
+@media (min-width:1340px){.fuss .fachwand{flex-wrap:wrap;gap:0 26px}.fuss .links{gap:4px 20px}.fuss .hinweis{display:flex}}
+@media (max-width:759px){
+  .fuss .hinweis{display:block}.fuss .t2{display:none}.fuss .t3{display:inline}
+  .fuss .besuch::after{content:"\A";white-space:pre}
+  .fuss{padding-bottom:18px}.fuss .fachwand{padding-top:12px}.fuss .links a,.fuss .links button{padding:8px 0}
+}
+@media (max-width:480px){.fuss .t1{display:none}.fuss .hinweis a:first-child::after{content:"\A";white-space:pre}}
+</style>
 </head>
 <body>
 <a class="sr" href="#inhalt">Zum Inhalt springen</a>
@@ -789,7 +823,7 @@ a,button,.ton,.chip,.farbe{-webkit-tap-highlight-color:transparent}
         <a class="kn" href="tel:+41719115566"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>Termin: 071 911 55 66</a>
         <a class="kn hell" href="#farbe">Farbton aussuchen</a>
       </div>
-      <a class="note" href="https://www.google.com/maps/search/?api=1&amp;query=Roger+Bieri+Hairstyling+Obere+Bahnhofstrasse+11+9500+Wil" target="_blank" rel="noopener"><i class="sterne" aria-hidden="true"></i><b>4,6</b><span>von 5 · 49 Google-Rezensionen</span></a>
+      <a class="note" href="https://www.google.com/maps/search/?api=1&amp;query=Roger+Bieri+Hairstyling+Obere+Bahnhofstrasse+11+9500+Wil" target="_blank" rel="noopener"><i class="sterne" aria-hidden="true"></i><b>4,6</b><span>von 5<i class="zw" style="font-style:normal"> · </i><i class="rz" style="font-style:normal">49 Google-Rezensionen</i></span></a>
     </div>
     <div class="wandteil fachwand">
       <div class="reihe" id="vorhang">
@@ -1010,7 +1044,7 @@ a,button,.ton,.chip,.farbe{-webkit-tap-highlight-color:transparent}
       <button type="button" data-auf="imp">Impressum</button>
       <button type="button" data-auf="dat">Datenschutz</button>
     </span>
-    <p class="hinweis"><span>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht</span><span>Fotos: Roger Bieri Hairstyling</span></p>
+    <p class="hinweis"><span>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><span class="t1"> · </span><a class="besuch" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a><span class="t2"> · </span>nur zur Ansicht</span><span class="t3"> · </span><span>Fotos: Roger Bieri Hairstyling</span></p>
   </div></div>
 </footer>
 
