@@ -2,12 +2,15 @@
 <html lang="de" translate="no">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script id="jr-frueh">/* 24.12: zuerst das Hauptbild, alles weiter unten danach */document.documentElement.classList.add("frueh");window.jrDa=()=>document.documentElement.classList.remove("frueh");window.jrG=(i,h)=>{const f=()=>{i.classList.add("da");h&&jrDa()};i.decode?i.decode().then(f,f):f()};setTimeout(jrDa,4000)</script>
+<style id="jr-frueh-css">html.frueh .buehne~*,html.frueh .buehne~*::before,html.frueh .buehne~*::after,html.frueh .buehne~* *,html.frueh .buehne~* *::before,html.frueh .buehne~* *::after{background-image:none!important;-webkit-mask-image:none!important;mask-image:none!important}html.frueh .buehne~* img{display:none!important}.jr-g{opacity:0;transition:opacity .35s}.jr-g.da{opacity:1}</style>
+
 <meta name="google" content="notranslate"><meta name="robots" content="noindex,nofollow">
 <title>Platin Eventlocation Köln</title>
 <meta name="description" content="Backsteinsaal mit Kristall-Kronleuchter für Hochzeiten und Feste in Köln.">
-<script id="saal-zuerst">/* 22.12: langsames Netz: die zwei Fotos des Saals zuerst laden, sonst bleibt der erste Bildschirm lange schwarz */
-["","licht_"].forEach(function(n){var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href="saalneu_"+n+(innerWidth*devicePixelRatio>1300?2268:1200)+".webp";document.head.appendChild(l)})</script>
-<link rel="preload" href="marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<script id="saal-zuerst">/* 24.12: zuerst EIN fertiges Bild des Saals im Dinner-Licht, die zwei Lichtfotos kommen danach */
+(()=>{const l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href="saal_dinner_"+(innerWidth*devicePixelRatio>1300?2268:1200)+".webp";document.head.appendChild(l)})()</script>
+<link rel="preload" href="marcellus.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Marcellus;src:url(marcellus.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -295,11 +298,28 @@ footer .von{font-size:14px}
 #kontakt>.in{margin-top:-60px}
 @media(max-width:760px){#kontakt>.in{margin-top:-44px}}
 </style>
+<style id="jr-google">
+.jr-google{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--glut);transition:color .2s}
+@media (hover:hover){.jr-google:hover{color:var(--glut)}}
+.jr-note{color:inherit;text-decoration:none}
+@media (hover:hover){.jr-note:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}}
+.jr-google{display:flex;width:max-content;max-width:100%;margin-top:12px}
+.jr-kurz{position:relative}
+.jr-kurz::after{content:"";position:absolute;inset:-11px 0}
+</style>
+<style id="erst-sek">
+.saal{background:#2a211c}
+#saalbild{position:absolute;max-width:none;opacity:0;transition:opacity .3s}
+.saal canvas{opacity:0;transition:opacity .5s}
+#saalbild.da,.saal canvas.da{opacity:1}
+.bahn .kn{top:calc(4px + (1 - var(--v,.5))*(100% - 8px))}.bahn .fl{height:calc(var(--v,.5)*(100% - 8px))}
+@media(max-width:760px){.bahn .kn{left:calc(var(--v,.5)*100%)}.bahn .fl{height:8px;width:calc(var(--v,.5)*100%)}}
+</style>
 </head>
 <body>
 <section class="buehne" id="licht">
   <div class="saal">
-    <canvas id="c" role="img" aria-label="Der Saal der Platin Eventlocation mit Kronleuchter, Schriftzug und gedeckten Tischen"></canvas>
+    <img id="saalbild" alt="" aria-hidden="true" decoding="async"><canvas id="c" role="img" aria-label="Der Saal der Platin Eventlocation mit Kronleuchter, Schriftzug und gedeckten Tischen"></canvas>
     <header class="kopf">
       <a class="logo" href="#licht" aria-label="Platin Eventlocation"><svg viewBox="0 0 300 52" fill="none" stroke="currentColor" stroke-width="6"><path d="M3 49V3h34a12 12 0 0 1 0 25H14M67 3v46h30M112 49l22-45 22 45M160 6h44M182 6v43M222 3v46M245 49V5l44 42V3"/></svg></a>
       <nav><a href="#licht">Lichtpult</a><a href="#abend">Der Abend</a><a href="#gaeste">Tischplan</a><a href="#kueche">Küche</a><a href="#kontakt">Kontakt</a></nav><a class="fb" href="https://www.facebook.com/platineventlocation/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 22v-8.500h3l.5-3.700H14V7.500c0-1.100.4-1.800 1.900-1.800h1.800V2.300A24 24 0 0 0 15 2.200c-2.800 0-4.700 1.700-4.700 4.800v2.800H7.200v3.700h3.100V22z"/></svg></a>
@@ -308,25 +328,29 @@ footer .von{font-size:14px}
     <button class="punkt" data-k="c" data-x=".491" data-y=".198" aria-label="Kronleuchter" aria-pressed="true"><i></i><span>Kronleuchter</span></button>
     <button class="punkt" data-k="l" data-x=".655" data-y=".257" aria-label="Schriftzug" aria-pressed="true"><i></i><span>Schriftzug</span></button>
     <button class="punkt" data-k="k" data-x=".80" data-y=".262" aria-label="Glühlampen" aria-pressed="true"><i></i><span>Glühlampen</span></button>
+    <script>/* gleicher Ausschnitt wie mass() im Hauptskript */
+(()=>{const b=document.getElementById('saalbild'),s=b.parentNode,m=window.saalMass=()=>{const g=innerWidth>760,v=s.clientWidth/s.clientHeight;let x=g?1:.74,y=x*2268/2544/v;if(y>.85){x*=.85/y;y=.85}const l=Math.max(0,Math.min(1-x,.491-x/2)),o=g?.095:.045;
+b.style.cssText=`width:${100/x}%;height:${100/y}%;left:${-l/x*100}%;top:${-o/y*100}%`;s.querySelectorAll('.punkt').forEach(e=>{e.style.left=(e.dataset.x-l)/x*100+'%';e.style.top=(e.dataset.y-o)/y*100+'%'})};m();
+window.saalDa=new Promise(f=>{setTimeout(f,6000);b.src="saal_dinner_"+(innerWidth*devicePixelRatio>1300?2268:1200)+".webp";b.decode().then(()=>{b.classList.add('da');jrDa();f()},f)})})()</script>
   </div>
   <div class="pult">
     <div>
       <h1>Ihr Abend im richtigen Licht</h1>
       <p><span class="satz">Backstein, Kristall und viel Platz für Ihr Fest.</span> <span class="satz">An diesem Pult lässt sich schon einmal ausprobieren, wie unser Saal für Sie leuchtet.</span></p>
-      <div class="fakt"><span><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,8</b> bei 1.504 Google-Bewertungen</span><span>Bremerhavener Str. 25, 50735 Köln</span></div>
+      <div class="fakt"><span><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <a class="jr-note jr-kurz" href="https://www.google.com/maps/search/?api=1&amp;query=Platin+Eventlocation+Bremerhavener+Str.+25+50735+K%C3%B6ln" target="_blank" rel="noopener"><b>4,8</b> bei 1.504 Google-Bewertungen</a></span><span>Bremerhavener Str. 25, 50735 Köln</span></div>
     </div>
     <div class="desk">
       <div class="szenen" role="group" aria-label="Lichtstimmung">
         <button class="sz" data-s="0" style="--c:#ffe3bd"><i></i>Empfang</button>
-        <button class="sz" data-s="1" style="--c:#ff9a45"><i></i>Dinner</button>
+        <button class="sz" data-s="1" aria-pressed="true" style="--c:#ff9a45"><i></i>Dinner</button>
         <button class="sz" data-s="2" style="--c:#bcd2ff"><i></i>Hochzeitstanz</button>
         <button class="sz" data-s="3" style="--c:#b05cff"><i></i>Party</button>
       </div>
       <div class="regler">
-        <div class="fd"><div class="bahn" data-k="c" role="slider" tabindex="0" aria-label="Kronleuchter"><div class="fl"></div><div class="kn"></div></div><span>Kronleuchter</span></div>
-        <div class="fd"><div class="bahn" data-k="l" style="--fc:#ff8a3d" role="slider" tabindex="0" aria-label="Schriftzug"><div class="fl"></div><div class="kn"></div></div><span>Schriftzug</span></div>
-        <div class="fd"><div class="bahn" data-k="k" style="--fc:#ffb054" role="slider" tabindex="0" aria-label="Glühlampen"><div class="fl"></div><div class="kn"></div></div><span>Glühlampen</span></div>
-        <div class="fd"><div class="bahn ton" data-k="h" role="slider" tabindex="0" aria-label="Saalfarbe"><div class="fl"></div><div class="kn"></div></div><span>Saalfarbe</span></div>
+        <div class="fd"><div class="bahn" data-k="c" style="--v:.2" role="slider" tabindex="0" aria-label="Kronleuchter"><div class="fl"></div><div class="kn"></div></div><span>Kronleuchter</span></div>
+        <div class="fd"><div class="bahn" data-k="l" style="--v:.95;--fc:#ff8a3d" role="slider" tabindex="0" aria-label="Schriftzug"><div class="fl"></div><div class="kn"></div></div><span>Schriftzug</span></div>
+        <div class="fd"><div class="bahn" data-k="k" style="--v:1;--fc:#ffb054" role="slider" tabindex="0" aria-label="Glühlampen"><div class="fl"></div><div class="kn"></div></div><span>Glühlampen</span></div>
+        <div class="fd"><div class="bahn ton" data-k="h" style="--v:.05" role="slider" tabindex="0" aria-label="Saalfarbe"><div class="fl"></div><div class="kn"></div></div><span>Saalfarbe</span></div>
       </div>
     </div>
   </div>
@@ -353,7 +377,8 @@ footer .von{font-size:14px}
 
 <section class="bl warm" id="tische"><div class="wand w4" aria-hidden="true"><i class="l"></i><i class="st"></i></div><div class="in"><h2>Jeder Tisch ein eigenes Bild</h2><div class="tg" id="tg"><button aria-label="Pampasgras vor Backstein größer ansehen"><span class="r"><img src="tisch_1.webp" srcset="tisch_1_k.webp 500w, tisch_1.webp 1000w" sizes="(max-width:760px) 96vw, 31vw" loading="lazy" alt="Pampasgras vor Backstein"></span><em>Pampasgras vor Backstein</em></button><button aria-label="Rosa Blüten in blauem Licht größer ansehen"><span class="r"><img src="tisch_2.webp" srcset="tisch_2_k.webp 500w, tisch_2.webp 1000w" sizes="(max-width:760px) 96vw, 31vw" loading="lazy" alt="Rosa Blüten in blauem Licht"></span><em>Rosa Blüten in blauem Licht</em></button><button aria-label="Goldene Lampions unter weißen Stoffbahnen größer ansehen"><span class="r"><img src="tisch_3.webp" srcset="tisch_3_k.webp 500w, tisch_3.webp 1000w" sizes="(max-width:760px) 96vw, 31vw" loading="lazy" alt="Goldene Lampions unter weißen Stoffbahnen"></span><em>Goldene Lampions unter weißen Stoffbahnen</em></button></div></div></section>
 
-<section class="bl" id="stimmen"><div class="wand w5" aria-hidden="true"><i class="l"></i><i class="st"></i></div><img class="luester" src="luester.webp" alt="" aria-hidden="true" loading="lazy"><div class="in"><h2>Was vom Abend bleibt</h2><div class="sg"><figure><div class="sterne" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Es war einfach alles perfekt und hat unsere Erwartungen sogar übertroffen.“</blockquote><figcaption><b>Gizem Altug</b>Hochzeit</figcaption></figure><figure><div class="sterne" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Das Essen war top und der Service war eine glatte 10.“</blockquote><figcaption><b>Azra Gürbüz</b>Abifeier</figcaption></figure><figure><div class="sterne" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Bereits die Planung im Vorfeld verlief absolut reibungslos.“</blockquote><figcaption><b>Jacqueline Bo</b>Hochzeit im Mai 2026</figcaption></figure></div><a class="text" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Platin+Eventlocation+Bremerhavener+Str.+25+K%C3%B6ln">4,8 bei 1.504 Bewertungen auf Google</a></div></section>
+<section class="bl" id="stimmen"><div class="wand w5" aria-hidden="true"><i class="l"></i><i class="st"></i></div><img class="luester" src="luester.webp" alt="" aria-hidden="true" loading="lazy"><div class="in"><h2>Was vom Abend bleibt</h2><div class="sg"><figure><div class="sterne" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Es war einfach alles perfekt und hat unsere Erwartungen sogar übertroffen.“</blockquote><figcaption><b>Gizem Altug</b>Hochzeit</figcaption></figure><figure><div class="sterne" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Das Essen war top und der Service war eine glatte 10.“</blockquote><figcaption><b>Azra Gürbüz</b>Abifeier</figcaption></figure><figure><div class="sterne" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Bereits die Planung im Vorfeld verlief absolut reibungslos.“</blockquote><figcaption><b>Jacqueline Bo</b>Hochzeit im Mai 2026</figcaption></figure></div><a class="text" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Platin+Eventlocation+Bremerhavener+Str.+25+50735+K%C3%B6ln">4,8 bei 1.504 Bewertungen auf Google</a>
+<a class="jr-google" href="https://www.google.com/maps/search/?api=1&amp;query=Platin+Eventlocation+Bremerhavener+Str.+25+50735+K%C3%B6ln" target="_blank" rel="noopener">Auf Google ansehen oder bewerten</a></div></section>
 
 <section class="bl warm" id="kontakt"><div class="wand w6" aria-hidden="true"><i class="l"></i><i class="st"></i></div><div class="in og">
  <a class="karte" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Platin+Eventlocation+Bremerhavener+Str.+25+50735+K%C3%B6ln" aria-label="Route zur Platin Eventlocation"><img src="kontakt.webp" srcset="kontakt_k.webp 750w, kontakt.webp 1500w" sizes="(max-width:1180px) 120vw, 60vw" loading="lazy" alt="Runder Tisch mit weißem Tuch und kleiner Lampe"><span class="adr"><div><b>Platin Eventlocation</b><span>Bremerhavener Str.&nbsp;25<br>50735 Köln</span></div><i class="ruf" style="font-style:normal">Route</i></span></a>
@@ -376,7 +401,7 @@ const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,hoch=()=>inner
 const cv=$('#c'),box=$('.saal');
 /* Zustand: a=Grundlicht, w=Saalfarbe Staerke, h=Farbton 0..1, c=Kronleuchter, cw=Waerme Kristall, l=Schrift, k=Kerzen, b=Strahler */
 const S=[{a:1.12,w:0,h:.04,ws:.6,c:.35,cw:.35,l:.75,k:.55,b:0,n:0},{a:.05,w:.035,h:.05,ws:.5,c:.2,cw:.6,l:.95,k:1,b:0,n:0},{a:.05,w:.10,h:.80,ws:.1,c:1,cw:0,l:.6,k:.3,b:.22,n:1},{a:.006,w:1,h:.585,ws:0,c:.42,cw:0,l:1,k:.32,b:1,n:.4}];
-let z={a:0,w:0,h:0,ws:0,c:0,cw:1,l:0,k:0,b:0,n:0},ziel={...S[1]},von,t0=0,dauer=0,akt=1,bisT=0,merk={};
+let z={...S[1]},ziel={...S[1]},von,t0=0,dauer=0,akt=1,bisT=0,merk={};
 const stopps=[[255,168,82],[255,96,66],[236,62,146],[140,66,255],[62,104,255],[46,205,196]];
 const farbe=(h,ws)=>{const x=h*5,i=Math.min(4,x|0),f=x-i;return stopps[i].map((v,j)=>{const c=(v+(stopps[i+1][j]-v)*f)/255;return Math.pow(c,2.2)*(1-ws)+[1,.84,.64][j]*ws})};
 
@@ -407,26 +432,34 @@ if(b>0.){float f=strahl(u,vec2(.365,.165),.62+.3*sin(t*.5),.085)+strahl(u,vec2(.
 if(n>0.){float q=no(u*vec2(7.,16.)+vec2(t*.18,0.))*.6+no(u*vec2(17.,34.)-vec2(t*.25,0.))*.4;float y=.425+.035*q;float ne=smoothstep(y,y+.07,u.y)*(1.-smoothstep(.62,.95,u.y))*exp(-pow((u.x-.49)/.13,2.))*(.45+.8*q);r=mix(r,(cf*.5+wf*w*.8)*(.35+.55*q),clamp(ne*n*.75,0.,.85));}
 vec2 q=(u-vec2(.49,.32))*vec2(.9,.8);r*=1.-.5*nacht*smoothstep(.2,.6,length(q));
 r=r*(1.+.10*r)/(1.+.18*r*r);r=pow(clamp(r,0.,1.),vec3(1./2.2));gl_FragColor=vec4(r,1.);}`;
-function start(){if(!gl){box.style.background='url(saalneu_1200.webp) 49% 18%/cover';return}
+let roll=-1e4,finger=0,eilig=false;const steht=()=>eilig||(!finger&&performance.now()-roll>450);
+addEventListener('scroll',()=>roll=performance.now(),{passive:true});addEventListener('touchstart',()=>finger=1,{passive:true,capture:true});['touchend','touchcancel'].forEach(n=>addEventListener(n,()=>{finger=0;roll=performance.now()},{passive:true,capture:true}));
+/* wer am Pult etwas anfasst, wartet nicht */
+$('.pult').addEventListener('click',()=>eilig=true,true);$('.pult').addEventListener('keydown',()=>eilig=true,true);$$('.bahn').forEach(e=>e.addEventListener('pointermove',v=>{if(v.buttons)eilig=true}));$$('.punkt').forEach(e=>e.addEventListener('click',()=>eilig=true));
+const stille=()=>new Promise(r=>{const f=()=>{if(steht()&&(eilig||scrollY<box.clientHeight*.6))requestAnimationFrame(()=>setTimeout(r,0));else setTimeout(f,120)};f()});
+const holBild=async q=>{for(let k=0;;k++)try{const a=await fetch(k?q+'?r='+k:q);if(!a.ok)throw 0;const b=await a.blob();try{return await createImageBitmap(b)}catch(e){const i=new Image;i.src=URL.createObjectURL(b);await i.decode();return i}}catch(e){if(k>2)throw e;await new Promise(r=>setTimeout(r,[1500,4000,10000][k]))}};
+function start(){if(!gl)return;/* das fertige Bild bleibt stehen */
  const sh=(t,q)=>{const x=gl.createShader(t);gl.shaderSource(x,q);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x},pr=gl.createProgram();
  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 v;varying vec2 p;void main(){p=vec2(v.x*.5+.5,.5-v.y*.5);gl_Position=vec4(v,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'v');gl.vertexAttribPointer(gl.getAttribLocation(pr,'v'),2,gl.FLOAT,false,0,0);
  for(const n of ['A','M','s','o','wf','cf','a','w','c','l','k','b','t','n'])U[n]=gl.getUniformLocation(pr,n);
  const g=innerWidth*devicePixelRatio>1300?2268:1200;
- [['',0,'A'],['licht_',1,'M']].forEach(([n,i,u])=>{const im=new Image;im.onload=()=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.uniform1i(U[u],i);if(++fertig==2){mass();fahre(ruhig?0:2600);}};const q=`saalneu_${n}${g}.webp`;let k=0;im.onerror=()=>{if(k<3)setTimeout(()=>{im.src=q+'?r='+(++k)},[1500,4000,10000][k])};im.src=q});}
+ (async()=>{const Q=[['',0,'A'],['licht_',1,'M']];let B;try{B=await Promise.all(Q.map(([n])=>holBild(`saalneu_${n}${g}.webp`)))}catch(e){return}
+ for(const [n,i,u] of Q){await stille();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,B[i]);for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.uniform1i(U[u],i);B[i].close&&B[i].close()}
+ await stille();fertig=2;mass();cv.classList.add("da");fahre(ruhig?0:900);setTimeout(()=>{const b=$("#saalbild");b&&b.remove()},900)})();}
 let aus=[1,1,0,0];
 function mass(){const r=Math.min(devicePixelRatio||1,2),W=box.clientWidth,H=box.clientHeight;cv.width=W*r;cv.height=H*r;const ar=2268/2544,v=W/H;let sx=hoch()?1:.74,sy=sx*ar/v;if(sy>.85){sx*=.85/sy;sy=.85}aus=[sx,sy,Math.max(0,Math.min(1-sx,.491-sx/2)),hoch()?.095:.045];
  $$('.punkt').forEach(e=>{e.style.left=((+e.dataset.x-aus[2])/sx*100)+'%';e.style.top=((+e.dataset.y-aus[3])/sy*100)+'%'});if(fertig==2)male(0)}
 function male(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.s,aus[0],aus[1]);gl.uniform2f(U.o,aus[2],aus[3]);gl.uniform3fv(U.wf,farbe(z.h,z.ws));const w=z.cw;gl.uniform3f(U.cf,.80+.2*w,.90-.12*w,1.12-.64*w);for(const k of 'awclkbn')gl.uniform1f(U[k],z[k]);gl.uniform1f(U.t,t);gl.drawArrays(gl.TRIANGLES,0,3)}
 let knopf=null,raf=0;const weich=x=>x<.5?2*x*x:1-2*(1-x)*(1-x);
-function fahre(ms){von={...(knopf||z)};t0=performance.now();dauer=ms;bisT=t0+ms+(ruhig?0:7000);if(!raf)raf=requestAnimationFrame(bild)}
-let tt=0,tl=0;
+let licht='';function fahre(ms){fest=false;von={...(knopf||z)};t0=performance.now();dauer=ms;bisT=t0+ms+(ruhig?0:7000);if(!raf)raf=requestAnimationFrame(bild)}
+let tt=0,tl=0,fest=false;
 function bild(n){raf=0;const x=dauer?Math.max(0,Math.min(1,(n-t0)/dauer)):1;for(const k in ziel)z[k]=von[k]+(ziel[k]-von[k])*weich(x);knopf={...z};
  if(dauer>2000&&x<1){const f=x*9;/* bis zum Ende, sonst springt das Licht bei 70 % */z.l=ziel.l*(x<.18?0:(Math.sin(f*7)>.1||x>.45?Math.min(1,(x-.18)*3):.15));z.c=ziel.c*Math.max(0,(x-.4)*1.67)}
- const rest=Math.max(0,Math.min(1,(bisT-n)/1800));tt+=Math.min(.05,(n-(tl||n))/1000)*rest;tl=n;if(fertig==2)male(tt);zeig();if(n<bisT&&(!document.hidden))raf=requestAnimationFrame(bild);else tl=0}
+ const rest=Math.max(0,Math.min(1,(bisT-n)/1800));tt+=Math.min(.05,(n-(tl||n))/1000)*rest;tl=n;if(fertig==2&&scrollY<box.offsetTop+box.clientHeight&&(x<1||steht()))male(tt);if(x<1||!fest){zeig();fest=x>=1}if(n<bisT&&(!document.hidden))raf=requestAnimationFrame(bild);else tl=0}
 function zeig(){const q=x<1?z:ziel;var x;$$('.bahn').forEach(e=>{const v=(knopf||z)[e.dataset.k],k=e.querySelector('.kn'),f=e.querySelector('.fl');if(hoch()){k.style.left='';k.style.top=`calc(4px + ${(1-v)*100}% - ${(1-v)*8}px)`;f.style.height=`calc(${v*100}% - ${v*8}px)`;f.style.width=''}else{k.style.left=v*100+'%';f.style.width=v*100+'%';f.style.height=''}e.setAttribute('aria-valuenow',Math.round(v*100))});
  $$('.punkt').forEach(e=>e.setAttribute('aria-pressed',ziel[e.dataset.k]>.04));
- const c=farbe(z.h,z.ws*.6).map(v=>Math.round(Math.pow(Math.min(1,v*1.15+.06),1/2.2)*255));document.documentElement.style.setProperty('--licht',`rgb(${c})`)}
+ const c=farbe(z.h,z.ws*.6).map(v=>Math.round(Math.pow(Math.min(1,v*1.15+.06),1/2.2)*255));const L=`rgb(${c})`;if(L!==licht){licht=L;document.documentElement.style.setProperty('--licht',L)}}
 function szene(i){akt=i;ziel={...S[i]};$$('.sz').forEach((e,j)=>e.setAttribute('aria-pressed',j==i));fahre(ruhig?0:1500)}
 $$('.sz').forEach((e,i)=>e.onclick=()=>szene(i));
 /* Stimmung nur dann als gewaehlt zeigen, wenn das Licht wirklich zu ihr passt */
@@ -436,8 +469,8 @@ function ziehen(e,setz,senk){let an=0,st=null;const wo=v=>{const r=e.getBounding
  e.addEventListener('pointerdown',v=>{e.setPointerCapture(v.pointerId);if(v.pointerType=='touch'){st=[v.clientX,v.clientY,senk()&&!v.target.closest('.kn')];return}an=1;setz(wo(v))});e.addEventListener('pointermove',v=>{if(st){const a=Math.abs(v.clientX-st[0]),b=Math.abs(v.clientY-st[1]);if(st[2]){if(a>8||b>8)st=null;return}if(senk()?b>4&&b>a:a>4&&a>b){an=1;st=null}}an&&setz(wo(v))});e.addEventListener('pointerup',v=>{if(st)setz(wo(v));an=0;st=null});e.addEventListener('pointercancel',()=>{an=0;st=null})}
 $$('.bahn').forEach(e=>{const k=e.dataset.k,s=v=>{ziel[k]=v;z[k]=v;if(knopf)knopf[k]=v;if(k=='h'){ziel.ws=0;ziel.w=Math.max(ziel.w,.5)}$$('.sz').forEach(x=>x.setAttribute('aria-pressed',false));fahre(ruhig?0:350)};ziehen(e,s,hoch);e.setAttribute('aria-valuemin',0);e.setAttribute('aria-valuemax',100);
  e.onkeydown=v=>{const d={ArrowUp:.05,ArrowRight:.05,ArrowDown:-.05,ArrowLeft:-.05}[v.key];if(v.key=='Home'||v.key=='End'){v.preventDefault();s(v.key=='End'?1:0)}else if(d){v.preventDefault();s(Math.max(0,Math.min(1,ziel[k]+d)))}}});
-addEventListener('resize',()=>{mass();zeig();plan()});
-wahl();mass();/* Lichtpunkte sofort an ihren Platz */start();zeig();
+addEventListener('resize',()=>{if($('#saalbild'))saalMass();mass();zeig();plan()});
+wahl();mass();/* Lichtpunkte sofort an ihren Platz */saalDa.then(()=>stille()).then(start);zeig();
 
 /* Tischplan */
 /* Hufeisen um die Tanzflaeche: zwei gleiche Seiten, darunter mittige, gleich volle Reihen */
@@ -626,4 +659,68 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
+<script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
+/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=160,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,rollt=0,sy=0,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
+  var BEWEGT=/^(transform|scale|translate|rotate|animation|transition|margin|padding|width|height|min-|max-|inset|top$|left$|right$|bottom$|letter-spacing|font|will-change|z-index|position|content|display)/;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i],v;
+      if(r.selectorText){
+        if(!r.style||!r.style.cssText)continue;
+        if(r.selectorText.indexOf(':active')>=0&&/(^|;)\s*(transform|scale|translate|rotate)\s*:/.test(r.style.cssText)&&r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:active/g,':active:where(html:not(.'+F+') *)')}catch(e){} /* kein Schrumpfen beim Drücken mit dem Finger */
+        if(r.selectorText.indexOf(':hover')<0)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}),d='';
+        r.style.cssText.split(/;(?![^(]*\))/).forEach(function(p){var n=p.split(':')[0].trim();if(!n||BEWEGT.test(n))return;d+=p.trim()+';'});
+        if(d)css+=s.map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',')+'{'+d+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} /* mit dem Finger bleibt :hover nicht hängen, auch beim Samsung mit S Pen */
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover:\s*none|pointer:\s*coarse|reduced-motion:\s*reduce|print/.test(m))continue;
+        if(m&&/hover|pointer/.test(m))m=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+        v=css;css='';regeln(r.cssRules);css=v+(css&&m?'@media '+m+'{'+css+'}\n':css);
+      }}}
+  function bauen(){[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css+(EIN.css||'');document.head.appendChild(t)}
+  function imBand(e){for(var q=e;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType))return true;return false}
+  /* Foto: nur im eigenen Rahmen grösser, der Rahmen und der Text daneben bleiben stehen */
+  function foto(e){
+    var b=e.matches('img,video')?e:e.querySelector('img,video');if(!b)return null;var br=b.getBoundingClientRect();if(br.width<60||br.height<60)return null;
+    for(var n=b.parentElement,i=0;n&&n!==document.body&&i<4;n=n.parentElement,i++){var q=n.getBoundingClientRect(),c=getComputedStyle(n);
+      if((c.overflowX!=='visible'||c.clipPath!=='none')&&q.width<=br.width*1.12&&q.height<=br.height*1.12)return b}
+    return null}
+  /* Aendert sich an der Farbe wirklich etwas? Einmal mit und einmal ohne Klasse messen, Uebergaenge laufen danach normal */
+  function blick(l){return l.map(function(e){var c=getComputedStyle(e);return[c.color,c.backgroundColor,c.backgroundImage,c.backgroundSize,c.borderColor,c.boxShadow,c.filter,c.opacity,c.textDecorationColor,c.textDecorationLine,c.textDecorationThickness,c.fill,c.stroke,c.strokeOpacity].join()}).join('|')}
+  function klasse(an){alt.forEach(function(e){e.classList[an?'add':'remove'](K)})}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}var t=ziel;ziel=null;zeit=Date.now();alt=[];
+    for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement)alt.push(n);
+    if(EIN.nicht&&t.closest(EIN.nicht)){alt=null;return}
+    var e=t.closest('button,a[href],[role=button],summary,label'),o=e||t.closest('figure,picture,img,video,article,li,blockquote,tr');
+    if(o&&o.closest('dialog,[role=dialog],.lb')&&!e)o=null;
+    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),v0,v1;
+      l.forEach(function(q){q.style.transition='none'});v0=blick(l);klasse(1);v1=blick(l);klasse(0);blick(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=v0!==v1;
+      if(b&&b.animate){b.style.willChange='transform';ding={e:b,p:'scale',von:'1',a:b.animate({scale:['1','1.05']},{duration:320,easing:'ease-out',fill:'forwards'})}}
+      else if(!bunt&&o.animate&&o.getBoundingClientRect().height<innerHeight*.9){var v=blass;ding={e:o,p:'opacity',von:v,a:o.animate({opacity:[v,String(v*.72)]},{duration:140,easing:'ease-out',fill:'forwards'})}}}
+    klasse(1);
+    if(EIN.an)try{EIN.an(t,{clientX:x0,clientY:y0})}catch(f){}}
+  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;
+    if(ding){var k=ding,j=getComputedStyle(k.e)[k.p];ding=null;k.a.cancel();var f={};f[k.p]=[j==='none'?'1':j,k.von];var z=k.e.animate(f,{duration:300,easing:'ease-out'});if(k.p==='scale')z.onfinish=function(){if(!ding||ding.e!==k.e)k.e.style.willChange=''}}
+    if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){weg();if(e.touches.length>1||!e.target||e.target.nodeType!==1)return;H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;
+    leiste=imBand(ziel);if(!leiste)warte=setTimeout(zeigen,WARTEN)} /* in einer Leiste mit scroll-snap erst nach dem Loslassen, sonst springt sie zurück */
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)}
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();</script>
 </body></html>
