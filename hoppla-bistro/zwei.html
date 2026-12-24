@@ -245,13 +245,23 @@ main:not(:has(#kueche)) :is(.frage,.sorten,.tun,.fakt,figcaption){visibility:hid
 @media(hover:hover) and (pointer:fine){.zt tr:hover td{background:rgba(255,253,248,.36)}}@media(hover:hover) and (pointer:fine){.zt tr:hover td:first-child{box-shadow:inset 3px 0 0 rgba(158,27,34,.32)}}@media(hover:hover) and (pointer:fine){.zt tr.h:hover td{background:#fff}}@media(hover:hover) and (pointer:fine){.zt tr.h:hover td:first-child{box-shadow:inset 3px 0 0 var(--rot)}}}
 @media(max-width:1020px){.besuch .li2 .bl p a{padding:6px 0}.besuch .li2 .bl{padding:12px 16px}.besuch .li2 .bl .tel{margin-top:12px}}
 @media(max-width:640px){.stimmen{gap:0;align-items:stretch}.stimmen blockquote{padding:16px 16px 14px;border:4px solid transparent;border-radius:14px;background-clip:padding-box}}
-.kn{transition:background .25s,transform .25s,box-shadow .25s,scale .35s}.kn.jr-beruehrt{scale:1.05;background:#C42C35!important;transition-duration:.1s}
-.foto img{transition:transform 1.6s cubic-bezier(.2,.6,.2,1),scale .6s cubic-bezier(.2,.7,.2,1)}@media(hover:hover) and (pointer:fine){.foto:hover img.an{scale:1.045}}.pf.jr-beruehrt{scale:1.25}.kelch{pointer-events:all}
+.kn{transition:background .25s,transform .25s,box-shadow .25s,scale .35s}.kn.jr-beruehrt{background:#D23A44!important;box-shadow:0 2px 0 var(--rot2)!important;transition-duration:.1s}
+.foto img{transition:transform 1.6s cubic-bezier(.2,.6,.2,1),scale .6s cubic-bezier(.2,.7,.2,1)}@media(hover:hover) and (pointer:fine){.foto:hover img.an{scale:1.045}}.kelch{pointer-events:all}
 /* Beruehrung: kommt sofort, geht weich; das Aufblitzen des Browsers braucht es dann nicht */
 .jr-beruehrt .te,.kuchen .kf.jr-beruehrt img.te{transition-duration:.18s}.ohne .g.jr-beruehrt .n,.vt .g.jr-beruehrt .n{transition-duration:.18s}
-.stimmen blockquote,.li2 .bl{transition:background .3s,box-shadow .3s,scale .4s}.stimmen blockquote.jr-beruehrt,.li2 .bl.jr-beruehrt{scale:1.015;box-shadow:inset 0 0 0 2px rgba(158,27,34,.6),0 10px 24px -8px rgba(70,40,20,.22)!important;transition-duration:.12s}
+.stimmen blockquote,.li2 .bl{transition:background .3s,box-shadow .3s,scale .4s}.stimmen blockquote.jr-beruehrt,.li2 .bl.jr-beruehrt{box-shadow:inset 0 0 0 2px rgba(158,27,34,.6),0 10px 24px -8px rgba(70,40,20,.22)!important;transition-duration:.12s}
 .zt .jr-beruehrt td,.v.jr-beruehrt,.v.jr-beruehrt b,.gkopf a.jr-beruehrt{transition-duration:.1s}
-.kelch{transform-origin:50% 93%;transition:rotate .4s,scale .4s}.kelch.jr-beruehrt{rotate:4deg;scale:1.05;transition-duration:.18s}
+.kelch{transform-origin:50% 93%;transition:rotate .4s,scale .4s}/* Finger: nur Farbe, keine Groesse, kein Versatz */
+.kn2.jr-beruehrt i,.ohne .g.jr-beruehrt .n,.vt .g.jr-beruehrt .n{transform:none!important}
+.sorten button[aria-pressed=false].jr-beruehrt .gl .f{transform:translateY(4.5px)!important}
+.pf{border-radius:8px;transition:opacity .25s,background .25s,color .25s}.pf.jr-beruehrt{background:rgba(158,27,34,.15);transition-duration:.1s}
+.sorten button.jr-beruehrt,.wt button.jr-beruehrt{background:#F6DEDA!important;color:var(--rot)!important}
+.wt button{transition:background .25s,color .25s}
+.logo{border-radius:6px;transition:background .25s}.logo.jr-beruehrt{background:rgba(224,83,91,.55)}
+.zt tr:not(.h).jr-beruehrt td{background:rgba(158,27,34,.09)!important}
+.ge.jr-beruehrt .te,.pl.jr-beruehrt .te,.kuchen .kf.jr-beruehrt img.te{transform:scale(1.04)!important}
+@media(max-width:1020px){.ge .te,.pl .te,.kf .te,.foto img{will-change:transform}}
+
 @media(max-width:640px){.stimmen blockquote{background-clip:padding-box!important}}
 a,button,.ge,.pl,.kf,.g,.v,.glas,.kelch,blockquote,.bl,tr{-webkit-tap-highlight-color:transparent}
 </style><script>/* Eingebettete Schriften sofort laden, damit das erste Bild schon die richtige Schrift zeigt */try{document.fonts.forEach(function(f){if(f.display==='block')f.load()})}catch(e){}</script>
@@ -689,16 +699,22 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
+<script>/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht */
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();</script>
 <script>/* tippen_v2 mit dem Kniff aus v4: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus, aber erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. Scrollen löst nichts aus. */
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
-  var K='jr-beruehrt',MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null,warte=null,ziel=null,WARTEN=160;
+  var K='jr-beruehrt',MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null,warte=null,ziel=null,rollt=0,sy=0,WARTEN=160;
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i];
       if(r.selectorText){
         if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
         var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
-        css+=s+'{'+r.style.cssText+'}\n';
+        css+=s+'{'+r.style.cssText.split(/;\s*(?![^(]*\))/).filter(function(d){return!/^(padding|margin|width|height|grid)/.test(d)}).join(';')+'}\n'; /* Masse gehoeren nicht zur Antwort */
       }else if(r.cssRules){
         var m=r.media&&r.media.mediaText;
         if(m&&/hover|pointer/.test(m)){ /* Maus-Block: nur die Breite weiter beachten */
@@ -714,13 +730,16 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
     var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
   function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
   function an(e){if(e.touches.length>1)return weg();
-    weg();var p=e.touches[0];x0=p.clientX;y0=p.clientY;ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
-  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;zeit=Date.now();alt=[];
+    weg();if(Date.now()-rollt<90)return; /* der Finger haelt eine noch rollende Seite an: nichts zeigen */
+    sy=scrollY;var p=e.touches[0];x0=p.clientX;y0=p.clientY;ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}zeit=Date.now();alt=[];
     for(var n=ziel;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
   function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
     addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
+    addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'&&ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o); /* sehr langsames Blaettern */
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o)}
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
