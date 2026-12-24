@@ -259,7 +259,6 @@ dialog h2{font-size:30px;margin-bottom:14px}dialog h2:focus{outline:0}dialog p+p
 .k.an{background:var(--kruste-d);box-shadow:0 0 0 3px rgba(138,74,28,.22)}
 .t.an{color:var(--kruste-d);text-decoration-thickness:2.5px}
 .pl li.an{color:var(--kruste)}
-.pl li.an .n{transform:translateX(6px)}
 .kopfzeile.an .st,.ganz.an .st,.hund.an .st{transform:rotate(var(--w2,3deg)) translateY(-4px)}
 .vier li.an img{transform:scale(1.035)}
 #reihe figure.an{background:#FFFEFB;box-shadow:0 6px 20px rgba(110,81,50,.13)}
@@ -288,10 +287,9 @@ dialog h2{font-size:30px;margin-bottom:14px}dialog h2:focus{outline:0}dialog p+p
 .bild img,.tafel .foto{transition:transform .7s ease,filter .7s ease}.tafel .foto{clip-path:inset(0)}
 .bild.an img,.film .bild.an video{transform:scale(1.06);filter:brightness(1.09)}.fam .bild.an img{filter:grayscale(1) brightness(1.09)}.tafel .foto.an{filter:brightness(1.09)}
 .pl li,.anlass li{transition:color .3s,background-color .45s,box-shadow .45s}.pl li.an,.anlass li.an{color:var(--kruste);background-color:rgba(255,254,250,.85);box-shadow:-8px 0 0 rgba(255,254,250,.85),8px 0 0 rgba(255,254,250,.85)}
-.pl li.an .n{transform:translateX(6px) scale(1.035);transform-origin:0 50%}
-#reihe figure{transition:background-color .35s,box-shadow .35s,transform .35s}#reihe figure.an{transform:scale(1.012)}
-.k{transition:background .2s,box-shadow .2s,transform .3s}.k.an{transform:scale(1.04)}
-.pfeile button{transition:background-color .35s,color .35s,transform .35s}.pfeile button.an{background:var(--kruste);color:#FFF9EC;transform:scale(1.06)}
+#reihe figure{transition:background-color .35s,box-shadow .35s,transform .35s}
+.k{transition:background .2s,box-shadow .2s,transform .3s}
+.pfeile button{transition:background-color .35s,color .35s,transform .35s}.pfeile button.an{background:var(--kruste);color:#FFF9EC}
 </style>
 <style id="v16">/* 23.12.2026: Pita ganz im ersten Bildschirm, nach Breite und Hoehe des Fensters */
 @media(min-width:821px){
@@ -309,8 +307,8 @@ dialog h2{font-size:30px;margin-bottom:14px}dialog h2:focus{outline:0}dialog p+p
 @media(max-width:599px){.held .pita{height:min(89vw,100vh - 200px)}@supports(height:1svh){.held .pita{height:min(89vw,100svh - 200px)}}}
 </style>
 <style id="v18">html{-webkit-tap-highlight-color:transparent}/* nur Finger (.an): Logo, Bewertungen, Vasilopita-Foto */
-.marke .lk{transition:transform .35s ease;transform-origin:0 50%}.marke.an .lk{transform:scale(1.12);transition-duration:.18s}
-#reihe figure>*{transition:transform .4s ease;transform-origin:50% 50%}#reihe figure.an>*{transform:scale(1.035);transition-duration:.18s}
+.marke .lk{transition:transform .35s ease,fill .3s;transform-origin:0 50%}.marke.an .lk{fill:var(--kruste)}
+#reihe figure>*{transition:transform .4s ease;transform-origin:50% 50%}
 #reihe figure{transition:background-color .35s,box-shadow .35s,border-color .35s,transform .35s}#reihe figure.an{transform:none;background:#FFFEFB;border-color:var(--kruste)}
 .tafel .foto{transition:transform .7s ease,filter .7s ease,clip-path .7s ease}.tafel .foto.an{transform:scale(1.07);clip-path:inset(3.27%);filter:brightness(1.1);transition-duration:.18s}
 </style>
@@ -332,7 +330,7 @@ dialog h2{font-size:30px;margin-bottom:14px}dialog h2:focus{outline:0}dialog p+p
 @media(hover:hover){:where(html:not(.finger)) .band .paar>div:hover>.bild img,:where(html:not(.finger)) .film:hover video,:where(html:not(.finger)) .fam .bild:hover img,:where(html:not(.finger)) .sort2 .bild:hover img,:where(html:not(.finger)) .best>.bild:hover img,:where(html:not(.finger)) .hund:hover .mops img{transform:scale(1.03)}:where(html:not(.finger)) .tafel .foto:hover{transform:scale(1.03);clip-path:inset(1.46%)}:where(html:not(.finger)) .marke:hover .lk{transform:scale(1.06)}}
 @media(hover:hover){:where(html:not(.finger)) #reihe figure:hover{background:#FFFEFB;border-color:var(--kruste);box-shadow:0 14px 34px rgba(110,81,50,.26);transform:translateY(-5px)}:where(html:not(.finger)) .pfeile button:not(:disabled):hover{background:var(--kruste);color:#FFF9EC;transform:scale(1.1)}}
 .hund.an .mops img{transform:scale(1.06);filter:brightness(1.09)}
-.pfeile button.an{transform:scale(1.12)}#reihe figure.an{box-shadow:0 10px 26px rgba(110,81,50,.24)}
+#reihe figure.an{box-shadow:0 10px 26px rgba(110,81,50,.24)}
 </style>
 <style id="v21">/* 23.12.2026: Film ganz zu sehen, 9:16, nichts abgeschnitten */
 .hand-teig .film .bild{width:auto;height:clamp(500px,100svh - 64px,760px);aspect-ratio:9/16;margin:0}.hand-teig .film{width:max-content}
