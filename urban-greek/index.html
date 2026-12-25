@@ -346,7 +346,7 @@ addEventListener('touchmove',function(e){var p=e.touches[0];if(tipp&&Math.abs(p.
 addEventListener('touchcancel',function(){tipp=false},o);
 addEventListener('touchend',function(){if(!tipp)return;tipp=false;waehle(ziel&&ziel.closest('.z'))},o)})();
 </script>
-<script id="keinblau-js">/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+<script id="keinblau-js">
 (function(){
   if(document.getElementById('keinblau'))return;
   var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}';document.head.appendChild(t);

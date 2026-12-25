@@ -554,7 +554,7 @@ section{padding:56px 0}
 @media (max-width:640px){section{padding:36px 0}.hero{padding-bottom:32px}.steps{padding-bottom:26px}.faq{padding-top:26px;padding-bottom:26px}.contact{padding-top:26px;padding-bottom:88px}}
 .drawer section{padding:0}
 
-/* ===== Holly 19.11: Wirbel → Handy ===== */
+
 .swirl{position:relative;height:320vh;background:var(--paper);border-top:1px solid var(--line)}
 .swirl .stage{position:sticky;top:0;height:100vh;overflow:hidden}
 .swirl .inner{max-width:var(--wrap);height:100%;margin:0 auto;padding:76px 32px 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:40px}
@@ -1730,7 +1730,7 @@ html .trades .card:nth-child(4):is(:hover,.live) .tico{background:var(--sun)}
 </style>
 <style>
 /* ===== 22.11 abends: Handy «Ihr Betrieb» skaliert als Ganzes ===== */
-/* Computer: Entwurfsbreite 232px = Inhalt füllt den Bildschirm bis unten (Julia 22.11: «почему это до сих пор есть»), dann als Ganzes skaliert */
+
 html .sw-phone{width:232px !important;scale:var(--ps,1.29);transform-origin:50% 50%}
 /* Handy-Ansicht: Entwurfsbreite 187px = Inhalt füllt den Bildschirm bis unten («Termin buchen» ganz unten, wie vor dem 22.11.), dann als Ganzes skaliert */
 @media (max-width:900px){html .sw-phone{width:187px !important;transform-origin:50% 0}
@@ -2137,7 +2137,7 @@ html .steps.pin ol>li.thud::before{animation-delay:.5s}
 }
 </style>
 <style>
-/* ===== 24.11: «Под экран» 18a–18c ===== */
+
 main>section.swirl,main>section.muster,main>section.finds,main>section.works,main>section.how,main>section.zus,footer{border-top:0 !important;border-bottom:0 !important}
 main>section.muster,main>section.finds,main>section.works,main>section.how{background:linear-gradient(to bottom,var(--paper) 0,#fff 90px,#fff calc(100% - 90px),var(--paper) 100%) !important}
 main>section.zus{background:linear-gradient(to bottom,var(--paper) 0,var(--paper-2) 90px,var(--paper-2) calc(100% - 90px),var(--paper) 100%) !important}
@@ -2313,7 +2313,7 @@ html body .trades .card.k-holz:is(:hover,.live) .tico{background:#B5825A;box-sha
 html body .trades .card.k-fit:is(:hover,.live) .tico{background:#3FD0E0;box-shadow:none}
 html body .trades .card.k-blum:is(:hover,.live) .tico{background:#45C08A;box-shadow:none}
 html body .trades .card.k-hotel:is(:hover,.live) .tico{background:#FFFFFF;box-shadow:none}
-/* Julia 24.11: Coiffeur – die feinen schrägen Streifen wie vorher, bei Hover UND bei Auswahl (Pfeil / Antippen); kein zweigeteilter Hintergrund */
+
 html body .trades .card:nth-child(1):is(:hover,.live) .tico{background:#fff}
 html body .trades .card:nth-child(1):is(:hover,.live) .tico::before{opacity:1}
 /* Bar: Lichtorgel – Farben wechseln weich, nur bei Hover/Auswahl */
@@ -2330,7 +2330,7 @@ html body .trades .card.k-rest .tico>svg{position:relative;z-index:1}
 .trades .sak i:nth-child(4){left:70%;animation-delay:-2s}.trades .sak i:nth-child(5){left:84%;animation-delay:-.9s}.trades .sak i:nth-child(6){left:42%;animation-delay:-2.4s}
 @keyframes k-sak{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,38px) rotate(140deg)}100%{transform:translate(-3px,82px) rotate(300deg)}}
 @media (prefers-reduced-motion:reduce){ html body .trades .card.k-bar .tico,.trades .sak i{animation:none !important} }
-/* Pfeile ausserhalb der Karten, mit Abstand (Julia 24.11) */
+
 @media (min-width:901px){ html body .trades .tcar{padding:0 66px} html body .trades .tca.p{left:0} html body .trades .tca.n{right:0} }
 @media (min-width:600px) and (max-width:900px){ html body .trades .tcar{padding:0 62px} html body .trades .tca.p{left:0} html body .trades .tca.n{right:0} }
 </style>
@@ -2341,12 +2341,11 @@ html body .trades .card.k-rest .tico>svg{position:relative;z-index:1}
   html body .swirl{padding-top:0;margin-top:-60px}
   html body .fall{padding-bottom:56px}
 }
-/* Regel 18h (Julia 24.11): kein Hin und Her hell/weiss zwischen den Blöcken – alle hellen Blöcke ein Ton;
-   der eine dunkle Block geht lang und weich über */
+
 html body section.muster,html body section.finds,html body section.works,html body section.how,html body section#zusagen{background:none !important}
 html body main>section.safe.dark{background:#1F2328 !important;padding-top:56px !important;padding-bottom:56px !important}
 @media (max-width:900px){ html body main>section.safe.dark{padding-top:36px !important;padding-bottom:36px !important} }
-/* 24.11 nachts (Julia: «большое расстояние между блоками»): Ende Inhalt -> nächste Überschrift ≤120 px Computer, ≤90 px Handy */
+
 html body main>section.fall{padding-top:64px}
 html body main>section#zusagen{padding-bottom:64px}
 html body main>section#kontakt{padding-top:16px}
@@ -2396,7 +2395,7 @@ html body .gform .gf-b .gbtn:focus-visible,html body .gform .gf-b .gbtn:active{b
 }
 /* 5) Branchen-Handy passt in niedrige Bildschirme */
 @media (min-width:901px) and (max-height:860px){
-  /* Julia 24.11 abends: «телефон верните, как было» – Handy nicht verkleinern */
+  
   html body #branchen .tcar,html body #branchen .tcv,html body #branchen .cards{height:auto !important;min-height:0 !important}
   html body #branchen .card{min-height:0 !important;height:auto !important}
   html body #branchen .tlay{margin-top:28px !important}
@@ -2411,7 +2410,7 @@ html body .gform .gf-b .gbtn:focus-visible,html body .gform .gf-b .gbtn:active{b
   header .snav.na a{flex:none;min-width:0 !important;padding:7px 4px !important;font-size:13px !important}
   header .snav.na.more{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
 }
-@media (max-width:900px){ /* Handy und Tablet hochkant (Julia: Tablet wie Handy) */
+@media (max-width:900px){ 
   .chatw{flex-direction:column;align-items:flex-end;gap:10px;right:10px;bottom:12px}
   .chatw .chatb{width:48px;height:48px;min-height:48px;padding:0;justify-content:center;gap:0;border-radius:50%}
   .chatw .chatb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -2431,7 +2430,7 @@ html body #branchen .card{min-height:0 !important;height:auto !important}
 /* 5) «Blöcke hochziehen»: festgehaltene Blöcke nur so hoch wie ihr Inhalt, oben angelegt – kein leerer Halbbildschirm vor/nach «So geht es» und «Wie wir arbeiten» */
 html body .steps.pin:not(.nopin):not(.unpinned) .stk,html body .how.pin:not(.nopin) .stk{height:auto !important;align-items:flex-start;padding:28px 0 28px}
 html body .steps.pin.unpinned .stk{position:relative !important;top:auto !important;height:auto !important;align-items:flex-start;padding:24px 0 8px !important}
-/* 5b) alle Abstände noch etwas kleiner (Julia: «Blöcke hochziehen», «ниже… тоже») */
+
 @media (min-width:901px){
   html body main>section.swirl{padding-top:0 !important}
   html body .swirl .inner{padding-top:6px}
@@ -2465,7 +2464,7 @@ html body #zusagen .zk.zno .zart::before{content:"";width:86%;height:22px;border
 html body #zusagen .zk.zno .zart::after{content:"";width:86%;height:34px;background:linear-gradient(#E7E1D4,#E7E1D4) 0 0/70% 7px no-repeat,linear-gradient(#EFEAE0,#EFEAE0) 0 14px/92% 6px no-repeat,linear-gradient(#EFEAE0,#EFEAE0) 0 26px/56% 6px no-repeat}
 html body #zusagen .zk.zno .zbadge{transform:rotate(-3deg)}
 html body #zusagen .zk.zno:hover .zbadge{transform:rotate(-3deg) scale(1.06)}
-/* 12) FAQ «поинтереснее»: farbige Nummern, Anheben beim Zeigen, offene Frage hell gelb */
+
 html body #fragen .faq-list{counter-reset:fq}
 html body #fragen details{counter-increment:fq;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s ease,border-color .25s ease,background-color .25s ease}
 html body #fragen details summary{display:flex;align-items:center;gap:14px}
@@ -2502,7 +2501,7 @@ html body .steps ol>li.land .num{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--sun)}
 html body .steps ol>li.land:last-child{border-color:var(--ink)}
 html body .steps ol>li.land:last-child .yes-chip{box-shadow:0 0 0 4px rgba(255,200,26,.35),0 0 22px 4px rgba(255,200,26,.75)}
 html body .trades .card.k-fit:is(:hover,.live) .tico{background:#4A90E2 !important}
-/* Kopfzeile ganz deckend bis oben – nichts scheint durch (Holly 24.11) */
+
 html body header.top{background:#FFFEFB !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 html body header.top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:200px;background:#FFFEFB}
 /* Handy: Chat-Knöpfe kleiner und nur beim Hochscrollen, oben und bei Kontakt – sie liegen nicht über dem Lesetext */
@@ -2510,7 +2509,7 @@ html body header.top::before{content:"";position:absolute;left:0;right:0;bottom:
   html body .chatw .chatb,html body .chatw .wab{width:42px !important;height:42px !important;min-height:42px !important}
   html body .chatw .wab svg{width:24px;height:24px}
 }
-/* Holly 24.11: auch auf dem Computer – beim Lesen weg, beim Hochscrollen und oben da */
+
 html.chat-deep:not(.chat-up) .chatw:not(.open){opacity:0 !important;transform:translateY(16px) !important;pointer-events:none !important}
 /* Was wir für Sie bauen: lebendiger – Karten mit Hover, Häkchen ploppen nacheinander */
 html body .works .wlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -2535,8 +2534,7 @@ html body .phones .arrow.a2{left:67%;top:3%}
 </style>
 <style>
 /* ===== fit_113_24_11: Blöcke passen in niedrige Bildschirme ===== */
-/* Julia 24.11 nachts: «маленький ублюдский телефон … буквально его уменьшить на какой-то миллиметр» –
-   Telefon mind. 260 px, Karten wie vorher; Platz nur aus Leerraum. */
+
 @media (min-width:901px){
   html body #branchen .tphone{width:clamp(260px, calc((100vh - 180px) * .484), 280px) !important}
 }
@@ -2671,7 +2669,7 @@ html body .offv,html body .offv *,html body .offv *::before,html body .offv *::a
   .hero .phones{align-self:center}
 }
 </style>
-<style>/* Julia 25.11: ohne «Beliebteste Wahl» */ .drawer .pkdr .plan.pkpl.top,.plan.pkpl.top{margin-top:14px!important}</style>
+<style> .drawer .pkdr .plan.pkpl.top,.plan.pkpl.top{margin-top:14px!important}</style>
 <style id="layout-premium-25-11">
 @media (min-width:1000px) and (max-height:760px){
   #muster,#leistungen,#fragen,.safe,#preise{padding-top:22px!important;padding-bottom:22px!important}
@@ -2706,7 +2704,7 @@ html body .offv,html body .offv *,html body .offv *::before,html body .offv *::a
 }
 
 @media (min-width:1000px){ .safe .wrap{align-items:start!important} .safe .wrap > div:first-child{padding-top:10px} }
-/* Premium-Ansicht und Umschalter entfernt (Julia 25.11) */
+
 </style>
 <style id="kontakt-domain-25-11">
 .usav{display:flex;gap:26px;justify-content:center;align-items:flex-start}
@@ -2916,14 +2914,14 @@ html body #branchen .cards{align-items:stretch}
 .swirl .lead b{font-weight:700;color:var(--ink)}
 </style>
 <style id="j13_dunkel">
-/* Julia 19:09/20:11: sanfter Eintritt (wie 20:07) */
+
 html body section.safe.dark{position:relative}
 html body section.safe.dark{clip-path:inset(0 calc(var(--dk,1)*5%) 0 calc(var(--dk,1)*5%) round calc(var(--dk,1)*36px));will-change:clip-path}
 @media (prefers-reduced-motion:reduce){html body section.safe.dark{clip-path:none}}
 html body section.safe.dark>.wrap{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 html body section.safe.dark.sx-wait>.wrap{opacity:0;transform:translateY(28px)}
 @media (prefers-reduced-motion:reduce){html body section.safe.dark.sx-wait>.wrap{opacity:1;transform:none}}
-/* Julia 20:16: Block deckt den ganzen Bildschirm, Chat wieder gross */
+
 html body main>section.safe.dark{min-height:100vh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
 html body main>section.safe.dark>.wrap{width:100%}
 html body section.safe.dark .chat{zoom:1!important}
@@ -3008,7 +3006,7 @@ html body .contact .box{box-shadow:none!important;border-color:var(--line,#E7E1D
 /* 2) Beispiel sofort sichtbar, kein Skelett */
 html body .tphone-wrap.tneutral .tsite .tin,html body .tphone-wrap.tneutral .tsite .abar{visibility:visible !important}
 html body .tphone-wrap.tneutral .tsite::after{display:none !important;content:none !important}
-/* 6) Julia: in Blöcken mit mehreren Zeilen (z. B. 3 Sushi) jede Zeile einzeln hervorheben, nicht der ganze Block */
+
 html body .tphone.hov .tsite .card.hv:has(> .row):hover{box-shadow:none !important;transform:none !important;border-color:transparent !important}
 html body .tsite .card.hv > .row{margin:0 -6px;padding-left:6px;padding-right:6px;border-radius:8px;transition:transform .18s ease, box-shadow .18s ease, background-color .2s ease}
 html body .tphone.hov .tsite .card.hv > .row:hover{box-shadow:0 0 0 2px var(--sun),0 6px 14px rgba(31,35,40,.12);background:#fff;transform:translateY(-1px);position:relative;z-index:2}
@@ -3456,7 +3454,7 @@ html body section.j78sa.j78sec{padding-bottom:104px}html body section#preise.pse
 html body.j78page main>section.finds{padding-bottom:0!important}
 @media (max-width:900px){html body.j78page main>section.finds{padding-top:44px}}
 html body.j78page main>section#sicherheit-google{padding-top:70px;padding-bottom:60px}html body.j78page main>section#im-detail{padding-top:10px}html body.j78page main>section#ablauf-zahlung{padding-top:70px}html body.j78page main>section#ablauf{margin-top:72px!important}@media (max-width:900px){html body.j78page main>section#ablauf{margin-top:30px!important}}html body.j78page main>section#nach-dem-start{padding-top:0}html body.j78page main>section.j78cta{padding-top:70px}
-/* Julia: «узнать больше и цены – гигантские» → Weiter-Links so gross wie «Frage stellen» */
+
 html body a.btn.j78more,html body .j78cta .btn.btn-o{min-height:44px;font-size:16px;padding:0 18px;gap:8px;box-shadow:0 3px 0 var(--ink)}
 @media (hover:hover){html body a.btn.j78more:hover,html body .j78cta .btn.btn-o:hover{box-shadow:0 5px 0 var(--ink)}}
 html body a.btn.j78more svg{width:18px;height:18px}
@@ -3619,7 +3617,7 @@ html body section.hero .j122al{flex-basis:100%;display:inline-flex;align-items:c
 html body section.hero .j122al svg{width:17px;height:17px;flex:none}
 html body section.hero .j122al:hover{text-decoration-color:var(--ink)}
 
-/* Julia 04.12: «блок стоит, пока анимация не пройдет» – Wirbel wieder gepinnt (j122-Aufhebung entfernt) */
+
 
 /* --- 2. Ablauf-Block (#entwurf) --- */
 html body section.j122ew{padding:56px 0 48px}
@@ -3894,7 +3892,7 @@ html body .j122ki .kib-a{min-width:0 !important;max-width:100%}
 body.aip-open .chatw{display:none}
 .aip-f button.aip-mic{background:#FFC81A;border:2px solid #1F2328;box-sizing:border-box}.aip-f button.aip-mic[hidden]{display:none}.aip-f button.aip-mic.rec{background:#E5484D;animation:aipm 1.2s infinite}.aip-f button.aip-mic svg{width:20px;height:20px}@keyframes aipm{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}50%{box-shadow:0 0 0 6px rgba(229,72,77,0)}}@media (prefers-reduced-motion:reduce){.aip-f button.aip-mic.rec{animation:none}}
 </style>
-<style id="ask-row-05-12">/* Юля 05.12: «Frage stellen / Ask a question» в одну строку с надписью, при наведении жёлтая со стрелкой */
+<style id="ask-row-05-12">
 html body #fragen .ask:not(#zz){flex-wrap:nowrap!important;min-width:0;max-width:100%}
 html body #fragen .ask:not(#zz)>b{flex:1 1 auto;min-width:0}
 html body #fragen .ask .btn:not(#zz){flex:none;white-space:nowrap;background:var(--sun)!important;color:var(--ink)!important}
@@ -3925,7 +3923,7 @@ html body .j122p0 .j122p0b{margin-top:14px;align-self:flex-start;display:inline-
 
 html body .hero h1:not(#zz){min-height:0!important}
 </style>
-<style id="j131hz">/* Julia 03.12: Zeiten-Plakette rechts unter «Link…» und «Telefon…», Block kürzer (nur Computer) */
+<style id="j131hz">
 @media (min-width:901px){
 html body section.contact:is(#kontakt,#anfrage) .box .cbot{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;row-gap:0;grid-auto-flow:row dense;align-items:start}
 html body section.contact:is(#kontakt,#anfrage) .box .cbot>*,html body section.contact:is(#kontakt,#anfrage) .box .cbot>form.gform>*{grid-column:1/-1}
@@ -3937,7 +3935,7 @@ html body section.contact:is(#kontakt,#anfrage) .box .cbot>.cinfo .trust.hours.h
 html body section.contact:is(#kontakt,#anfrage) .box .cbot>.cinfo .hz-x>span,html body section.contact:is(#kontakt,#anfrage) .box .cbot>.cinfo .hz-now span{white-space:nowrap}
 }
 </style>
-<style id="j132c4m">/* Julia 03.12: keine gelbe Markierung mehr – Schlüsselwort dunkelgrün, Links/Menü mit feiner grüner Linie */
+<style id="j132c4m">
 html body .hl,html body .hero h1 .hl,html body .swirl h2 .hl{background:none!important;color:var(--dg)!important;padding:0!important;box-shadow:none!important;text-shadow:none!important}
 html body .snav.na a::after{height:2px!important;bottom:6px!important;border-radius:1px!important;background:var(--dg)!important}
 html body .wlink,html body .wlink:hover,html body .wlink:focus-visible,html body #kontakt .wlink,html body #kontakt .wlink:hover,html body #kontakt .wlink:focus-visible{background:none!important;text-decoration:underline!important;text-decoration-color:var(--dg)!important;text-decoration-thickness:2px!important;text-underline-offset:4px;text-shadow:none!important;filter:none!important}
@@ -4000,7 +3998,7 @@ html body #ueber .db>.upair:not(#zz){margin-top:auto}
 html body #ueber .db>.umail:not(#zz){margin-top:auto;margin-bottom:auto}
 html body #ueber .db>.utxt:not(#zz){margin-top:auto}
 html body #ueber .db>.utxt>.uh:not(#zz){margin-top:0}
-/* 05.12 Юля: Abstände zwischen den Blöcken halbieren, nicht aneinanderkleben */
+
 html body #ueber .db:not(#zz){gap:34px}
 html body #ueber .db>.utxt:not(#zz),html body #ueber .db>.umail:not(#zz){margin-top:0}
 /* 6. Adresse unter dem Formular kopieren */
@@ -4072,7 +4070,7 @@ html body #preise .kpc b:not(#zz){white-space:normal!important;overflow-wrap:bre
 html body .faq-list>details>p:not(#zz){min-height:0!important}
 html body #ki-assistent h2:not(#zz){max-width:none!important}
 html body .faq-list>.ask:not(#zz){align-self:stretch!important}
-/* B6 + Julia 04.12: Kontakt in EINER Box – Form links, Erreichbar + 3 Kontaktkarten rechts, jedes Element einmal */
+
 html body #kontakt .cut04ct:not(#zz){display:block!important}
 html body #kontakt .cut04cg:not(#zz){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:24px 40px;align-items:start;margin-top:24px}
 html body #kontakt .cut04ct .gform:not(#zz){display:block!important;margin:0!important;min-width:0}
@@ -4118,7 +4116,7 @@ html body .faq-list>.ask:not(#zz){border:2px solid rgb(236,231,220)!important;bo
 html body .faq-list summary>span[data-t]:not(#zz){text-wrap:pretty!important}
 /* B13: Handy – Illustration «Mehr über uns» gross genug, Text bleibt im Rahmen */
 @media (max-width:700px){html body section.us .usimg:not(#zz),html body section.us .usw:not(#zz),html body section.us .usart:not(#zz){width:300px!important;max-width:100%!important;height:auto!important;margin-left:auto;margin-right:auto}}
-/* Julia 04.12: «Unsere Leistungen» – Karten mit grossen Icons, je eine Zeile, klickbar */
+
 html body #leistungen .svgrid:not(#zz){list-style:none;margin:16px 0 0!important;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
 html body #leistungen .svgrid>li:not(#zz){display:flex;margin:0;padding:0}
 html body #leistungen .sv:not(#zz){display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;box-sizing:border-box;padding:20px 20px 22px;background:#fff;border:2px solid var(--ink,#1F2328);border-radius:18px;box-shadow:0 4px 0 var(--ink,#1F2328);color:var(--ink,#1F2328);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
@@ -4143,8 +4141,8 @@ html body #leistungen .cut04idea:not(#zz){margin:24px 0 0!important;font-size:18
 @media (max-width:700px){html body #leistungen .cut04idea:not(#zz){margin-top:20px!important}}
 
 </style>
-<style id="branchen-eq-04-12">/* Julia 04.12: Branchen-Karten alle gleich breit, in einer Reihe gleich hoch */html body #branchen .tlay .cards:not(#zz):not(#zy){align-items:stretch!important}html body #branchen .tlay .cards>.card:not(#zz):not(#zy){height:auto!important;align-self:stretch!important}</style>
-<style id="services2-04-12">/* Julia 04.12: Leistungen – Original-Logos wo Marke, Hover-Animation */
+<style id="branchen-eq-04-12">html body #branchen .tlay .cards:not(#zz):not(#zy){align-items:stretch!important}html body #branchen .tlay .cards>.card:not(#zz):not(#zy){height:auto!important;align-self:stretch!important}</style>
+<style id="services2-04-12">
 html body #leistungen .svgrid:not(#zz)>li{display:flex}
 html body #leistungen .sv:not(#zz):not(#zy){position:relative;height:100%;transition:transform .25s ease,box-shadow .25s ease}
 html body #leistungen .svi:not(#zz):not(#zy){width:64px;height:64px}
@@ -4173,9 +4171,9 @@ html body #leistungen .sv:focus-visible .sva{opacity:1;transform:translateX(4px)
  html body #leistungen .sv .sva{transform:none!important}
 }
 </style>
-<style id="nav-gelb-04-12">/* Julia 04.12: Navigation wie früher – dicke gelbe Markierung bei Hover und aktivem Punkt */html body header.top .snav.na a{isolation:isolate}html body header.top .snav.na a::after{left:2px!important;right:2px!important;bottom:5px!important;height:.5em!important;border-radius:2px!important;background:#FFDA4F!important;z-index:-1!important;opacity:0;transform:scaleX(.3);transform-origin:left;transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .2s!important}html body header.top .snav.na a:is(:focus-visible,.on,[aria-current="page"])::after{opacity:1!important;transform:none!important}@media (hover:hover){html body header.top .snav.na a:hover::after{opacity:1!important;transform:none!important}}@media (prefers-reduced-motion:reduce){html body header.top .snav.na a::after{transition:none!important}}</style>
-<style id="footer-mitte-04-12">/* Julia 04.12: Fusszeile genau in der Seitenmitte (vorher padding-right 330px fuer den Chat-Knopf) */@media (min-width:901px){html body footer .wrap:not(#zz){padding-left:32px!important;padding-right:32px!important}html body footer:not(#zz){padding-bottom:104px!important}}</style>
-<style id="preise-kompakt-04-12">/* Julia 04.12: Preise auf der Startseite – ohne Beschreibungen, kleiner, alle drei gleich breit und hoch */
+<style id="nav-gelb-04-12">html body header.top .snav.na a{isolation:isolate}html body header.top .snav.na a::after{left:2px!important;right:2px!important;bottom:5px!important;height:.5em!important;border-radius:2px!important;background:#FFDA4F!important;z-index:-1!important;opacity:0;transform:scaleX(.3);transform-origin:left;transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .2s!important}html body header.top .snav.na a:is(:focus-visible,.on,[aria-current="page"])::after{opacity:1!important;transform:none!important}@media (hover:hover){html body header.top .snav.na a:hover::after{opacity:1!important;transform:none!important}}@media (prefers-reduced-motion:reduce){html body header.top .snav.na a::after{transition:none!important}}</style>
+<style id="footer-mitte-04-12">@media (min-width:901px){html body footer .wrap:not(#zz){padding-left:32px!important;padding-right:32px!important}html body footer:not(#zz){padding-bottom:104px!important}}</style>
+<style id="preise-kompakt-04-12">
 html body #preise .j122kpg:not(#zz){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:1fr!important;gap:14px!important}
 html body #preise .j122kpg .kpc:not(#zz){padding:14px 18px!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0}
 html body #preise .j122kpg .kpc>b:not(#zz){margin:4px 0 0!important;font-size:26px!important}
@@ -4183,7 +4181,7 @@ html body #preise .j122p0l{margin-top:8px;font-weight:700;font-size:16px;color:v
 html body #preise .j122p0l:hover,html body #preise .j122p0l:focus-visible{background:var(--sun,#FFC81A);text-decoration-color:transparent;border-radius:4px}
 @media (max-width:700px){html body #preise .j122kpg:not(#zz){grid-template-columns:1fr!important}}
 </style>
-<style id="kontakt-erreichbar-04-12">/* Julia 04.12: «Erreichbar» als eigene Leiste über den drei Karten; Kopieren auf allen drei Karten */
+<style id="kontakt-erreichbar-04-12">
 html body #kontakt .cut04side:not(#zz):not(#zy){gap:24px}
 html body #kontakt .cut04side .cinfo:not(#zz):not(#zy){background:#FFF4D1;border-radius:20px;padding:14px 16px 16px!important;margin-top:-8px!important}
 html body #kontakt .cut04side .cinfo .hours.hz:not(#zz):not(#zy){background:transparent;border:0;box-shadow:none;padding:0!important}
@@ -4235,10 +4233,10 @@ html body .wwt-ul:not(#zz):hover,html body .wwt-ul:not(#zz):focus-visible{backgr
 html body #leistungen .svpay .svcards:not(#zz){display:flex;align-items:center;gap:4px}
 html body #leistungen .svpay .svcards svg:not(#zz):not(#zy){width:22px;height:14px;display:block;flex:none}
 </style>
-<style id="social-tt">/* Юля 04.12: «назвать блок social networks… просто тт» */html body #leistungen .svpair.svtri:not(#zz):not(#zy){display:flex!important;flex-wrap:wrap;justify-content:center;align-content:center;gap:3px;width:44px;height:44px}html body #leistungen .svpair.svtri svg:not(#zz):not(#zy){width:20px;height:20px;flex:0 0 20px}</style>
-<style id="iconrow-04-12">/* Юля 04.12: значки соцсетей и оплаты по одному рядом; Special blocks – шестерёнка как в ценах; ключ с чёрным контуром */html body #leistungen .svi.svrow:not(#zz):not(#zy){width:auto;height:auto;border:0;background:none;border-radius:0;display:flex;gap:8px;padding:0}html body #leistungen .svrow .svone{width:64px;height:64px;box-sizing:border-box;border:2px solid var(--ink,#1F2328);border-radius:16px;background:#fff;display:grid;place-items:center}html body #leistungen .svrow .svone svg:not(#zz):not(#zy){width:34px;height:34px;display:block}html body #leistungen .svrow .svone svg.svvisa:not(#zz):not(#zy){width:42px;height:27px}html body #leistungen .svrow .svtw img:not(#zz){width:50px;height:auto;display:block;border-radius:4px}@media (max-width:1199px){html body #leistungen .svi.svrow:not(#zz):not(#zy){gap:6px}html body #leistungen .svrow .svone{width:52px;height:52px;border-radius:14px}html body #leistungen .svrow .svone svg:not(#zz):not(#zy){width:28px;height:28px}html body #leistungen .svrow .svtw img:not(#zz){width:42px}}@media (max-width:1199px){html body #leistungen .sv:has(.svrow):not(#zz):not(#zy){grid-template-columns:auto minmax(0,1fr)}}@media (max-width:560px){html body #leistungen .svrow .svone{width:42px;height:42px;border-radius:12px}html body #leistungen .svrow .svone svg:not(#zz):not(#zy){width:22px;height:22px}html body #leistungen .svrow .svone svg.svvisa:not(#zz):not(#zy){width:30px;height:20px}html body #leistungen .svrow .svtw img:not(#zz){width:34px}html body #leistungen .svi.svrow:not(#zz):not(#zy){gap:5px}}</style>
-<style id="avail-up-04-12">/* Юля 04.12: Available поднять наверх, вровень с заголовком «One sentence is enough», чтобы не висел ниже */@media (min-width:901px){html body #kontakt .cut04ct:not(#zz):not(#zy){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(320px,400px);column-gap:40px;row-gap:0;align-items:start}html body #kontakt .cut04ct>.cut04bar:not(#zz){grid-column:1;grid-row:1}html body #kontakt .cut04ct>h2:not(#zz){grid-column:1;grid-row:2;text-wrap:balance}html body #kontakt .cut04cg:not(#zz):not(#zy){display:contents!important}html body #kontakt .cut04cg>.gform:not(#zz):not(#zy){grid-column:1;grid-row:3;margin-top:24px!important}html body #kontakt .cut04cg>.cut04side:not(#zz):not(#zy){grid-column:2;grid-row:1 / span 3;align-self:start}html body #kontakt .cut04ct>.cut04foot:not(#zz){grid-column:1 / -1;grid-row:4}}</style>
-<style id="uwhy-04-12">/* Юля 04.12: из блока с сердечком ссылка на Why us, внизу под плашками */html body section.us .uwhy:not(#zz){display:inline-block;margin-top:22px;text-decoration:none;color:inherit}.cut04foot .cpriv+.cpriv{margin-top:6px !important}</style>
+<style id="social-tt">html body #leistungen .svpair.svtri:not(#zz):not(#zy){display:flex!important;flex-wrap:wrap;justify-content:center;align-content:center;gap:3px;width:44px;height:44px}html body #leistungen .svpair.svtri svg:not(#zz):not(#zy){width:20px;height:20px;flex:0 0 20px}</style>
+<style id="iconrow-04-12">html body #leistungen .svi.svrow:not(#zz):not(#zy){width:auto;height:auto;border:0;background:none;border-radius:0;display:flex;gap:8px;padding:0}html body #leistungen .svrow .svone{width:64px;height:64px;box-sizing:border-box;border:2px solid var(--ink,#1F2328);border-radius:16px;background:#fff;display:grid;place-items:center}html body #leistungen .svrow .svone svg:not(#zz):not(#zy){width:34px;height:34px;display:block}html body #leistungen .svrow .svone svg.svvisa:not(#zz):not(#zy){width:42px;height:27px}html body #leistungen .svrow .svtw img:not(#zz){width:50px;height:auto;display:block;border-radius:4px}@media (max-width:1199px){html body #leistungen .svi.svrow:not(#zz):not(#zy){gap:6px}html body #leistungen .svrow .svone{width:52px;height:52px;border-radius:14px}html body #leistungen .svrow .svone svg:not(#zz):not(#zy){width:28px;height:28px}html body #leistungen .svrow .svtw img:not(#zz){width:42px}}@media (max-width:1199px){html body #leistungen .sv:has(.svrow):not(#zz):not(#zy){grid-template-columns:auto minmax(0,1fr)}}@media (max-width:560px){html body #leistungen .svrow .svone{width:42px;height:42px;border-radius:12px}html body #leistungen .svrow .svone svg:not(#zz):not(#zy){width:22px;height:22px}html body #leistungen .svrow .svone svg.svvisa:not(#zz):not(#zy){width:30px;height:20px}html body #leistungen .svrow .svtw img:not(#zz){width:34px}html body #leistungen .svi.svrow:not(#zz):not(#zy){gap:5px}}</style>
+<style id="avail-up-04-12">@media (min-width:901px){html body #kontakt .cut04ct:not(#zz):not(#zy){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(320px,400px);column-gap:40px;row-gap:0;align-items:start}html body #kontakt .cut04ct>.cut04bar:not(#zz){grid-column:1;grid-row:1}html body #kontakt .cut04ct>h2:not(#zz){grid-column:1;grid-row:2;text-wrap:balance}html body #kontakt .cut04cg:not(#zz):not(#zy){display:contents!important}html body #kontakt .cut04cg>.gform:not(#zz):not(#zy){grid-column:1;grid-row:3;margin-top:24px!important}html body #kontakt .cut04cg>.cut04side:not(#zz):not(#zy){grid-column:2;grid-row:1 / span 3;align-self:start}html body #kontakt .cut04ct>.cut04foot:not(#zz){grid-column:1 / -1;grid-row:4}}</style>
+<style id="uwhy-04-12">html body section.us .uwhy:not(#zz){display:inline-block;margin-top:22px;text-decoration:none;color:inherit}.cut04foot .cpriv+.cpriv{margin-top:6px !important}</style>
 <style id="lou-type-05-12">#aip .aim.jfade::after{display:none}#aip .aim .jf{opacity:0;animation:jfin .42s ease-out forwards}@keyframes jfin{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:none}}#aip .aim .jw{opacity:0;animation:jlin .7s cubic-bezier(.33,0,.2,1) forwards}@keyframes jlin{from{opacity:0}to{opacity:1}}#aip-log{overflow-anchor:none}#aip-log .aip-sp{flex:none;pointer-events:none}#aip .aim.wr::after{content:"";display:inline-block;width:.5em;height:1em;margin-left:2px;vertical-align:-2px;background:currentColor;opacity:.55;animation:louc 1s steps(1) infinite}@keyframes louc{50%{opacity:0}}@media (prefers-reduced-motion:reduce){#aip .aim.wr::after{animation:none}}</style>
 <style id="hz-klein-04-12">
 html body #kontakt .cut04side .cinfo:not(#zz):not(#zy):not(#zx){padding:10px 14px 11px!important;margin-top:10px!important;border-radius:16px}
@@ -4281,12 +4279,12 @@ html body #leistungen a[href="preise.html#extras"]:not(.svb) .svi .svx:not(#zz):
 @media (prefers-reduced-motion:reduce){.aip-f button.aip-mic.rec:not(#zz){animation:none;box-shadow:0 0 0 3px #1E5E3F}.aip-f button.aip-mic.rec:not(#zz) svg{animation:none}}
 .aip-f{overflow:visible}
 </style>
-<style id="uwhy-btn-04-12">/* Юля 04.12: Get to know us убран (есть More about us на сердечке), Why us кнопкой */html body section.us a.btn.uwhy:not(#zz):not(#zy){display:inline-flex;align-items:center;gap:8px;margin-top:24px;min-height:44px;font-size:16px;padding:0 18px;box-shadow:0 3px 0 var(--ink);text-decoration:none;color:var(--ink)}@media (hover:hover){html body section.us a.btn.uwhy:not(#zz):not(#zy):hover{box-shadow:0 5px 0 var(--ink)}}</style>
-<style id="fuss-abstand-04-12">/* Юля 04.12: расстояние от последнего блока до нижних ссылок и место под футером — вдвое меньше */html body section#kontakt:not(#zz):not(#zy){padding-bottom:24px!important}html body footer:not(#zz):not(#zy){padding-top:14px!important;padding-bottom:37px!important}</style>
-<style id="adressen-breit-04-12">/* Юля 04.12: абзац адресов на всю ширину, без узкой колонки */html body #kontakt .cut04foot .cpriv:not(#zz):not(#zy){max-width:none!important;text-wrap:wrap}</style>
+<style id="uwhy-btn-04-12">html body section.us a.btn.uwhy:not(#zz):not(#zy){display:inline-flex;align-items:center;gap:8px;margin-top:24px;min-height:44px;font-size:16px;padding:0 18px;box-shadow:0 3px 0 var(--ink);text-decoration:none;color:var(--ink)}@media (hover:hover){html body section.us a.btn.uwhy:not(#zz):not(#zy):hover{box-shadow:0 5px 0 var(--ink)}}</style>
+<style id="fuss-abstand-04-12">html body section#kontakt:not(#zz):not(#zy){padding-bottom:24px!important}html body footer:not(#zz):not(#zy){padding-top:14px!important;padding-bottom:37px!important}</style>
+<style id="adressen-breit-04-12">html body #kontakt .cut04foot .cpriv:not(#zz):not(#zy){max-width:none!important;text-wrap:wrap}</style>
 <style id="lou-lead-05-12">.aim.them.lead a{font-weight:700}</style>
 <style id="lou-ux-05-12">#aip-in{overflow-y:hidden}#aip-in.rec{border-color:#1E5E3F;box-shadow:0 0 0 3px #1E5E3F}</style>
-<style id="j612-bar-06-12">/* Юля 06.12: на телефоне нижняя панель только при прокрутке вверх; 3 кнопки */
+<style id="j612-bar-06-12">
 .j612bar{display:none}
 @media (max-width:767px){
  html body .j122sc{display:none!important}
@@ -4310,7 +4308,7 @@ html body #leistungen a[href="preise.html#extras"]:not(.svb) .svi .svx:not(#zz):
 <style id="tteam-pick-06-12">.tsite .tteam .ther{cursor:pointer}</style>
 <style id="fix-our-09-12">@media (min-width:901px) and (max-width:1199px){html body #kontakt .gf-n:not(#zz):not(#zy):not(#zx):not(#zw){white-space:normal}}@media (min-width:901px) and (max-width:1023px){html body #kontakt .gf-g label>span>i:not(#zz):not(#zy):not(#zx):not(#zw){display:block!important;margin:0!important}}@media (min-width:901px) and (max-width:999px){html body #kontakt .gform .gf-b:not(#zz):not(#zy):not(#zx):not(#zw){flex-wrap:wrap}html body #kontakt .gform .gf-b .gbtn:not(#zz):not(#zy):not(#zx):not(#zw){flex:1 1 100%}}</style>
 <style id="fix-our-09-12c">/* 09.12: Muster 600–900 – zwei ganze Karten passen zwischen die Pfeile, Pfeile nur auf angeschnittenen Karten */@media (min-width:600px) and (max-width:900px){html body .muster .mgrid.mband>li:not(#zz){flex:0 0 calc(50% - 51px)}}</style>
-<style id="fix-21-12">/* Holly/Julia 21.12: D1 Fuss nicht unter der Handy-Leiste, D3 Fehlerhinweis ueber der Leiste */
+<style id="fix-21-12">
 @media (max-width:767px){html body footer:not(#zz):not(#zy):not(#zx){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}#gform .gf-err{scroll-margin-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}</style>
 <style id="v2-21-12">/* 21.12 V2: Branchen am Computer – ein Blaettern (Pfeile der Karten), Handy folgt der gewaehlten Karte */@media (min-width:901px){html body #branchen .tphone-wrap .tnav{display:none!important}}</style>
 <style id="fix-21-12-ft">/* Feiertage: der lange Satz bricht auf dem Handy in zwei Zeilen um, statt aus der Karte zu laufen */
@@ -4327,7 +4325,7 @@ html body #kontakt #gform:not(#zz) .fa-r{grid-column:1/-1}
 html.xmas body #kontakt #gform.fa-an:not(#zz) .fa-h{background:var(--xc);border:2px solid var(--xi);border-radius:18px;padding:16px;color:var(--xi)}
 </style>
 <style id="fuss-schmal-22-12">
-/* Julia 22.12.: Fusszeile schmaler, moeglichst in einer Zeile */
+
 html body footer:not(#zz):not(#zy):not(#zx):not(#zw){padding-top:8px!important}html body footer a{min-height:40px}
 @media(min-width:1301px){html body footer:not(#zz):not(#zy):not(#zx):not(#zw){padding-top:10px!important;padding-bottom:12px!important}html body footer .j121a{flex-basis:auto!important}html body footer .j121a::before{content:"·";opacity:.5;margin-right:18px}html:not([lang^="de"]) body footer .wrap:not(#zz){max-width:none}html[lang="fr"] body footer .wrap:not(#zz){column-gap:12px}html[lang="fr"] body footer .j121a::before{margin-right:12px}}
 @media(min-width:1301px) and (max-width:1380px){html[lang="fr"] body footer .j121a::before{content:none}}
@@ -5108,12 +5106,12 @@ var DE={}, root=document.documentElement;
   var n=icons.length, cur=0, tgt=0;
   function clamp(x){return x<0?0:x>1?1:x}
   function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
-  function nofit(){ /* Julia 24.11 iPhone: Telefon nie abgeschnitten – zu niedrig zum Pinnen (Handy < 840 px, Computer <= 560 px) -> nicht pinnen, fertiges Telefon ganz zeigen */ var hh=Math.min(innerHeight, document.documentElement.clientHeight||innerHeight); if(innerWidth<=900&&nofit.w===innerWidth) return; nofit.w=innerWidth; sec.classList.remove('nopin'); var st=stage, need=st.scrollHeight, have=st.clientHeight; sec.classList.toggle('nopin', innerWidth<=900 ? need>have+2 : hh<=560); }
+  function nofit(){  var hh=Math.min(innerHeight, document.documentElement.clientHeight||innerHeight); if(innerWidth<=900&&nofit.w===innerWidth) return; nofit.w=innerWidth; sec.classList.remove('nopin'); var st=stage, need=st.scrollHeight, have=st.clientHeight; sec.classList.toggle('nopin', innerWidth<=900 ? need>have+2 : hh<=560); }
   addEventListener('resize',nofit); nofit();
   function read(){
     if(sec.classList.contains('nopin')){ tgt=1; return; }
     var r=sec.getBoundingClientRect(), span=r.height-innerHeight;
-    /* Julia 23.11/24.11: Start schon, wenn 85 % des Handys sichtbar sind (nicht erst bei 100 %) */
+    
     var pr=phone.getBoundingClientRect(), pb=pr.bottom-r.top, off=Math.max(0, innerHeight+0.15*pr.height-pb);
     tgt=clamp((off-r.top)/(span+off));
   }
@@ -5131,11 +5129,11 @@ var DE={}, root=document.documentElement;
     if(!M) measure();
     var r=sec.getBoundingClientRect(), near=r.bottom>-200&&r.top<innerHeight+200;
     var tnow=performance.now(), dt=Math.min(80, tnow-(frame.lt||tnow-16)); frame.lt=tnow; /* zeitbasiert: gleich schnell bei 30 und 60 fps */
-    var dd=(tgt-cur)*(1-Math.pow(0.88,dt/16.7)), mx=dt/1700; cur+= dd>mx?mx:(dd<-mx?-mx:dd); /* Julia 24.11: bei schnellem Scrollen ~1,4 s statt 0,4 s */
+    var dd=(tgt-cur)*(1-Math.pow(0.88,dt/16.7)), mx=dt/1700; cur+= dd>mx?mx:(dd<-mx?-mx:dd); 
     var cx=M.cx, cy=M.cy, R=M.R, mob=innerWidth<768; /* Handy: grosser Kreis -> kleinerer Kreis -> ins Telefon */
     if(mob){ R=M.R*(1-0.22*ease(clamp((cur-.08)/.17))); ring.style.width=ring.style.height=(R*2)+'px'; }
     ring.style.transform='translate('+(cx-R)+'px,'+(cy-R)+'px) scaleY(.82)';
-    ring.style.opacity=String(1-clamp((cur-(mob?.36:.22))/.3)); /* Julia 24.11 abends: erst länger im Kreis, dann hinein */
+    ring.style.opacity=String(1-clamp((cur-(mob?.36:.22))/.3)); 
     var allIn=true;
     icons.forEach(function(el,i){
       var k=el.dataset.k, s=slots[k], t=M.t[k];
@@ -5218,7 +5216,7 @@ var DE={}, root=document.documentElement;
     var ph=tw.querySelector('.tphone'), scr=tw.querySelector('.scr'), dot=tw.querySelector('.touch'), dots=[].slice.call(tw.querySelectorAll('.tdots i'));
     var now=0, want=0, busy=false, hoverI=-1, vis=false, demoT=null, gen=0, onPhone=false, E='cubic-bezier(.5,0,.2,1)';
     function W(){return scr.clientWidth} function H(){return scr.clientHeight}
-    var touched=false; tw.classList.add('tneutral'); setTimeout(function(){ try{ if(touched) return; if(innerWidth>900) return; var r=Math.floor(Math.random()*SITESL[LNG()].length); if(!r) return; /* Julia 04.12: «Первые были барберы. Сделайте, как было.» */ var st=scr.querySelector('.tsite'); if(!st) return; st.innerHTML=SITESL[LNG()][r]; now=want=r; }catch(_){} },0); function setT(){ if(touched) return; touched=true; window.__trT=true; tw.classList.remove('tneutral'); }
+    var touched=false; tw.classList.add('tneutral'); setTimeout(function(){ try{ if(touched) return; if(innerWidth>900) return; var r=Math.floor(Math.random()*SITESL[LNG()].length); if(!r) return;  var st=scr.querySelector('.tsite'); if(!st) return; st.innerHTML=SITESL[LNG()][r]; now=want=r; }catch(_){} },0); function setT(){ if(touched) return; touched=true; window.__trT=true; tw.classList.remove('tneutral'); }
     cards.forEach(function(c){ c.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') setT(); },true); c.addEventListener('click',function(e){ if(e.isTrusted) setT(); },true); c.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ') setT(); },true); });
     tw.addEventListener('click',function(e){ if(e.isTrusted) setT(); },true);
     function mark(i){cards.forEach(function(c,k){c.classList.toggle('live',touched&&k===i);}); dots.forEach(function(d,k){d.classList.toggle('on',touched&&k===i);});}
@@ -6279,7 +6277,7 @@ dots.addEventListener('click',function(e){var d=e.target.closest&&e.target.close
 var a=it[0].getBoundingClientRect(),b=it[1]?it[1].getBoundingClientRect():a,st=(b.left-a.left)||a.width;list.scrollTo({left:k*st,behavior:'smooth'});});})();</script>
 <script id="j24-js">(function(){var g=document.querySelector('.udr .ugo');if(!g)return;g.addEventListener('click',function(){var x=document.querySelector('#ueber [data-close-ueber]');if(x)x.click();setTimeout(function(){var m=document.getElementById('muster');if(m)m.scrollIntoView({behavior:'smooth',block:'start'});else location.href='index.html#muster';},380);});})();</script>
 <script id="j12_branche-js">
-/* 3) Julia 21:04: im Mini-Handy kein einzelnes Wort auf der 2. Zeile (nowrap, sonst leicht kleiner, sonst ausgeglichen) */
+
 (function(){
   var scr=document.querySelector('#branchen .tphone .scr'); if(!scr) return;
   function lastTN(e){ var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null), n, l=null; while(n=w.nextNode()){ if(n.data.trim()) l=n; } return l; }
@@ -6313,7 +6311,7 @@ var a=it[0].getBoundingClientRect(),b=it[1]?it[1].getBoundingClientRect():a,st=(
   new MutationObserver(later).observe(scr,{childList:true,subtree:true});
   addEventListener('resize',later); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(later); later();
 })();
-/* 7) Julia: beim Blättern der Branchen nie zwei Karten gleichzeitig hervorgehoben – die Karte unter dem Zeiger ist die aktive */
+
 (function(){
   var car=document.querySelector('#branchen .tcar'); if(!car) return; var cards=[].slice.call(document.querySelectorAll('.trades .card'));
   var px=-1, py=-1, ts=[];
@@ -6484,7 +6482,7 @@ var el=null;/* 21.12 V1: 900 sofort fertig */if(el&&!(window.matchMedia&&matchMe
 function fill0(){s.style.removeProperty('min-height');s.classList.remove('hfill');var top=s.getBoundingClientRect().top+scrollY,need=Math.ceil(innerHeight-top);
  if(need>0&&s.offsetHeight<need){s.style.setProperty('min-height',need+'px','important');s.classList.add('hfill');}}
 var t=null;function q(){clearTimeout(t);t=setTimeout(fill,90);}
-/* Julia 16.12: DE – erste Titelzeile genau so weit unter der Kopfzeile wie in EN (nur Deutsch; Handys rechts bleiben) */
+
 var H=document.documentElement,h1=s.querySelector('h1'),col=h1&&h1.parentElement,sub=s.querySelector('.sub'),cta=s.querySelector('.cta'),note=s.querySelector('.cta-note'),ph=s.querySelector('.phones');
 function capY(){var w=document.createTreeWalker(h1,4),n;while(n=w.nextNode()){if(!n.data.trim())continue;var r=document.createRange();r.selectNodeContents(n);var c=r.getClientRects()[0];if(c)return c.top+scrollY+.27*parseFloat(getComputedStyle(h1).fontSize);}return null;}
 var mw='';function reset(){if(mw&&h1.style.maxWidth===mw)h1.style.maxWidth='';mw='';if(col){col.style.removeProperty('position');col.style.removeProperty('top');}}
@@ -6648,7 +6646,7 @@ function say(t,cb){unsp();var d=document.createElement('div');d.className='aim t
  log.scrollTop=Math.max(0,d.getBoundingClientRect().top-log.getBoundingClientRect().top+log.scrollTop-10);
  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(RM||t.length<2){d.textContent=t;d.classList.remove('wr');fit();cb&&cb();return d;}
- /* 05.12 Юля: строка за строкой плавно проявляется целиком, без печатания */
+ 
  d.classList.remove('wr');d.classList.add('jfade');
  var parts=t.split(/(\s+)/),ws=[];
  parts.forEach(function(x){if(!x)return;if(/^\s+$/.test(x)){d.appendChild(document.createTextNode(x));}else{var w=document.createElement('span');w.className='jw';w.style.animationPlayState='paused';w.textContent=x;d.appendChild(w);ws.push(w);}});

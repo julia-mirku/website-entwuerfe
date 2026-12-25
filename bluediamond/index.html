@@ -128,7 +128,7 @@ footer{background:#17191b}
 @media(hover:hover){.boden .li li:hover{border-color:var(--rotl)}.boden .ok .dt a:hover{color:var(--rotl)}.boden .kn:not(.hell):hover{box-shadow:0 0 0 4px #ffffff2e}.boden .sg figure:hover{box-shadow:0 2px 3px #00000059,0 34px 54px -16px #000000d9}}
 @media(max-width:900px){.boden{--t:44px;--x:100vw}}
 @media(max-width:700px){.boden:after{height:90px}}
-/* 16.12 Julia: Tropfen im ersten Block immer ganz sichtbar, nichts darf sie abschneiden */
+
 @media(min-width:901px){.buehne{height:auto;min-height:max(600px,min(100svh,1040px));max-height:none}}
 @media(min-width:901px) and (max-height:840px){h1{font-size:clamp(46px,min(5.9vw,9.6svh),108px)}.links{padding:18px 40px 24px 44px}.wort{margin-top:clamp(18px,4svh,34px)}.wort p{margin-top:18px}.reihe{margin-top:18px}.schnitt{margin-top:18px}.schnitt svg{max-height:13svh}}
 </style>
@@ -308,7 +308,7 @@ gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,ID.byteLength,gl
 const v2=gl.createVertexArray();gl.bindVertexArray(v2);gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
 const tx=(lin)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const a of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,a,gl.CLAMP_TO_EDGE);for(const a of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,a,gl.LINEAR);return t};
 const tf=tx(),tb=tx(),tc=tx(),fb=gl.createFramebuffer(),t1=tx(),t2=tx(),fg=gl.createFramebuffer();let bt=[1,1,0,0],fw=1,fh=1;
-const bild=new Image;bild.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tb);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,bild);bereit=true;mass();start();requestAnimationFrame(()=>requestAnimationFrame(()=>{cv.classList.add("da");setTimeout(jrDa,450)}))};/* kam das Bild nicht (z. B. 503), noch bis zu 3 Mal holen: nach 1,5 / 4 / 10 s mit ?r=N (Julia 20.12) */let bv=0;bild.onerror=()=>{if(bv<3){const n=++bv;setTimeout(()=>{bild.src='lack_bd2.webp?r='+n},[1500,4000,10000][n-1])}};bild.src='lack_bd2.webp';
+const bild=new Image;bild.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tb);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,bild);bereit=true;mass();start();requestAnimationFrame(()=>requestAnimationFrame(()=>{cv.classList.add("da");setTimeout(jrDa,450)}))};let bv=0;bild.onerror=()=>{if(bv<3){const n=++bv;setTimeout(()=>{bild.src='lack_bd2.webp?r='+n},[1500,4000,10000][n-1])}};bild.src='lack_bd2.webp';
 function mass(){const r=box.getBoundingClientRect();const alt=W;W=r.width;H=r.height;S=Math.max(.62,Math.min(1.25,W/820));pultO=$('.pult').offsetTop;dpr=Math.min(devicePixelRatio||1,W>700?1.5:2)*qu;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
  fw=Math.round(cv.width*.75);fh=Math.round(cv.height*.75);gl.bindTexture(gl.TEXTURE_2D,tf);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,fw,fh,0,gl.RGBA,gl.HALF_FLOAT,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tf,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  const a=W/H,ia=1080/1300;bt=a>ia?[1,ia/a,0,0]:[a/ia,1,(1-a/ia)*.25,0];if(bt[1]<.85)bt[3]=Math.min(1-bt[1],.015);
@@ -475,7 +475,7 @@ const S=[...document.querySelectorAll('.lst')].map((cv,n)=>{const o={cv,w:+cv.da
   mal()};
  const mal=()=>{const{c,W,H}=o;c.clearRect(0,0,W,H);c.drawImage(o.grund,0,0,W,H);
   for(const q of o.P)c.drawImage(q.b,q.x-q.r*2,q.y-q.r*2,q.r*4,q.r*4);
-  /* Linie: Knoepfe setzen sie, auf dem Streifen laesst sie sich ziehen, beim Loslassen rastet sie ein (Julia 20.12) */
+  
   const X=Math.max(1.5,Math.min(W-12,W*(o.a-.5)/5)),B=112,h=34,x=Math.max(5,Math.min(W-B-5,X-B/2)),y=H/2-h/2;
   c.fillStyle='rgba(255,255,255,.95)';c.fillRect(X-1.5,0,3,H);
   if(!o.gr){const[b,g]=blatt(B+40,h+40,c._d);g.shadowColor='rgba(0,16,28,.5)';g.shadowBlur=10*c._d;g.shadowOffsetY=3*c._d;g.fillStyle='#fff';g.beginPath();g.roundRect(20,20,B,h,17);g.fill();o.gr=b;o.sf='600 15px '+getComputedStyle(document.body).fontFamily}c.drawImage(o.gr,x-20,y-20,B+40,h+40);
@@ -485,7 +485,7 @@ const S=[...document.querySelectorAll('.lst')].map((cv,n)=>{const o={cv,w:+cv.da
  const weck=()=>{if(!ruhig&&!o.lauf)o.lauf=requestAnimationFrame(tick)},ort=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
  {let f=null;cv.style.cursor='ew-resize';const ziehe=x=>{o.zieht=1;o.a=o.zl=Math.max(.5,Math.min(5.5,x/o.W*5+.5));o.mal()};cv.addEventListener('pointerdown',e=>{if(e.button)return;const x=ort(e)[0],X=o.W*(o.a-.5)/5;f={x0:e.clientX,y0:e.clientY,id:e.pointerId,an:0,off:Math.abs(x-X)<64?X-x:0}});cv.addEventListener('pointermove',e=>{if(!f||e.pointerId!=f.id)return;if(e.pointerType=='mouse'&&!e.buttons){f=null;return}if(!f.an){const dx=Math.abs(e.clientX-f.x0),dy=Math.abs(e.clientY-f.y0);if(dx<6||dx<dy){if(dy>10&&dy>dx)f=null;return}f.an=1;try{cv.setPointerCapture(e.pointerId)}catch(q){}}e.preventDefault();ziehe(ort(e)[0]+f.off)});for(const k of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,e=>{if(!f||e.pointerId!=f.id)return;const war=f.an;f=null;if(war){o.zieht=0;o.zl=Math.max(1,Math.min(5,Math.round(o.a)));sw()}})}
  o.mal=mal;new ResizeObserver(()=>{if(cv.clientWidth&&cv.clientWidth!=o.W)bau()}).observe(cv);bau();return o});
-/* jede Linie hat ihren eigenen Stand: gezogen bleibt sie fuer sich, ein Knopf holt alle drei zurueck (Julia 20.12) */
+
 let sl=0,st0=0;function lz(t){const dt=Math.min(.04,(t-st0)/1000||.016);st0=t;let an=0;for(const o of S){if(o.zieht)continue;const z=o.zl??v,d=z-o.a;if(Math.abs(d)>.002&&!ruhig){o.a+=d*(1-Math.exp(-dt*13));an=1}else o.a=z;o.mal()}sl=an?requestAnimationFrame(lz):0}
 const sw=()=>{if(!sl){st0=performance.now();sl=requestAnimationFrame(lz)}};
 /* ein Wert fuer alle drei Streifen und den Schieber links */
@@ -630,7 +630,7 @@ footer{padding-top:8px;padding-bottom:8px}
 @media(min-width:901px) and (max-width:1100px){footer .in{flex-wrap:wrap;gap:0 28px}footer .von{flex:1 1 100%;order:3}}</style>
 <style id="jr-klein-24-12">/* Tablet: gleich gross wie die anderen Ueberschriften */@media(min-width:761px) and (max-width:900px){.sz>div:first-child h2{font-size:min(6.9vw,46px);line-height:1.12}.sz>div:first-child h2 br.gr{display:none}}</style>
 <script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
-/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+
 (function(){
   if(document.getElementById('keinblau'))return;
   var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:text;user-select:text}';document.head.appendChild(t);
@@ -695,7 +695,7 @@ footer{padding-top:8px;padding-bottom:8px}
     addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
     addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
-      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} 
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 </body></html>
