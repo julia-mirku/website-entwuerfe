@@ -283,7 +283,7 @@ function starEgg() {
   var weg = false, stopp = null;
   addEventListener('pageshow', function (e) { if (!e.persisted) return; if (stopp) stopp(); [].forEach.call(document.querySelectorAll('.xtoast,.xblur'), function (x) { x.remove(); }); H.classList.remove('xgr-an', 'xgr-ruhe'); dispatchEvent(new Event('xgr-ende')); weg = false; b.style.visibility = ''; pos(); });
   b.addEventListener('click', function () {
-    /* 22.12.2026 (Julia): nach dem Klick weg bis zum nächsten Laden der Seite */
+    
     if (weg) return; weg = true;
     var r = b.getBoundingClientRect(); b.style.visibility = 'hidden';
     if (!RM) {
@@ -312,7 +312,7 @@ function starEgg() {
       raus = setTimeout(ende, RM ? 60 : 1950);
     }
     function ende() { if (stopp) stopp(); m.remove(); bl.remove(); H.classList.remove('xgr-an', 'xgr-ruhe'); dispatchEvent(new Event('xgr-ende')); }
-    /* 22.12.2026 (Julia): Klick auf den Gruss nimmt ihn sofort weg, auch beim Erscheinen und Ausblenden; ein Doppelklick trifft nichts darunter */
+    
     function sofort(e) {
       e.preventDefault(); e.stopPropagation(); ende();
       function halt(k) { k.preventDefault(); k.stopImmediatePropagation(); }
@@ -448,7 +448,7 @@ function treeSvg() {
     im('paket_gruen', 260, 243, 'xt-p xt-p1') + im('paket_gelb', 260, 243, 'xt-p xt-p2') + im('paket_weiss', 260, 243, 'xt-p xt-p3') +
     '<i class="xt-glow"></i>' + im('stern', 240, 230, 'xt-star') + '<i class="xt-glint"></i></div>';
 }
-/* schöner runder Ausschnitt pro Muster: [Mitte x, Mitte y, Kantenlänge in Bildhöhe] (Юля 11.12) */
+
 var XCROP = {'kiku':[0.34,0.64,0.58],'lindengarten':[0.7497,0.4567,0.47],'linea9':[0.31,0.5,1],'vernis':[0.31,0.5,1],'chaesi_karte':[0.31,0.5,1],'aurin':[0.66,0.46,0.95],'velin':[0.725,0.55,0.85],'bunstube':[0.36,0.5,1],'bubblecut':[0.31,0.5,1],'kardelen':[0.4,0.5,1],'narhof':[0.4,0.5,1],'sonnenberg':[0.31,0.5,1],'kumo':[0.633,0.51,0.58]};
 function crop(src) {
   var m = /([\w-]+)\.jpg/.exec(src || ''), c = m && XCROP[m[1]]; if (!c) return '';
@@ -734,7 +734,7 @@ function advent() {
     var n = shown, d = dayName(n);
     out.classList.remove('split');
     if (n > today) { out.innerHTML = '<b>' + t('a_door') + ' ' + n + '</b>' + t('a_fut').replace('{d}', d.replace(' ', '\u00a0')); return; }
-    /* heute und vergangene Türchen: Tipp zeigen (Юля 11.12) */
+    
     out.innerHTML = '<b>' + d + '</b>' + T[L()].tips[n - 1].replace(/([.?!]) (?=[A-ZÄÖÜÉ<])/g, '$1 <br class="xtbr">');
     if (out.querySelector('.xtbr')) { var lh = parseFloat(getComputedStyle(out).lineHeight) || 26, b0 = out.querySelector('b');
       if (out.clientHeight - b0.offsetHeight - 30 > lh * 1.5) out.classList.add('split'); }
@@ -772,9 +772,7 @@ function snowGlobe(g) {
   if (!g) return;
   var k = [g.querySelector('.xsk-c1'), g.querySelector('.xsk-c2')], x = [k[0].getContext('2d'), k[1].getContext('2d')];
   var S = 0, P = [], N = 380, RUHE = 130, luft = 0, takt = 0, vis = false, raf = 0, last = 0, T = 0, tm = 0;
-  /* 23.12.2026 (Julia): Schnee wie in der ersten, flachen Kugel. Ein Druck wirft sofort alle 380 Flocken durch das ganze Glas,
-     danach sinken sie langsam und bleiben liegen. Neu ist nur die Tiefe: z 0 hinten, 1 vor den Häusern.
-     Koordinaten: Mitte 0/0, Radius 1; Kräfte aus der ersten Kugel (Radius 129 px) umgerechnet. */
+  
   function boden(p) { return Math.min(p.b, Math.sqrt(Math.max(0.02, 0.88 - p.x * p.x))); }
   for (var i = 0; i < N; i++) { var z = (i * 0.618034) % 1, au = Math.random() < 0.16, na = i % 16 === 5; if (na) { z = 1; au = false; }
     var p0 = { z: z, v: z > 0.5 ? 1 : 0, n: na, g: au, r: na ? 4 + Math.random() * 2 : au ? 0.9 + Math.random() * 1.3 : 0.8 + (0.6 * z + 0.4 * Math.random()) * 2.2, x: 0, y: 0, vx: 0, vy: 0, a: 1, ph: Math.random() * 6.28, f: 0.55 + Math.random() * 0.9, b: 0.5 + 0.36 * z + Math.random() * 0.07, still: true, weg: false };
@@ -841,7 +839,7 @@ function aboutOrnament() {
   w.appendChild(o);
   var b = o.querySelector('.xzk-b'), r = o.querySelector('.xzk-r'), h = o.querySelector('.xzk-h'), p = [].slice.call(h.querySelectorAll('path')), laeuft = [], frost = 0;
   function herz() {
-    /* 22.12.2026 (Julia): solange das Herz zu sehen ist, ist «Mehr über uns» gelb wie beim Überfahren */
+    
     w.classList.add('xhz'); clearTimeout(herz.g); herz.g = setTimeout(function () { w.classList.remove('xhz'); }, RM || !h.animate ? 3000 : 4700);
     laeuft.forEach(function (a) { a.cancel(); }); laeuft = [];
     if (RM || !h.animate) { h.style.opacity = 1; clearTimeout(herz.t); herz.t = setTimeout(function () { h.style.opacity = ''; }, 3000); return; }

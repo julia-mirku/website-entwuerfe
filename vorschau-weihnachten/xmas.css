@@ -257,23 +257,23 @@ html.xmas .j122kpg .kpc,html.xmas .pcard,html.xmas .pkc{box-shadow:inset 0 7px 0
   html.xmas .j122kpg .kpc>b,html.xmas .pcard .pv,html.xmas .pkc:not(.pk0) .pkp{animation:none!important;transition:none!important}
 }
 
-/* ---------- Kontakt: rechte Spalte auf Höhe des Wunschzettels, Titel in einer Zeile (Юля 11.12) ---------- */
+
 @media (min-width:901px){
   html.xmas body #kontakt .cut04ct>h2:not(#zz){grid-column:1 / -1;white-space:nowrap;text-wrap:nowrap}
   html.xmas body #kontakt .cut04cg>.cut04side:not(#zz):not(#zy){grid-row:3;margin-top:14px}
 }
 
-/* ---------- Adventskalender: Tipp über die ganze Breite in einer Zeile, Schneekugel unten neben den Türchen (Юля 11.12) ---------- */
+
 .xadv-g{row-gap:0}
 .xadv-g>.xdoor-out{grid-column:1 / -1;margin-top:22px;min-height:0}
 @media (min-width:901px){.xadv-g>.xglobe-col{align-self:end}}
 @media (max-width:900px){.xadv-g>.xglobe-col{order:3;margin-top:40px}.xadv-g>.xdoor-out{order:2}}
 .xdoor-out .xtbr{display:none}
 @media (max-width:640px){.xdoor-out .xtbr{display:inline}}
-/* ---------- Geschenk-Karte oben auf Höhe der Tannenspitze, nicht unten (Юля 11.12: «обрезается блок») ---------- */
+
 @media (min-width:901px){.xtg>.xgifts{align-self:center;margin-top:33px}}
 
-/* ---------- Geschenk-Karte: Größe bleibt beim Klicken gleich (Юля 11.12) ---------- */
+
 .xg-stage{display:grid;margin-top:20px}
 .xg-stage>.xg-pick,.xg-stage>.xprize{grid-area:1 / 1}
 .xg-pick{position:relative;align-self:center;padding-top:30px}
@@ -282,14 +282,14 @@ html.xmas .j122kpg .kpc,html.xmas .pcard,html.xmas .pkc{box-shadow:inset 0 7px 0
 .xg-pick .xg-err[hidden]{display:block;visibility:hidden}
 .xg-stage>.xprize{margin-top:0;position:relative;z-index:2}
 .xg-stage>.xprize[hidden]{display:block;visibility:hidden}
-/* ---------- Advent: Tipp nur unter den Türchen, so breit wie der Text (Юля 11.12) ---------- */
+
 .xadv-g>.xdoor-out{grid-column:1;justify-self:start;width:fit-content;max-width:100%}
 .xdoor-out.split .xtbr{display:inline}
-/* ---------- Anhänger: Faden geht durch das Loch (Юля 11.12) ---------- */
+
 html.xmas .j122kpg .kpc>b:after,html.xmas .pcard .pv:after,html.xmas .pkc:not(.pk0) .pkp:after{left:11px;bottom:50%;margin-bottom:-1px;height:26px;width:2.4px;border-radius:2px;background:var(--xi);z-index:2}
 html.xmas .j122kpg .kpc>b:before,html.xmas .pcard .pv:before,html.xmas .pkc:not(.pk0) .pkp:before{z-index:1;background:var(--xc);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.06)}
 
-/* ---------- Geschenk-Karte v20: kein Leerraum; Gewinn liegt über Kisten + Kleingedrucktem (Юля 11.12) ---------- */
+
 .xgifts>.xg-err{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
 .xgifts{position:relative}
 .xg-pick{padding-top:0;align-self:start}
@@ -316,17 +316,17 @@ html.xmas .j122kpg .kpc>b:before,html.xmas .pcard .pv:before,html.xmas .pkc:not(
 }
 .xg-pick{align-self:center}
 @media (min-width:641px){.xg-stage>.xprize[hidden]{display:grid}}
-/* ---------- Über uns: «Warum wir» in einer Reihe mit den Chips (Юля 11.12) ---------- */
+
 html.xmas .uchips{display:inline-flex!important;flex-wrap:wrap;vertical-align:middle;margin-right:6px!important}
 html.xmas .uwhy{vertical-align:middle;margin-top:0!important;min-height:0;padding-top:7px;padding-bottom:7px;font-size:15px}
 html.xmas .uchips{vertical-align:top;margin-right:8px!important}
 html.xmas .uwhy{vertical-align:top;margin-top:14px!important;height:41px;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center}
 @media (max-width:640px){html.xmas .uwhy{margin-top:8px!important}}
 html.xmas .uwhy{min-height:0!important;height:41px!important;box-sizing:border-box}
-/* «Why us»: Hover/Klick gelb statt schwarz (Юля 11.12) */
+
 html.xmas .uwhy:hover,html.xmas .uwhy:focus-visible,html.xmas .uwhy:active{background:#FFC81A!important;color:#1B1F1D!important;border-color:#1B1F1D!important}
 
-/* ---------- Geschenk: «Claim» aktiviert den Code statt WhatsApp (Юля 11.12) ---------- */
+
 .xprize .xp-k2,.xprize .xp-until,.xprize .xp-s2{display:none}
 .xprize.claimed .xp-k1,.xprize.claimed .xp-s1,.xprize.claimed>.xg-f{display:none}
 .xprize.claimed .xp-k2{display:inline;color:var(--xg,#1F5C3F);font-weight:700}
@@ -420,9 +420,9 @@ html.xmas .usart .mini,html.xmas .usart .ring{display:none}
 @keyframes xzkw{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
 @keyframes xzkg{0%,100%{opacity:1}50%{opacity:.8}}
 
-/* 22.12.2026 (Julia): Kugel gedrückt, Herz sichtbar: «Mehr über uns» gelb wie beim Überfahren */
+
 .usw.xhz .ubar span{background:var(--sun);box-shadow:0 0 0 2px var(--ink)}
-/* 23.12.2026 (Julia): unter der Maus leuchten Fenster, Laternen und Lichterkette wärmer und heller, solange sie auf der Kugel ist; nach einem Druck 4 s */
+
 .xsk .xsk-glut{opacity:0;mix-blend-mode:screen;filter:contrast(1.75) saturate(1.4) sepia(.18) blur(1.2px);transition:opacity .7s ease}
 .xsk .xsk-i,.xsk .xsk-h,.xsk .xsk-v{transition:filter .7s ease}
 .xglobe.glueht .xsk-glut{opacity:.75}
