@@ -281,6 +281,15 @@ html body footer :is(.jr-a,.jr-b,.jr-fuss) a{color:inherit;text-decoration:under
 @media (max-width:600px){html body footer :is(.jr-a,.jr-b,.jr-n,.jr-fuss){display:block;margin:0;padding:0;line-height:40px;white-space:nowrap}html body footer :is(.jr-a,.jr-b,.jr-fuss) a{display:inline-block;padding:0;line-height:40px}html body footer .jr-t{display:none}html body footer .in{gap:0 16px}html body footer b{flex:0 0 auto}html body footer .von{display:contents}html body footer .jr-b{order:1;font-size:13.5px}html body footer .jr-a{order:3;flex:1 0 100%;font-size:13.5px}html body footer nav{flex:1 0 100%;width:auto;margin:0;order:2}html body footer nav>*{display:inline-flex;align-items:center;min-height:40px;padding:0}html body footer nav>*::after{inset:0 -6px}}@media (max-width:379px){html body footer .in{gap:0 10px}html body footer b{font-size:20px!important}html body footer .jr-b{font-size:13px}}@media (min-width:601px) and (max-width:1120px){html body footer .in{flex-wrap:wrap;row-gap:4px}html body footer b{flex:0 0 auto}html body footer nav{order:1;margin-left:auto}html body footer .von{order:2;flex:1 0 100%}}</style>
 </head>
 <body>
+<style id="folie-ruhig">
+/* zwei feste Farbflaechen, die Falten liegen einmal darueber */
+.halle{transition:none}
+.halle.fest .flaeche{z-index:-3}.halle.fest .flaeche.neu{z-index:-2}.halle.fest .flaeche.falten{z-index:-1;will-change:auto}
+.halle.fest .flaeche:not(.falten) i:after{content:none}.falten i{background:none;will-change:auto}
+:where(.halle.zieht) .marke,:where(.halle.zieht) .kopf nav a,:where(.halle.zieht) .kopf .ig,:where(.halle.zieht) .kopf .men,:where(.halle.zieht) .rl span,:where(.halle.zieht) .stern svg,:where(.halle.zieht) .stern a{color:var(--kt)}
+::highlight(dunkel){color:#1b1b1e}
+::highlight(hell){color:#fff}
+</style>
 <main>
 <section class="halle" id="folierung">
  <header class="kopf"><a class="marke" href="#folierung">Folienwerk Heilbronn</a><nav><a href="#leistung">Leistungen</a><a href="#sternenhimmel">Sternenhimmel</a><a href="#kontakt">Kontakt</a><a href="tel:+491773860166">0177 3860166</a></nav><a class="ig" href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a><button class="men" data-auf="menue" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></button></header>
@@ -330,21 +339,39 @@ const F=window.__F=[
  ['Steingrau',[.33,.345,.355],2,'linear-gradient(#7d8286,#63686c)','linear-gradient(115deg,#6d7276,#4d5256 70%)','#fff',['#c8cdd0','#dfe3e4','#d2d6d8']],
  ['Farbwechsel',[.4,.2,.4],1,'linear-gradient(#4a3a86,#8a4480 50%,#c98468)','linear-gradient(125deg,#3b2f6d,#6b3570 52%,#a4593f)','#fff',['#d2c9e4','#ecd6dd','#f1ddcf']],
  ['Satin Oliv',[.5,.5,.4],3,'linear-gradient(#85866a,#6f7055)','linear-gradient(115deg,#73745a,#585942 70%)','#fff',['#cdceb3','#e2e3d0','#d6d7c0']]];
-const W0=document.documentElement,halle=$('.halle'),fo=$('#fo'),bu=$('#bu'),cv=$('#c'),wz=$('#wz'),gr=$('#gr');let fl=$('.flaeche'),akt=0,alte=[],kaputt=false,u=-9,ziel=.70,lauf=0,mass0={l:0,w:1,h:1},neuFl=null,bereit=false,malen=()=>{};
-const farbe=i=>{const f=F[i];wz.style.setProperty('--wa',f[3]);W0.style.setProperty('--kt',f[5]);W0.style.setProperty('--pille',i==3||i==5?'#0000001f':'#ffffff26')};
+const W0=document.documentElement,halle=$('.halle'),fo=$('#fo'),bu=$('#bu'),cv=$('#c'),wz=$('#wz'),gr=$('#gr');let fl=$('.flaeche'),neuFl=fl.cloneNode(true),laeuft=true,akt=0,wahl=0,grund=-1,folge=null,wartet=null,fort=0,nach=0,tipp=0,pause=0,kante=0,alte=[],kaputt=false,u=-9,ziel=.70,lauf=0,mass0={l:0,w:1,h:1,r:46,H:1},bereit=false,malen=()=>{};
+const farbe=i=>{wz.style.setProperty('--wa',F[i][3]);neuFl.firstChild.style.background=F[i][4]},druck=i=>{for(const k of['#fo','.proben'])$$(k+' button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j))};
+/* Schrift: jedes Zeichen wechselt erst, wenn die Kante darueber ist, so bleibt es auf beiden Farben lesbar */
+const RF=['#9cbccd','#2b2c30','#85151d','#5a5f63','#6b3570','#64654d'],kt=i=>F[Math.max(i,0)][5],pille=i=>i==3||i==5?'#0000001f':'#ffffff26',HL=window.CSS&&CSS.highlights&&window.Highlight?{'#fff':new Highlight,'#1b1b1e':new Highlight}:null;if(HL){CSS.highlights.set('hell',HL['#fff']);CSS.highlights.set('dunkel',HL['#1b1b1e'])}
+let ein=[],en=0;const tonE=(e,i)=>{e.style.setProperty('--kt',kt(i));e.style.setProperty('--pille',pille(i))},tonWeg=()=>{for(const t of ein)if(t.e){t.e.style.removeProperty('--kt');t.e.style.removeProperty('--pille')}ein=[];en=0;if(HL)for(const h of Object.values(HL))h.clear()};
+let orte=null;const messen=()=>{if(orte)return;orte=[];const l=halle.getBoundingClientRect().left,mitte=b=>b.left+b.width/2-l;for(const e of halle.querySelectorAll('.marke,.kopf nav a,.kopf .ig,.kopf .men,.rl span,.stern svg,.stern a'))orte.push({x:mitte(e.getBoundingClientRect()),e});
+ if(HL)for(const e of halle.querySelectorAll('.marke,h1,.rl span,.wort p,.stern a')){const g=document.createTreeWalker(e,4);let k;while(k=g.nextNode())for(const f of k.data.matchAll(/\S/g)){const r=document.createRange();r.setStart(k,f.index);r.setEnd(k,f.index+f[0].length);const b=r.getBoundingClientRect();if(b.width)orte.push({x:mitte(b),r})}}
+ orte.sort((a,b)=>a.x-b.x)};
+const tonVor=()=>{tonWeg();messen();const z=kt(grund)!=kt(akt);ein=orte.filter(t=>t.e||z);for(const t of ein)t.e?tonE(t.e,grund):HL[kt(grund)].add(t.r);halle.classList.add('zieht')};
+const toene=()=>{const X=kante*mass0.H;for(;en<ein.length&&ein[en].x<=X;en++){const t=ein[en];if(t.e)tonE(t.e,akt);else{HL[kt(grund)].delete(t.r);HL[kt(akt)].add(t.r)}}};
 fo.textContent='';F.forEach((f,i)=>{const b=document.createElement('button');b.className='rl';b.innerHTML=`<i></i><span>${f[0].replace('Farbw','Farb\u00adw').replace('Steing','Stein\u00adg')}</span>`;b.setAttribute('aria-label',f[0]);b.firstChild.style.setProperty('--f',f[3]);b.setAttribute('aria-pressed',i==0);b.onclick=()=>waehle(i);fo.append(b)});
 const oben=a=>{const hc=1000/a,frei=hc-510;return Math.max(0,Math.min(1196-hc,340-Math.max(frei*.55,14)))};
-const mass=()=>{const a=halle.getBoundingClientRect(),b=bu.getBoundingClientRect(),k=innerWidth<=900&&!matchMedia('(orientation:landscape) and (max-height:500px)').matches;mass0={l:b.left-a.left,w:b.width,h:b.height};{const v=b.width/b.height;bu.querySelector('img').style.objectPosition=v>1000/1196?`50% ${-oben(v)*b.width/1000}px`:'50% 50%'}if(k){wz.style.top=b.top-a.top-6+'px';wz.style.height=b.height+16+'px'}else wz.style.top=wz.style.height='';const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(b.width*d);cv.height=Math.round(b.height*d)};
-const start=()=>-(mass0.l+wz.offsetWidth+30)/mass0.w;
+const mass=()=>{const a=halle.getBoundingClientRect(),b=bu.getBoundingClientRect(),k=innerWidth<=900&&!matchMedia('(orientation:landscape) and (max-height:500px)').matches;mass0={l:b.left-a.left,w:b.width,h:b.height,r:wz.offsetWidth,H:halle.clientWidth};orte=null;{const v=b.width/b.height;bu.querySelector('img').style.objectPosition=v>1000/1196?`50% ${-oben(v)*b.width/1000}px`:'50% 50%'}if(k){wz.style.top=b.top-a.top-6+'px';wz.style.height=b.height+16+'px'}else wz.style.top=wz.style.height='';const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(b.width*d);cv.height=Math.round(b.height*d)};
+const start=()=>-(mass0.l+mass0.r+30)/mass0.w;
 const schn=(f,p)=>{f.style.transform=p<1?`translateX(${(p-1)*100}%)`:'';f.firstChild.style.transform=p<1?`translateX(${(1-p)*100}%)`:''};
+const schiebe=p=>{kante=p;schn(neuFl,p);toene()};
 const stell=()=>{const px=mass0.l+u*mass0.w;wz.style.transform=`translateX(${px}px)`;gr.setAttribute('aria-valuenow',Math.round(Math.max(0,u)*100));
- if(neuFl){const H=halle.clientWidth,l=mass0.l,hw=wz.offsetWidth/2,p=l>40?(px<=l?(px+hw)/H:(l+hw)/H+(1-(l+hw)/H)*(px-l)/(ziel*mass0.w)):(u-start())/(ziel-start());schn(neuFl,Math.max(0,Math.min(1,p)))}malen()};
-const fest=()=>{if(neuFl){schn(neuFl,1);$$('.flaeche').forEach(f=>f!=neuFl&&f.remove());fl=neuFl;neuFl=null}alte=[]};
-/* ein Zug: die Rolle laeuft vom linken Rand ueber die Flaeche aufs Auto */
-const zug=ms=>{cancelAnimationFrame(lauf);const a=start(),t0=performance.now();let um=false;const s=t=>{const q=Math.min(1,Math.max(0,(t-t0)/ms)),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;u=a+(ziel-a)*e;stell();if(q<1)lauf=requestAnimationFrame(s);else{lauf=0;fest();stell()}};if(ruhig){u=ziel;stell();fest();stell()}else{u=a;stell();lauf=requestAnimationFrame(s)}};
-const waehle=i=>{if(i==akt)return;if(kaputt){akt=i;window.__seite(i);return}if(!bereit&&neuFl){akt=i;$$('#fo button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));neuFl.firstChild.style.background=F[i][4];farbe(i);window.__seite&&window.__seite(i);return}erst=false;if(neuFl){fl=neuFl;neuFl=null}alte.unshift([akt,Math.max(u,-1)]);ziel=Math.max(u>.35&&!lauf?u:.70,.35,...alte.map(a=>a[1]));akt=i;$$('#fo button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));
- neuFl=fl.cloneNode(true);neuFl.firstChild.style.background=F[i][4];schn(neuFl,0);fl.after(neuFl);farbe(i);bereit&&hol(i);zug(2100);window.__seite&&window.__seite(i)};window.__waehle=waehle;
-let erst=true;{const g='linear-gradient(115deg,#d3d3d6,#a9a9ae 70%)';fl.firstChild.style.background=g;neuFl=fl.cloneNode(true);neuFl.firstChild.style.background=F[0][4];schn(neuFl,0);fl.after(neuFl);farbe(0)}
+ if(laeuft&&!nach){const H=mass0.H,l=mass0.l,hw=mass0.r/2,p=l>40?(px<=l?(px+hw)/H:(l+hw)/H+(1-(l+hw)/H)*(px-l)/(ziel*mass0.w)):(u-start())/(ziel-start());schiebe(Math.max(0,Math.min(1,p)))}malen()};
+/* Ende eines Zuges: die neue Flaeche wird Grund, die alte wartet links auf die naechste Folie */
+const fest=()=>{if(laeuft){schiebe(1);[fl,neuFl]=[neuFl,fl];fl.classList.remove('neu');neuFl.classList.add('neu');schn(neuFl,0);kante=0;laeuft=false;grund=akt;halle.style.backgroundColor=RF[akt];tonWeg();tonE(halle,akt);halle.classList.remove('zieht')}alte=[]};
+/* ein Zug: die Rolle laeuft vom linken Rand ueber die Flaeche aufs Auto; wartet schon die naechste Folie, laeuft er zuegig zu Ende */
+const zug=(ms,v0=1)=>{cancelAnimationFrame(lauf);tonVor();fort=0;const a=start();let v=v0,tv=performance.now();const s=t=>{const d=Math.min(100,Math.max(0,t-tv));tv=Math.max(tv,t);v+=((folge!=null?3.5:v0)-v)*Math.min(1,d/90);fort=Math.min(1,fort+d*v/ms);const q=fort,e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;u=a+(ziel-a)*e;stell();if(q<1)lauf=requestAnimationFrame(s);else{lauf=0;fest();stell();weiter()}};if(ruhig){u=ziel;stell();fest();stell()}else{u=a;stell();lauf=requestAnimationFrame(s)}};
+/* wird die Rolle mitten im Zug gegriffen, laeuft die Flaeche unten weich zu Ende */
+const ausklang=()=>{if(nach)return;if(!ein.length)tonVor();const p0=kante,a0=alte.length?alte[0][1]:0,t0=performance.now(),s=t=>{const k=Math.min(1,Math.max(0,(t-t0)/260)),e=1-Math.pow(1-k,3);schiebe(p0+(1-p0)*e);if(alte.length)alte[0][1]=a0+(u-a0)*e;malen();if(k<1)nach=requestAnimationFrame(s);else{nach=0;fest();stell();weiter()}};nach=requestAnimationFrame(s)};
+const seite=i=>window.__seite&&window.__seite(i),weiter=()=>{pause=0;if(folge!=null){const w=tipp+260-performance.now();if(w>0){pause=setTimeout(weiter,w);return}/* erst wenn der Finger kurz ruht */const i=folge;folge=null;if(i!=akt)beginne(i,1.6)}};
+const beginne=(i,v)=>{erst=zieht=false;wart=null;if(!bild[i+1]){wartet=i;schnell(i).then(()=>{if(wartet==i){wartet=null;beginne(i,v)}});return}
+ alte=grund<0?[]:[[grund,Math.max(u,-1)]];ziel=Math.max(u>.35?u:.70,.35,...alte.map(a=>a[1]));akt=i;laeuft=true;seite(i);farbe(i);zug(2100,v)};
+/* schnelles Tippen: hoechstens ein Zug laeuft, es zaehlt immer nur die zuletzt gewaehlte Folie */
+const waehle=i=>{if(kaputt){if(i!=akt){akt=i;druck(i);seite(i)}return}if(i==wahl)return;wahl=i;tipp=performance.now();druck(i);
+ if(!bereit){akt=i;farbe(i);seite(i);return}
+ if(lauf||nach||pause){folge=null;if(i==akt)return;if(lauf&&fort<.12&&bild[i+1]){akt=i;farbe(i);tonVor();toene();seite(i)}else{folge=i;schnell(i)}return}
+ wartet=null;if(i!=akt||laeuft)beginne(i)};window.__waehle=waehle;
+let erst=true;{const g='linear-gradient(115deg,#d3d3d6,#a9a9ae 70%)',t=fl.cloneNode(true);fl.firstChild.style.background=g;t.classList.add('falten');neuFl.classList.add('neu');schn(neuFl,0);fl.after(neuFl,t);halle.classList.add('fest');halle.style.backgroundColor='#bebec2';farbe(0);tonE(halle,0)}
 /* Auto: Maske trennt lackierte Flaechen von Glas, Scheinwerfer, Grill und Raedern */
 const cx=cv.getContext('2d',{alpha:false}),lade=s=>new Promise((r,x)=>{let n=0;const f=()=>{const i=new Image;i.onload=()=>{const ok=()=>r(i);i.decode?(i.decode().then(ok,ok),setTimeout(ok,2500)):ok()};i.onerror=()=>n<3?setTimeout(f,[1500,4000,1e4][n++]):x();i.src=n?s+(s.includes('?')?'&':'?')+'r='+n:s};f()});
 const BW=1000,BH=1196,bild=[];let C0=null,M0=null;const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},mx=(a,b,t)=>a+(b-a)*t;
@@ -357,19 +384,21 @@ const foliereTeile=function*(f,art){const k=document.createElement('canvas');k.w
   if(art==1){const k=Math.max(0,Math.min(1,L*1.25-.12+((p%BW)/BW-.45)*.3)),s1=ss(.05,.5,k),s2=ss(.45,.95,k),h=.25+.75*Math.min(L/.5,1.5),g=ss(.66,1.05,L)*.55;for(let c=0;c<3;c++)d[i+c]=mx(C0[i+c],mx(mx(mx(A[c],B[c],s1),E[c],s2)*h,G[c],g)*255,w)}
   else for(let c=0;c<3;c++)d[i+c]=mx(C0[i+c],mx(T[q*3+c],T[q*3+3+c],fr)*255,w)}
  x.putImageData(D,0,0);return k};
-const foliere=(f,art)=>{const g=foliereTeile(f,art);let r;do r=g.next();while(!r.done);return r.value};let rollt=-1e4,finger=0;addEventListener("scroll",()=>rollt=performance.now(),{passive:true});addEventListener("touchstart",()=>finger=1,{passive:true});["touchend","touchcancel"].forEach(n=>addEventListener(n,()=>{finger=0;rollt=performance.now()},{passive:true}));
-const holTeile=async i=>{if(bild[i+1])return;const g=i<0?foliereTeile([.68,.685,.69],2):foliereTeile(F[i][1],F[i][2]);let r;while(!(r=g.next()).done)do await new Promise(w=>setTimeout(w,finger||performance.now()-rollt<350?120:4));while(finger||performance.now()-rollt<350);bild[i+1]=bild[i+1]||r.value};
-const hol=i=>bild[i+1]??(bild[i+1]=i<0?foliere([.68,.685,.69],2):foliere(F[i][1],F[i][2]));
-malen=()=>{if(!bereit)return;const a=mass0.w/mass0.h,ia=BW/BH,q=a>ia?[0,oben(a),BW,BW/a]:[(BW-BH*a)/2,0,BH*a,BH],R=wz.offsetWidth*.5/mass0.w,w=cv.width,h=cv.height;
+const gen=[],schritt=i=>{if(bild[i+1])return true;const r=(gen[i+1]||(gen[i+1]=i<0?foliereTeile([.68,.685,.69],2):foliereTeile(F[i][1],F[i][2]))).next();if(r.done){bild[i+1]=r.value;gen[i+1]=null}return r.done};let rollt=-1e4,finger=0;addEventListener("scroll",()=>rollt=performance.now(),{passive:true});addEventListener("touchstart",()=>finger=1,{passive:true});["touchend","touchcancel"].forEach(n=>addEventListener(n,()=>{finger=0;rollt=performance.now()},{passive:true}));
+const holTeile=async i=>{while(!schritt(i))do await new Promise(w=>setTimeout(w,finger||performance.now()-rollt<350?120:4));while(finger||performance.now()-rollt<350)};
+/* gerade gewaehlt: in kurzen Stuecken sofort fertig rechnen, ohne ein Bild auszulassen */
+const schnell=async i=>{for(;;){const e=performance.now()+8;do if(schritt(i))return;while(performance.now()<e);await new Promise(w=>setTimeout(w,0))}};
+const hol=i=>{while(!schritt(i));return bild[i+1]};
+malen=()=>{if(!bereit)return;const a=mass0.w/mass0.h,ia=BW/BH,q=a>ia?[0,oben(a),BW,BW/a]:[(BW-BH*a)/2,0,BH*a,BH],R=mass0.r*.5/mass0.w,w=cv.width,h=cv.height;
  cx.imageSmoothingQuality='high';const teil=(b,von,bis)=>{von=Math.max(0,von);bis=Math.min(1,bis);if(bis<=von)return;cx.save();cx.beginPath();cx.rect(Math.round(von*w),0,Math.round(bis*w)-Math.round(von*w),h);cx.clip();cx.drawImage(b,...q,0,0,w,h);cx.restore()};
  const X=u+R;teil(hol(akt),0,X);let v=X;for(const[i,a]of alte){const y=Math.max(v,a+R);teil(hol(i),v,y);v=y}teil(hol(-1),v,1)};
 mass();u=start();stell();
 const luft=()=>new Promise(r=>setTimeout(r,0)),gezeigt=window.__auf.then(()=>new Promise(r=>{requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,0)));setTimeout(r,1200)}));gezeigt.then(()=>{W0.classList.add('da');const h=$('h1'),m=()=>{const s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';s.setAttribute('aria-hidden','true');s.textContent='angezogen';h.append(s);const w=s.getBoundingClientRect().width,c=getComputedStyle(h);s.remove();W0.classList.toggle('wortlang',w>(h.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight))*1.03)};m();document.fonts&&document.fonts.ready.then(m);addEventListener('resize',m)});let hf;const himmel=new Promise(r=>{hf=r;setTimeout(r,2000)});
-jrNach().then(()=>Promise.all([lade('auto_s_hell.webp'),lade('auto_s_maske.webp')])).then(async([a,m])=>{await gezeigt;await himmel;await luft();const k=document.createElement('canvas');k.width=BW;k.height=BH;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(a,0,0,BW,BH);C0=x.getImageData(0,0,BW,BH).data;x.drawImage(m,0,0,BW,BH);M0=x.getImageData(0,0,BW,BH).data;await luft();await holTeile(-1);await holTeile(akt);hol(akt);await luft();bereit=true;malen();cv.style.opacity=1;setTimeout(()=>{if(erst&&!lauf){erst=false;zug(2300)}},ruhig?0:300);
- /* uebrige Folien in Ruhe vorbereiten */let n=1;let gebl=0;addEventListener('scroll',()=>gebl=performance.now(),{passive:true});const vor=()=>{if(performance.now()-gebl<350)return void setTimeout(vor,250);if(n<F.length)holTeile(n++).then(()=>setTimeout(vor,250))};setTimeout(vor,2900)}).catch(()=>{fest();kaputt=true;akt=5;fl.firstChild.style.background=F[5][4];farbe(5);fo.style.visibility='hidden';window.__seite&&window.__seite(5);const b=bu.querySelector('img');{const o=new Image;o.onload=()=>b.src=o.src;o.src='auto_s_hell.webp'}if(b.complete&&!b.naturalWidth)b.style.visibility='hidden';cv.remove();wz.style.display='none';b.addEventListener('load',()=>b.style.visibility='')});
-let zieht=false,x0=0,u0=0,wart=null;const los=(el,x)=>{if(lauf){cancelAnimationFrame(lauf);lauf=0}erst=false;fest();zieht=true;x0=x;if(el==cv){const r=cv.getBoundingClientRect();u=gz((x-r.left-wz.offsetWidth/2)/r.width)}u=gz(u);u0=u;stell()};const gz=v=>Math.max(.02,Math.min(1-wz.offsetWidth/mass0.w-.01,v));
+jrNach().then(()=>Promise.all([lade('auto_s_hell.webp'),lade('auto_s_maske.webp')])).then(async([a,m])=>{await gezeigt;await himmel;await luft();const k=document.createElement('canvas');k.width=BW;k.height=BH;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(a,0,0,BW,BH);C0=x.getImageData(0,0,BW,BH).data;x.drawImage(m,0,0,BW,BH);M0=x.getImageData(0,0,BW,BH).data;await luft();await holTeile(-1);while(!bild[akt+1])await(wahl?schnell:holTeile)(akt);await luft();while(!bild[akt+1])await schnell(akt);messen();bereit=true;malen();cv.style.opacity=1;setTimeout(()=>{if(erst&&!lauf){erst=false;zug(2300)}},ruhig?0:300);
+ /* uebrige Folien in Ruhe vorbereiten */let n=1;let gebl=0;addEventListener('scroll',()=>gebl=performance.now(),{passive:true});const vor=()=>{if(performance.now()-gebl<350)return void setTimeout(vor,250);if(n<F.length)holTeile(n++).then(()=>setTimeout(vor,250))};setTimeout(vor,2900)}).catch(()=>{kaputt=true;cancelAnimationFrame(lauf);lauf=0;akt=wahl=5;farbe(5);laeuft=true;fest();druck(5);fo.style.visibility='hidden';window.__seite&&window.__seite(5);const b=bu.querySelector('img');{const o=new Image;o.onload=()=>b.src=o.src;o.src='auto_s_hell.webp'}if(b.complete&&!b.naturalWidth)b.style.visibility='hidden';cv.remove();wz.style.display='none';b.addEventListener('load',()=>b.style.visibility='')});
+let zieht=false,x0=0,u0=0,wart=null;const los=(el,x)=>{if(folge!=null||wartet!=null)return false;if(lauf){cancelAnimationFrame(lauf);lauf=0}erst=false;zieht=true;x0=x;if(el==cv){const r=cv.getBoundingClientRect();u=gz((x-r.left-mass0.r/2)/r.width)}u=gz(u);u0=u;if(laeuft)ausklang();stell();return true};const gz=v=>Math.max(.02,Math.min(1-wz.offsetWidth/mass0.w-.01,v));
 for(const el of[cv,wz]){el.addEventListener('pointerdown',e=>{if(!bereit)return;if(e.pointerType=='touch')wart=e.clientX;else los(el,e.clientX);try{el.setPointerCapture(e.pointerId)}catch{}});
- el.addEventListener('pointermove',e=>{if(wart!=null&&Math.abs(e.clientX-wart)>6){wart=null;los(el,e.clientX)}if(zieht){u=gz(u0+(e.clientX-x0)/mass0.w);stell()}});for(const n of['pointerup','pointercancel'])el.addEventListener(n,e=>{if(wart!=null&&n=='pointerup'&&el==cv)los(el,e.clientX);wart=null;zieht=false})}
+ el.addEventListener('pointermove',e=>{if(wart!=null&&Math.abs(e.clientX-wart)>6&&los(el,e.clientX))wart=null;if(zieht){u=gz(u0+(e.clientX-x0)/mass0.w);stell()}});for(const n of['pointerup','pointercancel'])el.addEventListener(n,e=>{if(wart!=null&&n=='pointerup'&&el==cv)los(el,e.clientX);wart=null;zieht=false})}
 gr.addEventListener('keydown',e=>{const s={ArrowLeft:-.05,ArrowRight:.05}[e.key];const pe={Home:0,End:1}[e.key];if((s||pe!=null)&&!lauf){e.preventDefault();u=gz(s?u+s:pe);stell()}});
 new ResizeObserver(()=>{if(bu.clientWidth<200)return;mass();if(!lauf&&(bereit||erst))u=erst?start():gz(u);stell()}).observe(halle);
 /* Sternenhimmel */
@@ -470,17 +499,17 @@ $$('dialog').forEach(x=>x.addEventListener('click',e=>{if(performance.now()-auf<
 const F=window.__F;/* Kartenfolie und Rollenfarben zu den Folien aus dem ersten Bild */
 const N=[['linear-gradient(100deg,#b9d4e1,#8db2c5)','#86aabd','#bcd5e1','#759aae'],['linear-gradient(100deg,#1d1d20,#3b3c42)','#2c2d31','#54555b','#1d1d20'],['linear-gradient(100deg,#7c0b13,#b3141f)','#9c101a','#cf3a43','#7c0b13'],['linear-gradient(100deg,#4f5458,#6c7175)','#6d7276','#989da0','#565b5f'],['linear-gradient(100deg,#3b2f6d,#743a74 58%,#ad6148)','#4a3a86','#8a4480','#c98468'],['linear-gradient(100deg,#50513b,#77785d)','#7b7c61','#a3a485','#5f6048']];
 const T=F.map((f,i)=>[f[6],N[i][0],f[5],N[i].slice(1)]);
-const gr=$('.grund'),wa=$('.walze'),pr=$('.proben'),na=$('.traegt b');let unten=$('.lage'),lauf=null,akt=0;
+const gr=$('.grund'),wa=$('.walze'),pr=$('.proben'),na=$('.traegt b');let unten=$('.lage'),oben=unten.cloneNode(true),lauf=null,akt=0,naechst=null;oben.style.display='none';unten.after(oben);
 const ton=(e,t)=>t[0].forEach((c,i)=>e.style.setProperty('--s'+(i+1),c));
-const setz=i=>{if(i==akt)return;akt=i;const t=T[i];
- [...pr.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));na.textContent=i==4?'Farbwechselfolie':F[i][0];
- t[3].forEach((c,j)=>W.style.setProperty('--r'+(j+1),c));W.style.setProperty('--k',t[1]);W.style.setProperty('--seite',t[0][0]);
- if(lauf)lauf();
- const neu=unten.cloneNode(true);ton(neu,t);unten.after(neu);
- const fertig=()=>{if(!lauf)return;lauf=null;a.cancel();b.cancel();wa.style.display='none';alt.remove()},alt=unten;unten=neu;
- const o={duration:ruhig?1:1500,easing:'cubic-bezier(.4,.05,.35,1)',fill:'both'},w=gr.clientWidth;wa.style.display='block';
- const a=neu.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],o),b=wa.animate([{transform:'translateX(0)'},{transform:`translateX(${w}px)`}],o);
- lauf=fertig;b.onfinish=()=>lauf==fertig&&fertig()};
+const toene=i=>{const t=T[i];na.textContent=i==4?'Farbwechselfolie':F[i][0];
+ t[3].forEach((c,j)=>W.style.setProperty('--r'+(j+1),c));W.style.setProperty('--k',t[1]);W.style.setProperty('--kt',t[2]);W.style.setProperty('--seite',t[0][0])};
+const setz=i=>{if(lauf){if(i==akt){naechst=null;return}if(lauf.a.currentTime<300){akt=i;toene(i);ton(oben,T[i])}else{naechst=i;lauf.a.updatePlaybackRate(3.5);lauf.b.updatePlaybackRate(3.5)}return}
+ if(i==akt)return;const g=gr.getBoundingClientRect(),w=gr.clientWidth;akt=i;toene(i);
+ if(g.top>innerHeight+200||g.bottom<-200){ton(unten,T[i]);return}/* nicht im Bild: ohne zweite Ebene */
+ ton(oben,T[i]);unten.after(oben);oben.style.display='';
+ const o={duration:ruhig?1:1500,easing:'cubic-bezier(.4,.05,.35,1)',fill:'both'};wa.style.display='block';
+ const a=oben.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],o),b=wa.animate([{transform:'translateX(0)'},{transform:`translateX(${w}px)`}],o);
+ lauf={a,b};b.onfinish=()=>{lauf=null;[unten,oben]=[oben,unten];oben.style.display='none';a.cancel();b.cancel();wa.style.display='none';if(naechst!=null){const n=naechst;naechst=null;setz(n)}}};
 F.forEach((f,i)=>{const p=document.createElement('button');p.innerHTML='<i></i>';p.firstChild.style.setProperty('--f',f[3]);p.setAttribute('aria-label',f[0]);p.title=f[0];p.setAttribute('aria-pressed',i==0);p.onclick=()=>window.__waehle(i);pr.append(p)});window.__seite=setz;
 /* Schimmer wandert mit dem Blickwinkel, also mit dem Scrollen */
 let bild=0;const P=1600/Math.cos(12*Math.PI/180),sch=()=>{bild=0;const y=(scrollY*.45)%P;$$('.schimmer').forEach(s=>s.style.transform=`translate3d(0,${y}px,0)`)};
