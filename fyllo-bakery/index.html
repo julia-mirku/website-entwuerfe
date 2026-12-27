@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23B89F78'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='44' fill='%23FBF6EA'%3Ef%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="img/pita_form-g.webp" imagesrcset="img/pita_form-s-g.webp 606w, img/pita_form-g.webp 1212w" imagesizes="(max-width:820px) 91vw, 48vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/loch31-g.webp"><link rel="preload" as="image" href="img/stueck31-g.webp">
 <script>(function(d){d.classList.add('baut');window.__auf=function(){d.classList.remove('baut')};setTimeout(__auf,4000)})(document.documentElement)</script>
 <style>.baut body>*{visibility:hidden}</style>
 <style>
@@ -621,13 +622,21 @@ h3,.fam dt,.anlass li{color:var(--leise)}
   var FO=P.querySelector('img');var fertig=false,gesehen=false;
   // der Teig weiter unten laedt erst, wenn der erste Bildschirm steht
   var los1=false;function teig(){if(los1)return;los1=true;[].forEach.call(document.querySelectorAll('#teig img[data-src]'),function(b){if(b.dataset.srcset)b.srcset=b.dataset.srcset;b.src=b.dataset.src})}setTimeout(teig,5000);
-  function demo(){if(fertig&&gesehen)setTimeout(function(){mass();if(offen<0&&!zieh&&!P.classList.contains('benutzt')){offen=11;los()}},450)}
+  // das erste Stueck wartet nur auf seine eigenen zwei Bilder und darauf, dass die Pita ganz zu sehen ist
+  var eins=false,start=false,steht=0;
+  function demo(){if(start||!eins||!gesehen)return;start=true;requestAnimationFrame(schau)}
+  function schau(z){if(document.documentElement.classList.contains('baut')||P.classList.contains('wartet')){requestAnimationFrame(schau);return}
+    if(!steht)steht=z;if(z-steht<150||getComputedStyle(FO).opacity<.99){requestAnimationFrame(schau);return}
+    mass();if(offen<0&&!zieh&&!P.classList.contains('benutzt')){offen=11;los()}setTimeout(function(){ruhe=true;danach()},ruhig?0:1100)}
+  // der Teig darunter kommt nach der Bewegung oder beim ersten Blaettern, damit nichts ruckelt
+  var ruhe=false;function danach(){if(fertig&&ruhe)teig()}
+  addEventListener('scroll',teig,{passive:true,once:true});
   var D={"st":[[70.957,41.455,26.65,19.036,0.992,0.13,20],[67.822,51.607,28.63,28.173,0.816,0.578,21],[61.386,56.853,26.155,37.986,0.43,0.903,22],[40.347,59.222,26.733,37.986,-0.094,0.996,23],[15.017,55.076,38.284,40.355,-0.603,0.798,24],[2.723,47.8,44.719,31.641,-0.93,0.368,25],[3.053,25.635,41.584,26.311,-0.99,-0.142,26],[8.911,9.306,39.521,30.626,-0.817,-0.577,27],[27.97,3.046,27.228,31.557,-0.468,-0.884,28],[49.587,3.384,19.307,30.203,0.027,-1.0,29],[62.541,11.337,22.442,26.565,0.562,-0.827,30],[67.657,24.196,27.64,19.882,0.923,-0.385,31],[43.152,31.641,28.548,28.934,0.301,-0.954,32]],"m":[0.6188,0.4602],"k":[0.582,0.4659],"rk":[0.1351,0.1415,0.1355,0.1442,0.1359,0.14,0.1355,0.1348,0.1341,0.1388,0.1419,0.1446,0.1513,0.151,0.1579,0.159,0.1548,0.1519,0.144,0.1393,0.136,0.1327,0.1302,0.1334]},ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,T=[],offen=-1,hover=-1,zieh=null,raf=0,letzt=0,G=0,an=false;
   function bau(){if(an)return;an=true;D.st.forEach(function(e,i){
     var k=document.createElement('div');k.className='stk';k.style.cssText='left:'+e[0]+'%;top:'+e[1]+'%;width:'+e[2]+'%;height:'+e[3]+'%';
     k.innerHTML='<img class="loch" src="img/loch'+e[6]+'-g.webp" alt="" width="10" height="10"><div class="heb"><img class="dick" src="img/stueck'+e[6]+'-g.webp" alt="" width="10" height="10"><img src="img/stueck'+e[6]+'-g.webp" alt="" width="10" height="10"></div>';
     P.appendChild(k);T.push({k:k,l:k.children[0],h:k.children[1],d:k.children[1].children[0],r:[e[4],e[5]],p:[0,0],s:[0,0],v:[0,0],da:false})});
-    Promise.all(T.map(function(t){return Promise.all([].map.call(t.k.querySelectorAll('img'),da)).then(function(){t.k.classList.add('gut')})})).then(function(){P.classList.add('bereit');fertig=true;demo();teig()})}
+    Promise.all(T.map(function(t){return Promise.all([].map.call(t.k.querySelectorAll('img'),da)).then(function(){t.k.classList.add('gut');if(t===T[11]){eins=true;demo()}})})).then(function(){P.classList.add('bereit');fertig=true;danach()})}
   function da(b){return new Promise(function(ok){function g(){if(b.naturalWidth){b.removeEventListener('load',g);b.decode?b.decode().then(ok,ok):ok()}}if(b.complete&&b.naturalWidth)g();else b.addEventListener('load',g)})}
   function mass(){G=P.offsetHeight}
   function zielVon(i){if(zieh&&zieh.i===i)return zieh.z;var s=i===offen?(i===12?.24:.115)*G:i===hover?.018*G:0;return[T[i].r[0]*s,T[i].r[1]*s]}
