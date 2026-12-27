@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#EFE5D4">
 <link rel="preload" as="image" href="img2/fass_k.webp" media="(max-width:600px)" fetchpriority="high"><link rel="preload" as="image" href="img/teller_k.webp" media="(max-width:600px)" fetchpriority="high">
 <link rel="preload" as="image" href="img2/fass_g.webp" media="(min-width:600.02px)" fetchpriority="high"><link rel="preload" as="image" href="img/teller_g.webp" media="(min-width:600.02px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/reibe_g.webp" fetchpriority="high"><link rel="preload" as="image" href="img/kaese.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/reibe_g.webp" fetchpriority="high"><link rel="preload" as="image" href="img/kaese.webp" fetchpriority="high"><link rel="preload" as="image" href="img/spaene.webp"><link rel="preload" as="image" href="img/spaene_schatten.webp">
 <link rel="icon" href="img/logo_320.webp">
 <link rel="expect" href="#aufgebaut" blocking="render">
 <script>/* gewaehlte Farbe vor dem ersten Bild */(function(){var f="hell";try{f=(/[?&]farbe=(hell|nacht)/.exec(location.search)||[])[1]||f}catch(e){}if(f==="nacht"){document.documentElement.removeAttribute("data-farbe");document.querySelector("meta[name=theme-color]").content="#33264F"}})()</script>
@@ -642,7 +642,10 @@ new IntersectionObserver(function(e){sicht=e[0].isIntersecting;if(sicht&&(luft.l
 function hol(b,u,n){b.onerror=function(){if(n<3)setTimeout(function(){hol(b,u,n+1)},[1500,4000,10000][n])};b.src=u+(n?'?r='+n:'')}
 /* Kaese erst zeichnen, wenn Spaene und Teller fertig dekodiert sind, hoechstens 2,5 s warten */
 function dekod(b){return b&&b.decode?b.decode().catch(function(){}):Promise.resolve()}
-sp.onload=function(){Promise.race([Promise.all([sp,schat,te.querySelector('img')].map(dekod)),new Promise(function(j){setTimeout(j,2500)})]).then(function(){return gezeigt}).then(function(){toene();if(ruhig)setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700);else if(!halten)allein(600)})};schat=new Image();nachTeller(function(){hol(schat,'img/spaene_schatten.webp',0);hol(sp,'img/spaene.webp',0);});
+schat=new Image();
+/* 27.12: Spaene werden vorbereitet, waehrend das Bild laedt. Sobald es steht, beginnt die Reibe nach 0,15 s; fehlt noch etwas, beginnt sie, wenn es da ist */
+sp.onload=function(){Promise.race([Promise.all([sp,schat].map(dekod)),new Promise(function(j){setTimeout(j,2500)})]).then(function(){toene();return gezeigt}).then(function(){if(ruhig)setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700);else if(!halten)allein(150)})};
+hol(schat,'img/spaene_schatten.webp',0);hol(sp,'img/spaene.webp',0);
 /* ---------- Der gedeckte Tisch: so viele Gaeste, so viele Teller ---------- */
 var TE=['carbonara','caprese','risotto','amatriciana','totani','gamberi','pesto','cinghiale'],PL=[],gedeckt=false,peA=0;
 /* Ein Teller erscheint erst, wenn sein Foto geladen und dekodiert ist: sonst sieht man nur Schatten und Kaese */
