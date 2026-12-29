@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autowerkstatt Disic Stop · Ivica Disic</title>
+<meta name="description" content="Autoreparaturen, Service, Pneuservice, MFK-Vorbereitung und Occasionen bei Ivica Disic. Telefon 076 539 03 96.">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#d8dde2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b5121b'/%3E%3Cpath d='M16 6l8.7 5v10L16 26l-8.7-5V11z' fill='%231c2125'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/wand.webp" fetchpriority="high">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/Barlow-400.woff2) format("woff2")}@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/Barlow-600.woff2) format("woff2")}@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/BarlowCondensed-600.woff2) format("woff2")}
+:root{--t:#1c2125;--t2:#4a535b;--rot:#b5121b;--rot2:#98090f;--blau:#1b6698;--karte:#f8f9fa;--rand:#b9c2c9;--dunkel:#22272b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Barlow,system-ui,sans-serif;color:var(--t);background:#d8dde2 url(img/blech.webp) 0 0/288px;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.06;letter-spacing:.002em}
+h2{font-size:clamp(31px,3.1vw,44px)}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blau);outline-offset:3px}
+.innen{width:min(1320px,100% - 40px);margin-inline:auto}
+.karte{background:var(--karte);border-radius:6px;box-shadow:0 1px 0 #fff inset,0 2px 3px #1c212526,0 12px 24px -14px #1c212566;transition:box-shadow .3s,background .3s}
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:20;background:#e9ecefF2;box-shadow:0 1px 0 var(--rand);transition:translate .4s ease}
+.kopf.weg{translate:0 -110%}
+.kopf .innen{height:60px;display:flex;align-items:center;gap:30px}
+.name{font:600 25px/1 "Barlow Condensed";text-decoration:none;margin-right:auto;white-space:nowrap;transition:color .25s}
+.name:hover{color:var(--rot)}
+.kopf nav{display:flex;gap:26px}
+.kopf nav a{text-decoration:none;font-weight:600;font-size:16px;padding:8px 0;box-shadow:0 0 0 var(--rot);transition:color .25s,box-shadow .25s}
+.kopf nav a:hover{color:var(--rot);box-shadow:0 2px 0 var(--rot)}
+.ruf{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--rot);color:#fff;font-weight:600;text-decoration:none;border:0;border-radius:6px;padding:0 20px;height:50px;white-space:nowrap;transition:background .25s,box-shadow .25s}
+.ruf:hover{background:var(--rot2);box-shadow:0 6px 16px -6px #98090f}
+.ruf svg{width:19px;height:19px;flex:none}
+.kopf .ruf{height:42px;padding:0 16px}
+/* Erster Block */
+.erst{display:grid;grid-template-columns:minmax(350px,31%) 1fr;gap:clamp(24px,3vw,44px);align-items:stretch;padding-block:22px 0}
+.links{display:flex;flex-direction:column;justify-content:center;gap:24px;min-width:0;padding:26px}
+.tafel{display:flex;flex-direction:column;gap:18px}
+h1{font-size:clamp(38px,3.6vw,54px)}
+.wahl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wahl button{min-height:46px;padding:6px 12px;text-align:left;border:0;border-radius:6px;background:#eceff1;box-shadow:0 0 0 1px var(--rand) inset;font-weight:600;font-size:16px;line-height:1.2;transition:background .25s,color .25s,box-shadow .25s}
+.wahl button:hover{background:#fff;box-shadow:0 0 0 2px var(--rot) inset}
+.wahl button[aria-pressed=true]{background:var(--dunkel);color:#fff;box-shadow:none}
+.wahl button[aria-pressed=true]:hover{background:#343b41}
+.feld{display:grid}
+.feld p{grid-area:1/1;opacity:0;transition:opacity .25s;pointer-events:none}
+.feld p.an{opacity:1;transition:opacity .35s .15s}
+/* Wand */
+.buehne{position:relative;min-height:clamp(440px,calc(100vh - 122px),610px);border-radius:8px;overflow:hidden;background:#3b4146;box-shadow:0 0 0 1px #1c212555,0 18px 34px -20px #1c2125aa;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wand{position:absolute;left:0;top:0}
+.wand>img{position:absolute;display:block}
+.wand .foto{left:0;top:0;width:100%;height:100%}
+.leer{opacity:0;transition:opacity .2s}
+.schleier{position:absolute;inset:0;background:#14181b;opacity:0;transition:opacity .5s;pointer-events:none}
+.offen .schleier{opacity:.56}.offen .griff::after{opacity:.42}.offen .griff:hover::after{opacity:1}.offen .griff.leer2::after{opacity:0}
+.griff{position:absolute;border:0;background:none;padding:0;cursor:grab;border-radius:50%}
+.griff::after{content:"";position:absolute;inset:0;border-radius:45%;background:radial-gradient(closest-side,#ffffff70,#fff0);opacity:0;transition:opacity .25s}
+.griff:hover::after{opacity:1}
+.zieht,.zieht .griff,.zieht .nuss{cursor:grabbing}
+.nuss{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden;will-change:transform;cursor:grab;pointer-events:none}
+.nuss.da{visibility:visible}.nuss.vorn{pointer-events:auto}
+.nuss>img{position:absolute;display:block;pointer-events:none}
+.nuss .vorne{inset:0;width:100%;height:100%}.nuss .chrom{opacity:0;max-width:none}
+.schatten{position:absolute;left:4%;top:16%;width:100%;height:96%;background:radial-gradient(closest-side,#000000b0,#0000);opacity:0;transition:opacity .4s}
+.vorn .schatten{opacity:1}
+.fenster{position:absolute;inset:0;background:#2b2725}
+.fenster img{position:absolute;display:block;opacity:0;transition:opacity .3s,filter .3s;will-change:transform}
+.vorn .fenster img{opacity:1}
+.vorn:hover .fenster img{filter:brightness(1.1)}
+.hinweis{position:absolute;left:14px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:9px;padding:8px 14px 8px 11px;border-radius:6px;background:#14181bd9;color:#fff;font-weight:600;font-size:15px;line-height:1.2;pointer-events:none;transition:opacity .4s}
+.hinweis svg{width:22px;height:14px;flex:none}
+.hinweis.still{opacity:0}
+/* Werkstatt */
+.block{padding-top:clamp(58px,6.4vw,88px)}
+.block>h2{margin-bottom:22px}
+.halle{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.bild{position:relative;overflow:hidden;border-radius:6px;background:#8b949b;box-shadow:0 2px 3px #1c212526,0 12px 24px -14px #1c212566}
+.bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .7s ease,filter .4s}
+.bild:hover img{scale:1.035;filter:brightness(1.06)}
+.bild figcaption{position:absolute;left:12px;bottom:12px;padding:5px 12px;border-radius:5px;background:#14181bd9;color:#fff;font-weight:600;font-size:15px}
+.b1{grid-column:span 7;min-height:480px}.b1 img{object-position:50% 62%}
+.zitat{grid-column:span 5;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:center;gap:20px;text-decoration:none}
+.zitat p{font:600 clamp(26px,2.45vw,35px)/1.2 "Barlow Condensed"}
+.karte.zitat:hover,.occ:hover,.stimme:hover,.zeit:hover,.ort:hover{background:#fff;box-shadow:0 0 0 2px #b5121b66,0 16px 28px -14px #1c212580}
+.st{color:#c07a00;letter-spacing:2px;font-size:19px;line-height:1}
+.occ{grid-column:span 5;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+.occ h3{font-size:32px}
+.b2{grid-column:span 7;height:330px}.b2 img{object-position:50% 42%}
+/* Bewertungen */
+.stimmen{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 20px;padding-top:14px;grid-auto-rows:1fr}
+.stimme{position:relative;padding:30px 24px 22px;display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.stimme::before,.stimme::after{content:"";position:absolute;top:-13px;width:9px;height:24px;border-radius:5px 5px 4px 4px;background:linear-gradient(90deg,#0000 0 2px,#8c959c 2px 3px,#e6eaed 4px 5px,#7e878e 7px,#0000 7px),linear-gradient(#0000,#0000);box-shadow:none}
+.stimme::before{left:30px}.stimme::after{right:30px}
+.stimme .kappe{position:absolute;top:-16px;width:9px;height:12px;border-radius:5px;background:linear-gradient(90deg,#8f0c13,#dc3a40 45%,#94080f);z-index:1}
+.kappe.l{left:30px}.kappe.r{right:30px}
+.stimme b{margin-top:auto;font-weight:600}
+.stimme.summe{background:var(--dunkel);color:#fff;justify-content:center;box-shadow:0 2px 3px #1c212526,0 12px 24px -14px #1c212566}
+.stimme.summe:hover{background:#343b41}
+.summe strong{font:600 68px/.9 "Barlow Condensed"}.summe .st{color:#f0b23c}
+.summe u{text-underline-offset:4px;font-weight:600}
+/* Kontakt */
+.kontakt{display:grid;grid-template-columns:7fr 5fr;gap:20px}
+.zeit,.ort{padding:clamp(22px,2.4vw,34px)}
+.stand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;margin-bottom:14px}
+.stand i{width:11px;height:11px;border-radius:50%;background:#8b949b;flex:none}.stand.auf i{background:#2d8a4e}
+.tage{list-style:none;padding:0}
+.tage li{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:7px 12px;margin-inline:-12px;border-radius:5px;transition:background .25s}
+.tage em{font-style:normal;white-space:nowrap;margin-right:22px;display:inline-block}
+.tage li:hover{background:#c9d2d9}
+.tage li.heute{background:var(--dunkel);color:#fff;font-weight:600}
+.tage li.heute:hover{background:#343b41}
+.ort{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.ort .bild{flex:1;align-self:stretch;min-height:130px;box-shadow:none}
+.ort h3{font-size:32px;margin-bottom:10px}.ort address{font-style:normal;font-size:19px;line-height:1.45}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px}
+.weg2{display:inline-flex;align-items:center;height:50px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;box-shadow:0 0 0 2px var(--dunkel) inset;transition:background .25s,color .25s}
+.weg2:hover{background:var(--dunkel);color:#fff}
+.fuss{margin-top:clamp(48px,5vw,70px);background:var(--dunkel);color:#dfe4e8;font-size:15px}
+.fuss .innen{padding-block:18px;display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:space-between}
+.fuss a,.fuss button{color:inherit;background:none;border:0;padding:2px 0;text-decoration:underline;text-decoration-color:#7e878e;text-underline-offset:4px;transition:color .25s}
+.fuss a:hover,.fuss button:hover{color:#ff9a9f}
+.fuss .l{display:flex;gap:18px}
+dialog{border:0;border-radius:8px;padding:30px;max-width:min(480px,100vw - 32px);margin:auto;color:var(--t);background:var(--karte)}
+dialog::backdrop{background:#14181bb0}dialog h2{font-size:32px;margin-bottom:12px}dialog p{margin-bottom:12px}
+@media(max-width:1020px){
+.kopf nav{display:none}
+.erst{grid-template-columns:1fr;gap:16px;padding-top:18px}
+.links{display:contents}h1{order:0}.buehne{order:1;min-height:0;height:min(560px,56vh)}.wahl{grid-template-columns:repeat(4,1fr)}
+.tafel{order:2;gap:14px;padding:18px;background:var(--karte);border-radius:6px;box-shadow:0 2px 3px #1c212526,0 12px 24px -14px #1c212566}
+.wahl button{text-align:center}
+.b1{min-height:400px}.b2{height:300px}.stimmen{grid-template-columns:1fr 1fr}
+.b1,.zitat{grid-column:span 6}.occ,.b2{grid-column:span 6}
+}
+@media(max-width:640px){
+body{background-size:240px}.innen{width:calc(100% - 32px)}
+.kopf .innen{height:54px}.name{font-size:23px}.kopf .ruf{width:44px;padding:0}.kopf .ruf span{display:none}
+h1 span{white-space:nowrap}.erst{padding-top:12px;gap:12px}h1{font-size:clamp(30px,9vw,40px)}.tafel{margin-top:-12px;margin-inline:-16px;padding:14px 16px 16px;border-radius:0;gap:12px}
+.buehne{height:clamp(256px,calc(100svh - 408px),430px);margin-inline:-16px;border-radius:0;box-shadow:none}
+.wahl{grid-template-columns:1fr 1fr}.wahl button{min-height:44px}
+.hinweis{left:16px;bottom:12px}
+.b1,.zitat,.occ,.b2{grid-column:1/-1}.b1{min-height:290px}.b2{height:210px}
+.halle{gap:14px}
+.stimmen{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:18px 16px 22px;scroll-padding-inline:16px;scrollbar-width:none}
+.stimmen::-webkit-scrollbar{display:none}.stimme{flex:0 0 calc(100% - 34px);scroll-snap-align:start}
+.kontakt{grid-template-columns:1fr;gap:14px}.tage li{grid-template-columns:112px 1fr}.tage em{display:block}
+.knoepfe{width:100%}.knoepfe a{flex:1}
+.fuss{font-size:14px}.fuss .innen{padding-block:14px;gap:2px 16px;justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+</style></head>
+<body>
+<header class="kopf"><div class="innen"><a class="name" href="#oben">Autowerkstatt Disic Stop</a><nav aria-label="Seite"><a href="#werkstatt">Werkstatt</a><a href="#stimmen">Bewertungen</a><a href="#kontakt">Zeiten und Kontakt</a></nav><a class="ruf" href="tel:+41765390396" aria-label="Anrufen: 076 539 03 96"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>076 539 03 96</span></a></div></header>
+<main id="oben">
+<section class="innen erst">
+<div class="links karte">
+<h1><span>Erst den Fehler</span> <span>finden,</span> <span>dann reparieren</span></h1>
+<div class="tafel">
+<div class="wahl" role="group" aria-label="Arbeiten"><button type="button" data-n="stahl" aria-pressed="false">Autoreparaturen</button><button type="button" data-n="mitte" aria-pressed="false">Service</button><button type="button" data-n="gross" aria-pressed="false">Pneuservice</button><button type="button" data-n="rot" aria-pressed="false">MFK-Vorbereitung</button></div>
+<div class="feld" aria-live="polite"><p data-n="alle" class="an">Hinter den Nüssen an der Wand sehen Sie die Arbeiten in der Werkstatt.</p><p data-n="stahl">Sie schildern am Telefon, was Ihnen am Auto auffällt, und machen gleich den Termin ab.</p><p data-n="mitte">Den Termin für den Service machen Sie direkt mit dem Mechaniker ab.</p><p data-n="gross">Reifen wechseln, wenn die Saison kommt. Ein Anruf genügt für den Termin.</p><p data-n="rot">Ihr Auto muss zur Prüfung? Hier wird es dafür vorbereitet.</p></div>
+<a class="ruf" href="tel:+41765390396"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Ivica Disic anrufen</a>
+</div></div>
+<div class="buehne" id="buehne"><div class="wand" id="wand"><img class="foto" src="img/wand.webp" alt="Werkzeugwand der Autowerkstatt Disic Stop mit Stecknüssen, Schlüsseln und Schraubendrehern" width="2200" height="1650" draggable="false"><img class="leer" id="l_stahl" src="img/leer_stahl.webp" alt="" style="left:72.817%;top:31.085%;width:16.865%;height:20.106%" draggable="false"><img class="leer" id="l_mitte" src="img/leer_mitte.webp" alt="" style="left:53.571%;top:50.926%;width:16.964%;height:14.153%" draggable="false"><img class="leer" id="l_gross" src="img/leer_gross.webp" alt="" style="left:69.841%;top:16.270%;width:17.560%;height:20.767%" draggable="false"><img class="leer" id="l_rot" src="img/leer_rot.webp" alt="" style="left:63.294%;top:77.381%;width:15.575%;height:16.799%" draggable="false"></div><div class="schleier"></div><button type="button" class="griff" id="g_stahl" aria-label="Autoreparaturen zeigen"></button><button type="button" class="griff" id="g_mitte" aria-label="Service zeigen"></button><button type="button" class="griff" id="g_gross" aria-label="Pneuservice zeigen"></button><button type="button" class="griff" id="g_rot" aria-label="MFK-Vorbereitung zeigen"></button><div class="nuss" id="n_stahl"><span class="schatten"></span><div class="fenster" style="clip-path:polygon(10.57% 56.34%,13.84% 28.00%,35.57% 9.60%,53.28% 19.38%,50.01% 47.72%,28.28% 66.12%)"><img src="img/in_reparatur.webp" alt="Hebebühne in der Werkstatt" draggable="false"></div><img class="vorne" src="img/nuss_stahl.webp" alt="" draggable="false"><img class="chrom" src="img/chrom_stahl.webp" alt="" style="left:1.92%;top:1.86%;width:97.61%;height:105.71%" draggable="false"></div><div class="nuss" id="n_mitte"><span class="schatten"></span><div class="fenster" style="clip-path:polygon(24.03% 79.38%,11.77% 71.02%,9.13% 36.55%,19.20% 11.06%,31.44% 19.42%,34.08% 53.90%)"><img src="img/in_service.webp" alt="Roter Werkzeugwagen" draggable="false"></div><img class="vorne" src="img/nuss_mitte.webp" alt="" draggable="false"><img class="chrom" src="img/chrom_mitte.webp" alt="" style="left:2.88%;top:3.22%;width:97.5%;height:95.56%" draggable="false"></div><div class="nuss" id="n_gross"><span class="schatten"></span><div class="fenster" style="clip-path:polygon(25.67% 74.42%,10.01% 61.94%,16.37% 29.93%,39.25% 11.10%,54.91% 23.57%,48.55% 55.58%)"><img src="img/in_pneu.webp" alt="Gestapelte Reifen in der Werkstatt" draggable="false"></div><img class="vorne" src="img/nuss_gross.webp" alt="" draggable="false"><img class="chrom" src="img/chrom_gross.webp" alt="" style="left:1.37%;top:2.95%;width:98.7%;height:107.06%" draggable="false"></div><div class="nuss" id="n_rot"><span class="schatten"></span><div class="fenster" style="clip-path:polygon(14.79% 59.07%,7.13% 37.85%,16.65% 14.14%,33.56% 12.03%,41.23% 33.26%,31.71% 56.96%)"><img src="img/in_mfk.webp" alt="Gabelschlüssel an der Werkzeugwand" draggable="false"></div><img class="vorne" src="img/nuss_rot.webp" alt="" draggable="false"><img class="chrom" src="img/chrom_rot.webp" alt="" style="left:1.84%;top:4.09%;width:100.61%;height:92.49%" draggable="false"></div><div class="hinweis" id="hinweis"><svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7h19M6 2 1.500 7 6 12M16 2l4.500 5-4.500 5"/></svg><span>Nuss zu sich ziehen</span></div></div>
+</section>
+<section class="innen block" id="werkstatt"><h2>Hier wird noch ehrlich repariert</h2>
+<div class="halle">
+<figure class="bild b1"><img src="img/halle.webp" alt="Werkstatt mit Hebebühne, Werkzeugwand und Reifen" loading="lazy" width="1800" height="1325"><figcaption>Blick in die Werkstatt</figcaption></figure>
+<a class="karte zitat" href="https://www.google.com/maps/search/?api=1&amp;query=Autowerkstatt%20Disic%20Stop%20Wetzikon" target="_blank" rel="noopener"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>«Bei Ivica ist mein Auto in den besten Händen. Er ist immer freundlich, gut drauf und besitzt noch echtes Mechaniker-Wissen. Statt einfach nur teure Teile auszutauschen, wird hier der Fehler gesucht und ehrlich repariert. Für mich die beste Adresse im ganzen Kanton Zürich!»</p><b>Dragoevo, Google</b></a>
+<div class="karte occ"><h3>Occasion kaufen oder verkaufen</h3><p>Ivica Disic handelt auch mit Gebrauchtwagen. Am Telefon erfahren Sie, was gerade da ist und ob Ihr Auto in Frage kommt.</p><a class="weg2" href="tel:+41765390396">Nach einem Auto fragen</a></div>
+<figure class="bild b2"><img src="img/scheibe.webp" alt="Auto in der Werkstatt, Saugheber auf der Frontscheibe" loading="lazy" width="1600" height="794"><figcaption>Frontscheibe mit Saughebern</figcaption></figure>
+</div></section>
+<section class="innen block" id="stimmen"><h2>Was Kunden sagen</h2><div class="stimmen"><a class="karte stimme" href="https://www.google.com/maps/search/?api=1&amp;query=Autowerkstatt%20Disic%20Stop%20Wetzikon" target="_blank" rel="noopener"><i class="kappe l"></i><i class="kappe r"></i><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>Ivica ist einfach Klasse. Immer nett, immer gut drauf und noch ein "echter" Mechaniker. Hier werden nicht nur Teile getauscht, hier wird noch ehrlich repariert. Klare Empfehlung für alle im Raum Wetzikon.</p><b>Jürgen Lesse</b></a><a class="karte stimme" href="https://www.google.com/maps/search/?api=1&amp;query=Autowerkstatt%20Disic%20Stop%20Wetzikon" target="_blank" rel="noopener"><i class="kappe l"></i><i class="kappe r"></i><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>Sehr kompetenter, zuverlässiger und ehrlicher Automechaniker! Top Service, saubere Arbeit und ein faires Preis-Leistungs-Verhältnis. Man merkt sofort, dass hier mit Leidenschaft und Fachwissen gearbeitet wird. Freundlicher Umgang und professionelle Beratung. Mein Auto ist hier in besten Händen. Absolut empfehlenswert!</p><b>Stefan Bisevac</b></a><a class="karte stimme" href="https://www.google.com/maps/search/?api=1&amp;query=Autowerkstatt%20Disic%20Stop%20Wetzikon" target="_blank" rel="noopener"><i class="kappe l"></i><i class="kappe r"></i><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>Sehr empfehlenswerte Garage! Der Mechaniker arbeitet äusserst professionell und zuverlässig. Der Service ist freundlich, ehrlich und auf Augenhöhe und die Preise sind fair und günstig.</p><b>Leon Starc</b></a><a class="karte stimme" href="https://www.google.com/maps/search/?api=1&amp;query=Autowerkstatt%20Disic%20Stop%20Wetzikon" target="_blank" rel="noopener"><i class="kappe l"></i><i class="kappe r"></i><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>Hallo Ivica, ich möchte mich nochmals bedanken für den tollen Service, jedesmal eine berreicherung, kann dich nur immer wieder weiterempfehlen Preisleistung Top. Weiter so!</p><b>senad jasarevic</b></a><a class="karte stimme" href="https://www.google.com/maps/search/?api=1&amp;query=Autowerkstatt%20Disic%20Stop%20Wetzikon" target="_blank" rel="noopener"><i class="kappe l"></i><i class="kappe r"></i><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>Seit jahren zufrieden. TOP arbeit. Mfk vorbereitung supper. + Gute Kaffimaschine</p><b>Goce Gjosev</b></a><a class="karte stimme summe" href="https://www.google.com/maps/search/?api=1&amp;query=Autowerkstatt%20Disic%20Stop%20Wetzikon" target="_blank" rel="noopener"><i class="kappe l"></i><i class="kappe r"></i><strong>4,8</strong><span class="st" aria-hidden="true">★★★★★</span><p>40 Bewertungen auf Google</p><u>Alle Bewertungen lesen</u></a></div></section>
+<section class="innen block" id="kontakt"><h2>Zeiten und Kontakt</h2><div class="kontakt">
+<div class="karte zeit"><p class="stand" id="stand"><i></i><span>Öffnungszeiten</span></p><ul class="tage" id="tage"><li><span>Montag</span><span><em>08:00 bis 12:00</em> <em>13:30 bis 17:00</em></span></li><li><span>Dienstag</span><span><em>08:00 bis 12:00</em> <em>13:30 bis 17:00</em></span></li><li><span>Mittwoch</span><span><em>08:00 bis 12:00</em> <em>13:30 bis 17:00</em></span></li><li><span>Donnerstag</span><span><em>08:00 bis 12:00</em> <em>13:30 bis 17:00</em></span></li><li><span>Freitag</span><span><em>08:00 bis 12:00</em> <em>13:30 bis 17:00</em></span></li><li><span>Samstag</span><span>08:00 bis 13:00</span></li><li><span>Sonntag</span><span>Geschlossen</span></li></ul></div>
+<div class="karte ort"><div class="bild"><img src="img/schluessel.webp" alt="Gabelschlüssel an der Werkzeugwand" loading="lazy" width="1400" height="700"></div><div><h3>Autowerkstatt Disic Stop</h3><address>Ivica Disic<br>Breitistrasse 25/26<br>8623 Wetzikon</address></div><div class="knoepfe"><a class="ruf" href="tel:+41765390396">076 539 03 96</a><a class="weg2" style="justify-content:center" href="https://www.google.com/maps/search/?api=1&amp;query=Autowerkstatt%20Disic%20Stop%20Wetzikon" target="_blank" rel="noopener">Route</a></div></div>
+</div></section>
+</main>
+<footer class="fuss"><div class="innen"><span class="l"><button type="button" data-d="imp">Impressum</button><button type="button" data-d="dat">Datenschutz</button></span><span><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Website von Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur zur Ansicht</span></div></footer>
+<dialog id="imp" aria-label="Impressum"><h2>Impressum</h2><p>Disic Stop Auto<br>Inhaber: Ivica Disic<br>Breitistrasse 25/26<br>8623 Wetzikon ZH</p><p>Telefon <a href="tel:+41765390396">076 539 03 96</a><br>UID: CHE-475.657.195</p><button class="ruf" type="button">Schliessen</button></dialog>
+<dialog id="dat" aria-label="Datenschutz"><h2>Datenschutz</h2><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technische Daten wie die IP-Adresse, damit die Seite angezeigt werden kann.</p><p>Die Links zu Google öffnen eine Seite von Google. Dort gelten deren Bestimmungen.</p><button class="ruf" type="button">Schliessen</button></dialog>
+<script>(function(){
+'use strict';
+var N=[{"id": "stahl", "k": [2996, 1000, 3556, 1488], "m": [31.93, 37.86, 40.67, 53.82], "f": 1}, {"id": "mitte", "k": [2220, 1600, 2784, 1908], "m": [21.61, 45.22, 23.77, 65.06], "f": 0.92}, {"id": "gross", "k": [2876, 552, 3464, 1060], "m": [32.46, 42.76, 42.76, 60.3], "f": 1.05}, {"id": "rot", "k": [2612, 2400, 3120, 2788], "m": [24.18, 35.55, 32.48, 44.8], "f": 0.9}],B=document.getElementById('buehne'),W=document.getElementById('wand'),H=document.getElementById('hinweis');
+var q=function(s,e){return (e||document).querySelector(s)},alle=function(s){return [].slice.call(document.querySelectorAll(s))};
+var offen=null,zug=null,hoch=20,S={},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+N.forEach(function(n){n.el=q('#n_'+n.id);n.griff=q('#g_'+n.id);n.leer=q('#l_'+n.id);n.innen=q('.fenster img',n.el);n.foto=q('.vorne',n.el);n.chrom=q('.chrom',n.el);n.p=0});
+/* Masse: die Nuss liegt in Endgroesse im Blatt und wird fuer den Haken verkleinert, darum bleibt sie vorn scharf */
+function messen(){
+  var w=B.clientWidth,h=B.clientHeight,s=Math.max(w/4032,h/2300),X=Math.min(Math.max(2700*s-w*.5,0),4032*s-w),Y=Math.min(Math.max(1660*s-h/2,0),3024*s-h);
+  if(w>700)X=4032*s-w;
+  S={w:w,h:h,s:s};
+  W.style.width=4032*s+'px';W.style.height=3024*s+'px';W.style.transform='translate('+-X+'px,'+-Y+'px)';
+  N.forEach(function(n){
+    var k=n.k,bw=(k[2]-k[0])*s,bh=(k[3]-k[1])*s,m=n.m,gross=Math.min(w>700?h*.56:h*.5,w>700?330:190)*n.f,f=gross/(m[3]/100*bh);
+    n.w=bw*f;n.h=bh*f;n.x0=k[0]*s-X;n.y0=k[1]*s-Y;n.s0=1/f;
+    n.x1=w*(w>700?.36:.34)-n.w*m[0]/100;n.y1=h*(w>700?.45:.43)-n.h*m[1]/100;
+    n.el.style.width=n.w+'px';n.el.style.height=n.h+'px';
+    var g2=Math.max(n.w*m[2],n.h*m[3])/100+32;n.innen.style.width=n.innen.style.height=g2+'px';n.innen.style.left=n.w*m[0]/100-g2/2+'px';n.innen.style.top=n.h*m[1]/100-g2/2+'px';
+    var gx=n.x0+bw*m[0]/100,gy=n.y0+bh*m[1]/100,gw=Math.max(52,bh*m[3]/100*1.35);
+    n.griff.style.cssText='left:'+(gx-gw/2)+'px;top:'+(gy-gw/2)+'px;width:'+gw+'px;height:'+gw+'px';
+    setzen(n,n.p,0);
+  });
+}
+function setzen(n,p,ms){
+  n.p=p;var e=n.el;
+  e.style.transition=ms?'transform '+ms+'ms cubic-bezier(.3,.05,.2,1)':'none';
+  /* Foto geht waehrend der Fahrt in die blanke Nuss ueber: erst legt sie sich darueber, dann geht das Foto weg */
+  var c=Math.min(1,p/.42),f=1-Math.max(0,Math.min(1,(p-.28)/.14)),auf=p===1;
+  n.chrom.style.transition=ms?'opacity '+ms*.42+'ms ease-in-out '+(auf?ms*.04:ms*.34)+'ms':'none';n.foto.style.transition=ms?'opacity '+ms*.16+'ms linear '+(auf?ms*.3:ms*.3)+'ms':'none';
+  n.chrom.style.opacity=c;n.foto.style.opacity=f;
+  var k=n.s0+(1-n.s0)*p;
+  e.style.transform='translate('+(n.x0+(n.x1-n.x0)*p)+'px,'+(n.y0+(n.y1-n.y0)*p)+'px) scale('+k+')';
+}
+function holen(n){n.weg&&clearTimeout(n.weg);n.weg=0;n.el.classList.add('da');n.leer.style.opacity=1;n.el.style.zIndex=++hoch}
+function zeigen(n,ms){
+  if(offen&&offen!==n)haengen(offen,ms);
+  offen=n;holen(n);n.el.getBoundingClientRect();n.el.classList.add('vorn');B.classList.add('offen');setzen(n,1,still?0:ms||620);wahl(n);hin(false);
+}
+function haengen(n,ms){
+  ms=still?0:ms||520;n.el.classList.remove('vorn');setzen(n,0,ms);blick(n,0,0);
+  n.weg=setTimeout(function(){n.el.classList.remove('da');n.leer.style.opacity=0;n.weg=0},ms+40);
+  if(offen===n){offen=null;B.classList.remove('offen');wahl(null);hin(false)}
+}
+function hin(weg){H.lastElementChild.textContent=offen?'Andere Nuss ziehen':'Nuss zu sich ziehen';H.classList.toggle('still',weg)}
+function wahl(n){
+  N.forEach(function(x){x.griff.classList.toggle('leer2',x===n)});
+  alle('.wahl button').forEach(function(b){b.setAttribute('aria-pressed',!!n&&b.dataset.n===n.id)});
+  alle('.feld p').forEach(function(p){p.classList.toggle('an',p.dataset.n===(n?n.id:'alle'))});
+}
+function blick(n,x,y,ms){n.innen.style.transition='opacity .3s,filter .3s,transform '+(ms==null?350:ms)+'ms ease-out';n.innen.style.transform='translate('+x+'px,'+y+'px)'}
+/* Ziehen: waagrecht bewegt die Nuss, senkrecht laeuft die Seite */
+function runter(n){return function(e){
+  if(e.button||zug)return;beruehrt=1;
+  zug={n:n,id:e.pointerId,x:e.clientX,y:e.clientY,von:offen===n?1:0,p:offen===n?1:0,weit:0,t:e.pointerType};
+}}
+function los(e,ab){
+  if(!zug||e.pointerId!==zug.id)return;var z=zug,n=z.n;zug=null;B.classList.remove('zieht');
+  if(!z.weit){if(!ab){z.nebenan?haengen(offen):n===offen?haengen(n):zeigen(n)}return}
+  if(ab?z.von:z.von?z.p>.72:z.p>.25)zeigen(n,420);else{offen=n;haengen(n,380)}
+}
+var beruehrt=0;
+/* irgendwo an der Wand angefasst: die naechste Nuss kommt */
+function naechste(e){var r=B.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,b=null,w=1e9;
+  N.forEach(function(n){if(n===offen)return;var g=n.griff,d=Math.hypot(g.offsetLeft+g.offsetWidth/2-x,g.offsetTop+g.offsetHeight/2-y);if(d<w){w=d;b=n}});return b}
+B.addEventListener('pointerdown',function(e){
+  var t=e.target,n=N.filter(function(n){return n.griff===t||n.el.contains(t)})[0];
+  if(n)runter(n)(e);else{runter(naechste(e))(e);if(zug&&offen)zug.nebenan=1}
+});
+N.forEach(function(n){
+  n.griff.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();beruehrt=1;offen===n?haengen(n):zeigen(n)}});
+});
+addEventListener('pointermove',function(e){
+  if(zug&&e.pointerId===zug.id){
+    var dx=e.clientX-zug.x,dy=e.clientY-zug.y,n=zug.n;
+    if(!zug.weit){if(Math.abs(dx)<6&&(zug.t!=='mouse'||Math.abs(dy)<6))return;zug.weit=1;B.classList.add('zieht');hin(true);
+      if(!zug.von){if(offen)haengen(offen);holen(n);n.el.getBoundingClientRect();n.el.classList.add('vorn');B.classList.add('offen');offen=n;wahl(n)}}
+    var d=zug.t==='mouse'?Math.hypot(dx,dy):Math.abs(dx);d=Math.max(0,d-6)/(S.w>700?210:120);
+    zug.p=zug.von?Math.max(0,1-d):Math.min(1,d);setzen(n,zug.p,0);blick(n,Math.max(-14,Math.min(14,-dx/12)),0,0);
+  }else if(offen&&e.pointerType==='mouse'&&B.contains(e.target)){
+    var r=B.getBoundingClientRect();blick(offen,-((e.clientX-r.left)/r.width-.4)*24,-((e.clientY-r.top)/r.height-.45)*24,220);
+  }
+},{passive:true});
+addEventListener('pointerup',function(e){los(e)});addEventListener('pointercancel',function(e){los(e,true)});
+B.addEventListener('dragstart',function(e){e.preventDefault()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&offen&&!q('dialog[open]'))haengen(offen)});
+alle('.wahl button').forEach(function(b){b.addEventListener('click',function(){beruehrt=1;var n=N.filter(function(n){return n.id===b.dataset.n})[0];offen===n?haengen(n):zeigen(n)})});
+messen();var br=B.clientWidth,ho=B.clientHeight;addEventListener('resize',function(){if(B.clientWidth!==br||B.clientHeight!==ho){br=B.clientWidth;ho=B.clientHeight;messen()}});
+/* Erster Eindruck: die Wand steht, dann kommt die Stahlnuss einmal nach vorn und bleibt */
+var bilder=[q('.foto',W),N[0].foto,N[0].chrom,N[0].innen].map(function(i){return i.decode?i.decode().catch(function(){}):0});
+Promise.all(bilder).then(function(){setTimeout(function(){if(!beruehrt&&!offen&&scrollY<B.offsetTop+B.offsetHeight*.7)zeigen(N[0],1000)},260)});
+/* Kopf */
+var alt=scrollY,K=q('.kopf');addEventListener('scroll',function(){var y=Math.max(0,scrollY);if(Math.abs(y-alt)<6)return;K.classList.toggle('weg',y>alt&&y>160);alt=y},{passive:true});
+/* Zeiten */
+(function(){
+  var j=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'})),T=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],
+  Z=function(d){var w=d.getDay(),k=d.getDate()+'.'+(d.getMonth()+1);if(/^(25\.12|26\.12|1\.1|2\.1)$/.test(k))return null;return w===0?[]:w===6?[[480,780]]:[[480,720],[810,1020]]},
+  u=function(m){return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2)},m=j.getHours()*60+j.getMinutes(),h=Z(j),s=q('#stand'),t='',auf=false,li=q('#tage').children[(j.getDay()+6)%7];
+  li.classList.add('heute');
+  for(var i=0;i<7;i++){var d=new Date(j);d.setDate(j.getDate()+i);if(Z(d)===null)q('#tage').children[(d.getDay()+6)%7].lastElementChild.textContent='Zeiten auf Anfrage'}
+  if(h===null)t='Heute: Zeiten auf Anfrage';else{
+    h.forEach(function(z){if(m>=z[0]&&m<z[1]){auf=true;t='Jetzt geöffnet bis '+u(z[1])}});
+    if(!auf){var r=h.filter(function(z){return z[0]>m})[0];if(r)t='Öffnet heute um '+u(r[0]);else for(i=1;i<9;i++){d=new Date(j);d.setDate(j.getDate()+i);var x=Z(d);if(x&&x.length){t='Öffnet '+T[d.getDay()]+' um '+u(x[0][0]);break}}}}
+  s.classList.toggle('auf',auf);s.lastElementChild.textContent=t;
+})();
+alle('[data-d]').forEach(function(b){b.addEventListener('click',function(){q('#'+b.dataset.d).showModal()})});
+alle('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.closest('button'))d.close()})});
+})();
+</script>
+<script>
+
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; 
+  var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null,warte=null,ziel=null,rollt=0,sy=0,WARTEN=160;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i];
+      if(r.selectorText){
+        if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
+        css+=s+'{'+r.style.cssText+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} /* gilt nur, solange kein Finger im Spiel ist */
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover|pointer/.test(m)){ /* Maus-Block: nur die Breite weiter beachten */
+          var b=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+          if(b&&!matchMedia(b).matches)continue; if(/prefers-reduced-motion:\s*reduce/.test(m))continue;
+          regeln(r.cssRules);
+        }else if(m){var v=css;css='';regeln(r.cssRules);css=v+(css?'@media '+m+'{'+css+'}\n':'')}
+        else regeln(r.cssRules);
+      }
+    }
+  }
+  function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
+  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){if(e.touches.length>1)return weg();
+    weg();H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}for(var q=ziel;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType)){ziel=null;return} zeit=Date.now();alt=[];
+    for(var n=ziel;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)}  /* echte Maus: wieder wie am Computer */
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+if(window.__bildNachladen)return;window.__bildNachladen=1;
+var WARTE=[1500,4000,10000],MAX=WARTE.length,doc=document;
+
+function mitR(u,n){/* ?r=N setzen, vorhandene Parameter und #Anker bleiben */
+  try{var x=new URL(u,doc.baseURI);if(x.protocol!=="http:"&&x.protocol!=="https:")return u;x.searchParams.set("r",n);return x.href}catch(e){return u}}
+function ohneR(u){try{var x=new URL(u,doc.baseURI);x.searchParams.delete("r");return x.href}catch(e){return u}}
+function brauchbar(u){return !!u&&!/^\s*(data:|blob:|#|about:)/i.test(u)}
+function wennOnline(f){if(navigator.onLine!==false)return f();addEventListener("online",function g(){removeEventListener("online",g);f()})}
+function srcsetMitR(s,n){return s.split(",").map(function(t){t=t.trim();var i=t.search(/\s/),u=i<0?t:t.slice(0,i),r=i<0?"":t.slice(i);return brauchbar(u)?mitR(u,n)+r:t}).join(", ")}
+
+/* ---------- Fotos <img> ---------- */
+var kaputtImg=[];
+function imgNeu(img,n){
+  var p=img.parentNode;
+  if(p&&p.tagName==="PICTURE")[].forEach.call(p.querySelectorAll("source[srcset]"),function(s){s.srcset=srcsetMitR(s.getAttribute("srcset"),n)});
+  if(img.getAttribute("srcset"))img.srcset=srcsetMitR(img.getAttribute("srcset"),n);
+  img.src=mitR(img.getAttribute("src"),n)}
+function imgFehler(img){
+  var s=img.getAttribute("src");if(!brauchbar(s))return;
+  
+  if(img.__nlWartet||!img.complete||img.naturalWidth>0)return;
+  var n=+(img.getAttribute("data-nachladen")||0);
+  if(kaputtImg.indexOf(img)<0)kaputtImg.push(img);
+  if(n>=MAX)return;/* aufgeben, nur "online" versucht es noch einmal */
+  img.setAttribute("data-nachladen",n+1);img.__nlWartet=1;
+  setTimeout(function(){wennOnline(function(){img.__nlWartet=0;imgNeu(img,n+1)})},WARTE[n])}
+function imgOk(img){var i=kaputtImg.indexOf(img);if(i>=0)kaputtImg.splice(i,1)}
+doc.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgFehler(t)},true);
+doc.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgOk(t)},true);
+function imgPruefen(){[].forEach.call(doc.images,function(img){
+  /* schon vor diesem Skript kaputt: fertig, aber ohne Breite (SVG ohne Groesse auslassen) */
+  if(img.complete&&img.naturalWidth===0&&brauchbar(img.getAttribute("src"))&&!/\.svg(\?|#|$)/i.test(img.getAttribute("src"))&&!img.hasAttribute("data-nachladen"))imgFehler(img)})}
+
+/* ---------- Hintergruende aus CSS ---------- */
+var URLRE=/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,karte={},stand={},fremd={},maske={},bild={};/* karte: absolute Adresse -> [[Stil, Basisadresse]] */
+
+var KURZ=["background","background-image","mask","-webkit-mask","mask-image","-webkit-mask-image","border-image","list-style","content","cursor"];
+function namen(st){var n=[].slice.call(st);KURZ.forEach(function(k){if(n.indexOf(k)<0&&st.getPropertyValue(k))n.push(k)});return n}
+function sammle(st,basis){if(!st)return;var N=namen(st);for(var i=0;i<N.length;i++){var v=st.getPropertyValue(N[i]);if(v.indexOf("url(")<0)continue;
+  v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;var a;try{a=ohneR(new URL(u,basis).href)}catch(e){return m}
+    var l=karte[a]=karte[a]||[];if(!l.some(function(x){return x[0]===st}))l.push([st,basis]);if(/mask/i.test(N[i]))maske[a]=1;else bild[a]=1;return m})}}
+function regeln(rs,basis){if(!rs)return;for(var i=0;i<rs.length;i++){var r=rs[i];
+  if(r.type===5)continue;/* @font-face: Schriften nicht */
+  if(r.style)sammle(r.style,basis);
+  if(r.cssRules)regeln(r.cssRules,basis)}}
+function scanne(){karte={};
+  [].forEach.call(doc.styleSheets,function(sh){var rs;try{rs=sh.cssRules}catch(e){return}regeln(rs,sh.href||doc.baseURI)});
+  [].forEach.call(doc.querySelectorAll("[style*='url(']"),function(el){sammle(el.style,doc.baseURI)})}
+function ersetze(a,n){var neu=mitR(a,n);(karte[a]||[]).forEach(function(x){var st=x[0],basis=x[1],N=namen(st);
+  /* erst die Einzelwerte; was danach noch die alte Adresse hat (Kurzschreibweise mit var()), dort ersetzen */
+  for(var i=0;i<N.length;i++){var p=N[i],v=st.getPropertyValue(p);if(v.indexOf("url(")<0)continue;
+    var w=v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;try{return ohneR(new URL(u,basis).href)===a?'url("'+neu+'")':m}catch(e){return m}});
+    if(w!==v)st.setProperty(p,w,st.getPropertyPriority(p))}})}
+function bgVersuch(a){var s=stand[a];if(s.ok||s.n>=MAX)return;var n=++s.n;
+  setTimeout(function(){wennOnline(function(){var im=new Image();if(maske[a]&&!bild[a])im.crossOrigin="anonymous";
+    im.onload=function(){s.ok=1;ersetze(a,n)};
+    im.onerror=function(){bgVersuch(a)};
+    im.src=mitR(a,n)})},WARTE[n-1])}
+function bgFehler(a){if(!karte[a])return;var s=stand[a]=stand[a]||{n:0,ok:0};if(s.ok||s.lauf)return;s.lauf=1;bgVersuch(a)}
+function bgPruefen(a,status){
+  if(!karte[a]&&!fremd[a]){scanne();if(!karte[a])fremd[a]=1}if(!karte[a]||stand[a])return;
+  if(status>=400){bgFehler(a);return}
+  if(status>=200)return;/* Browser meldet Erfolg */
+  
+  var im=new Image(),vor=abrufe(a);if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.src=a;if(im.complete&&im.naturalWidth>0)return;
+  im.onerror=function(){bgFehler(a)};
+  im.onload=function(){setTimeout(function(){if(abrufe(a)>vor)bgFehler(a)},60)}}
+function abrufe(a){try{return performance.getEntriesByName(a).length}catch(e){return 0}}
+function eintrag(e){if(/^(img|image)$/.test(e.initiatorType))return;/* <img> laeuft ueber error */
+  var a=ohneR(e.name);if(!/^https?:/.test(a))return;
+  if(!karte[a]&&!/\.(webp|png|jpe?g|gif|avif|svg)(\?|#|$)/i.test(a))return;
+  bgPruefen(a,typeof e.responseStatus==="number"?e.responseStatus:0)}
+
+function start(){scanne();imgPruefen();
+  if(window.PerformanceObserver){try{new PerformanceObserver(function(l){l.getEntries().forEach(eintrag)}).observe({type:"resource",buffered:true})}catch(e){performance.getEntriesByType("resource").forEach(eintrag)}}}
+addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einmal */
+  kaputtImg.slice().forEach(function(img){imgNeu(img,"o"+Date.now()%1e4)});
+  Object.keys(stand).forEach(function(a){var s=stand[a];if(s.ok)return;var im=new Image(),k="o"+Date.now()%1e4;if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.onload=function(){s.ok=1;ersetze(a,k)};im.src=mitR(a,k)})});
+if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
+</body></html>

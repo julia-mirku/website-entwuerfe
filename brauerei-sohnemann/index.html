@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Brauerei Sohnemann, Fischingen</title>
+<meta name="description" content="Brauerei Sohnemann, Mattias Meili und Robin Früh: buomberger, solero, ochsenbühler und kafi mara."><meta name="theme-color" content="#e4ddd0"><link rel="icon" href="img/zeichen.webp">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:F;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--lein:#e4ddd0;--text:#1c1b1a;--pap:#232225;--kreide:#f1eee7;--rand:clamp(18px,4.2vw,64px);--solero:#f6d13a;--buomberger:#8fc84c;--ochsen:#86c8e4;--mara:#68b070;--zug:cubic-bezier(.22,.7,.2,1)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{background:var(--lein) url(img/leinen.webp) 0 0/126px;color:var(--text);font:400 17px/1.5 F,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}a{-webkit-tap-highlight-color:transparent}img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}h1{font-size:clamp(34px,4.5vw,66px)}h2{font-size:clamp(28px,3.1vw,44px)}
+.papier{background:var(--pap);color:var(--kreide);border-radius:3px;box-shadow:inset 0 0 0 1px #ffffff14,0 1px 0 #fff6,0 10px 22px #2d241526}
+/* Kopf */
+.kopf{position:fixed;inset:0 0 auto;height:60px;padding:0 var(--rand);display:flex;align-items:center;gap:26px;z-index:20;transition:transform .45s var(--zug),background-color .3s,box-shadow .3s}
+.kopf.weg{transform:translateY(-101%)}.kopf.fest{background:#e4ddd0f5;box-shadow:0 1px 0 #1c1b1a1f}
+.marke{font-weight:800;font-size:24px;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}.marke img{width:38px;height:38px;border-radius:50%}
+.kopf nav{display:flex;gap:6px;margin:0 -13px 0 auto}.kopf nav a{padding:9px 13px;border-radius:3px;font-weight:600;font-size:16px;transition:background-color .2s,color .2s}
+.kopf nav .insta{display:flex;align-items:center;gap:8px}.kopf svg,.kn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;flex:none}
+/* 1 Flaschen */
+.eins{position:relative;height:max(540px,100svh);display:grid;grid-template-columns:minmax(360px,35%) 1fr;padding:60px 0 0 var(--rand);overflow:hidden;overflow:clip}
+.wort{align-self:center;padding-bottom:18px;position:relative;z-index:2}.wort p{margin:16px 0 22px;max-width:25em;font-size:18px}
+.namen{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:410px}
+.namen button{--f:var(--solero);position:relative;min-height:58px;padding:7px 14px 8px;text-align:left;color:var(--f);line-height:1.15;transition:background-color .25s,box-shadow .25s}
+.namen b{display:block;font-weight:800;font-size:19px;letter-spacing:-.02em}.namen small{font-size:14px;color:#d9d6cf;transition:color .25s}
+.namen button:after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;background:var(--f);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--zug)}
+.namen button[aria-pressed=true]:after{transform:none}.namen button[aria-pressed=true]{background:#121113}.namen button[aria-pressed=true] small{color:#fff}
+[data-b=buomberger]{--f:var(--buomberger)!important}[data-b=ochsen]{--f:var(--ochsen)!important}[data-b=mara]{--f:var(--mara)!important}
+.kn{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.kn a{min-height:50px;padding:0 20px;display:inline-flex;gap:10px;align-items:center;border-radius:3px;font-weight:700;transition:background-color .25s,color .25s,box-shadow .25s}
+.kn .voll{background:var(--text);color:var(--kreide)}.kn .rand{box-shadow:inset 0 0 0 1.5px var(--text)}
+.tisch{position:relative;min-width:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-6px}.tisch.zieht{cursor:grabbing}.tisch.hinten{cursor:pointer}
+.tisch canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}.tisch.da canvas{opacity:1}
+.tisch .bild{position:absolute;inset:6% 0 3%;display:none;justify-content:center}.tisch.ohne .bild{display:flex}.tisch .bild img{max-width:96%;max-height:100%;object-fit:contain}
+.wink{position:absolute;left:0;top:0;display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;white-space:nowrap;transition:opacity .45s;pointer-events:none}.wink.still{opacity:0}.wink svg{width:46px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Bloecke */
+.block{padding:clamp(44px,5.4vw,78px) var(--rand) 0}.block>h2{margin-bottom:clamp(18px,2vw,28px)}
+.vier{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.9vw,28px)}
+.et{display:block;align-self:start;text-align:left;width:100%}.et .flach{position:relative;display:block;height:0;padding-top:106.6%;overflow:hidden;transition:box-shadow .3s}.et .flach img{position:absolute;inset:0;width:100%;height:100%;border-radius:3px}
+.et i{position:absolute;inset:0;background:linear-gradient(105deg,#fff0 40%,#fffffff2 50%,#fff0 60%) no-repeat 0 0/300% 100%;background-position:100% 0;-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important}
+.et.an i{transition:background-position 1.3s cubic-bezier(.4,.1,.4,1);background-position:0 0}
+.et span.t{display:block;margin-top:13px;line-height:1.32;padding:0 2px;font-size:16px}.et span.t b{display:block;font-weight:800;font-size:20px;letter-spacing:-.02em}.et span.t b u{text-decoration-color:transparent;text-decoration-thickness:3px;text-underline-offset:4px;transition:text-decoration-color .3s}
+.gesch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px clamp(24px,4vw,64px);align-items:start}.gesch p{max-width:36em;font-size:18.5px}.gesch p+p{margin-top:12px}
+.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.9vw,28px)}figure{margin:0}.f{position:relative;height:0;padding-top:112%;overflow:hidden;border-radius:3px;box-shadow:0 10px 22px #2d241526}.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--zug),filter .4s}figcaption{margin-top:11px;font-weight:600;padding:0 2px}
+.stimmen{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.9vw,28px)}.st{display:flex;flex-direction:column;padding:22px 24px 20px;background:#f3eee4;border-radius:3px;box-shadow:inset 0 0 0 1px #1c1b1a24;transition:background-color .3s,box-shadow .3s}.st .s{color:#a8641a;letter-spacing:3px;font-size:17px;line-height:1;margin-bottom:12px}.st p{margin-bottom:14px}.st b{margin-top:auto;font-weight:700}
+.zwei{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(24px,3.6vw,54px);align-items:center;padding:clamp(24px,3vw,42px)}.zwei .z{width:clamp(130px,14vw,196px);height:auto;border-radius:50%}.zwei .z{transition:box-shadow .3s}.zwei .z:active{box-shadow:0 0 0 5px var(--solero)}.zwei h2{margin-bottom:12px}.zwei p{text-wrap:balance}.zwei p+p{margin-top:4px}.zwei .kn{flex-direction:column;margin:0;min-width:236px}.zwei .kn .voll{background:var(--solero);color:#1c1b1a}.zwei .kn .rand{box-shadow:inset 0 0 0 1.5px #f1eee7a0}.zwei .ad{transition:color .2s;text-decoration:underline;text-decoration-color:#f1eee766;text-underline-offset:4px}
+footer{margin-top:clamp(40px,4.6vw,64px);padding:16px var(--rand) 18px;border-top:1px solid #1c1b1a2b;display:flex;flex-wrap:wrap;gap:3px 22px;font-size:14.5px;align-items:center}footer .r{display:flex;gap:14px}footer .jr{margin-left:auto}footer a,footer button{text-decoration:underline;text-decoration-color:#1c1b1a55;text-underline-offset:3px;transition:text-decoration-color .2s,color .2s}
+dialog{margin:auto;border:0;padding:0;background:var(--lein);color:var(--text);width:min(520px,calc(100vw - 32px));border-radius:4px;box-shadow:0 24px 70px #0006}dialog:focus{outline:0}dialog::backdrop{background:#16141299}.blatt{padding:28px 28px 30px}.blatt h2{margin-bottom:14px;font-size:28px}.blatt p{margin-bottom:12px}.blatt a{text-decoration:underline}.zu{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:3px;transition:background-color .2s}.zu svg{width:22px;height:22px;margin:auto;display:block;fill:none;stroke:currentColor;stroke-width:2}
+/* Finger: nur Farbe */
+.namen button:active,.namen .tipp{background:#3a373b}.et:active .t u,.et.an .t u{text-decoration-color:var(--f)}.st:active{background:#fbf3df}.kn .voll:active{background:#454046;color:#fff}.zwei .kn .voll:active{background:#ffe683;color:#1c1b1a}.kn .rand:active{background:#1c1b1a1f}.zwei .kn .rand:active{background:#ffffff2b}.kopf nav a:active{background:#1c1b1a1f}footer a:active,footer button:active{color:#8a4c10;text-decoration-color:currentColor}.f:active img{filter:brightness(1.09) saturate(1.08)}
+@media(hover:hover){.zwei .z:hover{box-shadow:0 0 0 5px var(--solero)}.kopf nav a:hover{background:var(--text);color:var(--kreide)}.namen button:hover{background:#363338}.kn .voll:hover{background:#454046}.kn .rand:hover{background:var(--text);color:var(--kreide)}.zwei .kn .voll:hover{background:#ffe683}.zwei .kn .rand:hover{background:var(--kreide);color:var(--text)}.et:hover .flach{box-shadow:inset 0 0 0 1px #ffffff14,0 14px 30px #2d241552}.et:hover .t u{text-decoration-color:var(--f)}.f:hover img{transform:scale(1.045)}figure:hover figcaption{color:#8a4c10}.st:hover{background:#fcf5e4;box-shadow:inset 0 0 0 1.5px #a8641a}.zwei .ad:hover{color:var(--solero)}footer a:hover,footer button:hover{color:#8a4c10;text-decoration-color:currentColor}.zu:hover{background:#1c1b1a1f}.marke:hover{color:#8a4c10}}
+.kopf .marke{transition:color .2s}
+@media(max-width:1000px){.et span.t b{font-size:18px}}
+@media(max-width:820px){
+.eins{height:max(610px,100svh);max-height:1400px;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:64px 0 14px}
+.wort{display:contents}.wort h1,.wort p,.namen{margin-left:var(--rand);margin-right:var(--rand)}.wort h1{grid-row:1}.wort p{display:none}.wort .kn{display:none}.wort h1{font-size:min(9.9vw,46px)}figcaption{font-size:16px}.tisch{grid-row:2}.namen{grid-row:3;max-width:none;gap:8px}.namen button{min-height:50px;padding:5px 12px 7px}.namen b{font-size:17.5px}.namen small{font-size:13.5px}
+.gesch{grid-template-columns:1fr}.gesch p{font-size:17px}.vier{grid-template-columns:1fr 1fr;gap:20px 12px}.fotos{grid-template-columns:1fr 1fr;gap:16px 12px}.fotos figure:first-child{grid-column:1/-1}.fotos figure:first-child .f{padding-top:78%}.stimmen{grid-template-columns:1fr}
+.zwei{grid-template-columns:auto 1fr;gap:16px 18px;padding:22px 20px}.zwei .z{width:104px}.zwei .kn{grid-column:1/-1;width:100%}.zwei .kn a{justify-content:center}.zwei h2{font-size:25px;margin:0 0 9px}.zwei .d{grid-column:1/-1}
+.kopf nav a:not(.insta,.ko){display:none}.kopf nav{gap:0}.kopf nav a{min-height:44px;display:flex;align-items:center}.insta span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.kopf .insta svg{width:24px;height:24px}footer{font-size:14px;gap:2px 16px;padding-bottom:16px}footer .jr{margin-left:0}}
+@media(max-width:599px){footer{font-size:min(13px,3.38vw);letter-spacing:-.01em;line-height:1.7;gap:0 10px}footer .r{gap:10px}footer .jr{display:contents}footer .pk{display:none}footer span{white-space:nowrap}}
+@media(min-width:600px) and (max-width:820px){.wort h1{font-size:66px}.namen{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<header class="kopf"><a class="marke" href="#oben">sohnemann</a><nav aria-label="Seite"><a href="#etiketten">Etiketten</a><a href="#name">Sohnemann</a><a class="ko" href="#kontakt">Kontakt</a><a class="insta" href="https://www.instagram.com/sohnemannbier/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg><span>Instagram</span></a></nav></header>
+<main>
+<section class="eins" id="oben"><div class="wort"><h1>Bier von Sohnemann</h1><p>Vier Flaschen, vier Zeichnungen. Nehmen Sie eine in die Hand und drehen Sie sie.</p>
+<div class="namen" role="group" aria-label="Bier wählen"><button class="papier" data-b="solero" aria-pressed="true"><b>solero</b><small>passionsfrucht bier</small></button><button class="papier" data-b="buomberger" aria-pressed="false"><b>buomberger</b><small>hell</small></button><button class="papier" data-b="ochsen" aria-pressed="false"><b>ochsenbühler</b><small>alt bier</small></button><button class="papier" data-b="mara" aria-pressed="false"><b>kafi mara</b><small>oat meal stout</small></button></div>
+<div class="kn"><a class="voll" href="#kontakt">Bier anfragen</a><a class="rand" href="#etiketten">Etiketten ansehen</a></div></div>
+<div class="tisch" tabindex="0" role="slider" aria-label="Flasche drehen" aria-valuemin="-50" aria-valuemax="50" aria-valuenow="0"><canvas aria-hidden="true"></canvas><div class="bild"></div><noscript><img src="img/flaschen.webp" alt="Vier Flaschen von Sohnemann" style="position:absolute;inset:0;margin:auto;max-width:96%;max-height:100%"></noscript><div class="wink still" aria-hidden="true"><svg viewBox="0 0 46 16"><path d="M7 3 2 8l5 5M39 3l5 5-5 5M2 8c12 5 30 5 42 0"/></svg><span>Flasche drehen</span></div></div></section>
+<section class="block" id="etiketten"><h2>Vier Etiketten</h2><div class="vier"><button type="button" class="et" data-b="solero"><span class="flach papier"><img src="img/k_solero.webp" alt="Etikett solero, passionsfrucht bier" width="750" height="800" loading="lazy"><i style="-webkit-mask-image:url(img/t_solero.webp);mask-image:url(img/t_solero.webp)"></i></span><span class="t"><b><u>solero</u></b>Aufgeschnittene Passionsfrucht</span></button><button type="button" class="et" data-b="buomberger"><span class="flach papier"><img src="img/k_buomberger.webp" alt="Etikett buomberger, hell" width="750" height="800" loading="lazy"><i style="-webkit-mask-image:url(img/t_buomberger.webp);mask-image:url(img/t_buomberger.webp)"></i></span><span class="t"><b><u>buomberger</u></b>Hopfendolden und Blätter</span></button><button type="button" class="et" data-b="ochsen"><span class="flach papier"><img src="img/k_ochsen.webp" alt="Etikett ochsenbühler, alt bier" width="750" height="800" loading="lazy"><i style="-webkit-mask-image:url(img/t_ochsen.webp);mask-image:url(img/t_ochsen.webp)"></i></span><span class="t"><b><u>ochsenbühler</u></b>Ähren in Weiss</span></button><button type="button" class="et" data-b="mara"><span class="flach papier"><img src="img/k_mara.webp" alt="Etikett kafi mara, oat meal stout" width="750" height="800" loading="lazy"><i style="-webkit-mask-image:url(img/t_mara.webp);mask-image:url(img/t_mara.webp)"></i></span><span class="t"><b><u>kafi mara</u></b>Ähren in Grün</span></button></div></section>
+<section class="block" id="name"><div class="gesch"><h2>Zwei Schulfreunde, ein Spitzname</h2><div><p>Mattias Meili und Robin Früh kennen sich aus der Schulzeit und nannten sich gegenseitig Sohnemann. Als ihr Bier einen Namen brauchte, war er schon da.</p><p>2015 begannen sie in der Aumühle in Oberwangen zu brauen, später zogen sie nach Buomberg. Einen Teil des Hopfens pflanzen sie selbst an, und jede Flasche füllen und verschliessen sie von Hand.</p></div></div></section>
+<section class="block"><h2>Tasche, Kappe, Becher</h2><div class="fotos"><figure><div class="f"><img src="img/tasche.webp" alt="Schwarze Tragtasche mit sechs Flaschen Sohnemann" width="960" height="1200" loading="lazy"></div><figcaption>Tasche für sechs Flaschen</figcaption></figure><figure><div class="f"><img src="img/kappen.webp" alt="Kappen mit Lederpatch von Sohnemann" width="960" height="1200" loading="lazy"></div><figcaption>Kappe mit Lederpatch</figcaption></figure><figure><div class="f"><img src="img/becher.webp" alt="Becher von Sohnemann mit der Aufschrift Paniklinie" width="960" height="1200" loading="lazy"></div><figcaption>Becher mit Paniklinie</figcaption></figure></div></section>
+<section class="block" id="kontakt"><div class="zwei papier"><img class="z" src="img/zeichen.webp" alt="Zeichen von Sohnemann: zwei Hände in einem Kronkorken" width="560" height="560" loading="lazy"><div class="d"><h2>Offen am letzten Freitag im Monat</h2><p>17 bis 1 Uhr, an anderen Tagen auf Anfrage</p><p><a class="ad" href="https://www.google.com/maps/search/?api=1&amp;query=Brauerei+Sohnemann+Buomberg+3+8376+Fischingen" target="_blank" rel="noopener">Buomberg 3, 8376 Fischingen</a></p><p><a class="ad" href="https://www.minibierladen.ch/bier/sohnemann-spezli/" target="_blank" rel="noopener">Auch im Mini.Bierladen, Lichtensteig</a></p></div><div class="kn"><a class="voll" href="tel:+41794812126"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.6 4.4-2.3 1.7a12 12 0 0 0 5.6 5.6l1.7-2.3L20 15v4a1.6 1.6 0 0 1-1.7 1.6C10.600 20.100 3.900 13.400 3.400 5.700A1.6 1.600 0 0 1 5 4z"/></svg>079 481 21 26</a><a class="rand" href="https://www.instagram.com/sohnemannbier/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>@sohnemannbier</a></div></div></section>
+</main>
+<footer><span>Kein Verkauf von Bier an Jugendliche unter 16 Jahren</span><span class="r"><button type="button" data-recht="impressum">Impressum</button><button type="button" data-recht="datenschutz">Datenschutz</button></span><span class="jr"><span>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span><span class="pk"> · </span><span><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur&nbsp;zur&nbsp;Ansicht</span></span></footer>
+<dialog id="impressum" aria-label="Impressum" tabindex="-1" autofocus><div class="blatt"><h2>Impressum</h2><p>sohnemann gmbh<br>Lärchenweg 3<br>8374 Dussnang</p><p>Mattias Meili und Robin Früh</p><p>Telefon <a href="tel:+41794812126">079 481 21 26</a></p><p>UID CHE-364.615.909</p></div><button class="zu" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<dialog id="datenschutz" aria-label="Datenschutz" tabindex="-1" autofocus><div class="blatt"><h2>Datenschutz</h2><p>Diese Website setzt keine Cookies und hat kein Formular. Schriften und Bilder liegen auf demselben Server wie die Seite.</p><p>Beim Aufruf verarbeitet der Betreiber des Servers technische Daten wie Ihre IP-Adresse, damit die Seite angezeigt werden kann.</p><p>Für Instagram, Google Maps und den Mini.Bierladen gelten deren eigene Bestimmungen.</p></div><button class="zu" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<script>
+(function(){
+"use strict";
+var doc=document,$=function(s,w){return(w||doc).querySelector(s)},$$=function(s,w){return[].slice.call((w||doc).querySelectorAll(s))},ruhig=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* Kopfzeile: hinunter weg, hinauf wieder da */
+var kopf=$(".kopf"),alt=scrollY,sprung=0;addEventListener("scroll",function(){var y=Math.max(0,scrollY);kopf.classList.toggle("fest",y>30);if(Math.abs(y-alt)>6){kopf.classList.toggle("weg",y>alt&&y>140&&Date.now()>sprung);alt=y}},{passive:true});
+/* Rechtliches */
+$$("[data-recht]").forEach(function(b){b.addEventListener("click",function(){doc.getElementById(b.dataset.recht).showModal()})});
+$$("dialog").forEach(function(d){d.addEventListener("click",function(e){if(e.target===d||e.target.closest(".zu"))d.close()})});
+/* Licht laeuft ueber die Linie der flachen Etiketten */
+$$(".et").forEach(function(k){var zeit;function an(){if(k.classList.contains("an"))return;k.classList.add("an");clearTimeout(zeit);zeit=setTimeout(function(){k.classList.remove("an")},1450)}
+k.addEventListener("pointerenter",an);k.addEventListener("focus",an);k.addEventListener("click",function(){an();waehle(k.dataset.b);sprung=Date.now()+900;scrollTo({top:0,behavior:ruhig?"auto":"smooth"})})});
+
+/* ---------- Flaschen ---------- */
+var tisch=$(".tisch"),cv=$("canvas",tisch),wink=$(".wink"),knoepfe=$$(".namen button");
+var BIER=["solero","buomberger","ochsen","mara"],GLAS=[0,0,1,2],PI=Math.PI,MAX=50*PI/180;
+var platz=[0,1,2,3];               /* platz[i] = Bier auf Platz i, 0 ist vorn */
+var fl=BIER.map(function(n,i){return{b:i,x:0,y:0,s:1,w:ruhig?0:-.62,wz:0,v:0,von:null,ziel:null,t:1,start:0,licht:0,lz:0}});
+var gl=null,prog,U={},tex={},W=0,H=0,dpr=1,Rv=100,slots=[],laeuft=false,letzte=0,glanz=0,maus=0,mausz=0,bereit=false,hell=[0,0,0,0];
+function markiere(){knoepfe.forEach(function(k){k.setAttribute("aria-pressed",BIER.indexOf(k.dataset.b)===platz[0])})}
+function waehle(n){var b=typeof n==="number"?n:BIER.indexOf(n),i=platz.indexOf(b);if(i<1){glanz=1;weck();return}
+  var v=platz[0];platz[0]=b;platz[i]=v;markiere();
+  if(!gl){ohneGL();return}
+  [b,v].forEach(function(k){var f=fl[k];f.von={x:f.x,y:f.y,s:f.s};f.t=0;f.wz=0;f.v=0;f.heim=1});glanz=1;winkSpaeter(2600);weck()}
+knoepfe.forEach(function(k){k.addEventListener("click",function(){waehle(k.dataset.b)})});
+function ohneGL(){tisch.classList.add("ohne","da");$(".bild").innerHTML='<img alt="" src="img/flasche_'+BIER[platz[0]]+'.webp">';wink.classList.add("still")}
+
+var VS="attribute vec2 p;uniform vec4 u_f;uniform vec2 u_g;varying vec2 q;void main(){q=vec2(p.x*1.9,mix(-.62,5.40,p.y));vec2 s=vec2(u_f.x+q.x*u_f.z,u_f.y-q.y*u_f.z);gl_Position=vec4(s.x/u_g.x*2.-1.,1.-s.y/u_g.y*2.,0.,1.);}";
+var FS="precision highp float;varying vec2 q;uniform sampler2D t_g,t_k,t_e;uniform float u_w,u_m,u_l,u_a,u_px,u_h;"+
+"const float SP=.121869,CP=.992546;"+
+"float tinte(vec2 uv){vec3 c=texture2D(t_e,uv).rgb;return smoothstep(.30,.62,max(c.r,max(c.g,c.b)));}"+
+"void main(){vec4 o=vec4(0.);"+
+/* Schatten und Bernsteinlicht auf dem Leinen */
+"vec2 a=vec2((q.x-.34)/1.42,(q.y-.02)/.30);float s=exp(-dot(a,a)*1.9)*.40;vec2 b=vec2(q.x/1.02,(q.y+.03)/.135);s=max(s,exp(-pow(dot(b,b),1.6)*1.1)*.66);s*=1.-smoothstep(1.25,1.86,abs(q.x));"+
+"vec2 d=vec2((q.x-1.02)/.42,(q.y+.06)/.115);float gl=exp(-dot(d,d)*1.8)*.24*u_a;"+
+"o=vec4(vec3(.105,.075,.045)*s,s);o=vec4(vec3(.80,.42,.09)*gl,gl)+o*(1.-gl);"+
+/* Glas */
+"vec2 g=vec2((q.x+1.08)/2.159,(5.2508-q.y)/5.4227);vec4 c=vec4(0.);"+
+"if(g.x>0.&&g.x<1.&&g.y>0.&&g.y<1.){c=texture2D(t_g,g);"+
+"vec2 k=vec2((q.x+.56)/1.11818,(5.2508-q.y)/.61818);if(k.y<.86){c=vec4(0.);if(k.x>.004&&k.x<.996){float f=fract(u_w*21./6.2831853)*8.,i=floor(f),m=smoothstep(.0,1.,f-i);"+
+"c=mix(texture2D(t_k,vec2((k.x+i)/8.,k.y)),texture2D(t_k,vec2((k.x+mod(i+1.,8.))/8.,k.y)),m);}}}"+
+/* Etikett auf dem Zylinder */
+"float x=q.x/1.004;if(abs(x)<1.){float z=sqrt(1.-x*x),y=(q.y+z*SP)/CP,v=(3.22-y)/2.5;float ed=min(v,1.-v)*2.5/u_px;"+
+"if(ed>-1.){float th=asin(x),u=.5+(th-u_w)/6.2831853;vec2 uv=vec2(u,clamp(v,.002,.998));vec3 e=texture2D(t_e,uv).rgb;float kreis=1.-smoothstep(.236,.244,length(vec2((uv.x-.5)*6.2831853/2.5,uv.y-.4514)));"+
+"float ti=tinte(uv)*(1.-kreis),re=(tinte(uv+vec2(.0011,0.))-tinte(uv-vec2(.0011,0.)))*(1.-kreis);"+
+"float li=-.86+u_m*.55;float sch=(.34+.66*pow(z,.55))*(.80+.34*cos(th-li));vec3 pc=e*sch;"+
+"float streif=pow(max(0.,cos(th-li*.95)),16.);pc+=vec3(.055,.056,.060)*streif*(1.-kreis*.7);"+
+"pc+=ti*vec3(1.,.97,.9)*(streif*.20)+re*(.10+.32*streif)*vec3(1.);"+
+"float lz=exp(-pow((th+1.5-u_l*3.4)/.20,2.));pc+=(ti*.75+.06)*lz*vec3(1.,.98,.92);"+
+"pc+=e*u_h*.10+vec3(.012)*u_h;"+
+"float al=clamp(ed+.5,0.,1.)*clamp((1.-abs(x))/u_px*1.,0.,1.);pc*=1.-.35*(1.-smoothstep(0.,.030,(1.-v)))-.0;pc+=vec3(.10)*(1.-smoothstep(0.,.006,v));"+
+"c=vec4(mix(c.rgb,pc,al),max(c.a,al));}}"+
+/* Glanz im Glas folgt der Maus ein wenig */
+"float gx=exp(-pow((q.x+.42-u_m*.16)/.13,2.))*smoothstep(3.3,3.5,q.y)*(1.-smoothstep(3.85,4.12,q.y));c.rgb+=gx*.05*c.a+c.rgb*u_h*.10;"+
+"o=vec4(c.rgb*c.a,c.a)+o*(1.-c.a);gl_FragColor=o;}";
+function shader(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x}
+function start(){try{gl=cv.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:"low-power"});if(!gl)throw 0;
+  prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw 0;
+  gl.useProgram(prog);["u_f","u_g","t_g","t_k","t_e","u_w","u_m","u_l","u_a","u_px","u_h"].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)});
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,0,1,0,-1,1,1,1]),gl.STATIC_DRAW);var l=gl.getAttribLocation(prog,"p");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1i(U.t_g,0);gl.uniform1i(U.t_k,1);gl.uniform1i(U.t_e,2);
+  for(var n in bilder)laden(n)}catch(e){gl=null;ohneGL()}}
+var bilder={g0:"img/g0.webp",g1:"img/g1.webp",g2:"img/g2.webp",kappe:"img/kappe.webp",e0:"img/et_solero.webp",e1:"img/et_buomberger.webp",e2:"img/et_ochsen.webp",e3:"img/et_mara.webp"},im={};
+function laden(n){var t=gl.createTexture(),i=im[n];tex[n]=t;gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)}
+/* Etiketten fuer kleine Flaschen weicher: zwei Groessen je Bild */
+function klein(n){var i=im[n],c=doc.createElement("canvas");c.width=i.naturalWidth/2;c.height=i.naturalHeight/2;c.getContext("2d").drawImage(i,0,0,c.width,c.height);im[n+"k"]=c;bilder[n+"k"]=1}
+function hol(n,v){return new Promise(function(ja,nein){var i=new Image();i.onload=function(){im[n]=i;ja()};i.onerror=function(){if(v>2)nein();else setTimeout(function(){hol(n,v+1).then(ja,nein)},[600,1800,4000][v])};i.src=bilder[n]+(v?"?r="+v:"")})}
+function mass(){var r=tisch.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;var schmal=innerWidth<=820;
+  dpr=Math.min(devicePixelRatio||1,2.8,Math.sqrt(2.1e6/(W*H)));cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);if(gl)gl.viewport(0,0,cv.width,cv.height);
+  var eng=schmal,ab=eng?[0,1.42,2.42,3.20]:[0,1.86,3.36,4.60],gr=[1,.79,.64,.53],breit=1.05+ab[3]+.62,h=(H-(schmal?34:62))/5.42;Rv=Math.min(h,(W-(eng?16:60))/breit,innerWidth>1600||schmal?158:118);
+  var x0=(W-breit*Rv)/2+1.03*Rv,boden=schmal?H-28-Math.max(0,(H-34-5.42*Rv)/2):(H+5.3*Rv)/2+2;
+  slots=ab.map(function(a,i){return{x:x0+a*Rv,y:boden-(1-gr[i])*1.45*Rv,s:gr[i]}});
+  platz.forEach(function(b,i){var f=fl[b];if(f.t>=1){f.x=slots[i].x;f.y=slots[i].y;f.s=slots[i].s}});
+  wink.style.transform="translate("+Math.round(slots[0].x+(eng?1.16:1.3)*Rv)+"px,"+Math.round(boden-(eng?.10:.02)*Rv+(eng?-4:-2))+"px)";weck()}
+function sanft(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function bild(z){laeuft=false;if(!bereit||doc.hidden)return;var dt=Math.min(.034,(z-letzte)/1000||.016);letzte=z;var weiter=false;
+  platz.forEach(function(b,i){var f=fl[b],s=slots[i];if(f.t<1){f.t=Math.min(1,f.t+dt/.85);var e=sanft(f.t),bo=Math.sin(PI*e)*(i?-.10:.10);f.x=f.von.x+(s.x-f.von.x)*e;f.y=f.von.y+(s.y-f.von.y)*e+bo*Rv;f.s=f.von.s+(s.s-f.von.s)*e;weiter=true}
+    if(f===fl[platz[0]]&&zug){f.w+=(f.wz-f.w)*(1-Math.exp(-dt*32));weiter=true}
+    else if(f.heim||f.warte!==undefined){if(f.warte>0){f.warte-=dt;weiter=true}else{f.warte=undefined;f.heim=1;var k=f.wz-f.w;f.w+=k*(1-Math.exp(-dt*(intro?2.6:4.6)));if(Math.abs(k)>.0012)weiter=true;else{f.w=f.wz;f.heim=0}}}
+    else if(Math.abs(f.v)>.004){f.w+=f.v*dt;f.v*=Math.exp(-dt*4.6);if(Math.abs(f.w)>MAX){f.w+=(Math.sign(f.w)*MAX-f.w)*(1-Math.exp(-dt*12));f.v*=.8}weiter=true}
+    else if(Math.abs(f.w)>MAX+.002){f.w+=(Math.sign(f.w)*MAX-f.w)*(1-Math.exp(-dt*9));weiter=true}
+    var h=hell[b],hz=ueber===b&&i?1:0;if(Math.abs(hz-h)>.01){hell[b]+=(hz-h)*(1-Math.exp(-dt*9));weiter=true}else hell[b]=hz});
+  if(Math.abs(mausz-maus)>.002){maus+=(mausz-maus)*(1-Math.exp(-dt*7));weiter=true}
+  if(glanz>0){glanz=Math.max(0,glanz-dt/1.25);weiter=true}
+  zeichne();if(!weiter)intro=false;if(weiter)weck()}
+var intro=true,zug=null,ueber=-1;
+function weck(){if(!laeuft&&bereit){laeuft=true;requestAnimationFrame(bild)}}
+function zeichne(){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(U.u_g,cv.width,cv.height);
+  fl.slice().sort(function(a,b){return a.s-b.s}).forEach(function(f){var r=Rv*f.s*dpr;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex["g"+GLAS[f.b]]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex.kappe);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tex["e"+f.b+(r<150?"k":"")]);
+    gl.uniform4f(U.u_f,f.x*dpr,f.y*dpr,r,0);gl.uniform1f(U.u_w,f.w);gl.uniform1f(U.u_m,maus);gl.uniform1f(U.u_l,f.b===platz[0]&&glanz>0?1-glanz:-1);gl.uniform1f(U.u_a,f.b===3?.25:1);gl.uniform1f(U.u_px,1/r);gl.uniform1f(U.u_h,hell[f.b]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)});
+  tisch.setAttribute("aria-valuenow",Math.round(fl[platz[0]].w*180/PI))}
+/* Hinweis: weg beim Drehen, nach vier Sekunden Ruhe wieder da */
+var wt;function winkSpaeter(ms){wink.classList.add("still");clearTimeout(wt);wt=setTimeout(function(){if(gl)wink.classList.remove("still")},ms||4000)}
+function treffer(x,y){for(var i=0;i<4;i++){var f=fl[platz[i]],r=Rv*f.s;if(Math.abs(x-f.x)<r*1.06&&y<f.y+r*.3&&y>f.y-r*5.35)return platz[i]}return -1}
+function ort(e){var r=tisch.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+function weich(w){var a=Math.abs(w);return a<=MAX?w:Math.sign(w)*(MAX+.13*(1-Math.exp(-(a-MAX)/.5)))}
+tisch.addEventListener("pointerdown",function(e){if(!gl||e.button)return;var p=ort(e);tisch.setPointerCapture(e.pointerId);var f=fl[platz[0]];zug={id:e.pointerId,x:p[0],y:p[1],w:f.w,an:false,t:treffer(p[0],p[1]),spur:[[e.timeStamp,p[0]]]};f.wz=f.w;f.v=0;f.heim=0;f.warte=undefined;intro=false;if(zug.t>=0){ueber=zug.t}weck()});
+tisch.addEventListener("pointermove",function(e){var p=ort(e);if(zug&&zug.id===e.pointerId){var dx=p[0]-zug.x;if(!zug.an&&Math.abs(dx)>4){zug.an=true;zug.x=p[0]-Math.sign(dx)*1;dx=p[0]-zug.x;tisch.classList.add("zieht");winkSpaeter(1e6);ueber=-1}
+    if(zug.an){fl[platz[0]].wz=weich(zug.w+dx/(Rv*.92));zug.spur.push([e.timeStamp,p[0]]);if(zug.spur.length>6)zug.spur.shift()}weck();return}
+  if(e.pointerType==="mouse"){mausz=Math.max(-1,Math.min(1,(p[0]/W-.4)*1.9));var t=treffer(p[0],p[1]);if(t!==ueber){ueber=t;tisch.classList.toggle("hinten",t>=0&&t!==platz[0])}weck()}});
+function los(e){if(!zug||zug.id!==e.pointerId)return;var z=zug,f=fl[platz[0]];zug=null;tisch.classList.remove("zieht");if(e.pointerType!=="mouse")ueber=-1;
+  if(!z.an){if(e.type==="pointerup"&&z.t>=0)waehle(z.t);weck();return}
+  f.w=f.wz;var a=z.spur[0],b=z.spur[z.spur.length-1],d=b[0]-a[0];f.v=d>0&&e.timeStamp-b[0]<70?Math.max(-5,Math.min(5,(b[1]-a[1])/d*1000/(Rv*.92))):0;winkSpaeter(4000);weck()}
+tisch.addEventListener("pointerup",los);tisch.addEventListener("pointercancel",los);
+tisch.addEventListener("pointerleave",function(){if(!zug){mausz=0;ueber=-1;tisch.classList.remove("hinten");weck()}});
+tisch.addEventListener("keydown",function(e){var d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||!gl)return;e.preventDefault();var f=fl[platz[0]];f.wz=Math.max(-MAX,Math.min(MAX,(f.heim?f.wz:f.w)+d*.22));f.v=0;f.heim=1;f.warte=undefined;winkSpaeter(4000);weck()});
+tisch.addEventListener("dragstart",function(e){e.preventDefault()});
+cv.addEventListener("webglcontextlost",function(e){e.preventDefault();bereit=false});cv.addEventListener("webglcontextrestored",function(){start();bereit=!!gl;mass()});
+doc.addEventListener("visibilitychange",function(){letzte=0;weck()});
+var mt;addEventListener("resize",function(){clearTimeout(mt);mt=setTimeout(mass,60)});
+Promise.all(Object.keys(bilder).map(function(n){return hol(n,0)})).then(function(){["e0","e1","e2","e3"].forEach(klein);start();if(!gl)return;bereit=true;if(!ruhig)platz.forEach(function(b,i){fl[b].warte=.05+i*.09});mass();tisch.classList.add("da");winkSpaeter(1700)},ohneGL);
+window.addEventListener("load",mass);markiere();
+})();
+</script>
+<script id="bild-nachladen-js">/* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
+   wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
+   Sucht alles selbst: alle <img> (auch lazy und spaeter eingefuegte) und alle url(...) in den Stilen der Seite.
+   Aendert nichts am Aussehen. Fasst keine data:-Bilder, keine #-Verweise und keine <img> ohne src an. */
+(function(){
+"use strict";
+if(window.__bildNachladen)return;window.__bildNachladen=1;
+var WARTE=[1500,4000,10000],MAX=WARTE.length,doc=document;
+
+function mitR(u,n){/* ?r=N setzen, vorhandene Parameter und #Anker bleiben */
+  try{var x=new URL(u,doc.baseURI);if(x.protocol!=="http:"&&x.protocol!=="https:")return u;x.searchParams.set("r",n);return x.href}catch(e){return u}}
+function ohneR(u){try{var x=new URL(u,doc.baseURI);x.searchParams.delete("r");return x.href}catch(e){return u}}
+function brauchbar(u){return !!u&&!/^\s*(data:|blob:|#|about:)/i.test(u)}
+function wennOnline(f){if(navigator.onLine!==false)return f();addEventListener("online",function g(){removeEventListener("online",g);f()})}
+function srcsetMitR(s,n){return s.split(",").map(function(t){t=t.trim();var i=t.search(/\s/),u=i<0?t:t.slice(0,i),r=i<0?"":t.slice(i);return brauchbar(u)?mitR(u,n)+r:t}).join(", ")}
+
+/* ---------- Fotos <img> ---------- */
+var kaputtImg=[];
+function imgNeu(img,n){
+  var p=img.parentNode;
+  if(p&&p.tagName==="PICTURE")[].forEach.call(p.querySelectorAll("source[srcset]"),function(s){s.srcset=srcsetMitR(s.getAttribute("srcset"),n)});
+  if(img.getAttribute("srcset"))img.srcset=srcsetMitR(img.getAttribute("srcset"),n);
+  img.src=mitR(img.getAttribute("src"),n)}
+function imgFehler(img){
+  var s=img.getAttribute("src");if(!brauchbar(s))return;
+  /* v3: nur ein echter, abgeschlossener Fehler zaehlt. Ein Versuch wartet schon: nichts tun.
+     Laedt das Bild gerade neu (z. B. abgebrochener Abruf nach srcset+src): nicht fertig, nichts tun. */
+  if(img.__nlWartet||!img.complete||img.naturalWidth>0)return;
+  var n=+(img.getAttribute("data-nachladen")||0);
+  if(kaputtImg.indexOf(img)<0)kaputtImg.push(img);
+  if(n>=MAX)return;/* aufgeben, nur "online" versucht es noch einmal */
+  img.setAttribute("data-nachladen",n+1);img.__nlWartet=1;
+  setTimeout(function(){wennOnline(function(){img.__nlWartet=0;imgNeu(img,n+1)})},WARTE[n])}
+function imgOk(img){var i=kaputtImg.indexOf(img);if(i>=0)kaputtImg.splice(i,1)}
+doc.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgFehler(t)},true);
+doc.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgOk(t)},true);
+function imgPruefen(){[].forEach.call(doc.images,function(img){
+  /* schon vor diesem Skript kaputt: fertig, aber ohne Breite (SVG ohne Groesse auslassen) */
+  if(img.complete&&img.naturalWidth===0&&brauchbar(img.getAttribute("src"))&&!/\.svg(\?|#|$)/i.test(img.getAttribute("src"))&&!img.hasAttribute("data-nachladen"))imgFehler(img)})}
+
+/* ---------- Hintergruende aus CSS ---------- */
+var URLRE=/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,karte={},stand={},fremd={},maske={},bild={};/* karte: absolute Adresse -> [[Stil, Basisadresse]] */
+/* v3: Kurzschreibweisen mit var() zerlegt der Browser nicht, die Einzelwerte sind dann leer: diese auch lesen */
+var KURZ=["background","background-image","mask","-webkit-mask","mask-image","-webkit-mask-image","border-image","list-style","content","cursor"];
+function namen(st){var n=[].slice.call(st);KURZ.forEach(function(k){if(n.indexOf(k)<0&&st.getPropertyValue(k))n.push(k)});return n}
+function sammle(st,basis){if(!st)return;var N=namen(st);for(var i=0;i<N.length;i++){var v=st.getPropertyValue(N[i]);if(v.indexOf("url(")<0)continue;
+  v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;var a;try{a=ohneR(new URL(u,basis).href)}catch(e){return m}
+    var l=karte[a]=karte[a]||[];if(!l.some(function(x){return x[0]===st}))l.push([st,basis]);if(/mask/i.test(N[i]))maske[a]=1;else bild[a]=1;return m})}}
+function regeln(rs,basis){if(!rs)return;for(var i=0;i<rs.length;i++){var r=rs[i];
+  if(r.type===5)continue;/* @font-face: Schriften nicht */
+  if(r.style)sammle(r.style,basis);
+  if(r.cssRules)regeln(r.cssRules,basis)}}
+function scanne(){karte={};
+  [].forEach.call(doc.styleSheets,function(sh){var rs;try{rs=sh.cssRules}catch(e){return}regeln(rs,sh.href||doc.baseURI)});
+  [].forEach.call(doc.querySelectorAll("[style*='url(']"),function(el){sammle(el.style,doc.baseURI)})}
+function ersetze(a,n){var neu=mitR(a,n);(karte[a]||[]).forEach(function(x){var st=x[0],basis=x[1],N=namen(st);
+  /* erst die Einzelwerte; was danach noch die alte Adresse hat (Kurzschreibweise mit var()), dort ersetzen */
+  for(var i=0;i<N.length;i++){var p=N[i],v=st.getPropertyValue(p);if(v.indexOf("url(")<0)continue;
+    var w=v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;try{return ohneR(new URL(u,basis).href)===a?'url("'+neu+'")':m}catch(e){return m}});
+    if(w!==v)st.setProperty(p,w,st.getPropertyPriority(p))}})}
+function bgVersuch(a){var s=stand[a];if(s.ok||s.n>=MAX)return;var n=++s.n;
+  setTimeout(function(){wennOnline(function(){var im=new Image();if(maske[a]&&!bild[a])im.crossOrigin="anonymous";
+    im.onload=function(){s.ok=1;ersetze(a,n)};
+    im.onerror=function(){bgVersuch(a)};
+    im.src=mitR(a,n)})},WARTE[n-1])}
+function bgFehler(a){if(!karte[a])return;var s=stand[a]=stand[a]||{n:0,ok:0};if(s.ok||s.lauf)return;s.lauf=1;bgVersuch(a)}
+function bgPruefen(a,status){
+  if(!karte[a]&&!fremd[a]){scanne();if(!karte[a])fremd[a]=1}if(!karte[a]||stand[a])return;
+  if(status>=400){bgFehler(a);return}
+  if(status>=200)return;/* Browser meldet Erfolg */
+  /* Kein Status (Safari, Netzfehler): mit einem Probebild im Speicher nachsehen.
+     v2: Masken laedt der Browser im CORS-Modus, deshalb das Probebild fuer Masken auch so (crossOrigin),
+     sonst findet Safari sie nicht im Speicher und holt sie neu (Fehler v1: Logo doppelt, Eleganz).
+     Nicht sofort im Speicher: nie sofort als kaputt werten. Kaputt nur, wenn das Probebild nicht laedt,
+     oder wenn es laedt, aber dafuer neu aus dem Netz geholt wurde (der erste Abruf kam also nicht an). */
+  var im=new Image(),vor=abrufe(a);if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.src=a;if(im.complete&&im.naturalWidth>0)return;
+  im.onerror=function(){bgFehler(a)};
+  im.onload=function(){setTimeout(function(){if(abrufe(a)>vor)bgFehler(a)},60)}}
+function abrufe(a){try{return performance.getEntriesByName(a).length}catch(e){return 0}}
+function eintrag(e){if(/^(img|image)$/.test(e.initiatorType))return;/* <img> laeuft ueber error */
+  var a=ohneR(e.name);if(!/^https?:/.test(a))return;
+  if(!karte[a]&&!/\.(webp|png|jpe?g|gif|avif|svg)(\?|#|$)/i.test(a))return;
+  bgPruefen(a,typeof e.responseStatus==="number"?e.responseStatus:0)}
+
+function start(){scanne();imgPruefen();
+  if(window.PerformanceObserver){try{new PerformanceObserver(function(l){l.getEntries().forEach(eintrag)}).observe({type:"resource",buffered:true})}catch(e){performance.getEntriesByType("resource").forEach(eintrag)}}}
+addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einmal */
+  kaputtImg.slice().forEach(function(img){imgNeu(img,"o"+Date.now()%1e4)});
+  Object.keys(stand).forEach(function(a){var s=stand[a];if(s.ok)return;var im=new Image(),k="o"+Date.now()%1e4;if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.onload=function(){s.ok=1;ersetze(a,k)};im.src=mitR(a,k)})});
+if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
+</body></html>

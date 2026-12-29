@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Barbar Vintage, Secondhand in Zürich</title>
+<meta name="description" content="Vintage und Secondhand, seit 1971 in der Familie: Jeans, Jacken, Mäntel und Kleider zum Anfassen und Anprobieren. Bleicherweg 70, 8002 Zürich.">
+<meta name="theme-color" content="#f0c6c3"><link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gothic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Gothic;src:url(fonts/gothic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Grotesk;src:url(fonts/grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--t:#2b1520;--g:#1f6b35;--k:#fff1ee;--r:#e3a9a7;--gelb:#ffe11a}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:400 17px/1.5 Grotesk,system-ui,sans-serif;color:var(--t);background:#f0c6c3 url(img/stoff.webp) 0 0/96px;-webkit-tap-highlight-color:transparent}
+main{overflow-x:clip}
+h1,h2,h3,.gross{font-family:Gothic,Impact,sans-serif;font-weight:400;line-height:.95;letter-spacing:.005em;text-wrap:balance}
+h2{font-size:clamp(46px,5.2vw,76px)}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px;border-radius:6px}
+.in{width:min(1360px,100% - 40px);margin:auto}
+header{position:sticky;top:0;z-index:30;transition:transform .35s,background-color .3s}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:14px;height:66px;width:min(1360px,100% - 40px)}
+header.weg{transform:translateY(-102%)}header.auf{background:#f0c6c3}
+.logo{display:block;flex:0 1 250px;min-width:0}.logo svg{display:block;width:100%;height:auto;overflow:visible}
+.logo use,.marke use{fill:var(--gelb);stroke:var(--t);stroke-width:26;paint-order:stroke;transition:fill .25s}
+.logo:hover use{fill:#fff1ee}
+header nav{display:flex;gap:8px}
+.kn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border-radius:23px;font-weight:600;text-decoration:none;background:var(--g);color:#fff1ee;transition:background-color .2s,box-shadow .2s,color .2s;white-space:nowrap}
+.kn:hover{background:#14512a;box-shadow:0 5px 14px #2b152038}
+.kn.leise{background:var(--k);color:var(--t)}.kn.leise:hover{background:var(--t);color:var(--k)}
+.kn svg{width:20px;height:20px;flex:none}header .kn{min-height:44px}header .kn.rund{width:44px;padding:0}
+.eins{display:grid;grid-template-columns:minmax(0,1fr);width:min(1360px,100% - 40px);margin:auto}
+.eins h1{font-size:clamp(50px,16.4vw,66px);white-space:nowrap}
+.eins .unter{margin-top:6px;font-size:16px;font-weight:500}
+.haufen{position:relative;height:clamp(300px,52svh,430px);margin:6px -20px 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;z-index:2}
+.haufen.hand{cursor:grab}.haufen.zieht{cursor:grabbing}
+.st{position:absolute;padding:0;pointer-events:none;transform-origin:50% 50%;background-size:100% 100%}
+.st img{display:block;width:100%;height:100%;-webkit-user-drag:none}
+.st:focus-visible{outline-offset:-14px}
+.st .hell{transition:filter .25s}.st.nah .hell{filter:brightness(1.1)}
+.ende{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;opacity:0;visibility:hidden;transition:opacity .5s .15s,visibility 0s .7s;padding:0 20px}
+.leer .ende{opacity:1;visibility:visible;transition:opacity .5s .15s,visibility 0s}
+.ende .gross{font-size:clamp(58px,7.4vw,104px)}
+.zeile{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;position:relative;z-index:3}
+.name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zurueck{flex:none;min-height:36px;padding:0 14px;border-radius:18px;background:var(--k);font-size:15px;font-weight:600;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s,background-color .2s,color .2s}
+.etwas .zurueck{opacity:1;visibility:visible}.zurueck:hover{background:var(--t);color:var(--k)}
+.ablage{position:relative;height:56px;z-index:1}
+.ablage p{position:absolute;inset:0;display:flex;align-items:center;gap:10px;font-size:16px;transition:opacity .25s}.etwas .ablage p{opacity:0}
+.ablage p svg{width:26px;height:26px;flex:none}
+.klein{position:absolute;top:0;left:0;width:56px;height:56px;padding:0;border-radius:12px;opacity:0;transition:transform .35s cubic-bezier(.3,.8,.3,1),opacity .15s,background-color .2s}
+.klein img{width:100%;height:100%;object-fit:contain;display:block}.klein.da{opacity:1}.klein:not(.da){pointer-events:none}.klein:hover{background:#fff1eeb3}
+.tun .stand{font-size:16px;white-space:nowrap}.tun .kn{gap:0}.gr{display:none}
+.tun{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.stand{display:flex;align-items:center;gap:9px;font-weight:600}.stand i{width:11px;height:11px;border-radius:50%;background:#a5636a;flex:none}.stand.offen i{background:var(--g);box-shadow:0 0 0 4px #1f6b3530}
+section{padding:clamp(52px,6.4vw,92px) 0 0}
+.lauf{max-width:60ch;margin-top:12px}
+.stoffe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;margin-top:26px;list-style:none;padding:0}
+.stoffe li{cursor:default}
+.probe{--z:11px;aspect-ratio:33/25;overflow:hidden;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--z) 51% round no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--z) 51% round no-repeat;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--z) 51% round no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--z) 51% round no-repeat}
+.probe img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .3s}
+.stoffe li:hover .probe img{transform:scale(1.14);filter:brightness(1.08)}
+.stoffe h3{font-size:30px;margin-top:8px;transition:color .2s}.stoffe li:hover h3{color:var(--g)}
+.stoffe p{font-size:16px;line-height:1.35}
+.dazu{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:26px}.dazu p{max-width:44ch}
+.familie{display:grid;gap:26px}
+.foto{border-radius:14px;overflow:hidden;box-shadow:0 10px 26px #2b152033}.foto img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .3s}
+.foto:hover img{transform:scale(1.035);filter:brightness(1.05)}
+.jahre{list-style:none;padding:0;display:grid;gap:10px;margin-top:22px}
+.jahre li{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;padding:14px 16px;border-radius:14px;background:var(--k);transition:background-color .25s}
+.jahre b{font:400 42px/1 Gothic,Impact,sans-serif;color:var(--g)}.jahre li:hover,.stimme:hover{background:var(--gelb)}
+.stimmen{display:grid;grid-auto-rows:1fr;gap:14px;margin-top:26px}
+.stimme{display:flex;flex-direction:column;gap:12px;background:var(--k);border-radius:14px;padding:20px 22px;transition:background-color .25s}
+.sterne{color:var(--g);letter-spacing:3px;font-size:18px;line-height:1}.stimme blockquote{flex:1}.stimme .kurz{font:400 clamp(34px,2.7vw,42px)/1.02 Gothic,Impact,sans-serif}
+.stimme footer{all:unset;font-weight:600;font-size:16px}.stimme footer span{font-weight:400}
+.kopfz{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+.besuch{display:grid;gap:16px;margin-top:26px}
+.karte{background:var(--k);border-radius:14px;padding:20px 22px;overflow:hidden}
+.tag{display:flex;justify-content:space-between;gap:12px;padding:7px 12px;margin:0 -12px;border-radius:9px;transition:background-color .2s;font-variant-numeric:tabular-nums}
+.tag:hover{background:#ffe11a55}.tag.heute{background:var(--gelb);font-weight:700}.tag small{font-size:15px;font-weight:400}
+.ort{padding:0;display:flex;flex-direction:column}.ort .foto{border-radius:0;box-shadow:none;flex:1;min-height:210px;position:relative}.ort .foto img{position:absolute;inset:0;object-position:50% 40%}
+.ort .text{padding:18px 22px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.ort address{font-style:normal;font-weight:600}
+.fuss{margin-top:clamp(48px,6vw,84px);padding:16px 0 22px;font-size:14px;line-height:1.55}
+.fuss .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 26px}.fuss button{padding:0;margin-left:14px;font-size:14px;text-decoration:underline;text-underline-offset:3px}.fuss a{text-underline-offset:3px}.fuss a:hover,.fuss button:hover{color:var(--g)}
+dialog{margin:auto;width:min(520px,100% - 40px);border:0;border-radius:16px;padding:26px;background:var(--k);color:var(--t)}dialog::backdrop{background:#2b152099}dialog p{margin:12px 0}dialog h2{font-size:44px}
+.tag:hover{background:#f6c3bd;color:var(--g)}.tag.heute:hover{background:var(--g);color:#fff1ee}
+@media(max-width:379px){header .kn.route{padding:0 14px}}
+@media(min-width:700px){
+.gr{display:inline}.eins h1{font-size:84px}.stoffe{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px}.stimmen{grid-template-columns:repeat(3,minmax(0,1fr))}.besuch{grid-template-columns:1fr 1fr}
+.haufen{height:clamp(380px,50svh,600px)}.fuss{font-size:15px}.fuss button{font-size:15px}.logo{flex-basis:270px}header .in{height:76px}}
+@media(min-width:1000px){
+.eins{grid-template-columns:minmax(330px,31%) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:20px;height:calc(100svh - 76px);min-height:480px;max-height:820px;padding-bottom:14px}
+.eins h1{grid-column:1;grid-row:1;font-size:clamp(96px,min(10.6vw,24svh),176px);white-space:normal;line-height:.88;margin-top:clamp(10px,5svh,60px)}
+.eins .unter{grid-column:1;grid-row:2;font-size:19px;margin-top:18px;max-width:22ch}.tun .kn{padding:0 20px}.tun{grid-column:1;grid-row:3;flex-direction:column;align-items:flex-start;gap:16px;margin-top:20px}
+.rechts{grid-column:2;grid-row:1/5;display:flex;flex-direction:column;min-height:0}.haufen{flex:1;height:auto;margin:0}.ablage{height:64px}.klein{width:64px;height:64px}
+.familie{grid-template-columns:1.25fr 1fr;gap:44px;align-items:stretch}.familie .foto{min-height:100%;position:relative}.familie .foto img{position:absolute;inset:0}
+.besuch{grid-template-columns:.85fr 1.15fr}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}html{scroll-behavior:auto}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="bar" fill-rule="evenodd" d="M85 252C85 215 110 207 150 207L480 205C570 205 607 238 603 292C599 347 560 385 505 398C590 440 614 522 606 622C595 742 540 806 440 806L95 810C58 810 52 780 80 765C150 727 190 700 192 600L198 430C198 362 130 352 100 312C88 294 85 270 85 252ZM358 252C450 246 474 272 468 315C462 360 425 380 338 374C348 330 336 288 358 252ZM332 424C430 434 466 490 466 570C466 652 430 682 330 680Z
+M680 236C688 212 718 212 750 212L1085 212C1112 212 1112 245 1090 262C1048 295 1015 330 1018 400L1045 620C1055 700 1080 727 1115 750C1138 768 1128 798 1095 798L925 798C893 798 883 768 905 745C940 710 938 670 932 620L918 506C914 468 893 462 862 482C798 516 735 562 728 625C735 680 790 690 785 745C780 790 735 808 690 805C630 800 605 760 612 700C618 640 652 560 692 480C716 430 742 387 735 350C728 310 672 292 680 236ZM902 312C870 310 850 330 838 360L810 428C850 420 893 402 902 386Z
+M1110 216L1480 208C1565 208 1596 245 1592 302C1588 360 1545 400 1490 415C1560 455 1580 510 1583 600C1585 690 1600 722 1635 745C1658 763 1647 791 1615 791L1480 793C1445 793 1434 770 1440 740C1450 640 1440 520 1325 448L1305 440L1305 640C1305 700 1330 725 1360 745C1382 762 1372 794 1340 794L1150 797C1118 797 1113 770 1135 750C1185 715 1200 680 1200 620L1205 420C1205 340 1180 310 1130 285C1095 266 1088 230 1110 216ZM1345 278L1440 276C1476 276 1486 296 1478 326C1465 372 1410 395 1330 388C1332 350 1326 300 1345 278Z"/></defs></svg>
+<header><div class="in"><a class="logo" href="#oben" aria-label="Barbar Vintage, nach oben"><svg viewBox="35 180 3280 660" aria-hidden="true"><use href="#bar"/><use href="#bar" x="1605"/></svg></a>
+<nav><a class="kn leise rund" href="https://www.instagram.com/barbar_vintage/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg></a><a class="kn route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Barbar+Vintage%2C+Bleicherweg+70%2C+8002+Z%C3%BCrich" target="_blank" rel="noopener">Route</a></nav></div></header>
+<main id="oben"><div class="eins"><h1>Hier wird gewühlt</h1><p class="unter">Vintage und Secondhand, seit 1971 in der Familie</p>
+<div class="rechts"><div class="haufen" id="haufen" role="group" aria-label="Ein Haufen Kleider zum Durchwühlen"><div class="ende"><p class="gross">Es fehlen nur noch Sie</p><p>Anprobieren geht nur im Laden</p><button class="kn" type="button" id="nochmals">Nochmals wühlen</button></div></div>
+<div class="zeile"><span class="name" id="name" aria-live="polite"></span><button class="zurueck" type="button" id="zurueck">Alles zurück</button></div>
+<div class="ablage" id="ablage"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M6 8l-4 4 4 4M18 8l4 4-4 4"/></svg>Ein Stück packen und zur Seite ziehen</p></div></div>
+<div class="tun"><span class="stand" data-stand><i></i><span></span></span><a class="kn" href="#besuch" aria-label="Zeiten und Adresse">Zeiten<span class="gr">&nbsp;und Adresse</span></a></div></div>
+<section><div class="in"><h2>Kleidung muss man spüren</h2><p class="lauf">Darum gibt es bei uns bewusst keinen Onlineshop. Im Laden fassen Sie den Stoff an, probieren und nehmen mit, was sitzt.</p>
+<ul class="stoffe"><li><div class="probe"><img src="img/stoff_jeans.webp" width="660" height="500" loading="lazy" alt="Bestickte Taschen auf hellen und dunklen Jeans"></div><h3>Jeans</h3><p>Levi’s und Pepe Jeans, Flared, Low Waist, Baggy</p></li><li><div class="probe"><img src="img/stoff_jacken.webp" width="660" height="500" loading="lazy" alt="Violett gesteppter Stoff mit Taschen und Druckknöpfen"></div><h3>Jacken</h3><p>Barbour, Leder, Daunen und Worker Jackets</p></li><li><div class="probe"><img src="img/stoff_blazer.webp" width="660" height="500" loading="lazy" alt="Brauner Tweed mit Fischgrat und dunklen Knöpfen"></div><h3>Blazer</h3><p>Armani, Emporio Armani, Roberto Cavalli</p></li><li><div class="probe"><img src="img/stoff_maentel.webp" width="660" height="500" loading="lazy" alt="Schwarzer Wachsmantel mit rostrotem Futter"></div><h3>Mäntel</h3><p>Trenchcoats und gewachste Mäntel</p></li><li><div class="probe"><img src="img/stoff_kleider.webp" width="660" height="500" loading="lazy" alt="Glitzernder Strick in Rot, Violett und Blau"></div><h3>Kleider</h3><p>Zum Beispiel Missoni</p></li><li><div class="probe"><img src="img/stoff_tops.webp" width="660" height="500" loading="lazy" alt="Rüschen und Schleife in Pink"></div><h3>Tops und Röcke</h3><p>Auch Miniröcke und Trackpants</p></li></ul>
+<div class="dazu"><p>Lauter Einzelstücke. Was Sie hier sehen, kann schon verkauft sein. Neues zeigen wir auf Instagram.</p><a class="kn leise" href="https://www.instagram.com/barbar_vintage/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg>barbar_vintage</a></div></div></section>
+<section><div class="in familie"><div class="foto"><img src="img/laden.webp" width="1600" height="903" loading="lazy" alt="Der Laden von innen: Hemden, Kleider und Mäntel auf langen Stangen, Jeans auf dem Tisch"></div>
+<div><h2>Ein Laden, eine Familie</h2><ol class="jahre"><li><b>1971</b><span>Barbara und Walter Scheidegger eröffnen ihren Secondhand-Laden. Davor hatte Walter eigene Stände auf Flohmärkten.</span></li><li><b>2010</b><span>Der Laden zieht an den Bleicherweg.</span></li><li><b>Heute</b><span>Eltern, Kinder und deren Partner packen alle mit an. Und die Kinder von früheren Kunden kaufen hier ein.</span></li></ol></div></div></section>
+<section><div class="in"><div class="kopfz"><h2>Das sagen Kundinnen und Kunden</h2><a class="kn leise" href="https://www.google.com/maps?cid=2932845215004115534" target="_blank" rel="noopener">4,7 bei 192 Google-Bewertungen</a></div>
+<div class="stimmen">
+<article class="stimme"><div class="sterne" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>«Ich wurde heute so lieb und geduldig beraten – sie hat sich richtig Zeit genommen, mit mir die Jeans durchzuschauen. […] Ich komme definitiv wieder! ✨»</blockquote><footer>Tenzin Tsering <span>· Google</span></footer></article>
+<article class="stimme"><div class="sterne" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="kurz">«Brutale Sachen, krasse Preise, super charmantes Personal!»</blockquote><footer>Gino do Vale <span>· Google</span></footer></article>
+<article class="stimme"><div class="sterne" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>«Bester Vintage Laden ever♥️💋Gibt die besten Jeans und ist günstig🥰 Komme immer wieder gerne🩷💗☀️ Alle super freundlich in diesem Laden😘»</blockquote><footer>Girl <span>· Google</span></footer></article></div></div></section>
+<section id="besuch"><div class="in"><div class="kopfz"><h2>Kommen Sie vorbei</h2><span class="stand" data-stand><i></i><span></span></span></div>
+<div class="besuch"><div class="karte" id="tage"></div><div class="karte ort"><div class="foto"><img src="img/jacken.webp" width="1400" height="1056" loading="lazy" alt="Jacken an einer Stange im Laden, dahinter Kleider an der Wand"></div><div class="text"><address>Barbar Vintage<br>Bleicherweg 70, 8002 Zürich</address><a class="kn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Barbar+Vintage%2C+Bleicherweg+70%2C+8002+Z%C3%BCrich" target="_blank" rel="noopener">Route anzeigen</a></div></div></div></div></section></main>
+<div class="fuss" role="contentinfo"><div class="in"><span>Barbar Vintage<button type="button" data-d="imp">Impressum</button><button type="button" data-d="dat">Datenschutz</button></span><span>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur zur Ansicht</span></div></div>
+<dialog id="imp" aria-label="Impressum"><h2>Impressum</h2><p>Barbar Scheidegger GmbH<br>Freigutstrasse 2, 8002 Zürich<br>CHE-343.996.563</p><p>Laden: Bleicherweg 70, 8002 Zürich</p><button class="kn" type="button">Schliessen</button></dialog>
+<dialog id="dat" aria-label="Datenschutz"><h2>Datenschutz</h2><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technische Daten wie die IP-Adresse, damit die Seite angezeigt werden kann.</p><p>Die Links zu Google Maps und Instagram öffnen fremde Seiten. Dort gelten deren Bestimmungen.</p><button class="kn" type="button">Schliessen</button></dialog>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))},RUHE=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var D={"kleid":{"b":780,"h":928,"vor":"UklGRpQBAABXRUJQVlA4WAoAAAAQAAAAHQAAIwAAQUxQSO0AAAARX6CgbRsWl8PdiYiAR70p9wso27anbnW/OafbPG+OUVWNmZnRMTMzWSa3qIJaXLn9fl6+5GpE/ycA6ew6d606UtRk05kgUo7pO0VEVGtKkC4F5yVdJrO4JUb97nJHDFWmPMwT1+xvtlMl/652pFIaFQVqtSUZZ14npQAwISMMFSaKGD+361cu0CF9HM0yr1+G4ToAxX/PBuUAQOLUQEVadN0kHQChbRPdOMCTsqBbB96UDWUAQRvpABM2TQA6LG5dABMmlQcASwZVD/3J0AD2ixsUnI9ZFOAj2oCAMUqk6gXMMXqpELBc7ctG+gEAVlA4IIAAAABQBQCdASoeACQAPu1mqE2ppaOiKq35MB2JQBg5gs3biY0i1Meaiw7gNTXKlM6pmd+HOAAA/ujQobGb6eh8KogqzqONBK0+ZvwLO7aSMd31JYqM/+x5sAZ2SAorQ9wvvX4B47BHmtO9jJLJs6fI5U0igilK89QoEZWlQ/bqtsAAAA==","m":"AAAAAAB4AAAA/gAAD/8AAB//gAA//8AAP/7gAH//cAB//zgAf/+cAH//zgB3//cAN//7gDf//cA3//6AM///ADv//4Ab///AH///+A////wH///8A///+AP///AD///AA///AAP//AAH//AAB/+AAAf+AAAH8AAABwAAAAAAAAA="},"tweed":{"b":896,"h":928,"vor":"UklGRqoBAABXRUJQVlA4WAoAAAAQAAAAIgAAIwAAQUxQSNkAAAARX6CgbRsWF8TdiYhAtHlGXQKOtW3HoydOuoxR/dNanacye9u2VRmVF6C/Hf3fs7z/y/tmdhDR/wnAPya3WmqCijOStaLkuCHphgWnH7ReZaVIekz5mmsboXDe9iVxAz7HSBj23VMc8/3IEgAcyksAnCg6AXwr+gHHKOaBEyr3gW/SE12h0tD9UqyQV9+6/T/Rvs81OuV8GjrTUIgRVQx9qhCaNa8BVGrmgeT5m6wOQIazYcjXB1sxrONPuzmOZ0nYkAwAox+GZDSFtajaI0MyYNRzAxpUTSG9AFZQOCCqAAAAsAUAnQEqIwAkAD7NWKBNp6WjIjx4CADwGYlnAMo8JLpzpzEpaMANTd2xX02l+27FgOtudJKgAP7uiH8D/YP//y7YAfPSHD2W3uRiHzxyE4fuJE/TbTjZJf05d5oz3efZPZvGsGr2bu7gRT1b2gz9aTTcvFfAolkMmpJVeXS/Ov+h0Kl7Szw9/kEZJb+Y/eKiaK/hGguyODUGC8bKdCB9G8mBqf4Ye+QAAAA=","m":"AAAAAAAA/AAAAf4AAA//gAB//+AAf//4AP//+AH///wD///8A////Af///wP///+D////h////4////+Pv///n7///5////+f////n////5////8f////H////x////4P///+D////gB/P/wAAB/8AAAD/AAAAHwAAAAYAAAAAA="},"spitze":{"b":928,"h":902,"vor":"UklGRrABAABXRUJQVlA4WAoAAAAQAAAAIwAAIgAAQUxQSPEAAAARX6CgbRs2VAjdvxER4K9HbvQOoGzbtjxV/swXh0saDm0dmzSI7lYdmru7a3R423zv/fPe93m+g4j+TwD953RfmZOoxplLFs8BaBE9wDrk5sJgW7lt7oxLccptCxU4+G1RCKttN5IRW1by5jLCWgKvsQ1x0EjLqokoVJB1E1EU8jUiunbwRkQpiQKUiygHpZk3AG4KabxxawA8FAEU2BnLIqSGl25EI5akqMuSEa1pwEd5QHFKA/6QBpryjBmIAPC9yyYBuGsOflc0gCEj+vz76qJQTdHyD9ZqDArV1JK1JlEatcgjv4DfAdX0HHmdEIUIAFZQOCCYAAAAcAUAnQEqJAAjAD7NVKBNp6UjIjx5+ADwGYllANHRAACnxb9sHQbP8Cawk7ytX1bsDOp7AAD+8LfUbh//7pWPzzP/ejxqVCzuYwQQA3Kfd33//l7u4mqm3N/AGKeWpVu+VuNrg+Q02GQb4ShCXk2+Ksxog6BegJE3NUV7PmY4NkD3zRf/8nCDPPmcG08S09Sm+TGgGb1AAAA=","m":"AAAAAAAAcAAAAfgAAAf+AAAf/8AAP//AAD//4AB//+AAf//wAP//8AH///AB///4A///+AP///wH///8B////A////wP///8D////B////4f///+H///fj///34////+P////j9///5+P//+fgD+fgAADH4AAAB+AAAAHgAAAAA="},"hell":{"b":928,"h":901,"vor":"UklGRgICAABXRUJQVlA4WAoAAAAQAAAAIwAAIgAAQUxQSOwAAAARX6CgbRsWF8PbjYiAPtqe/yXg2La1PLnxlAkOlbtFJoBW7rW7Q+fuldvX4rTR7w7v///3MYSI/k8A/j3iRWmBQULNPim3KKJJcrtSMJml7V+hwzidb1x2SQGLbEq1ZMfmlmKPJSULAohoWQOAW8p3ACQM/lxA2oBehLKibzKAkBadksUopfidrEdEpJJkA1plabIbAyJqcgnjMpI7WDe6waGRcq0b/bkGjOgu1UaekCb/Xn/tfkl6LXXh8pHZubGu+BBJXyhLlsAxQtKPDFkv8yHJG7csgFuVD+dSbWmthjCUtRhuXV56TBAOA1ZQOCDwAAAAMAYAnQEqJAAjAD7tdKdQKaejIqq6qqkwHYllDcMlJxGCjrXLOmwFPxTOx5fP/bA1DCheK6uZP2zdAADtPrBHvDClPL8XI3lx4TUMcgVDanbIRVutOAbKrKtFHO4xNnfSkHnMs951SXJoLF+d0f5bi6veab//3AjVsqypLJ2PpzmnGPu65Z9U95FdXEYOmbYuC5cy9f2xW02tKHI0F8vQG4E+uvogNt+MZc517T/Vxvbv4kqcuErT/s9By6k3nMP08ZwEe/oNv/5+7Z2p8fjeq1Lm7a+LCEgs4GCfcfjrujkxlQghWwjzX9at6pHYOAAA","m":"AAAAAAAIIAAAH/AAAD/+AAH//wAD//+AB///wAf//+AP///gH///8B////A////4P///+D////g///74P//+/H////x////8f////H////x////8f////H////w////8P////j8AAH4/AAB+PwAAfhwAAH4QAAB+AAAAPgAAAAA="},"mantel":{"b":805,"h":928,"vor":"UklGRpABAABXRUJQVlA4WAoAAAAQAAAAHgAAIwAAQUxQSNsAAAARX6CgjSQ1dQYYnz8iAuLhP5XHZQOObVvLmoNDBymp4tq6J527u7u7u7Y6A09KnDe8//8fGUJE/yeA/97KsaUQEa+uS+TErplNiEiF4lZMG20m/luxXLIZnsT6z6RTcYJp3ErshhtRuoD0pMYNbIrWAYQ0KwAxTdAQ1/gAf1JTBKSLtgWoV40AkyI/uk2RN6s/m2E4aiVuqD9MSyqCgO1SlCcAYY3YgbjKBemi9sCkzgvvuiCEdUUQ0VVBQjdCuuhPSP+Wv4P5+f6oHPXvPQ6CfyYPoKHYBgEbqQMAVlA4II4AAADwBACdASofACQAPu1epU2ppKMiNVQMATAdiWMAyCAO5xs6CjXICcNEUoMCvNS3SeQA/u619AuGuSg32eR9d/VEdwL8T7xQDn9asrDMQmIM2z9bF1zcDAAjPY3x0veVLytgnuMyLImdG6aCTjHuHWS5vsfVMwwQyb06sbFuYTIfNEN6zmDPLx0d45uwAAAA","m":"AAAAAAABwAAAAfAAAAf4AAA//gAB///AB///4AP//+AD///gB///4A///+Af///gH///wD///8A////AP///wD///8B////Aff//4Hv///AD///wB///+A////gP///8H////B////wf///8P////D////4////+BgAgAAAAAAA="},"top":{"b":909,"h":928,"vor":"UklGRjQCAABXRUJQVlA4WAoAAAAQAAAAIgAAIwAAQUxQSPcAAAARX6CgbRs2VAz7fxERMFPOJ/NOQLVtW3Wzw5Evri+qTIoVMzMzWWZmZrCNerKJYzifd887d/QPIvo/AfjHGr3cfCVPNBxwALlFDsmqASC3QmJ05QKoGIHQ6msFcFMrMDIRE0DaFGwTlQO3NGeXmyFaQ26WyGOzTUQhxw8RrdlYRETuBBGRk4sq3ozi5iylhFQX9638Mk7OUtiIg4sLQmCNjGCNWyahyUUlfi4tCTIVJO1jrkVvTExETiUt8wKoIHkQwLdGH4CUxhlQQZoRB5Z1yI1trRw0/+nUAYH7cFg0B8DIzz94Ojp6CjOz4A0AeW0Tj5M1Dhs5AFZQOCAWAQAAUAcAnQEqIwAkAD7pXKdNqSUjojHZnAEgHQlsDbZlWCQHGAuyAcpC1sUHQLI36UkNXW9IANnqbvmivo4S+8D/rgCkAAD++2mXdyJparkVgEAF36xqKNT86nLnepwFfM/wnhwB+TmNgjbVogwx+3oxQi3rWqvhWquXDnTq84Ytzo9+tJnXQDdn0o/5f2/ikCCeBROdOFCAussPNHwBKjTmQAMZ+cHlRAx1XRT93ZNt1NEgIG2RoJMlSed/ynY2Ved6L8u3G6qFPX974pGCKLT5cGR3SHBvbpPQyW7lt/fA5e0qjFXzY4SGjRh37lYdWuAjVOpd4zVl28OvFisc9k5PsfwQ+75Rt9FQvKc9kjEK8cL5kyUxnAA=","m":"AAAAAAAAAAAAAAAAAAAAAAAEAAAADAGAAB8DgAA/B4AAfw/AAP+f4AD/n/AA/7/wAP+/8AD///AA///gAf//4AH//8AD///AA///4Af//+AP///gD///8B////Af///4P///+H////h////8f////A////4Af//+AAAD8AAAAAA="},"violett":{"b":756,"h":928,"vor":"UklGRtoBAABXRUJQVlA4WAoAAAAQAAAAHAAAIwAAQUxQSOAAAAARX6CgjSQ1dQYYnz8iAvBfP2VjzgQca9uOOc94yliVbXS2bSednTJLcDp1Vvlz5lne933vZAkR/Z8A/GvhUmtIdEq2ie7Jq4Cg0CH5NGwo/KI2V1PoUX8VUF5pzlNcwRqAtITgJQA0UhoGtkVx4F5UA7yKLgFLNAa4ohjgS/6CSEvw0XQAZclUDRQmWZk0RIFGssDV/QWBabLG0l0B2CbXPF0bgFMK8wFsSyIACiVBAPBNLwHFNq1BfTC1aaZTKUwarjIV+AauaWwm+afkaKzV3oGSi51PBjU9QajdCwFNilZQOCDUAAAAkAUAnQEqHQAkAD7lVqVNqSQjojVb+AEgHIloAJ0vrCmgJt8t9p/AtK6OuO9wkYXa6P9CIgAA/uv24WE/hdLnMSTDrIa8HjeshtNj0a2WA3DHqQ7Ee1Rp0LTP+PHEFol4k0jUXt/YhU82CO9W/xUC7lWoIZ6bQYiIp2E+bZi03HNru6kIbLfZd7aOqMOOlmeRoOYFShgXUwW8drZsYCF2jPajVUE5hJKCeeMzzQ96Luvg8QsG1n/NtYbQoXSDqjOG5UQvGlm6rCeM6Bwwk2tQqSo+AAA=","m":"AAAAAAAH4AAAD+AAAA/wAAA//4AB///AA///4Af///AP///4D///+A////wf///8H////B////w////4P///8D7///A/f//gP3//wD9//8A///+Af///gD///4A///8AH///AA///wAP//8AD///wAf//8AHvP+AAgAHAAAAAAA="},"gruen":{"b":916,"h":928,"vor":"UklGRsIBAABXRUJQVlA4WAoAAAAQAAAAIwAAIwAAQUxQSM8AAAARX6CgbRs2VAzdvxEREK6/l0wpoNi2tbw5YfvLJOrXVVFlZmauZlVJI2B2cWWQ4bzhfd//3j+EiP5PAHHvJwk3EqplORn7lt2E5k283Yqg6ZPO/bSvJMoO37LmJuF500g6hs6kU1XJtdPQlZ2W7gZYFv0c8GkowrIYZ+HRIhkqMdQt5QRVyxzULQXCtqWPZbEWOLX8p1m2zELwakgDwafqEjdsavo8rLQVOR+r7Yj/ZAQvEXtEh3VfXsFwy7lKaVhpiUgK/ei3/CcMlM4miR0AVlA4IMwAAAAQBgCdASokACQAPu1opk6ppj+iLjQOY/AdiWcAzrAmDArn+AMuelLRv2j0OMzf2wfsS5ESQbu4/2gA/staTqnZJa1D5c5NM7ntR8QwKgy6+o7ZTBADjNd/bSnWDVzG+RjnBjaSqSnQvu5X+2d2yYPO7qP//mFq/lcTny+sLDW8yNBKVvVT3aEcUH31MipwL0nVkCN1QPTW/oqzdh0Bds0/AcJPX9AHHf/811Ww8ZC/fl7/+lkFfWipJKT1vRIZplnScwZ0qJLESWUAAAA=","m":"AAAAAABgwAAA//AAAP/4AAH//8AB///AA///4AP//+AD///8B////Af///wH///8H///+B////4////+P////D////w////4P////H////h////wP///4A///8AH///AAf//gAB//4AAP/8AAA//AAAH/AAAAfgAAAB4AAAAAAA="},"fransen":{"b":609,"h":928,"vor":"UklGRnYBAABXRUJQVlA4WAoAAAAQAAAAFwAAIwAAQUxQSLcAAAARX6CokSQ1tgLoxXAQEQHyNS2sNxFObNt2k5+EJquKQnccloXtQ8B20KCio9A4kMgOZ3jk3Uwhov8M3DZS5GXeg1e4lNDPWsXBJ7TmsLL2cPONGZC3s4GGdDS6/AcEyEt184xPObCXA7WffLInEBoR6lV0f/JVvIGCcQWGcuDsidcFWfNk+vG/QOyJhZBLeqAWX1CLI1RzhlrcRTWLX9n8AMSBeI1x1SXc4WCSO7GoiN+g57u04AAAVlA4IJgAAABQBQCdASoYACQAPt1epk2opSOiMA1REBuJYwDFC5hC/BfWAmHXUbvL7UJ/+bixupjxaoAA/hYjqdsRwEpiY86bf5jCD+HB9zLikOvqsvIvnti16PAFmesyX674goIBKSKMYIPV4RsJw2xTiTZTOFRNDhBAghhCDLTmzryLPib9upefAfUIF8QvVte+YbSjwhuLi9gnDVgYAA==","m":"AAAAAAGAAAA/wAAAP+AAAD/gAAA/8AAAP/gAAD/8AAA//AAAP/4AAA//AAAH/4AAA/+AAAH/wAAA/+AAAP/wAAB/+AAAP/gAAD/8AAAf/gAAH/8AAB//wAAP/+AAD//gAAf/8AAH//gAB//8AAP/8AAD/4AAAfwAAAHAAAAAAAA="},"mini":{"b":928,"h":706,"vor":"UklGRsQBAABXRUJQVlA4WAoAAAAQAAAAIwAAGgAAQUxQSLMAAAARX6CgbRs2VQzt/omIAL+VXpsVgGLb1vLmhCMZVWKjoK2KLTN6nAIzo8fflusY3vA+eB1CRP8ngP8ez+veXwua1K8EUcWsiARdIa93MddyHg2xv/aHHHcOkfOZ7o4QVP88zATsijIOn5oI46J8DfGm2SD1oxmiIdo2s6o6qQdNEho/ijjQfPSLAFQP/zyCkAGTv64NnM1LRxBykDqwXeCZWngy2j5QW3oWqfhBbfEkroEUAABWUDgg6gAAADAGAJ0BKiQAGwA+7WiqTammpCIwGqqpMB2JQBajdETgKn/LXDoHeoTZZk8kSixYGPZ+W/fVPBtLbgAA9weWQNBqCqdvRdDkoGc9n9lC9Jz0H1HDHYEVDjikHGe2mMQ8zstVZ0pCDTwxblCtUInPdbnrmMDJhzrWKAb3QJkdEIvf9U+r2JXhYKOy/T0oqXUefI8090AgvSQx3xkxxqqr0TT7Idk0r9dej8WApjgFRI2bvA/V2roy8lRqfmtHGcv7040dpCFL8gWN9NnTO94rBsvv9ca///N2Co5ubL80MPe9O83GYBvYyQAAAA==","m":"AAAAAAAAAAAAMAAAAHwAAAB+AAAA/4AAAP/wAAH//AAD//8AB////gf///4P///+D////h////w////8P////D////x////8f///+D////gf///4B///+AH///gAf//wAB//8AAH//AAAf/wAAB/8AAAH/AAAAPgAAAAIAAAAAA="},"jeans":{"b":808,"h":928,"vor":"UklGRtgBAABXRUJQVlA4WAoAAAAQAAAAHgAAIwAAQUxQSMIAAAARX6CobSM2VQR93Z4REZATfmimJOBW27Y8uX//y7hVQumuHa1XMANkBAbQym2Fr4znHe9L3pcRIvo/AfzzVblIIViwGTBwv9cfz3tzHiZ/t1PxXQi0RZsAV6oUeFVlQN80VqVwJerEFEFbF0JhpnEBMDGNNZIBI9V9YJHclJgyU890aLkLYKx5CTEsA0w0LVPuTTWZKTFFQEHjAm+meGGR+/ueifS8tojIcbGw9SWn3oaIuAZQOKnMeXy8WQrQFovoAVZQOCDwAAAAcAYAnQEqHwAkAD7taKpOqaYjojAVWqkwHYlAFqNttfEwfeMOV0IO5DWh7LM+Yq0lAt22eoeLn7nS/iQgAP6mCguL7o982KnyWEkLQZ6++A29qRwh1c476bhEboH3mdYaZ5Uz1PWkYXRNUFq2z2zKs9VuWH6VrDbZHlq/4Q0BLBjcZZLdjkzWp5POR/3Rtuq9ffxVDCiBnlFnUh99FM9C1v0Yuh/EdI7QRm1ZSEsacZ5r9a2UgAwMa5H66JSt1gfaLT9Y6L3VcUWq1GTQdjbfnSJKlZ/wj9GU6/kuZt9Sz/9ouqamZ0KJ1Dv1ZeJfkAAA","m":"AAAAAAACAAABh//AD///4A///+Af///wH///8D///+A////gP///4D///+A////gP///4D////A////8P///+D////w////+P////D////A////AP///wD///8A///+AP///gD///4A///+AP///AD/wfwA/4AcAP4AAAAAAAAA="}},L=[["jeans","Low Waist und Flared Jeans",0.3,[50,52,76,-4],[37,49,86,-6]],["mantel","Wachsmantel, made in Australia",0.17,[38,50,70,7],[78,50,84,8]],["gruen","Barbour, Steppjacke",0.24,[74,70,56,-8],[84,66,62,-10]],["hell","Emporio Armani, leichte Jacke",0.3,[30,38,66,-9],[24,42,78,-9]],["mini","Jeansmini",0.38,[62,82,52,6],[52,78,56,6]],["spitze","Roberto Cavalli, Wolljacke",0.24,[68,34,66,8],[68,38,78,7]],["fransen","Flared Jeans mit roten Fransen",0.28,[18,60,36,16],[14,56,40,22]],["tweed","Armani Jeans, Wolljacke",0.2,[66,62,66,-5],[60,56,80,-6]],["violett","Barbour, Steppjacke mit Gürtel",0.22,[28,64,54,-8],[28,56,70,-8]],["top","Top mit Rüschen",0.44,[76,30,46,11],[82,34,54,12]],["kleid","Missoni, Kleid",0.32,[47,46,62,-4],[48,48,80,-6]]];
+var H=$('#haufen'),A=$('#ablage'),N=$('#name'),R=$('.rechts'),W=0,Hh=0,teile=[],weg=[],griff=null,nah=null,beruehrt=false,raf=0,zuletzt=0;
+L.forEach(function(l,i){var d=D[l[0]],b=document.createElement('button'),k=document.createElement('button');
+ b.type=k.type='button';b.className='st';b.setAttribute('aria-label',l[1]+', zur Seite legen');b.style.zIndex=i+1;b.style.backgroundImage='url(data:image/webp;base64,'+d.vor+')';
+ b.innerHTML='<img class="hell" alt="" draggable="false" decoding="async" src="img/'+l[0]+'.webp"'+(i>L.length-7?' fetchpriority="high"':'')+'>';var im=b.firstChild,fertig=function(){b.style.backgroundImage='none'};
+ if(im.complete&&im.naturalWidth)fertig();else im.addEventListener('load',fertig);
+ k.className='klein';k.setAttribute('aria-label',l[1]+', zurück auf den Haufen');k.tabIndex=-1;k.innerHTML='<img alt="" draggable="false" loading="lazy" src="img/'+l[0]+'_k.webp">';
+ H.appendChild(b);A.appendChild(k);
+ var bin=atob(d.m),m=[];for(var q=0;q<bin.length;q++)for(var z=7;z>=0;z--)m.push(bin.charCodeAt(q)>>z&1);
+ var t={i:i,l:l,el:b,k:k,m:m,v:d.h/d.b,x:0,y:0,r:0,s:1,da:true,nr:0};teile.push(t);
+ b.addEventListener('click',function(e){if(e.detail===0)beiseite(t,1)});k.addEventListener('click',function(){zurueck(t)});
+ b.addEventListener('focus',function(){if(b.matches(':focus-visible'))zeig(t)})});
+function setz(t,x,y,r,s){t.x=x;t.y=y;t.r=r;t.s=s;t.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+r.toFixed(2)+'deg) scale('+s.toFixed(3)+')'}
+function legen(){W=H.clientWidth;Hh=H.clientHeight;var breit=W/Hh>1.45,U=breit?Hh:Math.min(W,Hh*1.06),mx=breit?Math.min(W,Hh*2.15):Math.min(W,Hh*1.06);
+ teile.forEach(function(t){var p=breit?t.l[4]:t.l[3];t.w=p[2]/100*U;t.h=t.w*t.v;t.cx=(W-mx)/2+p[0]/100*mx;t.cy=p[1]/100*Hh;t.r0=p[3];
+  var e=t.el.style;e.width=t.w+'px';e.height=t.h+'px';e.left=(t.cx-t.w/2)+'px';e.top=(t.cy-t.h/2)+'px';if(t.da&&!(griff&&griff.t===t)){e.transition='none';setz(t,0,0,t.r0,1)}});reihe()}
+function platz(n,von){var g=A.clientHeight,s=Math.min(g-4,von>1?(A.clientWidth-g)/(von-1):0);return n*s}
+function reihe(){weg.forEach(function(t,n){t.k.style.transform='translateX('+platz(n,weg.length)+'px)';t.k.style.zIndex=n+1})}
+function oben(){for(var i=teile.length-1;i>=0;i--)if(teile[i].da)return teile[i]}
+function zeig(t){t=t||oben();N.textContent=t?t.l[1]:'Alles durchgewühlt'}
+function stand(){R.classList.toggle('etwas',weg.length>0);H.classList.toggle('leer',!oben());zeig()}
+function treffer(e){var b=H.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;for(var i=teile.length-1;i>=0;i--){var t=teile[i];if(!t.da)continue;
+  var a=-t.r0*Math.PI/180,dx=x-t.cx,dy=y-t.cy,u=(dx*Math.cos(a)-dy*Math.sin(a))/t.w+.5,v=(dx*Math.sin(a)+dy*Math.cos(a))/t.h+.5;if(u<0||v<0||u>=1||v>=1)continue;
+  if(t.m[(v*32|0)*32+(u*32|0)])return t}return null}
+function beiseite(t,seite,schwung){if(!t.da)return;t.da=false;var nr=++t.nr;heb(null);weg.push(t);reihe();stand();
+ var a=A.getBoundingClientRect(),h=H.getBoundingClientRect(),g=A.clientHeight,zx=a.left-h.left+platz(weg.length-1,weg.length)+g/2-t.cx,zy=a.top-h.top+g/2-t.cy,f=g/Math.max(t.w,t.h);
+ var mx=t.x+seite*Math.min(90,40+Math.abs(schwung||0)*60),my=t.y-14,dauer=RUHE?1:560;t.el.style.transition='none';t.el.style.zIndex=60;
+ var von=t.el.style.transform;setz(t,zx,zy,0,f);
+ if(t.el.animate){var an=t.el.animate([{transform:von,easing:'cubic-bezier(.2,.6,.4,1)'},{transform:'translate('+mx+'px,'+my+'px) rotate('+(t.r0+seite*7)+'deg) scale(1.02)',offset:.3,easing:'cubic-bezier(.5,.05,.25,1)'},{transform:t.el.style.transform}],{duration:dauer});t.an=an}
+ setTimeout(function(){if(t.nr!==nr)return;t.el.style.visibility='hidden';t.k.classList.add('da');t.k.tabIndex=0},dauer)}
+function zurueck(t,warte){if(t.da)return;var nr=++t.nr;t.da=true;var n=weg.indexOf(t);weg.splice(n,1);t.k.classList.remove('da');t.k.tabIndex=-1;if(t.an)t.an.cancel();
+ var e=t.el.style;e.visibility='visible';e.zIndex=t.i+1;var von=e.transform;setz(t,0,0,t.r0,1);if(t.el.animate)t.an=t.el.animate([{transform:von},{transform:e.transform}],{duration:RUHE?1:520,delay:warte||0,fill:'backwards',easing:'cubic-bezier(.25,.8,.3,1)'});reihe();stand();zeig(warte===undefined?t:null)}
+function alles(){beruehrt=true;weg.slice().sort(function(a,b){return a.i-b.i}).forEach(function(t,n){zurueck(t,n*45)})}
+$('#zurueck').onclick=alles;$('#nochmals').onclick=alles;
+function heb(t){if(t===nah)return;if(nah){nah.el.classList.remove('nah');if(nah.da){nah.el.style.transition='transform .3s';setz(nah,0,0,nah.r0,1)}}nah=t;
+ if(t){t.el.classList.add('nah');t.el.style.transition='transform .3s';setz(t,0,-7,t.r0,1.012)}zeig(t)}
+function schleife(z){raf=0;if(!griff)return;var g=griff,t=g.t,dt=Math.min(40,z-zuletzt||16);zuletzt=z;var f=1-Math.pow(1-t.l[2],dt/16.7),zr=t.r0+Math.max(-10,Math.min(10,g.dx*.055*g.hebel));
+ setz(t,t.x+(g.dx-t.x)*f,t.y+(g.dy-t.y)*f,t.r+(zr-t.r)*f*.7,t.s+(1.03-t.s)*.25);raf=requestAnimationFrame(schleife)}
+H.addEventListener('pointerdown',function(e){if(e.button||griff||e.target.closest('.ende .kn'))return;var t=treffer(e);if(!t)return;beruehrt=true;if(t.an)t.an.cancel();if(e.pointerType==='mouse')e.preventDefault();
+ heb(null);var b=H.getBoundingClientRect();griff={t:t,id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,z:e.timeStamp,vx:0,lx:e.clientX,lz:e.timeStamp,zieht:false,hebel:(e.clientY-b.top-t.cy)<0?1:-1};zeig(t);t.el.classList.add('nah');
+ try{H.setPointerCapture(e.pointerId)}catch(x){}});
+H.addEventListener('pointermove',function(e){if(!griff){if(e.pointerType==='mouse'){var t=treffer(e);heb(t);H.classList.toggle('hand',!!t)}return}
+ if(e.pointerId!==griff.id)return;var g=griff;g.dx=e.clientX-g.x;g.dy=e.clientY-g.y;var d=e.timeStamp-g.lz;if(d>12){g.vx=.6*(e.clientX-g.lx)/d+.4*g.vx;g.lx=e.clientX;g.lz=e.timeStamp}
+ if(!g.zieht&&(e.pointerType==='mouse'?Math.hypot(g.dx,g.dy)>4:Math.abs(g.dx)>4)){g.zieht=true;H.classList.add('zieht');g.t.el.style.transition='none';zuletzt=0;if(!raf)raf=requestAnimationFrame(schleife)}});
+function los(e,ab){if(!griff||e.pointerId!==griff.id)return;var g=griff,t=g.t;griff=null;if(raf){cancelAnimationFrame(raf);raf=0}H.classList.remove('zieht');t.el.classList.remove('nah');
+ if(e.timeStamp-g.lz>90)g.vx=0;var weit=Math.abs(g.dx)>56||Math.abs(g.vx)>.45&&Math.abs(g.dx)>14||e.pointerType==='mouse'&&Math.hypot(g.dx,g.dy)>80;
+ if(!ab&&(g.zieht?weit:e.timeStamp-g.z<600))return beiseite(t,(g.dx||(t.cx>W/2?1:-1))>0?1:-1,g.vx);
+ t.el.style.transition='transform .5s cubic-bezier(.2,.9,.3,1)';setz(t,0,0,t.r0,1);zeig()}
+H.addEventListener('pointerup',function(e){los(e)});H.addEventListener('pointercancel',function(e){los(e,true)});H.addEventListener('pointerleave',function(e){if(!griff)heb(null)});H.addEventListener('dragstart',function(e){e.preventDefault()});
+legen();stand();var br=innerWidth;addEventListener('resize',function(){legen()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(H.clientHeight!==Hh||H.clientWidth!==W)legen()});
+if(!RUHE&&H.animate){teile.slice(-3).forEach(function(t,n){t.an=t.el.animate([{transform:'translate('+(n-1)*46+'px,-38px) rotate('+(t.r0+(n%2?-9:9))+'deg) scale(1.07)',opacity:0},{opacity:1,offset:.12},{transform:t.el.style.transform,opacity:1}],{duration:720,delay:60+n*170,fill:'backwards',easing:'cubic-bezier(.2,.75,.25,1)'})});
+ setTimeout(function(){var t=oben();if(beruehrt||nah||!t||scrollY>200)return;t.an=t.el.animate([{transform:t.el.style.transform},{transform:'translate(30px,-3px) rotate('+(t.r0+3)+'deg) scale(1.012)',offset:.42},{transform:t.el.style.transform}],{duration:1300,easing:'cubic-bezier(.45,.05,.35,1)'})},1700)}
+var TAGE=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],ZEIT={1:[10,19],2:[10,19],3:[10,19],4:[10,19],5:[10,19],6:[10,18]},MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function jetzt(){var t={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(p){t[p.type]=+p.value});return{d:new Date(Date.UTC(t.year,t.month-1,t.day)),h:t.hour+t.minute/60}}
+function plus(d,n){return new Date(d.getTime()+n*864e5)}
+function ostern(j){var a=j%19,b=j/100|0,c=j%100,d=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,e=(32+2*(b%4)+2*(c/4|0)-d-c%4)%7,f=d+e-7*((a+11*d+22*e)/451|0)+114;return new Date(Date.UTC(j,(f/31|0)-1,f%31+1))}
+function frei(d){var s=(d.getUTCMonth()+1)+'-'+d.getUTCDate();if(['12-25','12-26','1-1','1-2','5-1','8-1'].indexOf(s)>=0)return true;var n=Math.round((d-ostern(d.getUTCFullYear()))/864e5);return[-2,1,39,50].indexOf(n)>=0}
+function zeiten(){var n=jetzt(),w=n.d.getUTCDay(),z=ZEIT[w],t,offen=false;
+ if(z&&frei(n.d))t='Heute Zeiten auf Anfrage';else if(z&&n.h>=z[0]&&n.h<z[1]){offen=true;t='Jetzt offen, bis '+z[1]+' Uhr'}else if(z&&n.h<z[0])t='Heute ab '+z[0]+' Uhr offen';
+ else{var k=1;while(!ZEIT[plus(n.d,k).getUTCDay()]||frei(plus(n.d,k)))k++;t=(k===1?'Morgen':TAGE[plus(n.d,k).getUTCDay()])+' ab '+ZEIT[plus(n.d,k).getUTCDay()][0]+' Uhr offen'}
+ $$('[data-stand]').forEach(function(e){e.classList.toggle('offen',offen);e.lastChild.textContent=t});
+ var h='';for(var q=1;q<8;q++){var g=q%7,dd=plus(n.d,(g-w+7)%7),y=ZEIT[g],f=y&&frei(dd);h+='<div class="tag'+(g===w?' heute':'')+'"><span>'+TAGE[g]+(f?' <small>'+dd.getUTCDate()+'. '+MON[dd.getUTCMonth()]+'</small>':'')+'</span><span>'+(f?'Zeiten auf Anfrage':y?y[0]+':00–'+y[1]+':00':'Geschlossen')+'</span></div>'}$('#tage').innerHTML=h}
+zeiten();setInterval(zeiten,6e4);
+var K=$('header'),ly=scrollY;addEventListener('scroll',function(){var y=scrollY;if(Math.abs(y-ly)<6)return;K.classList.toggle('weg',y>ly&&y>140);K.classList.toggle('auf',y>30);ly=y},{passive:true});
+$$('[data-d]').forEach(function(b){b.onclick=function(){$('#'+b.dataset.d).showModal()}});$$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.closest('button'))d.close()})});
+})();
+</script>
+<script id="bild-nachladen-js">
+
+(function(){
+"use strict";
+if(window.__bildNachladen)return;window.__bildNachladen=1;
+var WARTE=[1500,4000,10000],MAX=WARTE.length,doc=document;
+
+function mitR(u,n){
+  try{var x=new URL(u,doc.baseURI);if(x.protocol!=="http:"&&x.protocol!=="https:")return u;x.searchParams.set("r",n);return x.href}catch(e){return u}}
+function ohneR(u){try{var x=new URL(u,doc.baseURI);x.searchParams.delete("r");return x.href}catch(e){return u}}
+function brauchbar(u){return !!u&&!/^\s*(data:|blob:|#|about:)/i.test(u)}
+function wennOnline(f){if(navigator.onLine!==false)return f();addEventListener("online",function g(){removeEventListener("online",g);f()})}
+function srcsetMitR(s,n){return s.split(",").map(function(t){t=t.trim();var i=t.search(/\s/),u=i<0?t:t.slice(0,i),r=i<0?"":t.slice(i);return brauchbar(u)?mitR(u,n)+r:t}).join(", ")}
+
+
+var kaputtImg=[];
+function imgNeu(img,n){
+  var p=img.parentNode;
+  if(p&&p.tagName==="PICTURE")[].forEach.call(p.querySelectorAll("source[srcset]"),function(s){s.srcset=srcsetMitR(s.getAttribute("srcset"),n)});
+  if(img.getAttribute("srcset"))img.srcset=srcsetMitR(img.getAttribute("srcset"),n);
+  img.src=mitR(img.getAttribute("src"),n)}
+function imgFehler(img){
+  var s=img.getAttribute("src");if(!brauchbar(s))return;
+  
+  if(img.__nlWartet||!img.complete||img.naturalWidth>0)return;
+  var n=+(img.getAttribute("data-nachladen")||0);
+  if(kaputtImg.indexOf(img)<0)kaputtImg.push(img);
+  if(n>=MAX)return;
+  img.setAttribute("data-nachladen",n+1);img.__nlWartet=1;
+  setTimeout(function(){wennOnline(function(){img.__nlWartet=0;imgNeu(img,n+1)})},WARTE[n])}
+function imgOk(img){var i=kaputtImg.indexOf(img);if(i>=0)kaputtImg.splice(i,1)}
+doc.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgFehler(t)},true);
+doc.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgOk(t)},true);
+function imgPruefen(){[].forEach.call(doc.images,function(img){
+  
+  if(img.complete&&img.naturalWidth===0&&brauchbar(img.getAttribute("src"))&&!/\.svg(\?|#|$)/i.test(img.getAttribute("src"))&&!img.hasAttribute("data-nachladen"))imgFehler(img)})}
+
+
+var URLRE=/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,karte={},stand={},fremd={},maske={},bild={};
+
+var KURZ=["background","background-image","mask","-webkit-mask","mask-image","-webkit-mask-image","border-image","list-style","content","cursor"];
+function namen(st){var n=[].slice.call(st);KURZ.forEach(function(k){if(n.indexOf(k)<0&&st.getPropertyValue(k))n.push(k)});return n}
+function sammle(st,basis){if(!st)return;var N=namen(st);for(var i=0;i<N.length;i++){var v=st.getPropertyValue(N[i]);if(v.indexOf("url(")<0)continue;
+  v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;var a;try{a=ohneR(new URL(u,basis).href)}catch(e){return m}
+    var l=karte[a]=karte[a]||[];if(!l.some(function(x){return x[0]===st}))l.push([st,basis]);if(/mask/i.test(N[i]))maske[a]=1;else bild[a]=1;return m})}}
+function regeln(rs,basis){if(!rs)return;for(var i=0;i<rs.length;i++){var r=rs[i];
+  if(r.type===5)continue;
+  if(r.style)sammle(r.style,basis);
+  if(r.cssRules)regeln(r.cssRules,basis)}}
+function scanne(){karte={};
+  [].forEach.call(doc.styleSheets,function(sh){var rs;try{rs=sh.cssRules}catch(e){return}regeln(rs,sh.href||doc.baseURI)});
+  [].forEach.call(doc.querySelectorAll("[style*='url(']"),function(el){sammle(el.style,doc.baseURI)})}
+function ersetze(a,n){var neu=mitR(a,n);(karte[a]||[]).forEach(function(x){var st=x[0],basis=x[1],N=namen(st);
+  
+  for(var i=0;i<N.length;i++){var p=N[i],v=st.getPropertyValue(p);if(v.indexOf("url(")<0)continue;
+    var w=v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;try{return ohneR(new URL(u,basis).href)===a?'url("'+neu+'")':m}catch(e){return m}});
+    if(w!==v)st.setProperty(p,w,st.getPropertyPriority(p))}})}
+function bgVersuch(a){var s=stand[a];if(s.ok||s.n>=MAX)return;var n=++s.n;
+  setTimeout(function(){wennOnline(function(){var im=new Image();if(maske[a]&&!bild[a])im.crossOrigin="anonymous";
+    im.onload=function(){s.ok=1;ersetze(a,n)};
+    im.onerror=function(){bgVersuch(a)};
+    im.src=mitR(a,n)})},WARTE[n-1])}
+function bgFehler(a){if(!karte[a])return;var s=stand[a]=stand[a]||{n:0,ok:0};if(s.ok||s.lauf)return;s.lauf=1;bgVersuch(a)}
+function bgPruefen(a,status){
+  if(!karte[a]&&!fremd[a]){scanne();if(!karte[a])fremd[a]=1}if(!karte[a]||stand[a])return;
+  if(status>=400){bgFehler(a);return}
+  if(status>=200)return;
+  
+  var im=new Image(),vor=abrufe(a);if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.src=a;if(im.complete&&im.naturalWidth>0)return;
+  im.onerror=function(){bgFehler(a)};
+  im.onload=function(){setTimeout(function(){if(abrufe(a)>vor)bgFehler(a)},60)}}
+function abrufe(a){try{return performance.getEntriesByName(a).length}catch(e){return 0}}
+function eintrag(e){if(/^(img|image)$/.test(e.initiatorType))return;
+  var a=ohneR(e.name);if(!/^https?:/.test(a))return;
+  if(!karte[a]&&!/\.(webp|png|jpe?g|gif|avif|svg)(\?|#|$)/i.test(a))return;
+  bgPruefen(a,typeof e.responseStatus==="number"?e.responseStatus:0)}
+
+function start(){scanne();imgPruefen();
+  if(window.PerformanceObserver){try{new PerformanceObserver(function(l){l.getEntries().forEach(eintrag)}).observe({type:"resource",buffered:true})}catch(e){performance.getEntriesByType("resource").forEach(eintrag)}}}
+addEventListener("online",function(){
+  kaputtImg.slice().forEach(function(img){imgNeu(img,"o"+Date.now()%1e4)});
+  Object.keys(stand).forEach(function(a){var s=stand[a];if(s.ok)return;var im=new Image(),k="o"+Date.now()%1e4;if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.onload=function(){s.ok=1;ersetze(a,k)};im.src=mitR(a,k)})});
+if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
+})();
+
+</script>
+<script>
+
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; 
+  var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null,warte=null,ziel=null,rollt=0,sy=0,WARTEN=160;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i];
+      if(r.selectorText){
+        if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
+        css+=s+'{'+r.style.cssText+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} 
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover|pointer/.test(m)){ 
+          var b=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+          if(b&&!matchMedia(b).matches)continue; if(/prefers-reduced-motion:\s*reduce/.test(m))continue;
+          regeln(r.cssRules);
+        }else if(m){var v=css;css='';regeln(r.cssRules);css=v+(css?'@media '+m+'{'+css+'}\n':'')}
+        else regeln(r.cssRules);
+      }
+    }
+  }
+  function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
+  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){if(e.touches.length>1)return weg();
+    weg();H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}for(var q=ziel;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType)){ziel=null;return} zeit=Date.now();alt=[];
+    for(var n=ziel;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)}  
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();
+</script>
+</body></html>
