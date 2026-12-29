@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smashburger Wil</title><meta name="description" content="Smashburger, Pommes und Snacks in Wil. Zum Hieressen oder zum Mitnehmen. Telefon 071 911 95 00">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#24231f">
+<link rel="icon" href="img/zeichen.png"><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/kruste.webp" as="image">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:Archivo;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo.woff2) format("woff2")}
+:root{--g:#24231f;--w:#f7f3e9;--l:#cfc8b8;--y:#f9b333;--h:#b98a55;--k:#2f2d28;--r:14px}
+*{box-sizing:border-box;margin:0}html{background:var(--g);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Archivo,Arial,sans-serif;color:var(--w);background:var(--g) url(img/putz.webp) 0 0/640px;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:6px}
+.in{width:min(1340px,100% - 40px);margin-inline:auto}
+h2{font-weight:850;font-stretch:118%;font-size:clamp(29px,3.5vw,46px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h3{font-weight:800;font-stretch:112%;font-size:21px;line-height:1.2}
+.y{color:var(--y)}.nb{white-space:nowrap}
+
+.kopf{position:fixed;inset:0 0 auto;z-index:20;transition:transform .35s ease,background-color .3s}
+.kopf .in{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.kopf.fest{background:rgba(30,29,26,.96)}.kopf.hoch{transform:translateY(-101%)}
+.kopf img{width:118px;height:auto;transition:opacity .2s}.kopf .marke:hover img{opacity:.78}
+.kopf nav{display:flex;align-items:center;gap:6px}.kopf nav a{padding:10px 13px;border-radius:9px;text-decoration:none;font-weight:600;font-size:16px;transition:background-color .2s,color .2s}
+.kopf nav a:last-child{margin-right:-13px}.kopf nav a:hover{background:#45403a;color:var(--y)}.kopf nav svg{display:block;width:23px;height:23px}
+
+.erst{position:relative;height:100svh;min-height:560px;max-height:860px;overflow:hidden}
+.erst .foto{position:absolute;right:0;bottom:0;left:41%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.55) 6%,#000 14%);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.55) 6%,#000 14%)}
+.erst .foto img{width:100%;height:100%;object-fit:cover;object-position:0 100%;-webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 40%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent 2%,#000 40%,#000 86%,transparent)}
+.erst .in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:64px 0 12px;pointer-events:none}.erst .in>*{pointer-events:auto}
+h1{font-size:inherit;width:min(39.5%,540px)}
+h1 .vor{display:block;font-weight:800;font-stretch:96%;white-space:nowrap;font-size:clamp(20px,2vw,29px);line-height:1.15;margin-bottom:10px}
+#wort{position:relative;display:block;width:100%;height:clamp(170px,33svh,250px);touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#wort canvas{position:absolute;opacity:0;transition:opacity .18s;pointer-events:none}#wort.da canvas{opacity:1}
+#wort b{position:absolute;inset:auto 0 0;font-weight:900;font-stretch:100%;font-size:min(9.2vw,150px);line-height:.75;color:var(--y);text-transform:uppercase}.js:not(.ohnegl) #wort b{opacity:0}.ohnegl #wort canvas{display:none}
+#hinweis{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:600;color:var(--l);margin:26px 0 0;transition:opacity .35s}#hinweis.weg{opacity:0}#hinweis svg{width:19px;height:19px}.ohnegl #hinweis{visibility:hidden}
+.preis{font-weight:800;font-stretch:108%;font-size:clamp(20px,1.75vw,25px);line-height:1.2;margin-top:14px}
+.status{display:flex;align-items:center;gap:9px;font-weight:600;font-size:17px;margin-top:7px}.status i{flex:none;width:10px;height:10px;border-radius:50%;background:#a79f90}.status.auf i{background:#7fce6b}
+.kn{display:flex;gap:12px;margin-top:18px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 21px;border-radius:11px;background:var(--y);color:#231a08;font-weight:750;font-size:17px;text-decoration:none;white-space:nowrap;border:2px solid var(--y);transition:background-color .2s,border-color .2s,color .2s}
+.knopf svg{width:20px;height:20px}.knopf:hover{background:#ffd070;border-color:#ffd070}
+.knopf.z{background:rgba(36,35,31,.82);color:var(--w);border-color:var(--h)}.knopf.z:hover{background:#4d4030;border-color:var(--y);color:var(--y)}
+
+section{padding:clamp(44px,5.2vw,74px) 0 0}
+.kt{display:flex;align-items:baseline;justify-content:space-between;gap:8px 30px;flex-wrap:wrap}.kt p{font-size:18px;color:var(--l)}
+.burger{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.burger li{position:relative;padding:18px 20px 19px;border-radius:var(--r);background:var(--k);border:1px solid #4a4234;transition:background-color .25s,border-color .25s;overflow:hidden}
+.burger h3{height:36px;display:flex;align-items:flex-end;font-weight:900;font-stretch:66%;font-size:33px;line-height:36px;white-space:nowrap;letter-spacing:.002em;transition:font-stretch .32s cubic-bezier(.3,.8,.3,1),font-size .32s cubic-bezier(.3,.8,.3,1),color .25s}
+.burger p{margin-top:7px;color:var(--l);font-size:16.5px;line-height:1.42;transition:color .25s}
+.burger li:hover{background:#41372a;border-color:var(--y)}.burger li:hover h3{color:var(--y)}.burger li:hover p{color:var(--w)}
+html:not(.jr-finger) .burger li:hover h3{font-stretch:122%;font-size:24px}
+.neben{display:grid;grid-template-columns:1.06fr 1fr 1fr;gap:14px;margin-top:14px}
+.feld{border-radius:var(--r);background:var(--k);border:1px solid #4a4234;padding:20px 12px 12px;display:flex;flex-direction:column}
+.feld h3{padding:0 10px 10px}
+.li{list-style:none;padding:0}.li li{display:flex;justify-content:space-between;gap:14px;padding:7px 10px;border-radius:8px;font-size:17px;line-height:1.35;transition:background-color .2s,color .2s}.li li b{font-weight:700;color:var(--y);white-space:nowrap;font-variant-numeric:tabular-nums}.li small{font-size:15px;color:var(--l)}
+.li li:hover{background:#4d4030;color:#ffd98f}
+.bild{position:relative;overflow:hidden;border-radius:var(--r);background:#1a1916;margin:0}
+.bild img{width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.25,.7,.3,1),filter .4s;will-change:transform}.bild:hover img{scale:1.045;filter:brightness(1.09)}
+.neben .bild{min-height:330px}.neben .bild img{position:absolute;inset:0;object-position:50% 66%}
+.feld .li{flex:1;display:flex;flex-direction:column;justify-content:space-between}.li small{white-space:nowrap}
+.buns{display:flex;align-items:center;gap:12px 26px;margin-top:14px;padding:12px 12px 12px 20px;border-radius:var(--r);background:var(--k);border:1px solid #4a4234}.buns h3{white-space:nowrap}.buns ul{list-style:none;padding:0;flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.buns li{text-align:center;padding:9px 8px;border-radius:9px;background:#3e3930;font-weight:650;transition:background-color .2s,color .2s}.buns li:hover{background:#5a4a33;color:#ffd98f}
+
+.lokal{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:26px}
+.lokal .bild:nth-child(1){aspect-ratio:1.84}.lokal .bild:nth-child(2){grid-column:2;grid-row:1/3}.lokal .bild:nth-child(3){aspect-ratio:1.95}
+.lokal .bild:nth-child(2) img{position:absolute;inset:0;object-position:40% 60%}
+figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px 7px;border-radius:8px;background:rgba(28,27,24,.9);font-weight:650;font-size:16px}
+
+.st{display:block;color:var(--y);letter-spacing:2px;font-size:19px;line-height:1.2}
+.stimmen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.stimme{display:flex;flex-direction:column;padding:21px 22px 19px;border-radius:var(--r);background:#37332c;border:1px solid #5a4d3a;text-decoration:none;font-size:16.5px;line-height:1.48;transition:background-color .25s,border-color .25s}
+.stimme p{margin-top:10px}.stimme b{margin-top:auto;padding-top:13px;font-weight:700}.stimme:hover{background:#463a2b;border-color:var(--y)}
+.goo{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:17px;border-radius:9px;padding:5px 10px;margin:-5px -10px;transition:background-color .2s,color .2s}.goo strong{font-weight:900;font-stretch:112%;font-size:34px;line-height:1;color:var(--y)}.goo u{text-underline-offset:4px;text-decoration-color:var(--h)}.goo:hover{background:#453b2d;color:#ffd98f}
+
+.zeit{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;margin-top:26px}
+.woche{list-style:none;padding:10px;border-radius:var(--r);background:var(--k);border:1px solid #4a4234}
+.woche li{display:grid;grid-template-columns:128px 1fr 1fr;gap:10px;padding:8px 14px;border-radius:9px;border:1.5px solid transparent;font-size:17px;font-variant-numeric:tabular-nums;transition:background-color .2s}
+.woche li:hover{background:#4a4235}.woche .heute{border-color:var(--y);font-weight:700;background:#443927}.woche .heute:hover{background:#6a5327}.woche .ganz{grid-column:2/4}.woche.mitfest li{grid-template-columns:190px 1fr 1fr}.woche .fest span{white-space:nowrap}
+.ort{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid #4a4234;background:var(--k);display:grid;grid-template-columns:43% 1fr;transition:border-color .25s}
+.ort:hover{border-color:var(--h)}.ort .bild{border-radius:0;min-height:100%}.ort .bild img{position:absolute;inset:0;object-position:50% 12%}
+.ort address{font-style:normal;padding:22px;display:flex;flex-direction:column;gap:12px;justify-content:center;font-size:17px;line-height:1.45}.ort address .knopf{width:100%}
+.fuss{margin-top:clamp(40px,5vw,66px);padding:15px 0 17px;border-top:1px solid #45403a;font-size:15px;color:var(--l)}.fuss .in{display:flex;justify-content:space-between;gap:3px 24px;flex-wrap:wrap}
+.fuss a,.fuss button{color:var(--w);text-underline-offset:3px;text-decoration:underline;padding:0;transition:color .2s}.fuss a:hover,.fuss button:hover{color:var(--y)}
+dialog{width:min(520px,calc(100% - 32px));margin:auto;padding:26px;border:1px solid var(--h);border-radius:var(--r);background:var(--k);color:var(--w)}dialog::backdrop{background:rgba(12,11,10,.72)}dialog p{margin:11px 0}dialog h2{font-size:27px}
+@media(max-width:999px){.kopf nav a.t{display:none}
+.burger{gap:10px}.burger li{padding:15px 14px 16px}.burger h3{font-size:clamp(22px,3.2vw,28px)}.burger p{font-size:16px}.buns{flex-wrap:wrap}.buns ul{flex:1 0 100%}
+.neben{grid-template-columns:1fr 1fr}.neben .bild{grid-column:1/3;min-height:0;aspect-ratio:1.9}.neben .bild img{object-position:50% 40%}
+.erst{max-height:1180px}.in{width:calc(100% - 92px)}.erst .foto{width:100%;height:55%;-webkit-mask-image:none;mask-image:none}
+.erst .foto img{object-position:30% 100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 34%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 34%,#000 88%,transparent)}
+.erst .in{justify-content:flex-start;padding-top:92px}h1{width:100%}h1 .vor{font-size:32px}#wort{height:clamp(150px,24svh,290px)}#wort b{font-size:23vw}#hinweis{margin-top:34px}.erst .foto{left:0}
+.preis{font-size:26px}.zeit{grid-template-columns:1fr}.ort .bild{min-height:290px}
+.stimmen{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(78%,430px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin-inline:-46px;padding:2px 46px 10px;scrollbar-width:none}.stimmen::-webkit-scrollbar{display:none}.stimme{scroll-snap-align:center;scroll-snap-stop:always}}
+@media(max-width:699px){body{font-size:16.5px}.in{width:calc(100% - 32px)}.kopf .in{height:60px}.kopf img{width:102px}
+.erst{min-height:590px;max-height:830px}.erst .foto{height:47%}.erst .in{padding-top:66px}h1 .vor{font-size:clamp(18px,5.55vw,25px);margin-bottom:12px}#wort{height:clamp(116px,20.5svh,172px)}
+#hinweis{margin-top:18px}.preis{font-size:21px;margin-top:8px}.status{margin-top:4px;font-size:16.5px}.kn{margin-top:12px;width:100%}.kn .knopf{flex:1;padding:0 10px}
+.burger{grid-template-columns:1fr;gap:9px;margin-top:20px}.burger li{padding:13px 16px 14px}.burger h3{height:32px;font-size:29px;line-height:32px}.burger p{margin-top:4px;font-size:16px}
+.neben{grid-template-columns:1fr;gap:10px;margin-top:10px}.neben .bild{grid-column:auto;aspect-ratio:1.02}.neben .bild img{object-position:50% 70%}.buns{padding:14px 12px 12px;margin-top:9px}.buns ul{grid-template-columns:1fr 1.16fr}.buns li{white-space:nowrap;padding:9px 4px;font-size:16px}
+.lokal{grid-template-columns:1fr;gap:10px;margin-top:20px}.lokal .bild:nth-child(2){grid-column:auto;grid-row:auto;aspect-ratio:1.08}
+.stimmen{grid-auto-columns:calc(100% - 26px);gap:10px;margin-inline:-16px;padding-inline:16px;margin-top:20px}.stimme{padding:17px 18px;font-size:16px;line-height:1.43}
+.zeit{margin-top:20px}.woche{padding:7px}.woche li{grid-template-columns:96px 1fr 1fr;gap:6px;padding:8px 9px;font-size:16px}.woche.mitfest li{grid-template-columns:96px 1fr 1fr}.woche.mitfest .fest{grid-template-columns:max-content 1fr;gap:14px}.woche .fest .ganz{grid-column:2}.ort{grid-template-columns:38% 1fr}.ort .bild{min-height:250px}.ort address{padding:16px 14px}.ort .knopf{font-size:16px;padding:0 8px}
+.fuss{padding:11px 0 13px;font-size:14px;line-height:1.45}.fuss .in{gap:0 14px}}
+@media(min-width:1000px) and (max-height:640px){.erst{min-height:520px}#wort{height:31svh}.kn{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="kopf"><div class="in"><a class="marke" href="#oben" aria-label="Smashburger Wil, zum Seitenanfang"><img src="img/schild.webp" width="480" height="184" alt="Smash Burger Wil 9500"></a><nav aria-label="Seite"><a class="t" href="#karte">Speisekarte</a><a class="t" href="#lokal">Bei uns</a><a class="t" href="#zeiten">Zeiten</a><a href="https://www.instagram.com/smashburger_wil/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg></a></nav></div></header>
+<main id="oben">
+<div class="erst"><picture class="foto"><source media="(max-width:999px)" srcset="img/kopf_m.webp"><img src="img/kopf_d.webp" alt="Zwei Smashburger auf einem Holzbrett" fetchpriority="high"></picture>
+<div class="in"><h1><span class="vor">Weniger Schnick-Schnack, mehr</span> <span id="wort"><canvas aria-hidden="true"></canvas><b>Smash</b></span></h1>
+<p id="hinweis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m-5-5 5 5 5-5M4 20h16"/></svg>Drücken Sie auf die Buchstaben</p>
+<p class="preis">9 Burger, je <span class="y">CHF 9.90</span></p><p class="status" id="status"><i></i><span>071 911 95 00</span></p>
+<div class="kn"><a class="knopf" href="tel:+41719119500"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.4 0 .8-.2 1z"/></svg>Anrufen</a><a class="knopf z" href="#karte">Speisekarte</a></div></div></div>
+<section id="karte"><div class="in"><div class="kt"><h2>Smashburger, je <span class="y">CHF 9.90</span></h2><p>Zum Hieressen oder zum Mitnehmen</p></div>
+<ol class="burger"><li><h3>Cheeseburger</h3><p>Rindfleisch, Cheddar-Käse, Röstzwiebeln, Essiggurken, Salat, Burgersauce</p></li><li><h3>Chili Cheese Burger</h3><p>Rindfleisch, Essiggurken, Jalapeños, <span class="nb">Chili-Cheese-Sauce</span></p></li><li><h3>Swiss Burger</h3><p>Rindfleisch, Mostbröckli, Raclette-Käse, Essiggurken, Salat, Bärlauch-Sauce</p></li><li><h3>Farmer Burger</h3><p>Rindfleisch, Geflügel-Speck, Essiggurken, Salat, Zwiebeln, Bärlauch-Sauce</p></li><li><h3>Home Burger</h3><p>Rindfleisch, Geflügel-Speck, Zwiebeln, Essiggurken, Salat, Burgersauce</p></li><li><h3>Mexican Burger</h3><p>Rindfleisch, Guacamole, Nachos, Crème fraîche</p></li><li><h3>Chickenburger</h3><p>Poulet-Patty, Tomaten, Salat, Cocktailsauce</p></li><li><h3>American Burger</h3><p>Rindfleisch, Martin’s Potato Bun, Cheddar, Ketchup, Senf, Zwiebeln, Essiggurken</p></li><li><h3>Vegi Burger</h3><p>Vegipatty, Bärlauch-Sauce, Salat, Zwiebeln</p></li></ol>
+<div class="buns"><h3>Ihr Bun nach Wahl</h3><ul><li>Classic Bun</li><li>Brioche Bun</li><li>Laugen Bun</li><li>Martin’s Potato Bun</li></ul></div>
+<div class="neben"><figure class="bild"><picture><source media="(min-width:700px) and (max-width:999px)" srcset="img/pommes.webp"><img src="img/suess.webp" width="1000" height="1250" loading="lazy" alt="Pommes im Körbchen mit Dip"></picture></figure>
+<div class="feld"><h3>Sides</h3><ul class="li"><li><span>Pommes</span><b>5.–</b></li><li><span>Süsskartoffel-Pommes</span><b>7.–</b></li><li><span>Chicken Nuggets <small>6 Stück</small></span><b>7.–</b></li><li><span>Mozzarella Sticks <small>6 Stück</small></span><b>8.–</b></li><li><span>Chili Cheese Nuggets <small>6 Stück</small></span><b>8.–</b></li><li><span>Crispy-Frischkäse-Jalapeños <small>6 Stück</small></span><b>8.–</b></li></ul></div>
+<div class="feld"><h3>Extras auf den Burger</h3><ul class="li"><li><span>Patty <small>100 % Rind, 120 g</small></span><b>3.90</b></li><li><span>Geflügelspeck</span><b>1.–</b></li><li><span>Cheddar</span><b>1.–</b></li><li><span>Raclettekäse</span><b>1.–</b></li><li><span>Karamellisierte Zwiebeln</span><b>1.–</b></li><li><span>Jalapeños</span><b>1.–</b></li><li><span>Röstzwiebeln</span><b>1.–</b></li></ul></div></div></div></section>
+<section id="lokal"><div class="in"><h2>Jeder Burger wird frisch gesmasht</h2><div class="lokal">
+<figure class="bild"><img src="img/wand.webp" width="1300" height="708" loading="lazy" alt="Weisse Zeichnungen auf der schwarzen Wand im Lokal"><figcaption>An unserer Wand</figcaption></figure>
+<figure class="bild"><img src="img/hand.webp" width="1000" height="1272" loading="lazy" alt="Eine Hand reicht einen Smashburger aus der Küche"><figcaption>Aus der Küche</figcaption></figure>
+<figure class="bild"><img src="img/raum.webp" width="1300" height="666" loading="lazy" alt="Holztische und schwarze Stühle im Lokal"><figcaption>An unseren Tischen</figcaption></figure></div></div></section>
+<section id="stimmen"><div class="in"><div class="kt"><h2>Das sagen unsere Gäste</h2><a class="goo" href="https://www.google.com/maps/search/?api=1&amp;query=Smashburger%20Wil%20Tonhallestrasse%2044%209500%20Wil" target="_blank" rel="noopener"><strong>4,9</strong><span><span class="st" aria-hidden="true">★★★★★</span><u>147 Bewertungen auf Google</u></span></a></div><div class="stimmen"><a class="stimme" href="https://www.google.com/maps/search/?api=1&amp;query=Smashburger%20Wil%20Tonhallestrasse%2044%209500%20Wil" target="_blank" rel="noopener"><span class="st" role="img" aria-label="5 von 5 Sternen">★★★★★</span><p>Der Smashburger war einfach brutal gut – für mich einer der besten Smashburger überhaupt! 🍔🔥 Man merkt, dass hier mit viel Liebe gearbeitet wird. Ein herzlicher, freundlicher Familienbetrieb, bei dem man sich direkt willkommen fühlt.</p><p>Ich komme sehr gerne wieder und kann Smasburger nur weiterempfehlen! 🙌</p><b>Juliane Hertner</b></a><a class="stimme" href="https://www.google.com/maps/search/?api=1&amp;query=Smashburger%20Wil%20Tonhallestrasse%2044%209500%20Wil" target="_blank" rel="noopener"><span class="st" role="img" aria-label="5 von 5 Sternen">★★★★★</span><p>Mega Empfehlung! 🙌</p><p>Hier stimmt einfach alles: Die Burger sind immer frisch zubereitet, super saftig und geschmacklich top, man merkt sofort die Qualität. Auch die Beilagen sind richtig lecker und perfekt gemacht.</p><p>Was aber genauso überzeugt, ist der Service: unglaublich sympathisch, herzlich und aufmerksam. Man fühlt sich direkt willkommen und gut aufgehoben.</p><p>Ich komme definitiv wieder, klare 10/10! 🔥🍔</p><b>Tugce Terzi</b></a><a class="stimme" href="https://www.google.com/maps/search/?api=1&amp;query=Smashburger%20Wil%20Tonhallestrasse%2044%209500%20Wil" target="_blank" rel="noopener"><span class="st" role="img" aria-label="5 von 5 Sternen">★★★★★</span><p>Ich bin sehr zufrieden mit meiner Bestellung! Alles war frisch, lecker und von hoher Qualität. Der Burger war saftig, die Süßkartoffelpommes schön knusprig und die Snacks hervorragend. Besonders hervorheben möchte ich den schnellen Service – die Bestellung war in kürzester Zeit fertig. Das Personal war freundlich, aufmerksam und sehr professionell. Insgesamt eine rundum positive Erfahrung. Ich komme gerne wieder!</p><b>Tatjana Jalputa</b></a></div></div></section>
+<section id="zeiten"><div class="in"><h2>Wann Sie uns finden</h2><div class="zeit"><ul class="woche" id="woche"><li data-t="1"><span>Montag</span><span>11:30–13:30</span><span>17:00–22:00</span></li><li data-t="2"><span>Dienstag</span><span class="ganz">17:00–22:00</span></li><li data-t="3"><span>Mittwoch</span><span class="ganz">Ruhetag</span></li><li data-t="4"><span>Donnerstag</span><span>11:30–13:30</span><span>17:00–22:00</span></li><li data-t="5"><span>Freitag</span><span>11:30–13:30</span><span>17:00–23:00</span></li><li data-t="6"><span>Samstag</span><span>12:00–14:30</span><span>17:00–23:00</span></li><li data-t="0"><span>Sonntag</span><span class="ganz">16:00–22:00</span></li></ul>
+<div class="ort"><figure class="bild"><img src="img/tuer.webp" width="900" height="1530" loading="lazy" alt="Eingang mit dem Schild Smash Burger"></figure><address><span><b>Smashburger Wil</b><br>Tonhallestrasse 44<br>9500 Wil SG</span><a class="knopf" href="tel:+41719119500"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.4 0 .8-.2 1z"/></svg>071 911 95 00</a><a class="knopf z" href="https://www.google.com/maps/dir/?api=1&amp;destination=Smashburger%20Wil%20Tonhallestrasse%2044%209500%20Wil" target="_blank" rel="noopener">Route</a></address></div></div></div></section>
+</main>
+<footer class="fuss"><div class="in"><span>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur zur Ansicht</span><span class="nb"><button type="button" data-d="imp">Impressum</button> · <button type="button" data-d="dat">Datenschutz</button></span></div></footer>
+<dialog id="imp" aria-label="Impressum"><h2>Impressum</h2><p><b>Smashburger Wil Idrizi</b><br>Einzelunternehmen<br>Inhaberin Hava Idrizi</p><p>Tonhallestrasse 44<br>9500 Wil SG</p><p>Telefon <a href="tel:+41719119500">071 911 95 00</a><br>UID CHE-491.627.956</p><button class="knopf" type="button">Schliessen</button></dialog>
+<dialog id="dat" aria-label="Datenschutz"><h2>Datenschutz</h2><p>Diese Website setzt keine Cookies und hat kein Formular. Beim Aufruf verarbeitet der Hoster technische Daten wie die IP-Adresse, damit die Seite angezeigt werden kann.</p><p>Die Links zu Google und Instagram öffnen deren Seiten. Dort gelten deren Bestimmungen.</p><button class="knopf" type="button">Schliessen</button></dialog>
+<script>(function(){
+var G={"S":{"a":[0.602,1.128],"s":[[506,0,471,0,437,1,404,3,372,6,341,9,310,13,280,17,252,23,224,30,198,38,173,48,149,58,127,70,106,83,87,98,69,114,54,131,40,150,28,171,18,193,10,218,4,244,1,273,0,303,0,304,0,306,0,308,0,310,0,313,0,316,0,320,0,323,1,326,1,328,2,330,2,332,104,332,205,332,307,332,408,332,408,330,408,328,408,325,408,323,408,320,408,318,408,315,408,313,408,310,408,308,408,305,408,303,408,291,409,281,411,271,413,262,416,255,420,248,424,243,428,237,433,233,438,229,444,226,450,224,456,222,463,220,470,219,477,218,484,218,492,217,497,217,502,218,507,218,512,219,516,219,520,220,524,221,527,222,531,224,534,225,538,227,541,229,544,231,547,233,549,235,552,237,554,240,556,243,558,246,559,249,561,252,562,255,563,259,564,262,565,266,565,270,566,274,566,278,566,282,566,286,566,295,564,303,561,311,556,318,550,325,543,331,535,337,526,343,516,348,505,353,494,358,481,363,468,368,455,373,440,377,425,382,410,386,394,391,378,395,361,400,344,404,327,409,310,414,293,419,275,425,258,430,241,436,224,443,208,449,191,457,175,464,160,472,145,481,131,490,117,500,104,511,91,522,80,533,69,546,59,559,50,573,42,588,35,603,29,619,24,637,21,655,19,674,19,694,20,722,23,747,29,772,36,795,46,816,58,837,72,855,88,873,105,889,125,904,145,918,168,931,192,942,216,952,242,962,269,970,297,977,325,983,355,988,384,993,415,996,445,998,477,1000,508,1000,540,1000,571,998,601,996,630,994,659,990,688,986,715,981,741,975,766,968,790,960,813,951,834,941,855,930,873,918,891,905,907,891,921,875,934,858,945,840,954,821,961,800,966,779,969,755,970,731,970,721,970,710,970,700,970,690,869,690,769,690,669,690,569,690,569,694,569,698,569,703,569,707,569,715,568,722,568,729,567,735,566,741,565,747,564,752,562,757,560,761,557,765,554,768,550,771,546,774,541,776,534,778,527,779,519,780,510,780,503,780,496,779,490,778,484,777,478,775,473,773,469,770,465,768,462,765,459,761,456,758,455,754,453,750,452,745,451,741,450,736,450,731,450,725,451,716,452,706,456,698,460,690,466,682,473,675,481,668,491,661,501,655,512,649,523,644,536,639,550,634,564,629,578,624,593,620,609,615,625,611,641,606,658,602,674,597,691,592,708,587,725,582,742,577,759,571,776,565,792,559,809,552,825,546,841,538,857,530,872,522,886,513,900,504,914,494,927,483,938,472,949,460,959,447,968,433,977,419,984,404,990,388,994,372,997,354,999,335,1000,316,998,281,993,249,985,219,974,191,959,165,941,140,919,118,895,97,869,79,839,62,807,48,772,35,734,24,693,16,650,9,605,4,557,1,506,0,506,0,506,0,506,0,506,0]],"b":[[529,0,493,0,457,2,422,4,388,7,355,10,323,15,291,20,261,27,233,35,205,44,179,54,154,65,131,78,110,92,90,108,72,126,56,145,41,165,29,187,18,211,10,237,5,265,1,294,0,326,0,327,0,328,0,329,0,331,0,332,0,334,0,335,0,337,0,339,1,340,1,342,1,344,76,344,151,344,226,344,301,344,301,342,301,340,300,339,300,337,300,335,300,334,300,332,300,330,300,329,300,327,300,326,300,324,301,311,303,299,306,287,311,277,317,268,325,260,334,253,344,246,355,241,367,236,380,233,395,230,410,227,426,225,443,224,461,223,479,222,498,222,506,222,514,222,522,222,531,222,539,222,547,223,556,223,564,223,573,224,581,225,589,226,597,227,605,228,613,230,620,231,627,233,634,235,641,237,647,240,653,243,658,246,663,249,668,252,672,256,675,260,678,265,681,270,682,275,683,281,684,287,683,295,681,302,677,309,671,315,664,321,656,326,646,330,635,335,623,338,609,342,595,345,580,348,563,350,546,353,529,355,511,358,492,360,473,362,453,365,433,368,412,370,392,374,371,377,350,381,329,385,308,389,288,394,267,400,247,406,227,412,208,419,189,427,171,436,153,446,136,456,120,468,105,480,90,493,77,508,65,523,54,540,44,558,36,577,29,597,23,618,19,641,17,665,16,691,17,718,21,744,26,769,34,792,43,814,55,834,69,853,85,871,102,888,120,903,140,917,162,930,185,941,209,952,234,961,260,970,288,977,316,983,346,988,375,993,405,996,436,998,467,1000,498,1000,530,1000,562,998,592,996,622,993,652,989,681,984,708,978,735,971,761,963,785,954,809,944,831,933,852,920,872,907,890,892,906,876,921,859,934,841,945,821,955,800,962,778,967,754,970,729,971,702,971,698,971,694,971,690,971,685,897,685,823,685,748,685,674,685,674,687,674,688,674,690,674,691,673,700,672,709,670,718,667,726,662,733,658,741,652,748,645,754,636,761,627,766,617,771,605,776,593,780,579,783,564,786,547,788,529,789,511,789,491,789,473,788,456,787,440,786,425,783,411,781,398,778,387,775,376,771,367,767,359,762,352,758,346,753,341,748,337,742,335,737,333,732,333,726,333,718,336,711,340,704,345,697,352,692,361,687,370,682,381,678,394,674,407,671,421,668,436,665,453,662,470,660,487,657,505,655,524,653,544,650,563,648,584,645,604,642,624,639,645,636,666,633,687,629,708,625,729,620,749,615,769,609,789,603,808,597,827,589,845,581,863,571,880,561,896,551,911,539,926,526,939,512,951,498,962,482,972,465,981,447,988,428,993,407,997,385,999,362,1000,337,998,299,993,262,985,229,973,198,957,169,938,143,917,120,892,98,866,79,836,62,804,47,770,34,734,24,696,15,657,9,616,4,573,1,529,0,529,0,529,0,529,0,529,0]]},"M":{"a":[0.908,1.497],"s":[[0,0,0,250,0,500,0,750,0,1000,101,1000,202,1000,302,1000,403,1000,418,912,433,823,448,735,462,647,464,637,466,626,468,614,470,602,472,589,474,576,476,562,478,547,480,533,482,519,485,505,487,491,490,477,492,463,494,450,496,438,498,426,499,414,503,414,507,414,511,414,515,414,517,424,519,434,520,445,522,457,524,469,526,483,529,496,531,510,533,524,535,538,537,552,539,566,541,580,543,594,545,607,547,620,549,633,550,645,564,734,578,823,592,911,606,1000,705,1000,803,1000,902,1000,1000,1000,1000,750,1000,500,1000,250,1000,0,931,0,862,0,792,0,723,0,723,72,723,144,723,216,723,288,723,314,724,339,724,363,725,387,725,410,726,432,727,453,729,473,730,493,731,511,732,528,733,544,734,559,735,573,735,585,736,595,736,604,736,612,732,612,729,612,725,612,722,612,720,606,719,600,718,593,717,586,715,578,714,570,712,563,710,555,709,547,708,539,706,532,705,525,703,518,702,511,701,505,700,499,699,493,698,488,676,366,654,244,633,122,611,0,556,0,500,0,444,0,389,0,367,122,346,244,324,366,302,488,302,493,301,499,300,505,299,511,298,518,296,525,294,532,293,539,291,547,290,555,289,563,287,570,286,578,285,586,283,593,282,600,281,606,280,612,276,612,273,612,269,612,266,612,267,599,268,586,269,571,270,555,270,539,271,521,272,503,273,484,273,465,274,445,275,426,275,406,276,385,276,365,276,346,277,326,277,307,277,288,277,216,277,144,277,72,277,0,208,0,138,0,69,0,0,0]],"b":[[0,0,0,250,0,500,0,750,0,1000,94,1000,188,1000,283,1000,377,1000,397,908,418,817,439,725,459,634,462,623,464,612,467,601,470,589,472,576,475,563,477,550,480,537,482,523,485,510,487,497,490,483,492,470,494,458,496,446,498,435,500,424,502,414,504,414,505,414,507,414,509,414,510,424,512,434,514,444,516,456,519,467,521,480,523,492,526,505,528,518,531,532,534,545,536,559,539,572,542,586,545,598,547,611,550,622,552,634,573,725,594,817,614,908,635,1000,726,1000,817,1000,909,1000,1000,1000,1000,750,1000,500,1000,250,1000,0,940,0,880,0,820,0,760,0,760,109,760,218,760,327,760,436,760,448,760,461,760,474,760,488,761,502,761,516,761,530,761,545,761,559,762,573,762,588,762,602,762,615,763,629,763,641,763,653,763,664,763,674,761,674,759,674,757,674,755,674,753,663,751,651,748,638,745,625,742,611,739,597,736,582,733,567,730,553,727,538,724,524,721,509,718,495,715,482,712,470,709,458,707,447,704,436,678,327,651,218,625,109,599,0,546,0,493,0,440,0,386,0,360,109,334,218,308,327,282,436,278,452,274,467,271,482,268,498,264,513,261,528,257,543,254,558,251,572,248,586,245,600,243,613,240,625,238,637,236,647,234,657,232,666,230,674,228,674,226,674,224,674,222,674,223,666,223,657,223,647,223,637,224,625,224,613,224,600,224,586,224,572,224,558,225,543,225,528,225,513,225,498,225,482,225,467,225,452,225,436,225,327,225,218,225,109,225,0,169,0,113,0,56,0,0,0]]},"A":{"a":[0.77,1.363],"s":[[0,0,65,250,129,500,194,750,258,1000,379,1000,500,1000,621,1000,742,1000,806,750,871,500,935,250,1000,0,909,0,818,0,727,0,636,0,629,37,623,73,616,110,609,147,552,147,494,147,437,147,379,147,373,110,367,73,361,37,355,0,266,0,177,0,89,0,0,0],[419,368,457,368,495,368,533,368,572,368,562,424,552,480,542,536,532,592,531,596,531,601,530,607,529,613,528,619,527,626,526,634,525,642,524,650,523,658,522,666,521,675,519,684,518,693,517,702,515,711,514,720,512,729,511,738,509,746,508,755,506,763,505,770,504,778,500,778,495,778,491,778,487,778,486,768,484,758,483,748,481,738,480,727,478,716,477,704,475,693,474,682,472,671,470,660,469,649,467,638,466,628,464,618,462,609,460,600,458,592,449,536,439,480,429,424,419,368]],"b":[[0,0,89,250,178,500,266,750,355,1000,428,1000,500,1000,572,1000,645,1000,734,750,822,500,911,250,1000,0,929,0,859,0,788,0,717,0,707,33,696,66,685,99,674,132,584,132,494,132,404,132,314,132,304,99,293,66,283,33,272,0,204,0,136,0,68,0,0,0],[394,381,444,381,494,381,544,381,594,381,581,423,568,465,555,507,543,549,542,554,540,558,539,563,537,568,536,574,534,581,532,587,530,594,529,602,527,609,524,617,522,625,520,633,518,641,516,650,514,658,512,666,510,674,508,683,506,690,504,698,503,705,501,713,499,719,497,719,495,719,493,719,491,719,489,711,487,702,485,693,482,683,479,673,477,663,474,652,471,642,468,631,465,621,463,611,460,600,457,590,455,581,452,572,450,564,448,556,446,549,433,507,420,465,407,423,394,381]]},"H":{"a":[0.629,1.251],"s":[[0,0,0,250,0,500,0,750,0,1000,106,1000,211,1000,317,1000,423,1000,423,905,423,810,423,715,423,621,461,621,500,621,539,621,577,621,577,715,577,810,577,905,577,1000,683,1000,789,1000,894,1000,1000,1000,1000,750,1000,500,1000,250,1000,0,894,0,789,0,683,0,577,0,577,98,577,196,577,294,577,392,539,392,500,392,461,392,423,392,423,294,423,196,423,98,423,0,317,0,211,0,106,0,0,0]],"b":[[0,0,0,250,0,500,0,750,0,1000,72,1000,143,1000,215,1000,287,1000,287,911,287,823,287,734,287,645,393,645,500,645,607,645,713,645,713,734,713,823,713,911,713,1000,785,1000,857,1000,928,1000,1000,1000,1000,750,1000,500,1000,250,1000,0,928,0,857,0,785,0,713,0,713,93,713,185,713,278,713,371,607,371,500,371,393,371,287,371,287,278,287,185,287,93,287,0,215,0,143,0,72,0,0,0]]}},W='SMASH',box=document.getElementById('wort'),cv=box.querySelector('canvas'),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'low-power'});
+function ohne(){document.documentElement.classList.add('ohnegl')}
+if(!gl){ohne();return}
+var V='attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+var FB='precision mediump float;varying vec2 u;uniform sampler2D t;uniform vec2 d;void main(){vec4 s=texture2D(t,u)*.2;s+=(texture2D(t,u+d)+texture2D(t,u-d))*.175;s+=(texture2D(t,u+d*2.)+texture2D(t,u-d*2.))*.12;s+=(texture2D(t,u+d*3.)+texture2D(t,u-d*3.))*.07;s+=(texture2D(t,u+d*4.)+texture2D(t,u-d*4.))*.035;gl_FragColor=s;}';
+var FK='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 u;uniform sampler2D m,a,c,k;uniform vec2 g;uniform float q,z;'+
+'void main(){vec2 x=u*g/q;vec3 k1=texture2D(k,x*1.5).rgb,k2=texture2D(k,x*3.1+.37).rgb,k0=texture2D(k,x*.33+.11).rgb;'+
+'vec2 e=vec2(q*.012)/g;vec4 C=texture2D(c,u);float s=C.r,pb=C.g/max(s,.02),br=C.b/max(s,.02);'+
+
+'float L=s+(k0.b-.5)*.20+(k1.b-.5)*.24+(k2.b-.5)*.10;float th=mix(.46,.13,br)-.05*pb;'+
+'float f=smoothstep(th-.012,th+.022,L)*step(.02,s);'+
+'float rand=smoothstep(th,th+.26,L);'+
+'vec2 n=(k1.rg-.5)*vec2(2.3,-2.3)+(k2.rg-.5)*vec2(.9,-.9);n+=vec2(texture2D(c,u+vec2(e.x*2.,0.)).r-texture2D(c,u-vec2(e.x*2.,0.)).r,texture2D(c,u-vec2(0.,e.y*2.)).r-texture2D(c,u+vec2(0.,e.y*2.)).r)*.55;'+
+'vec3 N=normalize(vec3(-n.x,-n.y,.62)),li=normalize(vec3(-.45,-.62,.62));float df=max(dot(N,li),0.),h=k1.b*.7+k2.b*.3;'+
+'vec3 fl=mix(vec3(.060,.026,.015),vec3(.36,.150,.066),smoothstep(.22,.92,h))*(.45+.95*df);fl=mix(fl*vec3(1.15,.95,.8),fl,rand);'+
+'float gz=pow(max(dot(N,normalize(li+vec3(0.,0.,1.))),0.),34.);fl+=vec3(1.,.88,.76)*gz*.75*smoothstep(.42,.78,h);'+
+
+'vec2 y=x*vec2(1.,1.);vec2 w=(vec2(sin(y.y*31.+sin(y.x*23.)*1.3),sin(y.x*37.+1.+sin(y.y*29.)*1.2))*.0036+vec2(sin(y.y*71.+y.x*40.),sin(y.x*83.-y.y*31.))*.0013)*(.55+.6*pb)*q/g;vec4 M=texture2D(m,u+w);float ks=smoothstep(.3,.7,M.r);'+
+'vec2 v=vec2(q*.010)/g;float A=texture2D(a,u).r;vec2 na=vec2(texture2D(a,u+vec2(v.x,0.)).r-texture2D(a,u-vec2(v.x,0.)).r,texture2D(a,u-vec2(0.,v.y)).r-texture2D(a,u+vec2(0.,v.y)).r);'+
+'vec3 K=normalize(vec3(-na*1.9-(k0.rg-.5)*vec2(.16,-.16)-(k1.rg-.5)*vec2(.05,-.05)*(.4+pb),.95));float kd=max(dot(K,li),0.);'+
+'vec3 kf=mix(vec3(.80,.45,.07),vec3(.985,.715,.215),smoothstep(.18,.74,kd));kf=mix(kf,vec3(1.,.83,.42),smoothstep(.84,1.,kd)*.55);'+
+'float ro=smoothstep(.45,1.05,texture2D(k,x*.33+.11,2.5).b*.6+(1.-A)*.75)*br;kf=mix(kf,vec3(.62,.27,.05)*(.6+.6*kd),ro*.5);'+
+'kf+=vec3(1.,.96,.86)*pow(max(dot(K,normalize(li+vec3(0.,0.,1.))),0.),70.)*.75;'+
+
+'float sch=texture2D(a,u+vec2(-.022,.026)*q/g).r;fl*=1.-.55*smoothstep(.15,.75,sch);'+
+'vec3 o=mix(fl,kf,ks);float al=max(f,ks);'+
+
+'float bo=texture2D(c,u+vec2(-.03,.05)*q/g).r*.55;'+
+'vec4 r=vec4(o*al,al);r+=vec4(0.,0.,0.,bo*.8*smoothstep(0.,.09,min(min(u.x,1.-u.x)*g.x,min(u.y,1.-u.y)*g.y)/q))*(1.-r.a);gl_FragColor=r;}';
+function prog(f){var p=gl.createProgram();[[gl.VERTEX_SHADER,V],[gl.FRAGMENT_SHADER,f]].forEach(function(x){var s=gl.createShader(x[0]);gl.shaderSource(s,x[1]);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));gl.attachShader(p,s)});gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);var o={p:p};['t','d','m','a','c','k','g','q','z'].forEach(function(n){o[n]=gl.getUniformLocation(p,n)});return gl.getProgramParameter(p,gl.LINK_STATUS)?o:null}
+var P,B,T={},F={},bereit=false,bild=new Image();
+function tex(w,h,wr){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);if(w)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,wr?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(function(x){gl.texParameteri(gl.TEXTURE_2D,x,wr?gl.REPEAT:gl.CLAMP_TO_EDGE)});return t}
+function fbo(w,h){var f=gl.createFramebuffer(),t=tex(w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{f:f,t:t,w:w,h:h}}
+function start(){P=prog(FK);B=prog(FB);if(!P||!B){ohne();return false}
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  T.m=tex();T.k=tex(0,0,1);gl.bindTexture(gl.TEXTURE_2D,T.k);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,bild);gl.generateMipmap(gl.TEXTURE_2D);F={};return true}
+
+var mk=document.createElement('canvas'),mx=mk.getContext('2d'),bw=0,bh=0,dpr=1,RA=0,nw=0;
+function masse(){var r=box.getBoundingClientRect();if(!r.width)return;RA=Math.round(r.width*.065);bw=r.width+2*RA;bh=r.height+2*RA;dpr=Math.min(devicePixelRatio||1,2,1400/bw);if(innerWidth>=700&&innerWidth<1000)dpr=Math.min(dpr,1.25);
+  var w=Math.round(bw*dpr),h=Math.round(bh*dpr);if(w===cv.width&&h===cv.height)return;cv.width=mk.width=w;cv.height=mk.height=h;cv.style.cssText='left:'+-RA+'px;top:'+-RA+'px;width:'+bw+'px;height:'+bh+'px';
+  var kw=Math.max(8,Math.round(w/3)),kh=Math.max(8,Math.round(h/3));for(var i in F){gl.deleteFramebuffer(F[i].f);gl.deleteTexture(F[i].t)}F={x:fbo(kw,kh),a:fbo(kw,kh),c:fbo(kw,kh)}}
+
+var S=[0,0,0,0,0],BR=[.3,.3,.3,.3,.3],Z=null,alles=0,al=0,lauf=0,vor=0,nachlauf=0,halt=0;
+function mitte(i){return(i+.5)/5}
+function ziel(i){return Z?Z.k*Math.exp(-Math.pow((Z.x-mitte(i))/.15,2)):0}
+function schritt(dt){var ruhe=true,i;for(i=0;i<5;i++){var t=Math.max(ziel(i),halt?1:0),d=t-S[i];S[i]+=d*(1-Math.exp(-dt/(d>0?85:330)));if(Math.abs(d)>.003)ruhe=false;else S[i]=t;
+    var bz=Math.max(BR[i],Math.min(1,.3+S[i]*.95)),e=bz-BR[i];BR[i]+=e*(1-Math.exp(-dt/420));if(e>.004)ruhe=false}
+  return ruhe}
+function malen(){var w=mk.width,h=mk.height,ra=RA*dpr,iw=w-2*ra,ih=h-2*ra,i,sum=0,k=[],ges=S[0]+S[1]+S[2]+S[3]+S[4],lu=iw*.022;
+  for(i=0;i<5;i++){k[i]=(W[i]==='M'?1.22:1)*(1+1.2*S[i]);sum+=k[i]}
+  mx.setTransform(1,0,0,1,0,0);mx.fillStyle='#000';mx.fillRect(0,0,w,h);var x=ra;nw=iw;
+  for(i=0;i<5;i++){var g=G[W[i]],b=(iw-4*lu)*k[i]/sum,and=ges-S[i],ho=ih*Math.min(1,(.80+.07*and)*(1-.55*S[i])),t=(b/ho-g.a[0])/(g.a[1]-g.a[0]);t=t<0?0:t>1?1:t;
+    mx.fillStyle='rgb(255,'+Math.round(S[i]*255)+','+Math.round(BR[i]*255)+')';mx.beginPath();
+    for(var c=0;c<g.s.length;c++){var p=g.s[c],q=g.b[c];for(var j=0;j<p.length;j+=2){var X=x+(p[j]+(q[j]-p[j])*t)/1000*b,Y=ra+ih-(p[j+1]+(q[j+1]-p[j+1])*t)/1000*ho;j?mx.lineTo(X,Y):mx.moveTo(X,Y)}mx.closePath()}
+    mx.fill();x+=b+lu}
+  gl.disable(gl.BLEND);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,T.m);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,mk);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  function weich(von,nach,r){gl.useProgram(B.p);gl.uniform1i(B.t,0);gl.viewport(0,0,F.x.w,F.x.h);gl.bindFramebuffer(gl.FRAMEBUFFER,F.x.f);gl.bindTexture(gl.TEXTURE_2D,von);gl.uniform2f(B.d,r/w,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindFramebuffer(gl.FRAMEBUFFER,nach.f);gl.bindTexture(gl.TEXTURE_2D,F.x.t);gl.uniform2f(B.d,0,r/h);gl.drawArrays(gl.TRIANGLES,0,3)}
+  weich(T.m,F.a,iw*.0042);weich(F.a.t,F.c,iw*.0085);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.useProgram(P.p);[[T.m,'m'],[F.a.t,'a'],[F.c.t,'c'],[T.k,'k']].forEach(function(x,i){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x[0]);gl.uniform1i(P[x[1]],i)});
+  gl.uniform2f(P.g,w,h);gl.uniform1f(P.q,iw);gl.drawArrays(gl.TRIANGLES,0,3)}
+function bildlauf(t){lauf=0;var dt=Math.min(48,vor?t-vor:16);vor=t;var r=schritt(dt);malen();if(!r&&sicht)weiter();else vor=0}
+function weiter(){if(!lauf&&bereit)lauf=requestAnimationFrame(bildlauf)}
+var sicht=true;if(window.IntersectionObserver)new IntersectionObserver(function(e){sicht=e[0].isIntersecting;if(sicht)weiter()}).observe(box);
+
+var hin=document.getElementById('hinweis'),hz=0,wz=0,px=0,py=0,unten=0;
+function ort(e){var r=box.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))}
+function weg(){hin.classList.add('weg');clearTimeout(hz)}
+function wieder(){clearTimeout(hz);hz=setTimeout(function(){hin.classList.remove('weg')},2600)}
+function druck(x,k){Z={x:x,k:k};weiter()}
+function los(){Z=null;weiter();wieder()}
+box.addEventListener('pointerdown',function(e){if(e.button)return;px=e.clientX;py=e.clientY;unten=1;var x=ort(e);clearTimeout(wz);if(e.pointerType==='mouse'){weg();druck(x,1)}else wz=setTimeout(function(){unten=2;weg();druck(x,1)},120)});
+box.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){weg();druck(ort(e),e.buttons&1?1:.62);return}
+  if(unten===2)druck(ort(e),1);else if(unten===1&&Math.abs(e.clientX-px)>6&&Math.abs(e.clientX-px)>Math.abs(e.clientY-py)){clearTimeout(wz);unten=2;weg();druck(ort(e),1)}else if(unten===1&&Math.abs(e.clientY-py)>8){clearTimeout(wz);unten=0}});
+box.addEventListener('pointerup',function(e){clearTimeout(wz);if(e.pointerType==='mouse'){unten=0;druck(ort(e),.62);return}if(unten){var x=ort(e);weg();druck(x,1);setTimeout(los,unten===1?420:120)}unten=0});
+box.addEventListener('pointercancel',function(){clearTimeout(wz);if(unten===2)los();unten=0});
+box.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){unten=0;los()}});
+box.addEventListener('contextmenu',function(e){if(matchMedia('(pointer:coarse)').matches)e.preventDefault()});
+cv.addEventListener('webglcontextlost',function(e){e.preventDefault();bereit=false;ohne()});
+cv.addEventListener('webglcontextrestored',function(){if(start()){cv.width=0;masse();bereit=true;document.documentElement.classList.remove('ohnegl');malen()}});
+var rz=0;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(bereit){masse();malen()}},60)});
+function an(){if(!start())return;masse();if(!cv.width){ohne();return}bereit=true;
+  if(ruhig){BR=[1,1,1,1,1];malen();box.classList.add('da');return}
+  malen();box.classList.add('da');
+  setTimeout(function(){if(Z)return;halt=1;weiter();setTimeout(function(){halt=0;weiter()},620)},260)}
+bild.onload=an;bild.onerror=ohne;bild.src='img/kruste.webp';
+})();
+</script>
+<script>(function(){
+var K=document.querySelector('.kopf'),alt=scrollY;
+function leiste(){var y=Math.max(0,scrollY);K.classList.toggle('fest',y>30);if(Math.abs(y-alt)>6){K.classList.toggle('hoch',y>alt&&y>140);alt=y}}
+addEventListener('scroll',leiste,{passive:true});leiste();
+
+var Z=[[[960,1320]],[[690,810],[1020,1320]],[[1020,1320]],[],[[690,810],[1020,1320]],[[690,810],[1020,1380]],[[720,870],[1020,1380]]],N=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],MO={0:'Januar',11:'Dezember'};
+function zwei(n){return(n<10?'0':'')+n}function uhr(m){return zwei(m/60|0)+':'+zwei(m%60)}
+function jetzt(){var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(window.__zeit?new Date(window.__zeit):new Date()).forEach(function(p){o[p.type]=p.value});return{d:new Date(Date.UTC(+o.year,o.month-1,+o.day)),m:o.hour*60+ +o.minute}}
+function fest(d){return/^(12-25|12-26|01-01|01-02)$/.test(zwei(d.getUTCMonth()+1)+'-'+zwei(d.getUTCDate()))}
+function plus(d,n){return new Date(d.getTime()+n*864e5)}
+function zeigen(){var j=jetzt(),w=j.d.getUTCDay(),s=document.getElementById('status'),t='',auf=false,i,n;
+  if(fest(j.d))t='Heute Zeiten auf Anfrage';
+  else{Z[w].forEach(function(b){if(j.m>=b[0]&&j.m<b[1]){auf=true;t='Offen bis '+uhr(b[1])}});
+    if(!t)for(i=0;i<Z[w].length&&!t;i++)if(j.m<Z[w][i][0])t='Heute offen ab '+uhr(Z[w][i][0]);
+    for(i=1;i<8&&!t;i++){n=plus(j.d,i);if(fest(n)){t=(i===1?'Morgen':N[n.getUTCDay()])+' Zeiten auf Anfrage';break}if(Z[n.getUTCDay()].length)t=(i===1?'Morgen':N[n.getUTCDay()])+' offen ab '+uhr(Z[n.getUTCDay()][0][0])}}
+  s.classList.toggle('auf',auf);s.lastElementChild.textContent=t;
+  var U=document.getElementById('woche'),mf=false;[].forEach.call(U.children,function(li){var g=+li.dataset.t,d=plus(j.d,(g||7)-(w||7));li.classList.toggle('heute',g===w);if(!li.dataset.alt)li.dataset.alt=li.innerHTML;var f=fest(d);mf=mf||f;li.classList.toggle('fest',f);li.innerHTML=f?'<span>'+N[g]+' '+d.getUTCDate()+'. '+MO[d.getUTCMonth()]+'</span><span class="ganz">Zeiten auf Anfrage</span>':li.dataset.alt});U.classList.toggle('mitfest',mf)}
+zeigen();setInterval(zeigen,30000);
+[].forEach.call(document.querySelectorAll('[data-d]'),function(k){var D=document.getElementById(k.dataset.d);k.onclick=function(){D.showModal()};D.addEventListener('click',function(e){if(e.target===D||e.target.closest('button'))D.close()})});
+})();
+</script>
+<script>
+
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; 
+  var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null,warte=null,ziel=null,rollt=0,sy=0,WARTEN=160;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i];
+      if(r.selectorText){
+        if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
+        css+=s+'{'+r.style.cssText+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} 
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover|pointer/.test(m)){ 
+          var b=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+          if(b&&!matchMedia(b).matches)continue; if(/prefers-reduced-motion:\s*reduce/.test(m))continue;
+          regeln(r.cssRules);
+        }else if(m){var v=css;css='';regeln(r.cssRules);css=v+(css?'@media '+m+'{'+css+'}\n':'')}
+        else regeln(r.cssRules);
+      }
+    }
+  }
+  function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
+  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){if(e.touches.length>1)return weg();
+    weg();H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}for(var q=ziel;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType)){ziel=null;return} zeit=Date.now();alt=[];
+    for(var n=ziel;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)}  
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+if(window.__bildNachladen)return;window.__bildNachladen=1;
+var WARTE=[1500,4000,10000],MAX=WARTE.length,doc=document;
+
+function mitR(u,n){
+  try{var x=new URL(u,doc.baseURI);if(x.protocol!=="http:"&&x.protocol!=="https:")return u;x.searchParams.set("r",n);return x.href}catch(e){return u}}
+function ohneR(u){try{var x=new URL(u,doc.baseURI);x.searchParams.delete("r");return x.href}catch(e){return u}}
+function brauchbar(u){return !!u&&!/^\s*(data:|blob:|#|about:)/i.test(u)}
+function wennOnline(f){if(navigator.onLine!==false)return f();addEventListener("online",function g(){removeEventListener("online",g);f()})}
+function srcsetMitR(s,n){return s.split(",").map(function(t){t=t.trim();var i=t.search(/\s/),u=i<0?t:t.slice(0,i),r=i<0?"":t.slice(i);return brauchbar(u)?mitR(u,n)+r:t}).join(", ")}
+
+
+var kaputtImg=[];
+function imgNeu(img,n){
+  var p=img.parentNode;
+  if(p&&p.tagName==="PICTURE")[].forEach.call(p.querySelectorAll("source[srcset]"),function(s){s.srcset=srcsetMitR(s.getAttribute("srcset"),n)});
+  if(img.getAttribute("srcset"))img.srcset=srcsetMitR(img.getAttribute("srcset"),n);
+  img.src=mitR(img.getAttribute("src"),n)}
+function imgFehler(img){
+  var s=img.getAttribute("src");if(!brauchbar(s))return;
+  
+  if(img.__nlWartet||!img.complete||img.naturalWidth>0)return;
+  var n=+(img.getAttribute("data-nachladen")||0);
+  if(kaputtImg.indexOf(img)<0)kaputtImg.push(img);
+  if(n>=MAX)return;
+  img.setAttribute("data-nachladen",n+1);img.__nlWartet=1;
+  setTimeout(function(){wennOnline(function(){img.__nlWartet=0;imgNeu(img,n+1)})},WARTE[n])}
+function imgOk(img){var i=kaputtImg.indexOf(img);if(i>=0)kaputtImg.splice(i,1)}
+doc.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgFehler(t)},true);
+doc.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgOk(t)},true);
+function imgPruefen(){[].forEach.call(doc.images,function(img){
+  
+  if(img.complete&&img.naturalWidth===0&&brauchbar(img.getAttribute("src"))&&!/\.svg(\?|#|$)/i.test(img.getAttribute("src"))&&!img.hasAttribute("data-nachladen"))imgFehler(img)})}
+
+
+var URLRE=/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,karte={},stand={},fremd={},maske={},bild={};
+
+var KURZ=["background","background-image","mask","-webkit-mask","mask-image","-webkit-mask-image","border-image","list-style","content","cursor"];
+function namen(st){var n=[].slice.call(st);KURZ.forEach(function(k){if(n.indexOf(k)<0&&st.getPropertyValue(k))n.push(k)});return n}
+function sammle(st,basis){if(!st)return;var N=namen(st);for(var i=0;i<N.length;i++){var v=st.getPropertyValue(N[i]);if(v.indexOf("url(")<0)continue;
+  v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;var a;try{a=ohneR(new URL(u,basis).href)}catch(e){return m}
+    var l=karte[a]=karte[a]||[];if(!l.some(function(x){return x[0]===st}))l.push([st,basis]);if(/mask/i.test(N[i]))maske[a]=1;else bild[a]=1;return m})}}
+function regeln(rs,basis){if(!rs)return;for(var i=0;i<rs.length;i++){var r=rs[i];
+  if(r.type===5)continue;
+  if(r.style)sammle(r.style,basis);
+  if(r.cssRules)regeln(r.cssRules,basis)}}
+function scanne(){karte={};
+  [].forEach.call(doc.styleSheets,function(sh){var rs;try{rs=sh.cssRules}catch(e){return}regeln(rs,sh.href||doc.baseURI)});
+  [].forEach.call(doc.querySelectorAll("[style*='url(']"),function(el){sammle(el.style,doc.baseURI)})}
+function ersetze(a,n){var neu=mitR(a,n);(karte[a]||[]).forEach(function(x){var st=x[0],basis=x[1],N=namen(st);
+  
+  for(var i=0;i<N.length;i++){var p=N[i],v=st.getPropertyValue(p);if(v.indexOf("url(")<0)continue;
+    var w=v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;try{return ohneR(new URL(u,basis).href)===a?'url("'+neu+'")':m}catch(e){return m}});
+    if(w!==v)st.setProperty(p,w,st.getPropertyPriority(p))}})}
+function bgVersuch(a){var s=stand[a];if(s.ok||s.n>=MAX)return;var n=++s.n;
+  setTimeout(function(){wennOnline(function(){var im=new Image();if(maske[a]&&!bild[a])im.crossOrigin="anonymous";
+    im.onload=function(){s.ok=1;ersetze(a,n)};
+    im.onerror=function(){bgVersuch(a)};
+    im.src=mitR(a,n)})},WARTE[n-1])}
+function bgFehler(a){if(!karte[a])return;var s=stand[a]=stand[a]||{n:0,ok:0};if(s.ok||s.lauf)return;s.lauf=1;bgVersuch(a)}
+function bgPruefen(a,status){
+  if(!karte[a]&&!fremd[a]){scanne();if(!karte[a])fremd[a]=1}if(!karte[a]||stand[a])return;
+  if(status>=400){bgFehler(a);return}
+  if(status>=200)return;
+  
+  var im=new Image(),vor=abrufe(a);if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.src=a;if(im.complete&&im.naturalWidth>0)return;
+  im.onerror=function(){bgFehler(a)};
+  im.onload=function(){setTimeout(function(){if(abrufe(a)>vor)bgFehler(a)},60)}}
+function abrufe(a){try{return performance.getEntriesByName(a).length}catch(e){return 0}}
+function eintrag(e){if(/^(img|image)$/.test(e.initiatorType))return;
+  var a=ohneR(e.name);if(!/^https?:/.test(a))return;
+  if(!karte[a]&&!/\.(webp|png|jpe?g|gif|avif|svg)(\?|#|$)/i.test(a))return;
+  bgPruefen(a,typeof e.responseStatus==="number"?e.responseStatus:0)}
+
+function start(){scanne();imgPruefen();
+  if(window.PerformanceObserver){try{new PerformanceObserver(function(l){l.getEntries().forEach(eintrag)}).observe({type:"resource",buffered:true})}catch(e){performance.getEntriesByType("resource").forEach(eintrag)}}}
+addEventListener("online",function(){
+  kaputtImg.slice().forEach(function(img){imgNeu(img,"o"+Date.now()%1e4)});
+  Object.keys(stand).forEach(function(a){var s=stand[a];if(s.ok)return;var im=new Image(),k="o"+Date.now()%1e4;if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.onload=function(){s.ok=1;ersetze(a,k)};im.src=mitR(a,k)})});
+if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
+</body></html>
