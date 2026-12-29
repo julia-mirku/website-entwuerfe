@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedi’s Velo Werkstatt · Cederic Hänggi</title>
+<meta name="description" content="Cederic Hänggi repariert Stadtvelos, Rennräder und Triathlonräder. Termin unter 077 401 54 55.">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#dde9e3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2310303a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23c6e000' stroke-width='3.500' stroke-dasharray='3 1.710'/%3E%3Cpath d='M16 16l9-9' stroke='%23fff' stroke-width='3.500' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/vorher.webp" imagesrcset="img/vorher_k.webp 1200w, img/vorher.webp 1920w" imagesizes="(max-width:1020px) 100vw, 62vw" fetchpriority="high">
+<style>
+@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url(fonts/HankenGrotesk-400.woff2) format("woff2")}@font-face{font-family:"Hanken Grotesk";font-weight:600;font-display:swap;src:url(fonts/HankenGrotesk-600.woff2) format("woff2")}@font-face{font-family:"Familjen Grotesk";font-weight:700;font-display:swap;src:url(fonts/FamiljenGrotesk-700.woff2) format("woff2")}
+:root{--t:#10262e;--t2:#3f565d;--petrol:#10303a;--petrol2:#1b4a58;--gelb:#c6e000;--gelb2:#d8f02a;--karte:#f6faf8;--rand:#b3c8c0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 "Hanken Grotesk",system-ui,sans-serif;color:var(--t);background:#dde9e3 url(img/profil.webp) 0 0/48px;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Familjen Grotesk","Hanken Grotesk",sans-serif;font-weight:700;line-height:1.06;letter-spacing:-.018em}
+h2{font-size:clamp(30px,3vw,43px)}
+a,button{touch-action:manipulation}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #0d7f93;outline-offset:3px}
+.innen{width:min(1320px,100% - 48px);margin-inline:auto}
+.karte{background:var(--karte);border-radius:10px;box-shadow:0 0 0 1px #10303a1c,0 14px 26px -18px #10303a80;transition:box-shadow .3s,background .3s}
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:20;background:#e7f0ebf5;box-shadow:0 1px 0 #10303a24;transition:translate .4s ease}
+.kopf.weg{translate:0 -110%}
+.kopf .innen{height:60px;display:flex;align-items:center;gap:30px}
+.name{font:700 23px/1 "Familjen Grotesk";letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap;transition:color .25s}
+.name:hover{color:#0d7f93}
+.kopf nav{display:flex;gap:28px}
+.kopf nav a{text-decoration:none;font-weight:600;font-size:16px;padding:8px 0;box-shadow:0 0 0 #a9c000;transition:box-shadow .25s,color .25s}
+.kopf nav a:hover{box-shadow:0 3px 0 #a9c000;color:#0b5c6b}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 22px;border-radius:25px;background:var(--gelb);color:var(--t);font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 1px #10303a26 inset;transition:background .25s,color .25s,box-shadow .25s}
+.knopf:hover{background:var(--gelb2);box-shadow:0 0 0 2px var(--petrol) inset}
+.knopf svg{width:19px;height:19px;flex:none}
+.knopf.dunkel{background:var(--petrol);color:#fff}.knopf.dunkel:hover{background:var(--petrol2);box-shadow:0 0 0 2px var(--gelb) inset}
+.kopf .knopf{height:42px;padding:0 18px}
+/* Erster Block */
+.erst{display:grid;grid-template-columns:minmax(410px,34%) 1fr;gap:clamp(28px,3vw,48px);align-items:center;min-height:min(calc(100vh - 60px),760px);padding-block:14px 18px}
+.links{display:flex;flex-direction:column;min-width:0}
+h1{font-size:clamp(40px,4.1vw,60px);line-height:1}h1 span{white-space:nowrap}
+.unter{margin-top:14px;color:var(--t2);font-size:18px;line-height:1.42;max-width:27em;text-wrap:balance}
+.ruf{display:flex;flex-wrap:wrap;gap:10px}
+.foto{position:relative;aspect-ratio:2789/1370;margin-right:calc((100vw - min(1320px,100vw - 48px))/-2);border-radius:12px 0 0 12px;overflow:hidden;background:#8d9a96;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;box-shadow:0 18px 34px -24px #10303a}
+.foto img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.nach{position:absolute;inset:0}
+.schild{position:absolute;left:72%;top:30.6%;width:27.4%;height:24.6%;display:flex;align-items:center;justify-content:center;border-radius:8px;font:700 clamp(19px,2.55vw,42px)/1 "Familjen Grotesk";letter-spacing:-.02em;background:var(--gelb);color:var(--t);transition:background .25s}
+.nach .schild{background:var(--petrol);color:#fff}
+.foto:hover .schild{background:var(--gelb2)}.foto:hover .nach .schild{background:var(--petrol2)}
+.strahl{position:absolute;left:42.73%;top:80.37%;width:2px;margin-left:-1px;height:260%;transform-origin:50% 0;background:linear-gradient(90deg,#fff,#dfe8ea);box-shadow:0 0 5px #10262e80;pointer-events:none;will-change:transform}
+/* Antrieb: Kette, Kettenblatt, Kurbel */
+.antrieb{position:relative;height:calc(var(--r)*3.86);--r:66px;margin-block:4px 8px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.antrieb canvas{position:absolute;top:0;pointer-events:none}
+.rad{position:absolute;top:50%;width:calc(var(--r)*4.5);height:calc(var(--r)*3.86);margin:calc(var(--r)*-1.93) 0 0 calc(var(--r)*-2.25);border-radius:50%;cursor:grab;touch-action:pan-y}
+.griff{position:absolute;left:50%;top:50%;width:calc(var(--r)*2.3);height:62px;margin-top:-31px;transform-origin:0 50%;border-radius:0 31px 31px 0;touch-action:none;cursor:grab}
+.zieht,.zieht .griff,.zieht .rad,.foto.zieht{cursor:grabbing}
+.dreh{position:absolute;left:0;top:50%;height:46px;margin-top:-23px;display:flex;align-items:center;gap:9px;padding:0 6px 0 0;font-weight:600;font-size:18px;white-space:nowrap;transition:color .25s,opacity .2s}
+.dreh.weg{opacity:0}
+.dreh svg{width:27px;height:27px;flex:none;transition:color .25s;color:#0d7f93}
+.dreh:hover{color:#0b5c6b}.dreh span{box-shadow:0 2px 0 #a9c000}.dreh:hover span{box-shadow:0 4px 0 #a9c000}
+.dreh span{transition:box-shadow .25s}
+/* Bloecke */
+.block{padding-top:clamp(52px,5.6vw,80px)}
+.block>h2{margin-bottom:22px}
+.frage{display:grid;grid-template-columns:7fr 5fr;gap:20px}
+.wahl{padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;gap:22px;justify-content:center}
+fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-bottom:11px}
+.reihe{display:flex;flex-wrap:wrap;gap:9px}
+.reihe button{min-height:46px;padding:0 18px;border-radius:23px;background:#e3eeea;box-shadow:0 0 0 1px var(--rand) inset;font-weight:600;transition:background .22s,color .22s,box-shadow .22s}
+.reihe button:hover{background:#cfe2db;box-shadow:0 0 0 2px var(--petrol) inset}
+.reihe button[aria-pressed=true]{background:var(--petrol);color:#fff;box-shadow:none}
+.reihe button[aria-pressed=true]:hover{background:var(--petrol2);box-shadow:0 0 0 2px var(--gelb) inset}
+.brief{padding:clamp(20px,2.4vw,34px);background:var(--petrol);color:#fff;display:flex;flex-direction:column;gap:20px;justify-content:space-between}
+.brief:hover{background:#143a46}
+.brief small{font-size:15px;color:#b9d2d0;display:block;margin-bottom:8px}
+.brief p{font-size:clamp(20px,1.65vw,24px);line-height:1.38;min-height:6.9em}
+.brief .knopf{width:fit-content}
+.brief a.still{display:inline-flex;align-items:center;height:50px;padding:0 20px;border-radius:25px;font-weight:600;text-decoration:none;box-shadow:0 0 0 1.500px #ffffff80 inset;transition:background .25s,box-shadow .25s}
+.brief a.still:hover{background:#ffffff22;box-shadow:0 0 0 2px var(--gelb) inset}
+/* Kettencheck */
+.kopfzeile{display:flex;align-items:baseline;justify-content:space-between;gap:8px 30px;flex-wrap:wrap}
+.kopfzeile p{color:var(--t2);font-size:18px}
+.glieder{position:relative;margin-top:24px}
+.glieder canvas{position:absolute;top:0;pointer-events:none}
+.glieder ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.glieder li{padding-top:80px;text-align:center;font:700 clamp(17px,2vw,27px)/1.15 "Familjen Grotesk";letter-spacing:-.015em;position:relative;transition:color .25s}
+.glieder li::before{content:"";position:absolute;left:50%;top:36px;width:22px;height:22px;margin:-11px;border-radius:50%;background:radial-gradient(circle at 42% 34%,#f4ffa0,var(--gelb) 45%,#8ca000);box-shadow:0 0 14px 3px #d4ee2090;opacity:0;transition:opacity .25s}
+.glieder li:hover::before,.glieder li.preis::before{opacity:1}
+.glieder li:hover{color:#0b5c6b}
+.glieder small{display:block;font:400 16px/1.3 "Hanken Grotesk";letter-spacing:0;color:var(--t2);margin-top:3px}
+/* Werkstatt */
+.halle{display:grid;grid-template-columns:7fr 5fr;gap:20px}
+.bild{position:relative;overflow:hidden;border-radius:10px;background:#8d9a96;box-shadow:0 14px 26px -18px #10303a80;min-height:420px}
+.bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .7s ease,filter .4s}
+.bild:hover img{scale:1.035;filter:brightness(1.06)}
+.zitat{padding:clamp(22px,2.6vw,40px);display:flex;flex-direction:column;justify-content:center;gap:16px;text-decoration:none}
+.zitat p{font:700 clamp(21px,1.85vw,27px)/1.28 "Familjen Grotesk";letter-spacing:-.012em}
+.zitat:hover,.stimme:hover,.zeit:hover,.ort:hover,.wahl:hover{background:#fff;box-shadow:0 0 0 2px #0d7f9370,0 16px 28px -16px #10303a90}
+.st{color:#b07a00;letter-spacing:2px;font-size:19px;line-height:1}
+.stimmen{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;grid-auto-rows:1fr}
+.stimme{padding:24px 22px 20px;display:flex;flex-direction:column;gap:12px;text-decoration:none;font-size:16px}
+.stimme b{margin-top:auto;font-weight:600}
+.stimme.summe{background:var(--petrol);color:#fff;justify-content:center;font-size:17px}
+.stimme.summe:hover{background:var(--petrol2)}
+.summe strong{font:700 66px/.9 "Familjen Grotesk"}.summe .st{color:var(--gelb)}.summe u{text-underline-offset:4px;font-weight:600}
+/* Kontakt */
+.kontakt{display:grid;grid-template-columns:6fr 3.700fr 3fr;gap:20px}
+.kontakt .bild{min-height:300px}.kontakt .bild img{object-position:0 50%}
+.zeit,.ort{padding:clamp(20px,2vw,30px)}
+.stand{display:flex;align-items:baseline;gap:10px;font-weight:600;font-size:18px;line-height:1.35;margin-bottom:12px}
+.stand i{width:11px;height:11px;border-radius:50%;background:#8b9a96;flex:none}.stand.auf i{background:#2d8a4e}
+.tage{list-style:none;padding:0}
+.tage li{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:6px 12px;margin-inline:-12px;border-radius:7px;transition:background .25s}
+.tage em{font-style:normal;white-space:nowrap;display:inline-block;margin-right:14px}
+.tage li:hover{background:#d5e5de}
+.tage li.heute{background:var(--petrol);color:#fff;font-weight:600}.tage li.heute:hover{background:var(--petrol2)}
+.ort{display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.ort h3{font-size:26px;margin-bottom:10px}.ort address{font-style:normal;font-size:18px;line-height:1.45}
+.ort .ruf{flex-direction:column}
+.fuss{margin-top:clamp(44px,5vw,68px);background:var(--petrol);color:#dbe8e5;font-size:15px}
+.fuss .innen{padding-block:18px;display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:space-between}
+.fuss a,.fuss button{color:inherit;padding:2px 0;text-decoration:underline;text-decoration-color:#7fa09f;text-underline-offset:4px;transition:color .25s}
+.fuss a:hover,.fuss button:hover{color:var(--gelb)}
+.fuss .l{display:flex;gap:18px}
+dialog{border:0;border-radius:12px;padding:30px;max-width:min(480px,100vw - 32px);margin:auto;color:var(--t);background:var(--karte)}
+dialog::backdrop{background:#0b1f26b0}dialog h2{font-size:30px;margin-bottom:12px}dialog p{margin-bottom:12px}
+@media(min-width:1021px) and (max-height:640px){.antrieb{--r:51px}h1{font-size:clamp(38px,3.6vw,52px)}.unter{margin-top:10px}}
+@media(max-width:1020px){
+.kopf nav{display:none}
+.erst{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding-block:20px 0}
+.links{display:contents}h1{order:0}.unter{order:1;margin:10px 0 16px}.foto{order:2;margin-inline:-24px;border-radius:0;box-shadow:none}.antrieb{order:3;--r:66px;margin-block:12px 10px}.ruf{order:4}
+.schild{font-size:4.900vw}
+.stimmen{grid-template-columns:1fr 1fr}.halle,.frage{grid-template-columns:1fr 1fr}
+.kontakt{grid-template-columns:1fr 1fr}.kontakt .bild{grid-column:1/-1;min-height:300px}
+}
+@media(max-width:640px){
+.innen{width:calc(100% - 32px)}
+.kopf .innen{height:54px}.name{font-size:21px}.kopf .knopf{width:44px;padding:0}.kopf .knopf span{display:none}
+.erst{padding-block:14px 16px;min-height:min(calc(100svh - 54px),740px)}h1{font-size:clamp(32px,9.300vw,42px)}.unter{font-size:16px;line-height:1.38;margin:7px 0 12px}
+.foto{margin-inline:-16px}.antrieb{--r:clamp(45px,calc(21svh - 98px),60px);margin-block:auto}.dreh{font-size:17px;gap:7px}.dreh svg{width:24px;height:24px}
+.schild{border-radius:5px;font-size:5.900vw}
+.erst .ruf{display:grid;grid-template-columns:1fr 1fr}.erst .knopf{padding:0 10px}
+.frage,.halle{grid-template-columns:1fr;gap:14px}.brief p{min-height:5.600em}
+.reihe{gap:8px}.reihe button{padding:0 15px;min-height:44px}.brief .ruf{display:grid;grid-template-columns:1.300fr 1fr}.brief .knopf,.brief a.still{width:auto;justify-content:center;padding:0 10px}
+.glieder{margin-inline:-8px}.glieder li{padding-top:66px}.glieder li::before{top:30px;width:18px;height:18px;margin:-9px}.glieder small{font-size:14px}
+.bild{min-height:300px}
+.stimmen{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:2px 16px 20px;scroll-padding-inline:16px;scrollbar-width:none}
+.stimmen::-webkit-scrollbar{display:none}.stimme{flex:0 0 calc(100% - 34px);scroll-snap-align:start}
+.kontakt{grid-template-columns:1fr;gap:14px}.kontakt .bild{min-height:220px}
+.ort .ruf{display:grid;grid-template-columns:1fr 1fr}.ort .knopf{padding:0 8px}
+.fuss{font-size:14px}.fuss .innen{padding-block:14px;gap:2px 16px;justify-content:flex-start}
+}
+@media(max-width:360px){.glieder li{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+</style></head>
+<body>
+<header class="kopf"><div class="innen"><a class="name" href="#oben">Cedi’s Velo Werkstatt</a><nav aria-label="Seite"><a href="#frage">Ihr Velo</a><a href="#check">Check</a><a href="#stimmen">Bewertungen</a><a href="#kontakt">Zeiten und Kontakt</a></nav><a class="knopf" href="tel:+41774015455" aria-label="Anrufen: 077 401 54 55"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1z"/></svg><span>077 401 54 55</span></a></div></header>
+<main id="oben">
+<section class="innen erst">
+<div class="links">
+<h1><span>Ihr Velo läuft</span> <span>wieder rund</span></h1>
+<p class="unter">Cederic Hänggi repariert Stadtvelos, Rennräder und Triathlonräder</p>
+<div class="antrieb" id="antrieb"><canvas aria-hidden="true"></canvas><button type="button" class="dreh" id="dreh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 12a8.500 8.500 0 1 1-2.600-6.100"/><path d="M18.600 1.800v4.600H14"/></svg><span>Kurbel drehen</span></button><div class="rad" id="rad" role="slider" tabindex="0" aria-label="Kurbel: Velo vorher und nachher" aria-valuemin="0" aria-valuemax="360" aria-valuenow="80"><div class="griff" id="griff"></div></div></div>
+<div class="ruf"><a class="knopf" href="tel:+41774015455"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1z"/></svg>Anrufen</a><a class="knopf dunkel" href="https://wa.me/41774015455" target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
+<div class="foto" id="foto"><img src="img/vorher.webp" srcset="img/vorher_k.webp 1200w, img/vorher.webp 1920w" sizes="(max-width:1020px) 100vw, 62vw" alt="Velo mit gelbem Rahmen im Montageständer der Werkstatt, vorher" width="1920" height="943" draggable="false"><span class="schild">Vorher</span><div class="nach" id="nach" style="clip-path:inset(0 0 0 100%)"><img src="img/nachher.webp" srcset="img/nachher_k.webp 1200w, img/nachher.webp 1920w" sizes="(max-width:1020px) 100vw, 62vw" alt="Dasselbe Velo mit dunklem Rahmen, nachher" width="1920" height="943" draggable="false"><span class="schild">Nachher</span></div><i class="strahl" id="strahl" style="opacity:0"></i></div>
+</section>
+<section class="innen block" id="frage"><h2>Was hat Ihr Velo?</h2>
+<div class="frage"><div class="karte wahl">
+<fieldset><legend>Ihr Velo</legend><div class="reihe" id="typ"><button type="button" aria-pressed="false">Stadtvelo</button><button type="button" aria-pressed="false">Rennrad</button><button type="button" aria-pressed="false">Triathlonrad</button><button type="button" aria-pressed="false" data-w="Velo">Anderes Velo</button></div></fieldset>
+<fieldset><legend>Darum geht es</legend><div class="reihe" id="was"><button type="button" aria-pressed="false">Bremsen</button><button type="button" aria-pressed="false">Pneu</button><button type="button" aria-pressed="false">Licht</button><button type="button" aria-pressed="false">Schutzblech</button><button type="button" aria-pressed="false">Tretlager</button><button type="button" aria-pressed="false">Sattelstütze</button><button type="button" aria-pressed="false" data-w="etwas anderes">Etwas anderes</button></div></fieldset></div>
+<div class="karte brief"><div><small>Ihre Nachricht an Cedi</small><p id="text" aria-live="polite">Grüezi Herr Hänggi, mein Velo braucht eine Reparatur. Wann darf ich es bringen?</p></div><div class="ruf"><a class="knopf" id="senden" href="https://wa.me/41774015455" target="_blank" rel="noopener">In WhatsApp öffnen</a><a class="still" href="tel:+41774015455">Anrufen</a></div></div></div></section>
+<section class="innen block" id="check"><div class="kopfzeile"><h2>Der Check für Winter und Frühling</h2><p>Termin am Telefon oder per WhatsApp</p></div>
+<div class="glieder" id="glieder"><canvas aria-hidden="true"></canvas><ul><li>Pneu</li><li>Bremsen</li><li>Licht</li><li>Velo</li><li class="preis">CHF 50<small>exkl. Material</small></li></ul></div></section>
+<section class="innen block" id="werkstatt"><h2>In der Werkstatt</h2><div class="halle">
+<figure class="bild"><img src="img/werkstatt.webp" srcset="img/werkstatt_k.webp 1000w, img/werkstatt.webp 1920w" sizes="(max-width:640px) 100vw, 60vw" alt="Grünes Velo im Montageständer, dahinter Werkbank und Werkzeugwand" loading="lazy" width="1920" height="933"></figure>
+<a class="karte zitat" href="https://www.google.com/maps/search/?api=1&amp;query=Cedi%27s%20Velo%20Werkstatt%20Rigistrasse%209%20Basel" target="_blank" rel="noopener"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>«Cedi ist ein echter Profi und nimmt sich Zeit für seine Kunden. Er hat mein Colnago K.One TT-Bike für den Ironman 70.3 race ready gemacht und dabei sogar eine komplett verkeilte Carbon-Sattelstütze fachmännisch gelöst, nachdem das bereits als heikel eingestuft wurde.»</p><b>Alain, Google</b></a>
+</div></section>
+<section class="innen block" id="stimmen"><h2>Was Kunden sagen</h2><div class="stimmen"><a class="karte stimme" href="https://www.google.com/maps/search/?api=1&amp;query=Cedi%27s%20Velo%20Werkstatt%20Rigistrasse%209%20Basel" target="_blank" rel="noopener"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>Ich bin rundum zufrieden mit Cedi’s Velo Werkstatt! Von der ersten Kontaktaufnahme bis zur Abholung war der Service äusserst freundlich, zuvorkommend und unkompliziert. Der Kostenvoranschlag war sehr fair, wurde exakt eingehalten und die Reparatur meines Velos wurde super schnell, zuverlässig und absolut korrekt durchgeführt. Ein tolles Preis-Leistungs-Verhältnis. Vielen Dank für die grossartige Arbeit – absolut verdiente 5 Sterne und eine klare Empfehlung!</p><b>Jochen Hansert</b></a><a class="karte stimme" href="https://www.google.com/maps/search/?api=1&amp;query=Cedi%27s%20Velo%20Werkstatt%20Rigistrasse%209%20Basel" target="_blank" rel="noopener"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>Cedi ist mega sympathisch und hat mich super beraten. Unkompliziert und sehr preiswert - was für mich als Student sehr wichtig war.<br>Hatte ein kaputtes Schutzblech, welches Cedi kürzte und zusammenschweisste. Zudem hat er noch kleinere Wartungen wie Bremsen anziehen erledigt. Werde sicher wiederkommen und würde Cedi jederzeit weiterempfehlen. :)</p><b>Thanush Sivanathan</b></a><a class="karte stimme" href="https://www.google.com/maps/search/?api=1&amp;query=Cedi%27s%20Velo%20Werkstatt%20Rigistrasse%209%20Basel" target="_blank" rel="noopener"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>Sollte ich wieder ein Problem mit meinem Velo haben, würde ich auf jeden Fall wiederkommen! Cedi hat mir schnell helfen können und das auch zu einem sehr fairen Preis! Absolute Empfehlung!</p><b>Magdalena</b></a><a class="karte stimme summe" href="https://www.google.com/maps/search/?api=1&amp;query=Cedi%27s%20Velo%20Werkstatt%20Rigistrasse%209%20Basel" target="_blank" rel="noopener"><strong>5,0</strong><span class="st" aria-hidden="true">★★★★★</span><p>90 Bewertungen auf Google</p><u>Alle Bewertungen lesen</u></a></div></section>
+<section class="innen block" id="kontakt"><h2>Zeiten und Kontakt</h2><div class="kontakt">
+<figure class="bild"><img src="img/eingang.webp" alt="Eingang mit gelbem Schild Velo Werkstatt und abgestellten Velos" loading="lazy" width="1440" height="810"></figure>
+<div class="karte zeit"><p class="stand" id="stand"><i></i><span>Öffnungszeiten</span></p><ul class="tage" id="tage"><li><span>Montag</span><span><em>09:00 bis 12:00</em> <em>13:00 bis 17:00</em></span></li><li><span>Dienstag</span><span><em>09:00 bis 12:00</em> <em>13:00 bis 17:00</em></span></li><li><span>Mittwoch</span><span><em>09:00 bis 12:00</em> <em>13:00 bis 17:00</em></span></li><li><span>Donnerstag</span><span><em>09:00 bis 12:00</em> <em>13:00 bis 17:00</em></span></li><li><span>Freitag</span><span><em>09:00 bis 12:00</em> <em>13:00 bis 17:00</em></span></li><li><span>Samstag</span><span>Geschlossen</span></li><li><span>Sonntag</span><span>Geschlossen</span></li></ul></div>
+<div class="karte ort"><div><h3>Cedi’s Velo Werkstatt</h3><address>Cederic Hänggi<br>Rigistrasse 9<br>4054 Basel</address></div><div class="ruf"><a class="knopf" href="tel:+41774015455">077 401 54 55</a><a class="knopf dunkel" href="https://www.google.com/maps/search/?api=1&amp;query=Cedi%27s%20Velo%20Werkstatt%20Rigistrasse%209%20Basel" target="_blank" rel="noopener">Route</a></div></div>
+</div></section>
+</main>
+<footer class="fuss"><div class="innen"><span class="l"><button type="button" data-d="imp">Impressum</button><button type="button" data-d="dat">Datenschutz</button></span><span><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Website von Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur zur Ansicht</span></div></footer>
+<dialog id="imp" aria-label="Impressum"><h2>Impressum</h2><p>Cedi’s Velo Werkstatt Hänggi<br>Inhaber: Cederic Hänggi<br>Rigistrasse 9<br>4054 Basel</p><p>Telefon <a href="tel:+41774015455">077 401 54 55</a><br>UID: CHE-187.004.348</p><button class="knopf" type="button">Schliessen</button></dialog>
+<dialog id="dat" aria-label="Datenschutz"><h2>Datenschutz</h2><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technische Daten wie die IP-Adresse, damit die Seite angezeigt werden kann.</p><p>Ihre Auswahl bleibt in Ihrem Browser, bis Sie die Nachricht selbst in WhatsApp senden. Bei WhatsApp und Google gelten deren Bestimmungen.</p><button class="knopf" type="button">Schliessen</button></dialog>
+<script>(function(){
+'use strict';
+var q=function(s,e){return (e||document).querySelector(s)},alle=function(s,e){return [].slice.call((e||document).querySelectorAll(s))};
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches,DPR=Math.min(3,window.devicePixelRatio||1),Z=32,TAU=Math.PI*2;
+var A=q('#antrieb'),C=q('canvas',A),X=C.getContext('2d'),RAD=q('#rad'),GRIFF=q('#griff'),FOTO=q('#foto'),NACH=q('#nach'),STRAHL=q('#strahl'),G=q('#glieder'),GC=q('canvas',G);
+var B={},roh={},R=0,cx=0,cy=0,cw=0,ch=0,w=0,ziel=0,v=0,lauf=0,zeit=0,hell=0,fertig=false,beruehrt=false;
+/* Teile einmal auf Bildschirmgroesse bringen, danach wird nur noch gestempelt */
+function teil(n,breite,k){
+  var i=roh[n],c=document.createElement('canvas'),b=Math.round(breite*k),h=Math.round(b*i.naturalHeight/i.naturalWidth),x,q1=i,s;
+  if(b*2<i.naturalWidth){s=document.createElement('canvas');s.width=Math.round(i.naturalWidth/2);s.height=Math.round(i.naturalHeight/2);x=s.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,s.width,s.height);q1=s}
+  var r=Math.round(4*k);c.width=b+2*r;c.height=h+2*r;x=c.getContext('2d');x.imageSmoothingQuality='high';x.shadowColor='rgba(10,32,40,.42)';x.shadowBlur=3*k;x.drawImage(q1,r,r,b,h);c.b=c.width/k;c.h=c.height/k;return c;
+}
+function stempel(x,c,px,py,dreh,ox){x.save();x.translate(px,py);if(dreh)x.rotate(dreh);x.drawImage(c,-(ox==null?c.b/2:ox),-c.h/2,c.b,c.h);x.restore()}
+function kette(x,teile,p,ort,von,bis,schub){
+  var a=Math.floor((von-schub)/p)-1,e=Math.ceil((bis-schub)/p)+1,t,k,m,n;
+  for(t=0;t<2;t++)for(k=a;k<=e;k++){if((((k%2)+2)%2)!==t)continue;m=ort(k*p+schub);n=ort((k+1)*p+schub);stempel(x,t?teile.aussen:teile.innen,(m[0]+n[0])/2,(m[1]+n[1])/2,Math.atan2(n[1]-m[1],n[0]-m[0]))}
+}
+function messen(){
+  var r=A.getBoundingClientRect(),p;R=A.clientHeight/3.86;
+  var rechts=r.left+A.clientWidth;cw=Math.ceil(Math.min(rechts+(innerWidth<1021?r.left:10),document.documentElement.clientWidth));ch=A.clientHeight;
+  C.width=Math.round(cw*DPR);C.height=Math.round(ch*DPR);C.style.width=cw+'px';C.style.height=ch+'px';C.style.left=-r.left+'px';
+  cx=rechts-R*(innerWidth<1021?2.18:2.24);cy=ch/2;RAD.style.left=cx-r.left+'px';
+  if(!fertig)return;
+  p=TAU*R/Z;B.blatt=teil('blatt',700*R/300,DPR);B.arm=teil('arm',760*R/300,DPR);B.pedal=teil('pedal',340*R/300,DPR);B.k={aussen:teil('aussen',260*p/120,DPR),innen:teil('innen',260*p/120,DPR)};
+  B.glanz=document.createElement('canvas');B.glanz.width=B.blatt.width;B.glanz.height=B.blatt.height;
+  gliederMalen();
+}
+function ort(s){
+  if(s<0)return [cx+s,cy-R];if(s>Math.PI*R)return [cx-(s-Math.PI*R),cy+R];
+  var f=s/R-Math.PI/2;return [cx+Math.cos(f)*R,cy+Math.sin(f)*R];
+}
+function malen(){
+  if(!fertig)return;var g=w*Math.PI/180,L=520*R/300;
+  X.setTransform(DPR,0,0,DPR,0,0);X.clearRect(0,0,cw,ch);
+  /* Blatt drehen, der Lichtschein darauf bleibt stehen */
+  var c=B.glanz,x=c.getContext('2d'),h=c.width/2;x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,c.width,c.height);x.translate(h,h);x.rotate(g);x.drawImage(B.blatt,-h,-h);x.rotate(-g);
+  if(x.createConicGradient){var k=x.createConicGradient(-Math.PI/2-.5,0,0);[[0,.34],[.07,.28],[.2,0],[.42,0],[.5,.2],[.58,0],[.8,0],[.95,.28],[1,.34]].forEach(function(a){k.addColorStop(a[0],'rgba(255,255,255,'+a[1]+')')});x.globalCompositeOperation='source-atop';x.fillStyle=k;x.fillRect(-h,-h,2*h,2*h)}
+  X.drawImage(c,cx-c.width/DPR/2,cy-c.height/DPR/2,c.width/DPR,c.height/DPR);
+  kette(X,B.k,TAU*R/Z,ort,-cx,Math.PI*R+cx,g*R);
+  var a=g-Math.PI/2;stempel(X,B.arm,cx,cy,a,110*R/300+4);
+  var px=cx+Math.cos(a)*L,py=cy+Math.sin(a)*L,e=R/300;
+  X.fillStyle=hell?'#ffc04d':'#f08a12';[-84,84].forEach(function(m){X.fillRect(px+(m-40)*e,py-19*e,80*e,38*e)});
+  if(hell){X.fillStyle='rgba(255,240,180,.55)';[-84,84].forEach(function(m){X.fillRect(px+(m-40)*e,py-19*e,80*e,12*e)})}
+  stempel(X,B.pedal,px,py,0);
+}
+/* Sektor um das Tretlager: von 12 Uhr im Uhrzeigersinn */
+var MX=.42725,MY=.80365,F=2789/1370;
+function sektor(g){
+  if(g<=.05)return 'inset(0 0 0 100%)';if(g>=359.95)return 'none';
+  function rand(a){var s=Math.sin(a*Math.PI/180),c=-Math.cos(a*Math.PI/180),t=Math.min(s>1e-9?(1-MX)*F/s:s<-1e-9?-MX*F/s:1e9,c>1e-9?(1-MY)/c:c<-1e-9?-MY/c:1e9);return [MX+t*s/F,MY+t*c]}
+  var P=[[MX,MY],[MX,0]];
+  [[1,0],[1,1],[0,1],[0,0]].forEach(function(e){var a=(Math.atan2((e[0]-MX)*F,-(e[1]-MY))*180/Math.PI+360)%360;if(a<g)P.push(e)});P.push(rand(g));
+  return 'polygon('+P.map(function(p){return (p[0]*100).toFixed(3)+'% '+(p[1]*100).toFixed(3)+'%'}).join(',')+')';
+}
+function setzen(n){
+  w=Math.max(0,Math.min(360,n));var c=sektor(w);NACH.style.webkitClipPath=c;NACH.style.clipPath=c;
+  STRAHL.style.transform='rotate('+(w+180)+'deg)';STRAHL.style.opacity=Math.min(1,w/8,(360-w)/8);
+  GRIFF.style.transform='rotate('+(w-90)+'deg)';malen();
+  /* kommt das Pedal beim Wort vorbei, macht es Platz */
+  var f=(w-90)*Math.PI/180,D=q('#dreh');D.classList.toggle('weg',cx+Math.cos(f)*R*1.734-R*.52<A.getBoundingClientRect().left+D.offsetWidth+4&&Math.abs(Math.sin(f))*R*1.734<R*.2+24);
+  RAD.setAttribute('aria-valuenow',Math.round(w));RAD.setAttribute('aria-valuetext',w<4?'Vorher':w>356?'Nachher':'Vorher und nachher, '+Math.round(w)+' Grad');
+}
+/* Eine einzige Bewegung mit Schwung: neue Ziele biegen sie um, sie beginnt nie neu */
+function bild(t){
+  var d=Math.min(.034,(t-zeit)/1000||.016);zeit=t;var o=5.2,n=4;d/=n;for(var i=0;i<n;i++){v+=(o*o*(ziel-w1)-2*o*v)*d;w1+=v*d}
+  if(Math.abs(ziel-w1)<.12&&Math.abs(v)<.6){w1=ziel;v=0;lauf=0;setzen(w1);return}
+  setzen(w1);lauf=requestAnimationFrame(bild);
+}
+var w1=0;
+function nach(z){ziel=Math.max(0,Math.min(360,z));if(still){w1=ziel;v=0;setzen(ziel);return}if(!lauf){w1=w;zeit=performance.now();lauf=requestAnimationFrame(bild)}}
+function halt(){if(lauf)cancelAnimationFrame(lauf);lauf=0;v=0;w1=w;ziel=w}
+function seite(){beruehrt=true;var z=lauf?ziel:w;nach(z>180?0:360)}
+/* Ziehen */
+var zug=null;
+function anfassen(e,art){
+  if(e.button||zug)return;var r=RAD.getBoundingClientRect();
+  zug={id:e.pointerId,art:art,x:e.clientX,y:e.clientY,mx:r.left+r.width/2,my:r.top+r.height/2,weit:false,lief:!!lauf,ziel:lauf?ziel:w,s:scrollY,frei:e.pointerType==='mouse'||e.target===GRIFF};zug.a=winkel(e);
+}
+function winkel(e){return Math.atan2(e.clientY-zug.my-(zug.s-scrollY),e.clientX-zug.mx)*180/Math.PI}
+RAD.addEventListener('pointerdown',function(e){anfassen(e,'rad')});FOTO.addEventListener('pointerdown',function(e){anfassen(e,'foto')});
+addEventListener('pointermove',function(e){
+  if(!zug||e.pointerId!==zug.id)return;
+  var dx=e.clientX-zug.x,dy=e.clientY-zug.y;
+  if(!zug.weit){if(Math.hypot(dx,dy)<5)return;if(!zug.frei&&Math.abs(dx)<=Math.abs(dy))return;zug.weit=true;beruehrt=true;halt();zug.w=w;A.classList.add('zieht');FOTO.classList.add('zieht');hell=1}
+  if(zug.art==='foto')setzen(zug.w+(e.clientX-zug.x)/FOTO.clientWidth*400);
+  else{var a=winkel(e),d=((a-zug.a+540)%360)-180;zug.a=a;if(Math.hypot(e.clientX-zug.mx,e.clientY-zug.my)<R*.25)return;zug.w=Math.max(-20,Math.min(380,zug.w+d));setzen(zug.w)}
+},{passive:true});
+function los(e,ab){
+  if(!zug||e.pointerId!==zug.id)return;var z=zug;zug=null;A.classList.remove('zieht');FOTO.classList.remove('zieht');hell=RAD.matches(':hover')&&e.pointerType==='mouse'?1:0;
+  if(!z.weit){if(!ab)seite();else malen();return}
+  w1=w;if(w<16)nach(0);else if(w>344)nach(360);else{ziel=w;malen()}
+}
+addEventListener('pointerup',function(e){los(e,false)});addEventListener('pointercancel',function(e){los(e,true)});
+[RAD,FOTO].forEach(function(x){x.addEventListener('dragstart',function(e){e.preventDefault()})});
+[RAD,q('#dreh'),FOTO].forEach(function(x){x.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hell=1;malen()}});x.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!zug){hell=0;malen()}})});
+q('#dreh').addEventListener('click',seite);
+RAD.addEventListener('keydown',function(e){var d={ArrowRight:20,ArrowDown:20,ArrowLeft:-20,ArrowUp:-20}[e.key];
+  if(d)nach((lauf?ziel:w)+d);else if(e.key==='Home')nach(0);else if(e.key==='End')nach(360);else if(e.key==='Enter'||e.key===' ')seite();else return;beruehrt=true;e.preventDefault()});
+/* Die Kette unter dem Check, dieselben Glieder */
+function gliederMalen(){
+  var r=G.getBoundingClientRect(),W=document.documentElement.clientWidth,klein=innerWidth<=640,h=klein?60:72,x=GC.getContext('2d'),li=alle('li',G),m=li.map(function(l){var b=l.getBoundingClientRect();return b.left+b.width/2}),sp=m[1]-m[0],n=Math.max(1,Math.round(sp/(klein?62:76))),p=sp/n,f=Math.min(p,klein?66:76);
+  GC.width=Math.round(W*DPR);GC.height=Math.round(h*DPR);GC.style.width=W+'px';GC.style.height=h+'px';GC.style.left=-r.left+'px';
+  x.setTransform(DPR,0,0,DPR,0,0);var k=Math.min(1,(h-8)/(94*p/120));kette(x,{aussen:teil('aussen',260*p/120,DPR),innen:teil('innen',260*p/120,DPR)},p,function(s){return [s,h/2]},-p,W+p,((m[0]%(2*p))+2*p)%(2*p));
+}
+var namen=['blatt','arm','pedal','aussen','innen'],offen=namen.length;
+function bereit(){
+  fertig=true;messen();setzen(w);
+  var f=alle('img',FOTO).map(function(i){return i.decode?i.decode().catch(function(){}):0});
+  Promise.all(f).then(function(){if(beruehrt)return;if(still||scrollY>FOTO.offsetTop+FOTO.offsetHeight){w1=80;setzen(80);ziel=80}else nach(80)});
+}
+namen.forEach(function(n){var i=new Image(),neu=0;i.onload=function(){if(!--offen)bereit()};i.onerror=function(){if(neu++<3)setTimeout(function(){i.src='img/'+n+'.webp?r='+neu},1500*neu)};roh[n]=i;i.src='img/'+n+'.webp'});
+messen();setzen(0);
+var br=innerWidth,ho=A.clientHeight;addEventListener('resize',function(){if(innerWidth!==br||A.clientHeight!==ho){br=innerWidth;ho=A.clientHeight;messen();malen()}});
+/* Kopf */
+var alt=scrollY,K=q('.kopf');addEventListener('scroll',function(){var y=Math.max(0,scrollY);if(Math.abs(y-alt)<6)return;K.classList.toggle('weg',y>alt&&y>160);alt=y},{passive:true});
+/* Nachricht */
+function nachricht(){
+  var t=q('#typ [aria-pressed=true]'),velo=t?(t.dataset.w||t.textContent):'Velo',l=alle('#was [aria-pressed=true]').map(function(b){return b.dataset.w||b.textContent}),s;
+  if(!l.length)s='braucht eine Reparatur';else s='braucht Hilfe: '+(l.length>1?l.slice(0,-1).join(', ')+' und '+l[l.length-1]:l[0]);
+  s='Grüezi Herr Hänggi, mein '+velo+' '+s+'. Wann darf ich es bringen?';q('#text').textContent=s;q('#senden').href='https://wa.me/41774015455?text='+encodeURIComponent(s);
+}
+alle('#typ button').forEach(function(b){b.addEventListener('click',function(){var an=b.getAttribute('aria-pressed')==='true';alle('#typ button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',String(!an));nachricht()})});
+alle('#was button').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));nachricht()})});
+nachricht();
+/* Zeiten. Bis 3. Januar 2027 ist laut Google geschlossen. */
+(function(){
+  var j=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'})),T=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],ENDE=new Date(2027,0,4),
+  Zt=function(d){var k=d.getDate()+'.'+(d.getMonth()+1),t=d.getDay();if(d<ENDE&&d>=new Date(2026,11,29))return [];if(/^(25\.12|26\.12|1\.1|2\.1)$/.test(k))return null;return t===0||t===6?[]:[[540,720],[780,1020]]},
+  u=function(m){return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2)},m=j.getHours()*60+j.getMinutes(),h=Zt(j),s=q('#stand'),t='',auf=false,li=q('#tage').children,i,d,x;
+  li[(j.getDay()+6)%7].classList.add('heute');
+  for(i=0;i<7;i++){d=new Date(j);d.setDate(j.getDate()+i);x=Zt(d);if(x===null)li[(d.getDay()+6)%7].lastElementChild.textContent='Zeiten auf Anfrage';else if(!x.length)li[(d.getDay()+6)%7].lastElementChild.textContent='Geschlossen'}
+  if(j<ENDE&&j>=new Date(2026,11,29))t='Geschlossen bis 3. Januar, ab Montag, 4.\u00a0Januar wieder offen';
+  else if(h===null)t='Heute: Zeiten auf Anfrage';else{
+    h.forEach(function(z){if(m>=z[0]&&m<z[1]){auf=true;t='Jetzt geöffnet bis '+u(z[1])}});
+    if(!auf){var r=h.filter(function(z){return z[0]>m})[0];if(r)t='Öffnet heute um '+u(r[0]);else for(i=1;i<9;i++){d=new Date(j);d.setDate(j.getDate()+i);x=Zt(d);if(x&&x.length){t='Öffnet '+T[d.getDay()]+' um '+u(x[0][0]);break}}}}
+  s.classList.toggle('auf',auf);s.lastElementChild.textContent=t;
+})();
+alle('[data-d]').forEach(function(b){b.addEventListener('click',function(){q('#'+b.dataset.d).showModal()})});
+alle('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.closest('button'))d.close()})});
+})();
+</script>
+<script>
+
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; 
+  var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null,warte=null,ziel=null,rollt=0,sy=0,WARTEN=160;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i];
+      if(r.selectorText){
+        if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
+        css+=s+'{'+r.style.cssText+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} /* gilt nur, solange kein Finger im Spiel ist */
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover|pointer/.test(m)){ /* Maus-Block: nur die Breite weiter beachten */
+          var b=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+          if(b&&!matchMedia(b).matches)continue; if(/prefers-reduced-motion:\s*reduce/.test(m))continue;
+          regeln(r.cssRules);
+        }else if(m){var v=css;css='';regeln(r.cssRules);css=v+(css?'@media '+m+'{'+css+'}\n':'')}
+        else regeln(r.cssRules);
+      }
+    }
+  }
+  function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
+  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){if(e.touches.length>1)return weg();
+    weg();H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}for(var q=ziel;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType)){ziel=null;return} zeit=Date.now();alt=[];
+    for(var n=ziel;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)}  /* echte Maus: wieder wie am Computer */
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+if(window.__bildNachladen)return;window.__bildNachladen=1;
+var WARTE=[1500,4000,10000],MAX=WARTE.length,doc=document;
+
+function mitR(u,n){/* ?r=N setzen, vorhandene Parameter und #Anker bleiben */
+  try{var x=new URL(u,doc.baseURI);if(x.protocol!=="http:"&&x.protocol!=="https:")return u;x.searchParams.set("r",n);return x.href}catch(e){return u}}
+function ohneR(u){try{var x=new URL(u,doc.baseURI);x.searchParams.delete("r");return x.href}catch(e){return u}}
+function brauchbar(u){return !!u&&!/^\s*(data:|blob:|#|about:)/i.test(u)}
+function wennOnline(f){if(navigator.onLine!==false)return f();addEventListener("online",function g(){removeEventListener("online",g);f()})}
+function srcsetMitR(s,n){return s.split(",").map(function(t){t=t.trim();var i=t.search(/\s/),u=i<0?t:t.slice(0,i),r=i<0?"":t.slice(i);return brauchbar(u)?mitR(u,n)+r:t}).join(", ")}
+
+/* ---------- Fotos <img> ---------- */
+var kaputtImg=[];
+function imgNeu(img,n){
+  var p=img.parentNode;
+  if(p&&p.tagName==="PICTURE")[].forEach.call(p.querySelectorAll("source[srcset]"),function(s){s.srcset=srcsetMitR(s.getAttribute("srcset"),n)});
+  if(img.getAttribute("srcset"))img.srcset=srcsetMitR(img.getAttribute("srcset"),n);
+  img.src=mitR(img.getAttribute("src"),n)}
+function imgFehler(img){
+  var s=img.getAttribute("src");if(!brauchbar(s))return;
+  
+  if(img.__nlWartet||!img.complete||img.naturalWidth>0)return;
+  var n=+(img.getAttribute("data-nachladen")||0);
+  if(kaputtImg.indexOf(img)<0)kaputtImg.push(img);
+  if(n>=MAX)return;/* aufgeben, nur "online" versucht es noch einmal */
+  img.setAttribute("data-nachladen",n+1);img.__nlWartet=1;
+  setTimeout(function(){wennOnline(function(){img.__nlWartet=0;imgNeu(img,n+1)})},WARTE[n])}
+function imgOk(img){var i=kaputtImg.indexOf(img);if(i>=0)kaputtImg.splice(i,1)}
+doc.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgFehler(t)},true);
+doc.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgOk(t)},true);
+function imgPruefen(){[].forEach.call(doc.images,function(img){
+  /* schon vor diesem Skript kaputt: fertig, aber ohne Breite (SVG ohne Groesse auslassen) */
+  if(img.complete&&img.naturalWidth===0&&brauchbar(img.getAttribute("src"))&&!/\.svg(\?|#|$)/i.test(img.getAttribute("src"))&&!img.hasAttribute("data-nachladen"))imgFehler(img)})}
+
+/* ---------- Hintergruende aus CSS ---------- */
+var URLRE=/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,karte={},stand={},fremd={},maske={},bild={};/* karte: absolute Adresse -> [[Stil, Basisadresse]] */
+
+var KURZ=["background","background-image","mask","-webkit-mask","mask-image","-webkit-mask-image","border-image","list-style","content","cursor"];
+function namen(st){var n=[].slice.call(st);KURZ.forEach(function(k){if(n.indexOf(k)<0&&st.getPropertyValue(k))n.push(k)});return n}
+function sammle(st,basis){if(!st)return;var N=namen(st);for(var i=0;i<N.length;i++){var v=st.getPropertyValue(N[i]);if(v.indexOf("url(")<0)continue;
+  v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;var a;try{a=ohneR(new URL(u,basis).href)}catch(e){return m}
+    var l=karte[a]=karte[a]||[];if(!l.some(function(x){return x[0]===st}))l.push([st,basis]);if(/mask/i.test(N[i]))maske[a]=1;else bild[a]=1;return m})}}
+function regeln(rs,basis){if(!rs)return;for(var i=0;i<rs.length;i++){var r=rs[i];
+  if(r.type===5)continue;/* @font-face: Schriften nicht */
+  if(r.style)sammle(r.style,basis);
+  if(r.cssRules)regeln(r.cssRules,basis)}}
+function scanne(){karte={};
+  [].forEach.call(doc.styleSheets,function(sh){var rs;try{rs=sh.cssRules}catch(e){return}regeln(rs,sh.href||doc.baseURI)});
+  [].forEach.call(doc.querySelectorAll("[style*='url(']"),function(el){sammle(el.style,doc.baseURI)})}
+function ersetze(a,n){var neu=mitR(a,n);(karte[a]||[]).forEach(function(x){var st=x[0],basis=x[1],N=namen(st);
+  /* erst die Einzelwerte; was danach noch die alte Adresse hat (Kurzschreibweise mit var()), dort ersetzen */
+  for(var i=0;i<N.length;i++){var p=N[i],v=st.getPropertyValue(p);if(v.indexOf("url(")<0)continue;
+    var w=v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;try{return ohneR(new URL(u,basis).href)===a?'url("'+neu+'")':m}catch(e){return m}});
+    if(w!==v)st.setProperty(p,w,st.getPropertyPriority(p))}})}
+function bgVersuch(a){var s=stand[a];if(s.ok||s.n>=MAX)return;var n=++s.n;
+  setTimeout(function(){wennOnline(function(){var im=new Image();if(maske[a]&&!bild[a])im.crossOrigin="anonymous";
+    im.onload=function(){s.ok=1;ersetze(a,n)};
+    im.onerror=function(){bgVersuch(a)};
+    im.src=mitR(a,n)})},WARTE[n-1])}
+function bgFehler(a){if(!karte[a])return;var s=stand[a]=stand[a]||{n:0,ok:0};if(s.ok||s.lauf)return;s.lauf=1;bgVersuch(a)}
+function bgPruefen(a,status){
+  if(!karte[a]&&!fremd[a]){scanne();if(!karte[a])fremd[a]=1}if(!karte[a]||stand[a])return;
+  if(status>=400){bgFehler(a);return}
+  if(status>=200)return;/* Browser meldet Erfolg */
+  
+  var im=new Image(),vor=abrufe(a);if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.src=a;if(im.complete&&im.naturalWidth>0)return;
+  im.onerror=function(){bgFehler(a)};
+  im.onload=function(){setTimeout(function(){if(abrufe(a)>vor)bgFehler(a)},60)}}
+function abrufe(a){try{return performance.getEntriesByName(a).length}catch(e){return 0}}
+function eintrag(e){if(/^(img|image)$/.test(e.initiatorType))return;/* <img> laeuft ueber error */
+  var a=ohneR(e.name);if(!/^https?:/.test(a))return;
+  if(!karte[a]&&!/\.(webp|png|jpe?g|gif|avif|svg)(\?|#|$)/i.test(a))return;
+  bgPruefen(a,typeof e.responseStatus==="number"?e.responseStatus:0)}
+
+function start(){scanne();imgPruefen();
+  if(window.PerformanceObserver){try{new PerformanceObserver(function(l){l.getEntries().forEach(eintrag)}).observe({type:"resource",buffered:true})}catch(e){performance.getEntriesByType("resource").forEach(eintrag)}}}
+addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einmal */
+  kaputtImg.slice().forEach(function(img){imgNeu(img,"o"+Date.now()%1e4)});
+  Object.keys(stand).forEach(function(a){var s=stand[a];if(s.ok)return;var im=new Image(),k="o"+Date.now()%1e4;if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.onload=function(){s.ok=1;ersetze(a,k)};im.src=mitR(a,k)})});
+if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
+</body></html>
