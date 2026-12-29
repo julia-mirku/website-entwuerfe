@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiptop Schneiderei</title><meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Tiptop Schneiderei: Änderungen und Reparaturen an Ihren Kleidungsstücken, dazu Handgemachtes aus dem Schaufenster."><meta name="theme-color" content="#3c5378"><link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/federo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Federo;src:url(fonts/federo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--jeans:#3c5378;--blau:#17285c;--tinte:#182444;--leise:#46536f;--gelb:#f6c426;--stoff:#f6f0e2;--faden:#fff8e6;--rand:max(20px,calc((100vw - 1240px)/2))}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 Figtree,system-ui,sans-serif;color:var(--faden);background:var(--jeans) url(img/jeans.webp) center top/512px;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Federo,Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:.012em}
+h2{text-wrap:balance;font-size:clamp(34px,3.6vw,48px);margin-bottom:28px;text-shadow:0 2px 3px #0f1c38}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--gelb);outline-offset:4px}
+svg{display:block}
+.kopf{position:fixed;inset:0 0 auto;z-index:5;height:72px;padding:0 var(--rand);display:flex;align-items:center;justify-content:space-between;transition:transform .4s ease,background-color .3s}
+.kopf.fest{background:#2c4166}.kopf.weg{transform:translateY(-100%)}
+.marke{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 25px/1 Federo,serif;white-space:nowrap;transition:color .25s}
+.marke svg{width:38px;height:44px}
+.kopf nav{display:flex;align-items:center;gap:30px}
+.kopf nav a:not(.kn){text-decoration:none;font-weight:600;font-size:17px;padding:10px 0;transition:color .25s;text-shadow:0 1px 2px #0f1c38}
+.kn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:4px;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap;transition:background-color .25s,color .25s,box-shadow .25s}
+.kn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.gelb{background:var(--gelb);color:var(--tinte)}
+.umriss{box-shadow:inset 0 0 0 2px var(--faden);background:#2c416680}
+.stoff .umriss{box-shadow:inset 0 0 0 2px var(--blau);color:var(--blau);background:none}
+/* erster Blick */
+.eins{height:100vh;height:100svh;min-height:540px;max-height:1240px;display:flex;flex-direction:column;padding-top:72px}
+.tuch{position:relative;flex:1 1 auto;min-height:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-8px}
+.tuch.zieht{cursor:grabbing}
+.tuch canvas{position:absolute;inset:0;width:100%;height:100%}
+.zeile{height:44px;display:flex;align-items:center;justify-content:center;gap:16px;font-weight:600;font-size:18px;text-shadow:0 1px 2px #0f1c38}
+.zeile button{font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:8px;transition:color .25s}
+.zeile [hidden]{display:none}
+.unten{padding:12px var(--rand) 34px;display:flex;justify-content:space-between;align-items:center;gap:32px}
+.unten h1{font-size:clamp(34px,3.7vw,52px);text-shadow:0 2px 3px #0f1c38}
+.unten p{margin-top:8px;font-size:19px;text-shadow:0 1px 2px #0f1c38}
+.tun{display:grid;grid-template-columns:auto auto;gap:12px 14px;flex:none}
+.status span{min-width:0}
+.status{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;text-shadow:0 1px 2px #0f1c38}
+.punkt{width:11px;height:11px;border-radius:50%;background:#c9cfdb;flex:none}.auf .punkt{background:#7be08c}
+.note span{white-space:nowrap}.note span+span{margin-left:8px}.unten p{text-wrap:balance}
+.note{text-decoration:none;font-weight:600;font-size:16px;justify-self:end;text-shadow:0 1px 2px #0f1c38;transition:color .25s}
+/* aufgenaehte Stuecke */
+main>section{padding:44px var(--rand)}
+.stoff{position:relative;background:var(--stoff);color:var(--tinte);border-radius:4px;box-shadow:0 3px 7px #0c173099;transition:background-color .3s}
+.stoff:after{content:"";position:absolute;inset:-9px;border:18px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg stroke='%230c1730' stroke-opacity='.5' stroke-width='4' transform='translate(1 1.6)'%3E%3Cpath id='a' d='M25 14 31 4M41 14 47 4M25 68 31 58M41 68 47 58M4 31 14 25M4 47 14 41M58 31 68 25M58 47 68 41'/%3E%3C/g%3E%3Cpath stroke='%23fff8e6' stroke-width='3.400' d='M25 14 31 4M41 14 47 4M25 68 31 58M41 68 47 58M4 31 14 25M4 47 14 41M58 31 68 25M58 47 68 41'/%3E%3C/g%3E%3C/svg%3E") 18 round;pointer-events:none;border-radius:0}
+.leist{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.leist article{display:flex;flex-direction:column;overflow:visible}
+.probe{position:relative;height:150px;width:100%;padding:0;overflow:hidden;border-radius:4px 4px 0 0;display:block;background:#dfd6c0}
+.probe svg{width:100%;height:100%}
+.text{padding:24px 32px 32px;display:flex;flex-direction:column;flex:1}
+.text h3{font-size:32px;color:var(--blau)}
+.text p{margin-top:8px}
+.text blockquote{margin-top:16px;padding-top:16px;border-top:1px solid #cfc4a8;font-size:17px;flex:1}
+.text cite{display:block;font-style:normal;font-weight:700;margin-top:6px}
+.preis{font-weight:700;color:var(--blau)}
+/* Saum und Flicken */
+.saum .lang{transition:transform .8s cubic-bezier(.4,0,.2,1)}.saum .um,.saum .naht{transition:opacity .35s,transform .8s cubic-bezier(.4,0,.2,1)}
+.saum .um{opacity:0}.saum .naht,.flick .naht{stroke-dasharray:1;stroke-dashoffset:1}
+.saum .maske,.flick .maske{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s linear}
+.an.saum .hoch{transform:translateY(-30px)}.saum .hoch{transition:transform .8s cubic-bezier(.4,0,.2,1)}
+.probe:not(.an) .maske{transition-duration:.25s;transition-delay:0s}.an.saum .um{opacity:1}.an .maske{stroke-dashoffset:0;transition-delay:.6s}
+.flick .stueck{transform:translate(150px,-14px) rotate(9deg);transform-origin:300px 75px;transition:transform .8s cubic-bezier(.3,0,.2,1)}
+.an.flick .stueck{transform:none}
+.werk{display:grid;grid-template-columns:1.55fr 1fr;align-items:stretch}
+.bild{overflow:hidden;position:relative;display:block;width:100%;padding:0;background:#dfd6c0}
+.bild img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .3s}
+.werk .bild{border-radius:4px 0 0 4px}
+.schild{background:var(--blau);color:var(--gelb);padding:36px;display:flex;flex-direction:column;justify-content:center;border-radius:0 4px 4px 0;transition:background-color .3s}
+.schild p{font:400 clamp(26px,2.5vw,34px)/1.25 Federo,serif}
+.schild small{margin-top:16px;font-size:16px;color:var(--faden)}
+.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;list-style:none;padding:0}
+.drei .bild{aspect-ratio:5/6;border-radius:4px 4px 0 0}
+.drei b{display:block;padding:16px 20px 20px;font:400 23px/1.2 Federo,serif;color:var(--blau)}
+.nach{margin-top:26px;font-weight:600;text-shadow:0 1px 2px #0f1c38}
+.stimme{padding:28px 30px;display:flex;flex-direction:column}
+.sterne{display:flex;gap:3px;margin-bottom:12px}.sterne svg{width:21px;height:21px;fill:#d99a00}
+.stimme p{flex:1;font-size:17px}.drei .stimme b{padding:0;margin-top:14px;color:var(--tinte);font:700 17px/1.3 Figtree,sans-serif}
+.link{font-weight:700;text-underline-offset:4px;transition:color .25s}
+.kontakt{display:grid;grid-template-columns:1fr 1.2fr}
+.kontakt .bild{border-radius:0 4px 4px 0;min-height:100%}.kontakt .bild img{position:absolute;inset:0;object-position:50% 0}
+.ort{padding:34px 36px}
+.ort h2{color:var(--blau);text-shadow:none;margin-bottom:14px}
+.ort .status{color:var(--tinte);text-shadow:none;margin-bottom:12px}.ort .punkt{background:#8a93a8}.ort .auf .punkt{background:#23893b}
+.tage{list-style:none;padding:0;margin-bottom:18px}
+.tage li{display:flex;justify-content:space-between;gap:12px;padding:5px 10px;margin:0 -10px;color:var(--leise);border-radius:4px;transition:background-color .25s,color .25s}
+.sonst{margin:-10px 0 18px;font-size:16px;color:var(--leise)}
+.tage .heute{font-weight:700;color:var(--blau);background:#f6c42659}
+address{font-style:normal;margin-bottom:18px}
+.ort .tun{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}
+footer{padding:22px var(--rand) 26px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;text-shadow:0 1px 2px #0f1c38}
+footer a,footer button{text-decoration:underline;text-underline-offset:3px;padding:0;transition:color .25s}
+dialog{border:0;padding:0;margin:auto;border-radius:4px;background:var(--stoff);color:var(--tinte);max-width:min(560px,calc(100vw - 32px))}
+dialog::backdrop{background:#0d1830cc}
+.blatt{padding:30px 32px}.blatt h2{color:var(--blau);text-shadow:none;font-size:32px;margin-bottom:12px}.blatt p{margin-top:10px;font-size:17px}
+#gross{max-width:min(94vw,1500px);background:#17285c}#gross img{display:block;max-width:min(94vw,1500px);max-height:88vh;max-height:88svh;width:auto;height:auto}
+.zu{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:4px;background:var(--gelb);color:var(--tinte);display:grid;place-items:center;transition:background-color .25s}
+.zu svg{width:22px;stroke:currentColor;stroke-width:2.500;stroke-linecap:round}
+@media(hover:hover){
+.marke:hover,.kopf nav a:not(.kn):hover,.note:hover,.zeile button:hover,footer a:hover,footer button:hover{color:var(--gelb)}
+.gelb:hover,.zu:hover{background:#ffdc62}.umriss:hover{background:var(--faden);color:var(--blau)}.stoff .umriss:hover{background:var(--blau);color:var(--faden)}
+.stoff:hover{background:#fffaf0}.bild:hover img{transform:scale(1.04)}.schild:hover{background:#20367a}.link:hover{color:var(--gelb)}
+.tage li:hover{background:#f6c42633;color:var(--blau)}}
+.gelb:active,.zu:active{background:#ffdc62}.umriss:active{background:var(--faden);color:var(--blau)}.stoff:active{background:#fffaf0}.bild:active img{filter:brightness(1.12)}.schild:active{background:#20367a}.tage li:active{background:#f6c42633}.marke:active,.note:active,.link:active,footer a:active,footer button:active,.zeile button:active{color:var(--gelb)}
+@media(max-width:1180px){.kontakt{grid-template-columns:1fr}.kontakt .bild{aspect-ratio:1.45;min-height:0;border-radius:0 0 4px 4px}}
+@media(max-width:1000px){
+.kopf nav a:not(.kn){display:none}
+.unten{padding-bottom:30px}
+.leist,.drei{gap:28px}
+.werk{grid-template-columns:1fr}.werk .bild{aspect-ratio:2/1;border-radius:4px 4px 0 0}.schild{border-radius:0 0 4px 4px;padding:26px 30px}
+.drei b{font-size:20px;padding:14px 16px 18px}
+.stimmen{grid-template-columns:1fr}.stimmen .stimme{min-height:210px}}
+@media(max-width:760px){
+body{font-size:17px}.kopf,.kopf nav{height:60px}.eins{padding-top:60px;min-height:560px;max-height:860px}.marke{font-size:22px}.marke svg{width:32px;height:38px}
+.kopf .kn{min-height:46px;width:48px;padding:0}.kopf .kn span{display:none}
+.zeile{height:40px;font-size:17px;gap:12px}
+.unten{flex-direction:column;align-items:stretch;gap:18px;padding-bottom:24px}.unten h1{font-size:36px}.unten p{font-size:17px}
+.tun{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px}.tun .kn{padding:0 8px;font-size:17px}.tun .status,.tun .note{font-size:15px}.tun .status{line-height:1.25}.tun .note{justify-self:start;line-height:1.25}.tun .note span{display:block;margin:0!important}
+main>section{padding:34px 20px}
+.leist,.drei{grid-template-columns:1fr}
+.text{padding:20px 22px 24px}.stimme{padding:24px 24px}
+.drei b{font-size:23px}.drei.stimmen,.leist{grid-auto-rows:1fr}
+.kontakt .bild{aspect-ratio:1.115;border-radius:0 0 4px 4px}.ort{padding:26px 22px}.ort .kn{padding:0 6px;font-size:17px}
+footer{display:block;font-size:13.5px;line-height:1.7;padding-top:14px}footer span{display:block}}
+@media(max-width:480px){.ort .kn svg{display:none}}
+@media(max-width:370px){.unten h1{font-size:32px}.tun .kn{font-size:16px}}
+@media(max-height:640px) and (min-width:761px){.unten{padding:4px var(--rand) 20px}.unten p{margin-top:4px}.zeile{height:34px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:after{transition-duration:.01s!important;transition-delay:0s!important}}
+</style></head><body>
+<header class="kopf"><a class="marke" href="#oben"><svg viewBox="0 0 44 52" aria-hidden="true"><path fill="#f6c426" d="M2 2h40v28c0 11-9 16-20 20C11 46 2 41 2 30z"/><path fill="none" stroke="#17285c" stroke-width="1.500" d="M5 5h34v25c0 9-7.500 13.300-17 16.800C12.500 43.300 5 39 5 30z"/><g fill="#17285c"><path d="M9 35h26v3.200H9z"/><path d="M25.500 35c1-2.500 1.400-5 1-8.300-3.600-.8-7.500-.9-10.200-.2v3.300h-5V20c0-1.600 1.200-2.600 2.800-2.600h13.700c4.300 0 6.200 2.700 6.200 7 0 4-.6 7.200-1.200 10.600z"/><path d="M13 29.500h1.500V35H13z"/><path d="M34.300 19.500h1.500v-1.300h1.700v8.600h-1.700v-1.300h-1.500z"/><path d="M19 13.500h4v1.200h-1v2.700h-2v-2.700h-1z"/></g></svg><span>Tiptop Schneiderei</span></a>
+<nav aria-label="Hauptmenü"><a href="#leistungen">Leistungen</a><a href="#handgemacht">Handgemacht</a><a href="#stimmen">Bewertungen</a><a href="#kontakt">Kontakt</a><a class="kn gelb" href="tel:+41313120277" aria-label="Anrufen, 031 312 02 77"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.600 4.400-2.300 1.700a12 12 0 0 0 5.600 5.600l1.700-2.300L20 15v4a1.600 1.600 0 0 1-1.700 1.600C10.600 20.100 3.900 13.400 3.400 5.700A1.600 1.600 0 0 1 5 4z"/></svg><span>031 312 02 77</span></a></nav></header>
+<main id="oben">
+<div class="eins">
+<div class="tuch" id="tuch" role="slider" tabindex="0" aria-label="Riss zunähen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas></canvas></div>
+<div class="zeile"><span id="wink">Ziehen Sie die Nadel</span><button id="noch" type="button" hidden>Nochmals</button></div>
+<div class="unten"><div><h1>Änderungen und Reparaturen</h1><p>Bringen Sie uns, was gerissen ist oder nicht mehr passt.</p></div>
+<div class="tun"><a class="kn gelb" href="tel:+41313120277"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.600 4.400-2.300 1.700a12 12 0 0 0 5.600 5.600l1.700-2.300L20 15v4a1.600 1.600 0 0 1-1.700 1.600C10.600 20.100 3.900 13.400 3.400 5.700A1.600 1.600 0 0 1 5 4z"/></svg>Anrufen</a><a class="kn umriss" href="https://www.google.com/maps/dir/?api=1&amp;destination=Tiptop%2C%20Bubenbergplatz%208%2C%203011%20Bern" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500S5 14.800 5 9.500a7 7 0 0 1 14 0c0 5.300-7 12-7 12z"/><circle cx="12" cy="9.500" r="2.400"/></svg>Route planen</a><span class="status"><i class="punkt"></i><span></span></span><a class="note" href="https://www.google.com/maps/place/Tiptop/@46.9475817,7.4385065,17z/data=!4m8!3m7!1s0x478e398fd4f0c839:0x895cda82ce8e088f!8m2!3d46.9475817!4d7.4385065!9m1!1b1!16s%2Fg%2F11jp1c1g29?hl=de" target="_blank" rel="noopener"><span>5,0 bei Google</span> <span>62 Bewertungen</span></a></div></div>
+</div>
+<section id="leistungen"><h2>Womit Sie zu uns kommen</h2><div class="leist">
+<article class="stoff"><button class="probe saum" type="button" aria-label="Saum umnähen"><svg viewBox="0 0 600 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="w" width="256" height="256" patternUnits="userSpaceOnUse"><image href="img/wolle.webp" width="256" height="256"/></pattern><linearGradient id="s1" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><mask id="m1" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="150"><path class="maske" pathLength="1" d="M0 96H1200" stroke="#fff" stroke-width="30"/></mask></defs>
+<g class="hoch"><rect x="-300" y="136" width="1200" height="9" fill="url(#s1)"/><rect x="-300" y="-40" width="1200" height="177" fill="url(#w)"/><rect x="-300" y="128" width="1200" height="9" fill="#fff" opacity=".08"/><g class="um"><rect x="-300" y="87" width="1200" height="50" fill="#000" opacity=".1"/><rect x="-300" y="87" width="1200" height="2" fill="#fff" opacity=".16"/></g><g mask="url(#m1)" fill="none" stroke-linecap="round" transform="translate(-300 6)"><g transform="translate(0 0)"><path d="M4 96L21 96M31 96L48 96M58 96L75 96M85 96L102 96M112 96L129 96M139 96L156 96M166 96L183 96M193 96L210 96M220 96L237 96M247 96L264 96M274 96L291 96M301 96L318 96M328 96L345 96M355 96L372 96M382 96L399 96M409 96L426 96M436 96L453 96M463 96L480 96M490 96L507 96M517 96L534 96M544 96L561 96M571 96L588 96M598 96L615 96M625 96L642 96M652 96L669 96M679 96L696 96M706 96L723 96M733 96L750 96M760 96L777 96M787 96L804 96M814 96L831 96M841 96L858 96M868 96L885 96M895 96L912 96M922 96L939 96M949 96L966 96M976 96L993 96" stroke="#0c1730" stroke-opacity=".5" stroke-width="4.600" transform="translate(1 2)"/><path d="M4 96L21 96M31 96L48 96M58 96L75 96M85 96L102 96M112 96L129 96M139 96L156 96M166 96L183 96M193 96L210 96M220 96L237 96M247 96L264 96M274 96L291 96M301 96L318 96M328 96L345 96M355 96L372 96M382 96L399 96M409 96L426 96M436 96L453 96M463 96L480 96M490 96L507 96M517 96L534 96M544 96L561 96M571 96L588 96M598 96L615 96M625 96L642 96M652 96L669 96M679 96L696 96M706 96L723 96M733 96L750 96M760 96L777 96M787 96L804 96M814 96L831 96M841 96L858 96M868 96L885 96M895 96L912 96M922 96L939 96M949 96L966 96M976 96L993 96" stroke="#c9b98f" stroke-width="3.800"/><path d="M4 96L21 96M31 96L48 96M58 96L75 96M85 96L102 96M112 96L129 96M139 96L156 96M166 96L183 96M193 96L210 96M220 96L237 96M247 96L264 96M274 96L291 96M301 96L318 96M328 96L345 96M355 96L372 96M382 96L399 96M409 96L426 96M436 96L453 96M463 96L480 96M490 96L507 96M517 96L534 96M544 96L561 96M571 96L588 96M598 96L615 96M625 96L642 96M652 96L669 96M679 96L696 96M706 96L723 96M733 96L750 96M760 96L777 96M787 96L804 96M814 96L831 96M841 96L858 96M868 96L885 96M895 96L912 96M922 96L939 96M949 96L966 96M976 96L993 96" stroke="#fff8e6" stroke-width="2.400"/><path d="M1003 96L1020 96M1030 96L1047 96M1057 96L1074 96M1084 96L1101 96M1111 96L1128 96M1138 96L1155 96M1165 96L1182 96M1192 96L1209 96" stroke="#0c1730" stroke-opacity=".5" stroke-width="4.600" transform="translate(1 2)"/><path d="M1003 96L1020 96M1030 96L1047 96M1057 96L1074 96M1084 96L1101 96M1111 96L1128 96M1138 96L1155 96M1165 96L1182 96M1192 96L1209 96" stroke="#c9b98f" stroke-width="3.800"/><path d="M1003 96L1020 96M1030 96L1047 96M1057 96L1074 96M1084 96L1101 96M1111 96L1128 96M1138 96L1155 96M1165 96L1182 96M1192 96L1209 96" stroke="#fff8e6" stroke-width="2.400"/></g></g></g></svg></button><div class="text"><h3>Änderungen</h3><p>Zu lang, zu weit oder nicht mehr Ihr Stil: Zeigen Sie uns das Stück im Atelier.</p><p class="preis">Preis auf Anfrage</p><blockquote>«Ich hatte zwei Kleider aus dem gleichen Stoff und in der gleichen Farbe und sie hat daraus ein komplett neues, wunderschönes Kleid für mich gezaubert.»<cite>Janine Soeiro, Google</cite></blockquote></div></article>
+<article class="stoff"><button class="probe flick" type="button" aria-label="Flicken aufnähen"><svg viewBox="0 0 600 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="b" width="256" height="256" patternUnits="userSpaceOnUse"><image href="img/braun.webp" width="256" height="256"/></pattern><pattern id="j" width="300" height="300" patternUnits="userSpaceOnUse"><image href="img/jeans.webp" width="300" height="300"/></pattern><mask id="m2" maskUnits="userSpaceOnUse" x="200" y="0" width="200" height="150"><rect class="maske" pathLength="1" x="236" y="26" width="128" height="98" fill="none" stroke="#fff" stroke-width="34"/></mask></defs>
+<rect x="-300" width="1200" height="150" fill="url(#b)"/><path fill="#1c1410" d="M268 58c14-9 26-4 38-7 12-2 27 2 30 13 2 9-5 14-2 22 3 9-9 15-21 14-11-1-17 5-28 2-13-3-22-9-20-20 1-8-4-18 3-24z"/><path fill="none" stroke="#d9a878" stroke-width="1.500" stroke-linecap="round" d="M272 57l5 9M288 53l1 9M305 51l-3 8M322 53l-5 8M335 66l-9 3M334 84l-9-3M322 99l-3-9M303 101l1-9M284 102l3-10M267 93l8-6M262 78l9-1"/>
+<g class="stueck"><rect x="239" y="30" width="126" height="96" rx="3" fill="#0c1020" opacity=".4"/><rect x="236" y="26" width="126" height="98" rx="3" fill="url(#j)"/><rect x="237" y="27" width="124" height="96" rx="2" fill="none" stroke="#8fa4c4" stroke-opacity=".6"/></g><g mask="url(#m2)" fill="none" stroke-linecap="round"><path d="M241 32L248 20M241 130L248 118M258 32L265 20M258 130L265 118M275 32L282 20M275 130L282 118M292 32L299 20M292 130L299 118M309 32L316 20M309 130L316 118M326 32L333 20M326 130L333 118M343 32L350 20M343 130L350 118M230 43L242 35M358 43L370 35M230 59L242 51M358 59L370 51M230 75L242 67M358 75L370 67M230 91L242 83M358 91L370 83M230 107L242 99M358 107L370 99M230 123L242 115M358 123L370 115" stroke="#0c1730" stroke-opacity=".5" stroke-width="4.600" transform="translate(1 2)"/><path d="M241 32L248 20M241 130L248 118M258 32L265 20M258 130L265 118M275 32L282 20M275 130L282 118M292 32L299 20M292 130L299 118M309 32L316 20M309 130L316 118M326 32L333 20M326 130L333 118M343 32L350 20M343 130L350 118M230 43L242 35M358 43L370 35M230 59L242 51M358 59L370 51M230 75L242 67M358 75L370 67M230 91L242 83M358 91L370 83M230 107L242 99M358 107L370 99M230 123L242 115M358 123L370 115" stroke="#c9b98f" stroke-width="3.800"/><path d="M241 32L248 20M241 130L248 118M258 32L265 20M258 130L265 118M275 32L282 20M275 130L282 118M292 32L299 20M292 130L299 118M309 32L316 20M309 130L316 118M326 32L333 20M326 130L333 118M343 32L350 20M343 130L350 118M230 43L242 35M358 43L370 35M230 59L242 51M358 59L370 51M230 75L242 67M358 75L370 67M230 91L242 83M358 91L370 83M230 107L242 99M358 107L370 99M230 123L242 115M358 123L370 115" stroke="#fff8e6" stroke-width="2.400"/></g></svg></button><div class="text"><h3>Reparaturen</h3><p>Ein Riss, ein Loch oder eine offene Naht: Bringen Sie das Stück vorbei.</p><p class="preis">Preis auf Anfrage</p><blockquote>«Sehr freundlicher Service und handwerklich hervorragende Arbeit. Meine Lederjacke wurde perfekt genäht. Ich komme gerne wieder.»<cite>Elite Fotostudio, Google</cite></blockquote></div></article>
+</div></section>
+<section id="werkstatt"><div class="stoff werk"><button class="bild" type="button" data-gross="werkstatt" aria-label="Foto der Werkstatt vergrössern"><img src="img/werkstatt.webp" width="2000" height="1000" alt="Werkstatt mit Theke, Nähmaschinen und einer Wand voller Fadenspulen" loading="lazy"></button><div class="schild"><p>Perfekte Handwerkskunst &amp; schnelle Lieferung!</p><p>Vertrauen Sie uns Ihre Kleidungsstücke an.</p><small>So steht es auf der Tafel vor dem Geschäft</small></div></div></section>
+<section id="handgemacht"><h2>Handgemacht, aus dem Schaufenster</h2><ul class="drei">
+<li class="stoff"><button class="bild" type="button" data-gross="rucksack" aria-label="Rucksack vergrössern"><img src="img/rucksack.webp" width="1000" height="1200" alt="Rucksack aus Jeansstoff mit Hosentasche und Kette" loading="lazy"></button><b>Rucksack aus Jeansstoff</b></li>
+<li class="stoff"><button class="bild" type="button" data-gross="tasche" aria-label="Einkaufstasche vergrössern"><img src="img/tasche.webp" width="1000" height="1200" alt="Gemusterte Einkaufstasche aus Baumwolle" loading="lazy"></button><b>Einkaufstasche aus Baumwolle</b></li>
+<li class="stoff"><button class="bild" type="button" data-gross="schmuck" aria-label="Schmuck vergrössern"><img src="img/schmuck.webp" width="1000" height="1200" alt="Anhänger und Armband mit gestickten Blumen" loading="lazy"></button><b>Schmuck mit Stickerei</b></li></ul>
+<p class="nach">Auswahl und Preis auf Anfrage</p></section>
+<section id="stimmen"><h2>Was unsere Kundschaft sagt</h2><ul class="drei stimmen"><li class="stoff stimme"><span class="sterne" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg></span><p>«Ich bin absolut begeistert von dieser Schneiderei! Die Besitzer sind unglaublich herzlich, aufmerksam und nehmen sich wirklich Zeit für ihre Kunden. Man fühlt sich sofort willkommen und bestens beraten.»</p><b>Pierre Wyss</b></li><li class="stoff stimme"><span class="sterne" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg></span><p>«Wie der Name sagt: tiptoppe Schneiderei! Tolle Arbeit zu einem fairen Preis. Sehr freundliche Bedienung. Ich kann diese Schneiderei nur weiterempfehlen und werde sie auch in Zukunft berücksichtigen.»</p><b>Bernhard Frei</b></li><li class="stoff stimme"><span class="sterne" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg></span><p>«Ich habe hier ein Portemonnaie gekauft und bin begeistert! Die Qualität ist hervorragend und die Leute sind super freundlich und hilfsbereit. Sehr empfehlenswert!»</p><b>Ebubekir Tosun</b></li></ul><p class="nach"><a class="link" href="https://www.google.com/maps/place/Tiptop/@46.9475817,7.4385065,17z/data=!4m8!3m7!1s0x478e398fd4f0c839:0x895cda82ce8e088f!8m2!3d46.9475817!4d7.4385065!9m1!1b1!16s%2Fg%2F11jp1c1g29?hl=de" target="_blank" rel="noopener">Alle Bewertungen auf Google</a></p></section>
+<section id="kontakt"><div class="stoff kontakt"><div class="ort"><h2>Kontakt</h2><p class="status"><i class="punkt"></i><span></span></p><ul class="tage"></ul><p class="sonst" hidden></p><address>Tiptop Schneiderei<br>Bubenbergplatz 8, 3011 Bern<br><b>031 312 02 77</b></address><div class="tun"><a class="kn gelb" href="tel:+41313120277"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.600 4.400-2.300 1.700a12 12 0 0 0 5.600 5.600l1.700-2.300L20 15v4a1.600 1.600 0 0 1-1.700 1.600C10.600 20.100 3.900 13.400 3.400 5.700A1.600 1.600 0 0 1 5 4z"/></svg>Anrufen</a><a class="kn umriss" href="https://www.google.com/maps/dir/?api=1&amp;destination=Tiptop%2C%20Bubenbergplatz%208%2C%203011%20Bern" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500S5 14.800 5 9.500a7 7 0 0 1 14 0c0 5.300-7 12-7 12z"/><circle cx="12" cy="9.500" r="2.400"/></svg>Route planen</a></div></div>
+<button class="bild" type="button" data-gross="laden" aria-label="Foto des Geschäfts vergrössern"><img src="img/laden.webp" width="1560" height="1399" alt="Schaufenster mit blauem Schild Tiptop Schneiderei, Änderungen und Reparaturen" loading="lazy"></button></div></section>
+</main>
+<footer><span>Tiptop Schneiderei · <button type="button" data-recht="impressum">Impressum</button> · <button type="button" data-recht="datenschutz">Datenschutz</button></span><span><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Website von Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur zur Ansicht</span></footer>
+<dialog id="datenschutz" aria-label="Datenschutz"><div class="blatt"><h2>Datenschutz</h2><p>Diese Website setzt keine Cookies und hat kein Formular. Schriften und Bilder liegen auf demselben Server wie die Seite.</p><p>Beim Aufruf verarbeitet der Betreiber des Servers technische Daten wie Ihre IP-Adresse, damit die Seite angezeigt werden kann.</p><p>Für Google Maps gelten die Bestimmungen von Google.</p></div><button class="zu" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<dialog id="impressum" aria-label="Impressum"><div class="blatt"><h2>Impressum</h2><p>Tip Top Schneiderei Jale Bastepe<br>Bubenbergplatz 8<br>3011 Bern</p><p>Telefon <a href="tel:+41313120277">031 312 02 77</a></p><p>Einzelunternehmen, CHE-165.440.089</p></div><button class="zu" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<dialog id="gross" aria-label="Foto"><img alt=""><button class="zu" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<script>
+(()=>{
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- Riss ---------- */
+const tuch=$('#tuch'),cv=$('canvas',tuch),cx=cv.getContext('2d'),wink=$('#wink'),noch=$('#noch');
+const bild=u=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+let W=0,H=0,D=1,oben,unten,pfad=[],x0,x1,gmax,welle,naht=[],quer=[],nadelL,jetzt=0,ziel=0,laeuft=0,stoff,wort,wortM,fertig=false,nah=false,auto=null,bereit=false;
+const zufall=s=>()=>((s=Math.imul(s^s>>>15,2246822519)^Math.imul(s^s>>>13,3266489917))>>>0)/4294967296;
+const glatt=t=>(t=Math.max(0,Math.min(1,t)),t*t*(3-2*t));
+const weite=x=>{if(x<=x0||x>=x1)return 0;const t=(x-x0)/(x1-x0);return gmax*Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,t))),.45)*(.86+.14*Math.sin(x*.021+1))};
+const spalt=(x,n)=>weite(x)*glatt((x-n+welle*.35)/welle);
+const kante=x=>pfad[Math.max(0,Math.min(pfad.length-1,Math.round(x)))];
+function flaeche(){const c=document.createElement('canvas');c.width=W*D;c.height=H*D;const k=c.getContext('2d');k.scale(D,D);return[c,k]}
+function bauen(){
+ const r=tuch.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);if(!W||!H)return;
+ D=Math.min(devicePixelRatio||1,W<500?2.5:W<1100?1.5:2);cv.width=W*D;cv.height=H*D;
+ const klein=W<620||W<940&&H>300,mini=W<620,bi=klein?wortM:wort,vb=klein?1100/560:2300/820;let b=Math.min(klein?W*(mini?1.03:.94):W*.86,1440,H*(klein?1.02:1.0)*vb),h=b/vb;if(klein){h=b/vb*(Math.min(1.32,Math.max(1,(H-12)/(b/vb))))}
+ const wx=(W-b)/2,wy=(H-h)/2,cap=h*(klein?.75:.73),R=zufall(77);
+ gmax=cap*.23;welle=mini?60:120;x0=Math.max(8,wx-(mini?0:40));x1=Math.min(W-8,wx+b+(mini?0:40));nadelL=mini?92:150;
+ /* Grundstoff, deckungsgleich mit dem Seitenhintergrund */
+ const[g,gk]=flaeche(),top=r.top+scrollY,ox=((document.documentElement.clientWidth/2-256)%512+512)%512-512;
+ if(stoff)for(let x=ox;x<W;x+=512)for(let y=-(top%512);y<H;y+=512)gk.drawImage(stoff,x,y,512,512);else{gk.fillStyle='#3c5378';gk.fillRect(0,0,W,H)}
+ if(bi)gk.drawImage(bi,wx,wy,b,h);
+ let probe=null;try{probe=gk.getImageData(0,0,W*D,H*D)}catch(e){}
+ const gold=(x,y)=>{if(!probe)return false;const i=(Math.round(y*D)*probe.width+Math.round(x*D))*4;return probe.data[i]>150&&probe.data[i+2]<110};
+ /* Risslinie */
+ pfad=[];let v=0;const m=H*.5;for(let x=0;x<=W;x++){v=v*.86+(R()-.5)*(mini?1.5:2.3);pfad.push(m+Math.sin(x*.013+.6)*cap*.035+Math.sin(x*.047)*cap*.012+v)}
+ const teil=(ob)=>{const[c,k]=flaeche();k.beginPath();k.moveTo(0,ob?0:H);for(let x=0;x<=W;x++)k.lineTo(x,pfad[x]);k.lineTo(W,ob?0:H);k.closePath();k.save();k.clip();k.drawImage(g,0,0,W,H);k.restore();
+  /* Fransen */
+  k.lineCap='round';const s=ob?1:-1;for(let x=x0+2;x<x1-2;x+=mini?1.5:1.7){const nahEnde=Math.min(1,(x-x0)/50,(x1-x)/50);if(R()<.12)continue;const y=pfad[Math.round(x)],l=(2+Math.pow(R(),2.2)*(mini?10:17))*nahEnde,go=gold(x,y-s*5),q=R();
+   k.strokeStyle=go?['#f3c12c','#c98d10','#ffe07a'][q*3|0]:['#93a7c6','#c9d3e2','#4d6690','#2c4166','#e9ecef'][q*5|0];k.lineWidth=mini?.9:1.15;k.beginPath();k.moveTo(x,y-s*3);k.quadraticCurveTo(x+(R()-.5)*3,y+s*l*.5,x+(R()-.5)*9,y+s*l);k.stroke()}
+  return c};
+ oben=teil(true);unten=teil(false);
+ /* Querfaeden im Riss */
+ quer=[];for(let x=x0+12;x<x1-12;x+=(mini?4.5:6)*(.5+R()))quer.push({x,d:(R()-.5)*14,b:(R()-.5)*10,w:(mini?.9:1.2)*(.8+R()*.7),f:['#dfe4ea','#f4f1e6','#aebbd0'][R()*3|0],ab:R()<.22?R():0});
+ /* Stiche */
+ naht=[];const s=mini?13:20;for(let x=x0+6;x<x1-4;x+=s*(.88+R()*.24))naht.push({x,o:(mini?8:12)*(.85+R()*.4),u:(mini?8:12)*(.85+R()*.4),n:(mini?5:8)*(.8+R()*.4)});
+ jetzt=ziel=Math.max(min(),Math.min(max(),x0+anteil*(x1-x0)));bereit=true;malen(0,W);
+}
+let anteil=.05;const min=()=>Math.max(x0+nadelL*.8,nadelL+30),max=()=>x1+nadelL*.8;
+function malen(a,e){
+ a=Math.max(0,Math.floor(a));e=Math.min(W,Math.ceil(e));if(e<=a)return;const n=jetzt;
+ cx.setTransform(D,0,0,D,0,0);cx.save();cx.beginPath();cx.rect(a,0,e-a,H);cx.clip();
+ /* Tiefe */
+ const y0=H*.5-gmax-20,y9=H*.5+gmax+20;cx.fillStyle='#141f3a';cx.fillRect(a,y0,e-a,y9-y0);
+ for(const q of quer){if(q.x<a-20||q.x>e+20)continue;const g=spalt(q.x,n);if(g<2)continue;const y=kante(q.x),t=q.ab?q.ab*.7:1;cx.strokeStyle=q.f;cx.lineWidth=q.w;cx.globalAlpha=.92;cx.beginPath();cx.moveTo(q.x,y-g/2-3);cx.quadraticCurveTo(q.x+q.b+q.d*.5,y,q.x+q.d*t,y-g/2+(g+4)*t);cx.stroke()}cx.globalAlpha=1;
+ /* Schatten der Stoffkanten */
+ for(const[w,al]of[[14,.16],[8,.2],[4,.25]]){cx.strokeStyle='rgba(5,10,24,'+al+')';cx.lineWidth=w;cx.beginPath();for(let x=a;x<=e;x+=4){const y=kante(x)-spalt(x,n)/2+3;x==a?cx.moveTo(x,y):cx.lineTo(x,y)}cx.stroke()}
+ /* Stoffbahnen */
+ const s=D>=2?2:3,a2=a-a%s,zuBis=Math.min(e,a2+Math.floor((n-welle*.35-a2)/s)*s);if(zuBis>a2){cx.drawImage(unten,a2*D,0,(zuBis-a2)*D,H*D,a2,0,zuBis-a2,H);cx.drawImage(oben,a2*D,0,(zuBis-a2)*D,H*D,a2,0,zuBis-a2,H)}for(let x=Math.max(a2,zuBis);x<e;x+=s){const g=spalt(x+s/2,n)/2,y=kante(x),fr=22,u=Math.min(H,y+fr),k=1-g/y,b=Math.min(s,W-x),o=y-fr,k2=1-g/(H-y);
+  cx.drawImage(unten,x*D,o*D,b*D,(H-o)*D,x,H-(H-o)*k2,b,(H-o)*k2);cx.drawImage(oben,x*D,0,b*D,u*D,x,0,b,u*k)}
+ /* Naht */
+ const ende=n-nadelL*.72;cx.lineCap='round';const lw=W<620?3:4.2;let l=null;
+ for(const q of naht){if(q.x>ende)break;const g=spalt(q.x,n)/2,y=kante(q.x);l=[q.x+q.n,y-g-q.o];if(q.x<a-20||q.x>e+20)continue;faden([[q.x-q.n,y+g+q.u],l],lw)}
+ /* Nadel */
+ if(n<max()-1){const w=-.12-(nah?.03:0),y=kante(Math.min(n,W-1))+(nah?-3:0),ex=n-nadelL*Math.cos(w)*.93;
+  const oy=y+Math.sin(-w)*nadelL*.93*-1;
+  if(l)faden([l,[(l[0]+ex)/2-6,Math.min(l[1],oy)-16],[ex,oy]],lw*.8);
+  cx.save();cx.translate(n,y);cx.rotate(-w);nadel();cx.restore()}
+ cx.restore();
+}
+function faden(p,w){const zug=(dx,dy)=>{cx.beginPath();cx.moveTo(p[0][0]+dx,p[0][1]+dy);p.length==3?cx.quadraticCurveTo(p[1][0]+dx,p[1][1]+dy,p[2][0]+dx,p[2][1]+dy):cx.lineTo(p[1][0]+dx,p[1][1]+dy);cx.stroke()};
+ cx.strokeStyle='rgba(6,12,28,.55)';cx.lineWidth=w+1.6;zug(1.2,2.2);cx.strokeStyle='#c9b98f';cx.lineWidth=w;zug(0,0);cx.strokeStyle='#fff8e6';cx.lineWidth=w*.62;zug(-.3,-.5)}
+function nadel(){const L=nadelL,h=L<100?3.1:4.4;const form=()=>{cx.beginPath();cx.moveTo(0,0);cx.quadraticCurveTo(-L*.2,-h*.9,-L*.55,-h);cx.lineTo(-L*.93,-h*1.12);cx.quadraticCurveTo(-L*1.0,-h,-L,0);cx.quadraticCurveTo(-L*1.0,h,-L*.93,h*1.12);cx.lineTo(-L*.55,h);cx.quadraticCurveTo(-L*.2,h*.9,0,0);cx.closePath()};
+ cx.save();cx.translate(3,nah?11:7);cx.fillStyle='rgba(6,12,28,.42)';form();cx.fill();cx.restore();
+ const g=cx.createLinearGradient(0,-h,0,h);g.addColorStop(0,'#8e98a6');g.addColorStop(.28,'#ffffff');g.addColorStop(.5,nah?'#eef3f8':'#cfd6de');g.addColorStop(1,'#59636f');cx.fillStyle=g;form();cx.fill();
+ cx.fillStyle='#1b2745';cx.beginPath();cx.ellipse(-L*.93,0,L*.034,h*.42,0,0,7);cx.fill()}
+function stand(){const p=Math.round(Math.max(0,Math.min(1,(jetzt-min())/(max()-min())))*100);tuch.setAttribute('aria-valuenow',p);tuch.setAttribute('aria-valuetext',p>98?'Wieder tiptop':p+' Prozent genäht');const f=p>98;if(f!==fertig){fertig=f;wink.textContent=f?'Wieder tiptop':'Ziehen Sie die Nadel';noch.hidden=!f}}
+let alt=0;function takt(t){const dt=Math.min(40,t-alt||16);alt=t;const vor=jetzt;
+ if(auto){const u=Math.min(1,(t-auto.t)/auto.d),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;jetzt=auto.a+(auto.b-auto.a)*e;ziel=jetzt;if(u==1)auto=null}
+ else jetzt+=(ziel-jetzt)*(1-Math.exp(-dt/(zug?28:75)));
+ if(Math.abs(ziel-jetzt)<.3&&!auto)jetzt=ziel;
+ malen(Math.min(vor,jetzt)-nadelL-welle*.6-34,Math.max(vor,jetzt)+welle+12);stand();
+ if(auto||jetzt!==ziel)laeuft=requestAnimationFrame(takt);else laeuft=0}
+const los=()=>{if(!laeuft){alt=performance.now();laeuft=requestAnimationFrame(takt)}};
+const setze=x=>{auto=null;ziel=Math.max(min(),Math.min(max(),x));anteil=(ziel-x0)/(x1-x0);ruhig?(jetzt=ziel,malen(0,W),stand()):los()};
+const fahre=(b,d)=>{if(ruhig)return setze(b);auto={a:jetzt,b,d,t:performance.now()};anteil=(b-x0)/(x1-x0);los()};
+let zug=null;
+tuch.addEventListener('pointerdown',e=>{if(!bereit||e.button)return;const x=e.clientX-tuch.getBoundingClientRect().left,y=e.clientY;const griff=Math.abs(x-(jetzt-nadelL/2))<nadelL*.75;zug={id:e.pointerId,x,y,off:griff?jetzt-x:0,frei:e.pointerType=='mouse',war:ziel};
+ if(zug.frei){tuch.setPointerCapture(e.pointerId);tuch.classList.add('zieht');setze(x+zug.off);e.preventDefault();tuch.focus({preventScroll:true})}});
+tuch.addEventListener('pointermove',e=>{const x=e.clientX-tuch.getBoundingClientRect().left;if(!zug){if(e.pointerType=='mouse'&&!nah){nah=true;malen(jetzt-nadelL-40,jetzt+20)}return}if(e.pointerId!=zug.id)return;
+ if(!zug.frei){if(Math.abs(x-zug.x)<5||Math.abs(x-zug.x)<Math.abs(e.clientY-zug.y))return;zug.frei=true;try{tuch.setPointerCapture(e.pointerId)}catch(_){}}setze(x+zug.off)});
+const lass=e=>{if(!zug||e.pointerId!=zug.id)return;const z=zug;zug=null;tuch.classList.remove('zieht');if(e.type=='pointerup'&&!z.frei)fahre(z.x>x1-nadelL*.5?max():Math.max(min(),Math.min(max(),z.x+nadelL*.3)),420);else if(e.type=='pointerup'&&ziel>x1-24)fahre(max(),420)};
+tuch.addEventListener('pointerup',lass);tuch.addEventListener('pointercancel',lass);
+tuch.addEventListener('pointerleave',()=>{if(nah&&!zug){nah=false;malen(jetzt-nadelL-40,jetzt+20)}});
+tuch.addEventListener('keydown',e=>{const s=(max()-min())/12,k={ArrowRight:s,ArrowUp:s,ArrowLeft:-s,ArrowDown:-s}[e.key];if(k)setze(ziel+k);else if(e.key=='Home')setze(min());else if(e.key=='End')setze(max());else return;e.preventDefault()});
+noch.addEventListener('click',()=>{fahre(min(),1100);tuch.focus({preventScroll:true})});
+Promise.all([bild('img/jeans.webp'),bild('img/wort.webp'),bild('img/wort_m.webp')]).then(([a,b,c])=>{stoff=a;wort=b;wortM=c;bauen();if(ruhig)setze(x0+(x1-x0)*.4);else fahre(Math.max(min()+30,x0+(x1-x0)*(W<620?.46:.3)),1500)});
+let rw=0;new ResizeObserver(()=>{const r=tuch.getBoundingClientRect();if(!stoff||Math.round(r.width)==W&&Math.round(r.height)==H)return;clearTimeout(rw);rw=setTimeout(()=>{auto=null;bauen()},120)}).observe(tuch);
+/* ---------- Saum und Flicken ---------- */
+$$('.probe').forEach(p=>{let u=0;const spiel=()=>{clearTimeout(u);p.classList.remove('an');u=setTimeout(()=>p.classList.add('an'),ruhig?0:850)};p.addEventListener('click',spiel);p.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse'&&p.classList.contains('an'))spiel()});
+new IntersectionObserver((l,o)=>{if(l.some(e=>e.isIntersecting)){o.disconnect();p.classList.add('an')}},{threshold:.6}).observe(p)});
+/* ---------- Kopf ---------- */
+const kopf=$('.kopf');let ls=scrollY;addEventListener('scroll',()=>{const y=scrollY;kopf.classList.toggle('fest',y>40);if(Math.abs(y-ls)>6){kopf.classList.toggle('weg',y>ls&&y>140);ls=y}},{passive:true});
+kopf.addEventListener('focusin',()=>kopf.classList.remove('weg'));
+/* ---------- Fenster ---------- */
+const gross=$('#gross');
+$$('[data-gross]').forEach(b=>b.addEventListener('click',()=>{const i=$('img',b),g=$('img',gross);g.src=i.getAttribute('src');g.width=i.getAttribute('width');g.height=i.getAttribute('height');g.alt=i.alt;gross.showModal()}));
+$$('[data-recht]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.recht).showModal()));
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target==d||e.target.closest('.zu'))d.close()}));
+/* ---------- Zeiten ---------- */
+const N=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],Z=[null,[540,1110],[540,1110],[540,1110],[540,1110],[540,1110],[600,1020]],uhr=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'});
+function tag(d){const w=d.getUTCDay(),k=d.getUTCDate()+'.'+(d.getUTCMonth()+1),j=d.getUTCFullYear();if(j==2027&&(k=='1.1'||k=='2.1'))return{w,zu:1,fest:d.getUTCDate()==1?'Neujahr':'Berchtoldstag'};if(w&&['1.1','2.1','25.12','26.12'].includes(k))return{w,frage:1};return Z[w]?{w,von:Z[w][0],bis:Z[w][1]}:{w,zu:1}}
+function zeiten(){const p={};f.formatToParts(new Date()).forEach(x=>p[x.type]=+x.value);const h=new Date(Date.UTC(p.year,p.month-1,p.day)),m=p.hour*60+p.minute,plus=n=>new Date(+h+n*864e5),t=tag(h);let s,auf=false;
+ if(t.frage)s='Heute Zeiten auf Anfrage';else if(t.von!=null&&m<t.von)s='Öffnet heute um\u00a0'+uhr(t.von);else if(t.von!=null&&m<t.bis){s='Jetzt offen bis\u00a0'+uhr(t.bis);auf=true}
+ else{s='Geschlossen';for(let i=1;i<8;i++){const q=tag(plus(i));if(q.frage)break;if(q.von!=null){s=(i==1?'Öffnet morgen um\u00a0':'Öffnet '+N[q.w]+' um\u00a0')+uhr(q.von);break}}}
+ $$('.status').forEach(e=>{e.classList.toggle('auf',auf);$('span',e).textContent=s});
+ const mo=-((h.getUTCDay()+6)%7),wo=Array.from({length:7},(_,i)=>tag(plus(mo+i))),so=wo.filter(q=>q.w&&(q.fest||q.frage)),se=$('.sonst');se.hidden=!so.length;se.textContent='Sonst '+so.map(q=>N[q.w]+' '+uhr(Z[q.w][0])+'–'+uhr(Z[q.w][1])).join(', ');$('.tage').innerHTML=Array.from({length:7},(_,i)=>{const q=tag(plus(mo+i));return'<li'+(mo+i==0?' class="heute"':'')+'><span>'+N[q.w]+(q.fest?', '+q.fest:'')+'</span><span>'+(q.frage?'Zeiten auf Anfrage':q.zu?'geschlossen':uhr(q.von)+'–'+uhr(q.bis))+'</span></li>'}).join('')}
+zeiten();setInterval(zeiten,30000);
+})();
+</script>
+<script id="bild-nachladen-js">/* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
+   wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
+   Sucht alles selbst: alle <img> (auch lazy und spaeter eingefuegte) und alle url(...) in den Stilen der Seite.
+   Aendert nichts am Aussehen. Fasst keine data:-Bilder, keine #-Verweise und keine <img> ohne src an. */
+(function(){
+"use strict";
+if(window.__bildNachladen)return;window.__bildNachladen=1;
+var WARTE=[1500,4000,10000],MAX=WARTE.length,doc=document;
+
+function mitR(u,n){/* ?r=N setzen, vorhandene Parameter und #Anker bleiben */
+  try{var x=new URL(u,doc.baseURI);if(x.protocol!=="http:"&&x.protocol!=="https:")return u;x.searchParams.set("r",n);return x.href}catch(e){return u}}
+function ohneR(u){try{var x=new URL(u,doc.baseURI);x.searchParams.delete("r");return x.href}catch(e){return u}}
+function brauchbar(u){return !!u&&!/^\s*(data:|blob:|#|about:)/i.test(u)}
+function wennOnline(f){if(navigator.onLine!==false)return f();addEventListener("online",function g(){removeEventListener("online",g);f()})}
+function srcsetMitR(s,n){return s.split(",").map(function(t){t=t.trim();var i=t.search(/\s/),u=i<0?t:t.slice(0,i),r=i<0?"":t.slice(i);return brauchbar(u)?mitR(u,n)+r:t}).join(", ")}
+
+/* ---------- Fotos <img> ---------- */
+var kaputtImg=[];
+function imgNeu(img,n){
+  var p=img.parentNode;
+  if(p&&p.tagName==="PICTURE")[].forEach.call(p.querySelectorAll("source[srcset]"),function(s){s.srcset=srcsetMitR(s.getAttribute("srcset"),n)});
+  if(img.getAttribute("srcset"))img.srcset=srcsetMitR(img.getAttribute("srcset"),n);
+  img.src=mitR(img.getAttribute("src"),n)}
+function imgFehler(img){
+  var s=img.getAttribute("src");if(!brauchbar(s))return;
+  /* v3: nur ein echter, abgeschlossener Fehler zaehlt. Ein Versuch wartet schon: nichts tun.
+     Laedt das Bild gerade neu (z. B. abgebrochener Abruf nach srcset+src): nicht fertig, nichts tun. */
+  if(img.__nlWartet||!img.complete||img.naturalWidth>0)return;
+  var n=+(img.getAttribute("data-nachladen")||0);
+  if(kaputtImg.indexOf(img)<0)kaputtImg.push(img);
+  if(n>=MAX)return;/* aufgeben, nur "online" versucht es noch einmal */
+  img.setAttribute("data-nachladen",n+1);img.__nlWartet=1;
+  setTimeout(function(){wennOnline(function(){img.__nlWartet=0;imgNeu(img,n+1)})},WARTE[n])}
+function imgOk(img){var i=kaputtImg.indexOf(img);if(i>=0)kaputtImg.splice(i,1)}
+doc.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgFehler(t)},true);
+doc.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgOk(t)},true);
+function imgPruefen(){[].forEach.call(doc.images,function(img){
+  /* schon vor diesem Skript kaputt: fertig, aber ohne Breite (SVG ohne Groesse auslassen) */
+  if(img.complete&&img.naturalWidth===0&&brauchbar(img.getAttribute("src"))&&!/\.svg(\?|#|$)/i.test(img.getAttribute("src"))&&!img.hasAttribute("data-nachladen"))imgFehler(img)})}
+
+/* ---------- Hintergruende aus CSS ---------- */
+var URLRE=/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,karte={},stand={},fremd={},maske={},bild={};/* karte: absolute Adresse -> [[Stil, Basisadresse]] */
+/* v3: Kurzschreibweisen mit var() zerlegt der Browser nicht, die Einzelwerte sind dann leer: diese auch lesen */
+var KURZ=["background","background-image","mask","-webkit-mask","mask-image","-webkit-mask-image","border-image","list-style","content","cursor"];
+function namen(st){var n=[].slice.call(st);KURZ.forEach(function(k){if(n.indexOf(k)<0&&st.getPropertyValue(k))n.push(k)});return n}
+function sammle(st,basis){if(!st)return;var N=namen(st);for(var i=0;i<N.length;i++){var v=st.getPropertyValue(N[i]);if(v.indexOf("url(")<0)continue;
+  v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;var a;try{a=ohneR(new URL(u,basis).href)}catch(e){return m}
+    var l=karte[a]=karte[a]||[];if(!l.some(function(x){return x[0]===st}))l.push([st,basis]);if(/mask/i.test(N[i]))maske[a]=1;else bild[a]=1;return m})}}
+function regeln(rs,basis){if(!rs)return;for(var i=0;i<rs.length;i++){var r=rs[i];
+  if(r.type===5)continue;/* @font-face: Schriften nicht */
+  if(r.style)sammle(r.style,basis);
+  if(r.cssRules)regeln(r.cssRules,basis)}}
+function scanne(){karte={};
+  [].forEach.call(doc.styleSheets,function(sh){var rs;try{rs=sh.cssRules}catch(e){return}regeln(rs,sh.href||doc.baseURI)});
+  [].forEach.call(doc.querySelectorAll("[style*='url(']"),function(el){sammle(el.style,doc.baseURI)})}
+function ersetze(a,n){var neu=mitR(a,n);(karte[a]||[]).forEach(function(x){var st=x[0],basis=x[1],N=namen(st);
+  /* erst die Einzelwerte; was danach noch die alte Adresse hat (Kurzschreibweise mit var()), dort ersetzen */
+  for(var i=0;i<N.length;i++){var p=N[i],v=st.getPropertyValue(p);if(v.indexOf("url(")<0)continue;
+    var w=v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;try{return ohneR(new URL(u,basis).href)===a?'url("'+neu+'")':m}catch(e){return m}});
+    if(w!==v)st.setProperty(p,w,st.getPropertyPriority(p))}})}
+function bgVersuch(a){var s=stand[a];if(s.ok||s.n>=MAX)return;var n=++s.n;
+  setTimeout(function(){wennOnline(function(){var im=new Image();if(maske[a]&&!bild[a])im.crossOrigin="anonymous";
+    im.onload=function(){s.ok=1;ersetze(a,n)};
+    im.onerror=function(){bgVersuch(a)};
+    im.src=mitR(a,n)})},WARTE[n-1])}
+function bgFehler(a){if(!karte[a])return;var s=stand[a]=stand[a]||{n:0,ok:0};if(s.ok||s.lauf)return;s.lauf=1;bgVersuch(a)}
+function bgPruefen(a,status){
+  if(!karte[a]&&!fremd[a]){scanne();if(!karte[a])fremd[a]=1}if(!karte[a]||stand[a])return;
+  if(status>=400){bgFehler(a);return}
+  if(status>=200)return;/* Browser meldet Erfolg */
+  /* Kein Status (Safari, Netzfehler): mit einem Probebild im Speicher nachsehen.
+     v2: Masken laedt der Browser im CORS-Modus, deshalb das Probebild fuer Masken auch so (crossOrigin),
+     sonst findet Safari sie nicht im Speicher und holt sie neu (Fehler v1: Logo doppelt, Eleganz).
+     Nicht sofort im Speicher: nie sofort als kaputt werten. Kaputt nur, wenn das Probebild nicht laedt,
+     oder wenn es laedt, aber dafuer neu aus dem Netz geholt wurde (der erste Abruf kam also nicht an). */
+  var im=new Image(),vor=abrufe(a);if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.src=a;if(im.complete&&im.naturalWidth>0)return;
+  im.onerror=function(){bgFehler(a)};
+  im.onload=function(){setTimeout(function(){if(abrufe(a)>vor)bgFehler(a)},60)}}
+function abrufe(a){try{return performance.getEntriesByName(a).length}catch(e){return 0}}
+function eintrag(e){if(/^(img|image)$/.test(e.initiatorType))return;/* <img> laeuft ueber error */
+  var a=ohneR(e.name);if(!/^https?:/.test(a))return;
+  if(!karte[a]&&!/\.(webp|png|jpe?g|gif|avif|svg)(\?|#|$)/i.test(a))return;
+  bgPruefen(a,typeof e.responseStatus==="number"?e.responseStatus:0)}
+
+function start(){scanne();imgPruefen();
+  if(window.PerformanceObserver){try{new PerformanceObserver(function(l){l.getEntries().forEach(eintrag)}).observe({type:"resource",buffered:true})}catch(e){performance.getEntriesByType("resource").forEach(eintrag)}}}
+addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einmal */
+  kaputtImg.slice().forEach(function(img){imgNeu(img,"o"+Date.now()%1e4)});
+  Object.keys(stand).forEach(function(a){var s=stand[a];if(s.ok)return;var im=new Image(),k="o"+Date.now()%1e4;if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.onload=function(){s.ok=1;ersetze(a,k)};im.src=mitR(a,k)})});
+if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
+</body></html>
