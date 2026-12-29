@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>N’Joy French Tacos</title><meta name="robots" content="noindex,nofollow">
+<meta name="description" content="French Tacos in vier Grössen, mit Protein, Saucen und Extras nach Ihrer Wahl. Halal und Veggie."><meta name="theme-color" content="#1e4834"><link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/taco_m.webp" as="image">
+<style>
+@font-face{font-family:Schibsted;src:url(fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--gruen:#1e4834;--tief:#12301f;--lime:#eaedb8;--lime2:#dde2a0;--leise:#4a6350;--glut:#e9932f;--rand:max(20px,calc((100vw - 1260px)/2))}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{font:500 17px/1.5 Schibsted,system-ui,sans-serif;color:var(--lime);background:var(--gruen) url(img/wand.webp) center top/160px 600px;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:900;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(32px,3.5vw,48px);margin-bottom:24px}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+ul{list-style:none;padding:0}svg{display:block}
+:focus-visible{outline:3px solid var(--glut);outline-offset:3px}
+main>section{padding:44px var(--rand)}
+/* Kopf */
+.kopf{position:fixed;inset:0 0 auto;z-index:5;height:76px;padding:0 var(--rand);display:flex;align-items:center;justify-content:space-between;transition:transform .4s ease,background-color .3s}
+.kopf.fest{background:var(--tief)}.kopf.weg{transform:translateY(-100%)}
+.marke{display:block;color:var(--lime);transition:color .25s}.marke svg{height:54px;width:76px;fill:currentColor}
+.kopf nav{display:flex;align-items:center;gap:28px}
+.kopf nav a:not(.kn){text-decoration:none;font-weight:700;padding:12px 0;transition:color .25s}
+.kopf .insta svg{width:26px;height:26px}
+.kn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font-weight:800;font-size:17px;text-decoration:none;white-space:nowrap;transition:background-color .25s,color .25s,box-shadow .25s}
+.kn svg,.insta svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.kn svg{width:20px;height:20px}
+.voll{background:var(--lime);color:var(--gruen)}
+.rahmen{box-shadow:inset 0 0 0 2px var(--lime);background:var(--gruen)}
+.karte .voll{background:var(--gruen);color:var(--lime)}
+/* Erster Blick */
+.eins{height:100vh;height:100svh;min-height:540px;max-height:1240px;padding:76px var(--rand) 24px;display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:24px}
+.eins>*{grid-column:1}
+.eins h1{grid-row:2;font-size:clamp(40px,4.3vw,64px)}
+.eins .zeile{grid-row:3;margin-top:12px;font-size:19px}
+.buehne{grid-column:2;grid-row:1/7;position:relative;min-height:0;min-width:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:-6px;border-radius:12px}
+.buehne.zieht{cursor:grabbing}
+.buehne canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.buehne img{position:absolute;left:18%;top:14%;width:62%;pointer-events:none}
+.griff{position:absolute;left:0;top:0;width:68px;height:68px;margin:-34px 0 0 -34px;display:grid;place-items:center;touch-action:none;cursor:inherit;will-change:transform}
+.griff i{width:52px;height:52px;border-radius:50%;background:var(--lime);color:var(--gruen);display:grid;place-items:center;box-shadow:0 4px 10px #04150bcc;transition:background-color .25s}
+.griff svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.zieht .griff i{background:var(--glut)}
+.wink{position:absolute;right:0;bottom:6px;left:0;text-align:center;font-weight:700;font-size:16px;transition:opacity .3s;pointer-events:none}
+.zieht .wink,.lauft .wink{opacity:0}
+.groessen{grid-row:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.groessen button{border-radius:12px;background:var(--gruen);box-shadow:inset 0 0 0 2px #eaedb866;padding:9px 4px 10px;text-align:center;line-height:1.2;transition:background-color .25s,color .25s,box-shadow .25s}
+.groessen b{display:block;font-weight:900;font-size:27px;line-height:1.05}.groessen span{display:block;font-size:14.5px;font-weight:600;white-space:nowrap}.groessen span+span{font-weight:800;font-size:17px;margin-top:2px}
+.groessen [aria-pressed=true]{background:var(--lime);color:var(--gruen);box-shadow:none}
+.tun{grid-row:5;display:flex;flex-wrap:wrap;gap:14px 12px;margin-top:22px;align-items:center}
+.stand{display:flex;flex-basis:100%;justify-content:space-between;gap:8px 18px;font-weight:600;font-size:16px}
+.status{display:flex;align-items:center;gap:9px}.punkt{width:11px;height:11px;border-radius:50%;background:#a9b6a0;flex:none}.auf .punkt{background:#8fe07a}
+.karte .auf .punkt{background:#2f8a3c}.karte .punkt{background:#8b9a83}
+.stand a{text-underline-offset:4px;transition:color .25s}
+/* Karten */
+.karte{background:var(--lime);color:var(--gruen);border-radius:16px;box-shadow:0 5px 14px #04150b80,inset 0 0 0 3px #8fae5a00;transition:background-color .3s,box-shadow .3s}
+.karte h3{font-size:25px}
+/* Fuellung */
+.wahl{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:24px;align-items:start}
+.lage{padding:26px 28px 28px}
+.lage>div+div{margin-top:26px}
+.lage header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;margin-bottom:12px}
+.lage header p{font-weight:600;color:var(--leise);transition:color .25s}.lage header p.voll-hin{color:#9c3d0b}
+.felder{display:flex;flex-wrap:wrap;gap:8px}
+.felder button{min-height:48px;padding:6px 17px;border-radius:9px;background:var(--lime2);font-weight:700;font-size:16px;line-height:1.15;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;transition:background-color .3s,color .3s}
+.felder [aria-pressed=true]{background:var(--gruen);color:var(--lime)}
+.felder .heiss{background:var(--glut);color:var(--tief);transition-duration:.05s}
+.scharf{display:flex;flex:none}.scharf svg{width:11px;height:17px;fill:#c23f12;margin-left:-1px}[aria-pressed=true] .scharf svg{fill:#ff9d5c}
+.zettel{position:sticky;top:92px;padding:26px 28px 28px;display:flex;flex-direction:column}
+.zettel .kopfzeile{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.zettel .kopfzeile{min-width:0}.zettel .kopfzeile img{width:108px;height:96px;margin:-6px 0;flex:none;object-fit:contain;transition:opacity .25s}
+.zettel .summe{font-weight:900;font-size:34px;line-height:1.1;margin-top:4px;white-space:nowrap}
+.zettel dl{margin:14px 0 18px;font-size:16px}.zettel dl div{border-radius:8px;padding:1px 10px 5px;margin:0 -10px;transition:background-color .25s}.zettel dl div:active{background:#c9d07c}.zettel dt{font-weight:800;margin-top:8px}.zettel dd{margin:0;color:var(--leise);font-weight:600;min-height:24px}
+.zettel .kn{width:100%}
+.klein{font-size:15px;font-weight:600;color:var(--leise);margin-top:12px}.klein a{color:var(--gruen);text-underline-offset:3px;font-weight:700;transition:color .25s}
+.leer{align-self:center;margin-top:12px;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:6px;transition:color .25s}.leer[hidden]{display:none}
+.mini{display:none}
+/* Karte */
+.fuenf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.speise{padding:20px 18px 20px;display:flex;flex-direction:column}
+.speise .bild{height:170px;display:grid;place-items:center;margin-bottom:16px}
+.speise img{width:auto;height:auto;max-width:100%;max-height:170px;transition:transform .5s ease,filter .3s}
+.speise h3{font-size:21px;letter-spacing:-.01em}.speise p{font-size:15.5px;line-height:1.4;font-weight:600;color:var(--leise);margin-top:6px;flex:1;text-wrap:balance}
+.speise b{font-weight:900;font-size:21px;margin-top:10px}
+.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.liste{margin-top:18px}.liste .karte{padding:24px 26px 20px}.liste h3{margin-bottom:10px}
+.liste li li{display:flex;justify-content:space-between;gap:14px;padding:7px 10px;margin:0 -10px;border-radius:8px;font-weight:600;transition:background-color .25s}
+.liste li li b{font-weight:800;white-space:nowrap}
+.fuss{margin-top:18px;font-weight:600}
+/* Stimmen */
+.stimme{padding:26px 28px;display:flex;flex-direction:column}
+.sterne{display:flex;gap:3px;margin-bottom:12px}.sterne svg{width:21px;height:21px;fill:#d5850f}
+.stimme p{flex:1;font-size:17px}.stimme b{font-weight:800;margin-top:14px}
+.link{font-weight:700;text-underline-offset:4px;transition:color .25s}
+/* Besuch */
+.besuch{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px}
+.foto{border-radius:16px;overflow:hidden;box-shadow:0 5px 14px #04150b80;position:relative;min-height:100%}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .3s}
+.zeit{padding:26px 28px 28px}.zeit .status{font-weight:700;margin:10px 0 10px}
+.tage li{white-space:nowrap;display:flex;justify-content:space-between;gap:12px;padding:6px 10px;margin:0 -10px;border-radius:8px;font-weight:600;color:var(--leise);transition:background-color .25s,color .25s}
+.tage .heute{background:var(--gruen);color:var(--lime);font-weight:800}
+address{font-style:normal;font-weight:600;margin:14px 0 16px}
+.zeit .paar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zeit .kn{padding:0 8px}
+.zeit .rahmen{box-shadow:inset 0 0 0 2px var(--gruen);background:none}
+footer{padding:16px var(--rand) 24px;font-size:15px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px}
+footer a,footer button{text-decoration:underline;text-underline-offset:3px;transition:color .25s}
+dialog{border:0;padding:0;margin:auto;border-radius:16px;background:var(--lime);color:var(--gruen);max-width:min(560px,calc(100vw - 32px))}dialog::backdrop{background:#07190fd9}
+.blatt{padding:30px 32px}.blatt h2{font-size:32px;margin-bottom:12px}.blatt p{margin-top:10px}
+.zu{position:absolute;right:12px;top:12px;width:46px;height:46px;border-radius:12px;background:var(--gruen);color:var(--lime);display:grid;place-items:center;transition:background-color .25s}
+.zu svg{width:22px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+@media(hover:hover){.zettel dl div:hover{background:#c9d07c}
+.marke:hover,.kopf nav a:not(.kn):hover,.stand a:hover,.link:hover,footer a:hover,footer button:hover{color:#ffc270}
+.voll:hover{background:#ffd584}.rahmen:hover{background:var(--lime);color:var(--gruen)}.karte .voll:hover,.zu:hover{background:#2f6b4e}.zeit .rahmen:hover{background:var(--gruen);color:var(--lime)}
+.groessen button:hover{background:#2f6b4e}.groessen [aria-pressed=true]:hover{background:#ffd584}
+.felder button:hover{background:#c9d07c}.felder [aria-pressed=true]:hover{background:#2f6b4e}
+.karte:hover{background:#fafbe9;box-shadow:0 5px 14px #04150b80,inset 0 0 0 3px #8fae5a}.speise:hover img{transform:scale(1.06)}.foto:hover img{transform:scale(1.05)}
+.liste li li:hover,.tage li:hover{background:#c9d07c;color:var(--gruen)}.tage .heute:hover{background:#2f6b4e;color:var(--lime)}
+.klein a:hover,.leer:hover{color:#a8480c}.buehne:hover .griff i{background:#ffd584}.buehne.zieht .griff i{background:var(--glut)}}
+.voll:active{background:#ffd584}.rahmen:active{background:var(--lime);color:var(--gruen)}.karte .voll:active,.zu:active{background:#2f6b4e}.zeit .rahmen:active{background:var(--gruen);color:var(--lime)}
+.karte:active{background:#fafbe9}.speise:active img,.foto:active img{filter:brightness(1.1)}.liste li li:active,.tage li:active{background:#c9d07c}.tage .heute:active{background:#2f6b4e}
+.marke:active,.kopf nav a:not(.kn):active,.stand a:active,.link:active,footer a:active,footer button:active{color:#ffc270}.klein a:active,.leer:active{color:#a8480c}
+@media(max-width:1180px){.fuenf{grid-template-columns:repeat(6,minmax(0,1fr))}.fuenf li{grid-column:span 2}.fuenf li:nth-child(-n+2){grid-column:span 3}
+.wahl{grid-template-columns:minmax(0,1fr)}.zettel{position:static}.zettel .kopfzeile{display:none}.zettel dl{margin-top:-8px}.mini{position:sticky;bottom:12px;display:flex;align-items:center;gap:10px;white-space:nowrap;background:var(--gruen);color:var(--lime);border-radius:12px;padding:8px 18px 8px 12px;font-weight:800;font-size:18px;box-shadow:0 4px 10px #04150b66}.mini img{width:68px;height:60px;margin:-5px 0;flex:none;object-fit:contain}.mini b{margin-left:auto;font-weight:900;font-size:22px}.besuch{grid-template-columns:minmax(0,1fr)}.besuch .foto{min-height:0;aspect-ratio:1.45}
+.zettel dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}}
+@media(max-width:1000px){.kopf nav a:not(.kn):not(.insta){display:none}
+.eins{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;padding-top:88px;padding-bottom:28px;max-height:1300px}
+.eins>*{grid-column:1}.eins h1{grid-row:1;font-size:clamp(38px,7.4vw,64px)}.eins .zeile{grid-row:2}.buehne{grid-row:3;margin:0 calc(var(--rand)*-1)}.groessen{grid-row:4;margin-top:14px}.tun{grid-row:5}.tun .kn{flex:1}
+.stimmen{grid-template-columns:minmax(0,1fr)}.liste{grid-template-columns:1fr 1fr}.liste li.karte:first-child{grid-column:1/3}}
+@media(max-width:760px){
+.kopf{height:62px}.marke svg{height:44px;width:62px}.kopf .kn{width:46px;min-height:46px;padding:0}.kopf .kn span{display:none}.kopf nav{gap:18px}
+main>section{padding:32px 20px}h2{margin-bottom:18px}
+.eins{padding:70px 20px 20px;min-height:570px;max-height:880px}.eins h1{font-size:37px}.eins .zeile{font-size:16.5px;margin-top:6px}
+.groessen{gap:8px}.groessen button{padding:7px 2px 8px}.groessen b{font-size:24px}.groessen span{font-size:13.5px}.groessen span+span{font-size:16px}
+.tun{margin-top:14px;gap:12px 10px}.tun .kn{padding:0 8px;font-size:16.5px}.stand{font-size:15px;gap:4px 10px}
+.wink{bottom:2px;font-size:15.5px}
+.lage,.zettel{padding:22px 18px 24px}.felder button{padding:6px 13px;min-height:46px}.lage header{display:block}
+.zettel dl{display:block}
+.fuenf{grid-template-columns:1fr 1fr;gap:12px}.fuenf li,.fuenf li:nth-child(-n+2){grid-column:auto}.fuenf li:first-child{grid-column:1/3}
+.speise{padding:16px 14px 16px}.speise .bild{height:140px;margin-bottom:12px}.speise img{max-height:140px}.speise:first-child .bild{height:180px}.speise:first-child img{max-height:180px}.speise h3,.speise b{font-size:19px}
+.liste{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}.liste li.karte:first-child{grid-column:auto}.liste .karte{padding:22px 22px 18px}
+.stimmen{gap:14px}.stimme{padding:22px 22px}
+.besuch{grid-template-columns:1fr;gap:14px}.besuch .foto{min-height:0;aspect-ratio:1.35}.zeit{padding:24px 22px}
+footer{display:block;font-size:13.5px;line-height:1.8;padding-top:6px}footer span{display:block}}
+@media(max-width:370px){.eins h1{font-size:33px}.groessen span{font-size:12px}.tun .kn svg{display:none}}
+@media(max-height:640px) and (min-width:1001px){.eins{padding-bottom:12px}.groessen{margin-top:18px}.tun{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+</style></head><body>
+<header class="kopf"><a class="marke" href="#oben" aria-label="N’Joy French Tacos, nach oben"><svg viewBox="0 0 200 143.0" aria-hidden="true"><path fill-rule="evenodd" d="M142.3 87.3L142.1 87.6L142.1 88.3L142.8 89.5L144.1 93.4L144.8 94.2L146.0 96.7L147.3 100.6L149.6 105.8L150.1 107.8L152.5 113.1L155.0 120.1L155.7 121.0L157.3 125.6L157.4 141.1L158.0 141.5L172.7 141.4L173.0 140.5L173.0 125.7L174.7 121.0L175.4 120.0L177.1 115.7L178.0 113.0L180.3 107.8L180.8 106.0L183.4 100.4L184.3 97.4L185.7 94.3L186.5 93.4L187.1 91.2L188.5 88.2L188.5 87.4L172.6 87.3L171.7 89.0L170.9 93.2L169.8 96.1L169.0 99.4L168.5 100.6L167.1 106.9L166.5 108.2L166.1 108.3L164.8 104.7L164.3 102.2L162.6 96.2L161.4 93.4L160.6 90.0L159.5 87.4zM92.7 87.3L77.9 87.3L77.3 87.7L77.3 120.9L77.0 123.4L75.4 126.3L73.3 127.7L70.8 128.0L69.3 127.7L68.5 127.2L67.8 127.4L67.7 140.1L68.3 140.9L74.2 142.5L76.9 142.7L81.1 142.5L85.3 141.0L86.5 140.4L89.7 137.5L90.7 135.4L91.8 134.2L92.9 130.7L93.2 125.7L93.2 87.9zM0.4 87.3L0.0 87.8L0.0 141.0L0.2 141.3L12.9 141.5L13.3 141.1L13.4 103.4L13.8 102.7L14.2 103.2L14.9 107.8L15.5 109.1L16.3 114.7L17.4 118.9L18.1 123.1L18.7 124.6L20.0 132.7L21.0 135.5L21.3 137.8L22.3 141.2L22.8 141.5L45.1 141.4L45.4 141.0L45.4 113.1L43.6 110.8L43.0 109.1L42.9 107.7L43.7 103.0L45.4 97.5L45.3 87.6L44.7 87.3L32.5 87.3L32.2 87.7L32.2 121.8L31.7 123.4L30.8 120.6L30.1 116.5L29.5 114.7L28.2 106.8L27.6 105.2L26.9 101.3L26.2 99.2L25.5 94.7L23.8 87.6L23.3 87.3zM116.6 86.2L109.8 88.2L106.3 90.8L101.9 95.5L100.1 98.9L98.7 103.4L97.4 111.0L97.4 118.0L98.8 126.1L100.5 131.1L101.9 133.8L102.7 134.7L103.4 135.0L105.5 137.4L107.8 139.3L110.7 141.0L115.3 142.5L119.4 143.0L122.7 142.9L126.3 142.4L131.1 140.6L135.1 137.7L137.4 135.1L138.6 134.5L139.5 133.1L141.4 128.5L142.8 123.3L143.4 118.1L143.2 108.9L142.7 105.0L141.5 100.9L140.0 97.0L138.7 94.7L137.2 93.5L136.6 92.6L135.0 90.9L133.0 89.4L130.1 87.8L125.1 86.4L121.3 86.0zM120.2 98.4L121.3 98.6L123.3 99.5L124.6 101.0L125.5 102.7L126.8 108.4L127.0 112.2L126.8 120.9L125.5 126.5L124.5 128.2L123.5 129.3L122.5 129.9L120.9 130.3L119.3 130.3L118.0 129.8L116.1 127.9L114.6 123.6L114.0 118.0L114.1 109.5L114.6 105.5L116.2 101.0L117.7 99.5zM65.4 83.3L56.9 83.1L56.2 83.6L51.3 100.2L50.7 101.3L49.6 105.9L49.7 106.5L50.5 106.7L61.5 106.7L62.0 106.5L63.4 96.1L64.1 93.6L64.8 88.4L65.3 87.0L65.7 83.9zM57.5 74.7L56.7 74.4L37.1 77.0L36.2 78.1L35.6 80.7L35.9 81.1L36.6 81.3L46.8 81.3L48.1 81.0L50.3 79.9L52.6 79.1L54.7 77.8L57.4 75.1zM130.0 81.1L130.3 81.6L131.3 82.2L133.6 83.0L135.7 84.2L136.4 84.3L138.1 82.5L139.4 81.7L140.9 81.3L155.3 81.2L156.1 80.6L156.3 79.0L155.8 78.5L151.3 77.3L134.6 73.8L133.9 74.2L130.2 80.2zM145.2 53.3L144.3 54.6L142.7 58.1L140.9 61.1L139.6 64.3L137.2 68.5L136.9 69.8L137.1 70.7L137.9 71.4L144.7 72.8L150.9 74.7L157.1 76.0L158.3 75.8L159.1 74.9L159.6 73.5L161.0 71.0L161.9 68.7L164.5 64.1L165.8 61.2L165.7 60.2L159.3 57.5L154.5 56.1L150.0 54.3L146.3 53.2zM58.1 50.8L56.8 50.5L43.3 53.1L37.8 53.8L36.6 54.3L36.3 55.3L35.9 61.8L35.7 72.6L36.1 73.5L37.6 73.8L43.0 73.2L45.2 72.7L56.1 71.8L57.9 71.5L58.5 71.0L59.0 69.6L58.9 60.5L58.6 51.9zM119.6 46.6L116.7 51.5L115.3 54.5L113.5 57.3L112.6 59.6L110.2 63.4L109.5 64.9L109.7 66.1L110.9 66.9L123.5 68.3L125.5 68.8L130.7 69.4L132.6 69.3L136.3 62.9L137.3 60.4L139.7 56.5L140.7 53.9L141.4 53.0L141.4 51.8L140.5 51.1L136.9 50.3L135.8 49.9L128.4 48.5L127.0 47.9L123.4 47.2L121.5 46.6zM86.5 22.7L85.9 22.3L54.7 21.0L47.6 20.4L31.8 20.0L17.2 20.3L13.2 21.7L11.4 23.1L10.3 24.4L9.2 28.1L8.5 37.7L7.8 56.7L7.2 65.3L7.2 80.9L7.8 81.2L32.6 81.2L33.3 80.8L33.3 78.7L33.1 78.2L32.6 77.9L26.7 78.5L26.0 77.8L26.1 77.2L26.5 76.8L31.8 75.3L32.5 74.5L33.1 55.9L32.5 55.5L31.9 55.4L28.7 56.2L24.8 56.7L24.3 56.4L24.2 55.6L24.7 55.0L26.5 54.2L31.1 52.9L32.5 51.9L32.8 51.1L33.0 39.1L33.2 38.5L33.8 38.1L34.7 38.5L35.1 39.8L35.7 44.5L35.9 50.5L36.5 51.1L42.8 50.2L44.6 49.7L55.1 48.4L58.0 47.7L58.5 46.9L58.4 41.9L59.1 41.3L59.7 41.5L60.1 42.0L61.3 47.2L62.8 48.4L62.7 49.2L61.5 50.3L61.7 62.7L62.1 65.3L62.6 65.6L64.0 63.6L66.7 58.5L68.4 56.0L73.1 47.1L75.0 44.2L76.1 41.7L78.6 37.7L81.4 32.2L83.1 29.7L84.5 26.7L86.4 23.9zM68.0 78.6L68.2 79.3L69.2 80.1L70.4 82.0L70.9 83.6L71.6 84.1L72.2 83.9L72.9 83.1L74.7 81.9L76.4 81.3L93.2 81.2L95.8 81.9L97.5 83.3L98.8 84.9L99.7 85.3L103.5 85.4L106.9 83.1L109.1 82.3L110.1 81.7L114.5 80.5L119.8 80.0L125.9 80.5L127.2 80.3L130.5 75.0L130.7 74.0L130.2 73.3L128.7 72.9L119.4 71.5L117.4 70.9L107.7 69.3L106.6 69.9L105.9 71.5L105.1 72.4L100.2 80.2L99.4 82.0L98.3 82.8L98.1 82.2L98.6 80.4L99.2 79.5L100.4 75.9L101.2 74.8L103.0 70.6L103.1 69.1L102.9 68.6L99.5 67.8L92.8 67.0L89.6 66.1L89.9 65.8L91.1 65.7L104.6 66.0L105.6 65.5L108.2 60.3L108.9 59.4L109.9 57.0L112.1 53.3L113.3 50.1L115.1 47.2L115.5 45.8L115.2 45.3L113.8 44.8L104.9 43.3L104.4 42.8L105.2 42.3L107.1 42.2L110.7 42.2L115.9 42.8L117.4 42.6L118.8 41.0L121.7 35.3L123.4 32.8L126.1 27.8L126.6 27.4L127.1 27.6L126.8 29.0L125.0 32.8L123.6 36.8L121.2 42.0L121.2 43.6L122.1 44.2L125.4 45.2L132.3 46.5L138.9 48.4L143.1 49.1L143.8 48.6L145.9 45.3L147.2 42.1L149.0 39.3L150.5 35.9L151.6 34.7L151.8 35.5L151.2 37.4L150.5 38.6L149.2 42.7L146.8 48.6L147.0 50.0L147.9 50.6L152.5 52.3L153.4 52.9L158.0 54.2L161.9 56.0L167.0 57.5L167.9 57.2L168.9 56.1L172.6 49.3L174.2 46.8L174.6 46.8L173.5 51.3L171.7 55.0L170.6 57.9L170.6 58.6L171.4 59.6L173.7 60.6L178.1 63.2L179.3 64.2L178.5 64.4L177.2 64.0L172.6 62.0L170.4 61.4L168.9 61.7L168.5 62.1L167.2 65.3L165.3 68.6L164.3 71.3L161.9 75.8L161.5 77.0L161.7 77.7L162.6 78.4L165.1 79.4L167.6 79.9L170.0 81.1L183.0 81.2L183.7 80.9L184.8 79.5L187.7 73.7L189.3 71.1L190.6 68.1L193.1 63.9L194.1 61.7L199.1 52.7L199.6 51.1L199.9 48.9L199.6 45.3L198.9 43.5L197.8 41.8L194.6 38.9L191.4 37.6L186.0 34.6L182.7 33.2L179.6 31.3L176.3 29.9L170.3 26.4L168.1 25.4L164.2 23.1L162.1 22.2L159.1 20.3L153.8 17.7L151.0 15.9L147.9 14.5L145.0 12.7L143.6 12.1L141.7 11.9L131.0 6.2L127.9 5.1L118.6 0.6L115.5 0.0L113.1 0.2L110.0 1.9L106.7 5.7L100.7 15.6L99.6 18.3L96.9 23.0L96.1 25.1L94.3 27.9L93.3 30.3L90.6 34.8L89.7 37.2L87.9 40.0L85.2 45.6L84.6 46.2L83.6 48.6L82.8 49.8L79.0 57.2L78.1 59.4L76.4 62.1L75.4 64.6L73.1 68.5L71.8 71.6L71.2 72.4z"/></svg></a>
+<nav aria-label="Hauptmenü"><a href="#fuellung">Füllung</a><a href="#karte">Speisekarte</a><a href="#stimmen">Bewertungen</a><a href="#besuch">Zeiten</a><a class="insta" href="https://www.instagram.com/njoytacos.ch/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a><a class="kn voll" href="tel:+41712526775" aria-label="Anrufen, 071 252 67 75"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.600 4.400-2.300 1.700a12 12 0 0 0 5.600 5.600l1.700-2.300L20 15v4a1.600 1.600 0 0 1-1.700 1.600C10.600 20.100 3.900 13.400 3.400 5.700A1.600 1.600 0 0 1 5 4z"/></svg><span>071 252 67 75</span></a></nav></header>
+<main id="oben">
+<div class="eins"><h1>French Tacos in vier Grössen</h1><p class="zeile">Halal und veggie, heiss vom Grill</p>
+<div class="buehne" id="buehne" role="slider" tabindex="0" aria-label="Taco grösser ziehen" aria-valuemin="1" aria-valuemax="4" aria-valuenow="2" aria-valuetext="M, 2 Proteine"><img src="img/taco_m.webp" alt="" width="1180" height="1069" draggable="false"><canvas aria-hidden="true"></canvas><div class="griff" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></i></div><p class="wink">Ziehen Sie den Taco grösser</p></div>
+<div class="groessen" role="group" aria-label="Grösse"><button type="button" aria-pressed="false"><b>S</b><span>1 Protein</span><span>10.90</span></button><button type="button" aria-pressed="true"><b>M</b><span>2 Proteine</span><span>14.90</span></button><button type="button" aria-pressed="false"><b>L</b><span>3 Proteine</span><span>18.90</span></button><button type="button" aria-pressed="false"><b>XL</b><span>4 Proteine</span><span>29.90</span></button></div>
+<div class="tun"><a class="kn voll" href="#fuellung">Füllung wählen</a><a class="kn rahmen" href="tel:+41712526775"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.600 4.400-2.300 1.700a12 12 0 0 0 5.600 5.600l1.700-2.300L20 15v4a1.600 1.600 0 0 1-1.700 1.600C10.600 20.100 3.900 13.400 3.400 5.700A1.600 1.600 0 0 1 5 4z"/></svg>Anrufen</a><div class="stand"><span class="status"><i class="punkt"></i><span></span></span><a href="https://www.google.com/maps/place/Njoy+Tacos/@47.4242874,9.3804732,17z/data=!4m8!3m7!1s0x479b1fc6136a0881:0x352a858d7265d2ee!8m2!3d47.4242874!4d9.3804732!9m1!1b1!16s%2Fg%2F11ysg_4h82?hl=de" target="_blank" rel="noopener">4,7 bei Google</a></div></div></div>
+<section id="fuellung"><h2>Was soll in Ihren Taco?</h2><div class="wahl"><div class="karte lage"><div><header><h3>Protein</h3><p id="h0">Mehr Protein, grösserer Taco</p></header><div class="felder" role="group" aria-label="Protein"><button type="button" aria-pressed="false" data-n="Rindfleisch" data-p="0"><span>Rindfleisch</span></button><button type="button" aria-pressed="false" data-n="Poulet" data-p="0"><span>Poulet</span></button><button type="button" aria-pressed="false" data-n="Poulet-Nuggets" data-p="0"><span>Poulet-Nuggets</span></button><button type="button" aria-pressed="false" data-n="Poulet Cordon Bleu" data-p="0"><span>Poulet Cordon Bleu</span></button><button type="button" aria-pressed="false" data-n="Fisch" data-p="0"><span>Fisch</span></button><button type="button" aria-pressed="false" data-n="Thunfisch" data-p="0"><span>Thunfisch</span></button><button type="button" aria-pressed="false" data-n="Falafel" data-p="0"><span>Falafel</span></button><button type="button" aria-pressed="false" data-n="Chili sin carne" data-p="0"><span>Chili sin carne</span></button><button type="button" aria-pressed="false" data-n="Tofu" data-p="0"><span>Tofu</span></button></div></div><div><header><h3>Sauce</h3><p id="h1">Bis zu drei, im Preis dabei</p></header><div class="felder" role="group" aria-label="Sauce"><button type="button" aria-pressed="false" data-n="Hausgemacht" data-p="0"><span>Hausgemacht</span></button><button type="button" aria-pressed="false" data-n="Andalusian" data-p="0"><span>Andalusian</span></button><button type="button" aria-pressed="false" data-n="Knoblauch" data-p="0"><span>Knoblauch</span></button><button type="button" aria-pressed="false" data-n="Cocktail" data-p="0"><span>Cocktail</span></button><button type="button" aria-pressed="false" data-n="Curry" data-p="0"><span>Curry</span></button><button type="button" aria-pressed="false" data-n="Barbecue" data-p="0"><span>Barbecue</span></button><button type="button" aria-pressed="false" data-n="Brazil" data-p="0"><span>Brazil</span></button><button type="button" aria-pressed="false" data-n="Chili Thai" data-p="0"><span>Chili Thai</span></button><button type="button" aria-pressed="false" data-n="Hummus" data-p="0"><span>Hummus</span></button><button type="button" aria-pressed="false" data-n="Mayonnaise" data-p="0"><span>Mayonnaise</span></button><button type="button" aria-pressed="false" data-n="Ketchup" data-p="0"><span>Ketchup</span></button><button type="button" aria-pressed="false" data-n="Algerian" data-p="0" aria-label="Algerian, scharf"><span>Algerian</span><span class="scharf" aria-hidden="true"><svg viewBox="0 0 11 17"><path d="M6.200 3.600C7 2.900 7 1.800 6.300.7l1.200-.5c1 1.400 1 2.700.4 3.700 1.600.6 2.500 2 2.300 4.100C9.900 12 6.600 15.600 1 16.800c2.600-2.500 2.500-5 2-7.900-.4-2.600.6-4.700 3.200-5.300z"/></svg></span></button><button type="button" aria-pressed="false" data-n="Harissa" data-p="0" aria-label="Harissa, scharf"><span>Harissa</span><span class="scharf" aria-hidden="true"><svg viewBox="0 0 11 17"><path d="M6.200 3.600C7 2.900 7 1.800 6.300.7l1.200-.5c1 1.400 1 2.700.4 3.700 1.600.6 2.500 2 2.300 4.100C9.900 12 6.600 15.600 1 16.800c2.600-2.500 2.500-5 2-7.900-.4-2.600.6-4.700 3.200-5.300z"/></svg></span></button><button type="button" aria-pressed="false" data-n="Samurai" data-p="0" aria-label="Samurai, scharf"><span>Samurai</span><span class="scharf" aria-hidden="true"><svg viewBox="0 0 11 17"><path d="M6.200 3.600C7 2.900 7 1.800 6.300.7l1.200-.5c1 1.400 1 2.700.4 3.700 1.600.6 2.500 2 2.300 4.100C9.900 12 6.600 15.600 1 16.800c2.600-2.500 2.500-5 2-7.900-.4-2.600.6-4.700 3.200-5.300z"/></svg><svg viewBox="0 0 11 17"><path d="M6.200 3.600C7 2.900 7 1.800 6.300.7l1.200-.5c1 1.400 1 2.700.4 3.700 1.600.6 2.500 2 2.300 4.100C9.900 12 6.600 15.600 1 16.800c2.600-2.500 2.500-5 2-7.900-.4-2.600.6-4.700 3.200-5.300z"/></svg></span></button><button type="button" aria-pressed="false" data-n="Spicy" data-p="0" aria-label="Spicy, scharf"><span>Spicy</span><span class="scharf" aria-hidden="true"><svg viewBox="0 0 11 17"><path d="M6.200 3.600C7 2.900 7 1.800 6.300.7l1.200-.5c1 1.400 1 2.700.4 3.700 1.600.6 2.500 2 2.300 4.100C9.900 12 6.600 15.600 1 16.800c2.600-2.500 2.500-5 2-7.900-.4-2.600.6-4.700 3.200-5.300z"/></svg><svg viewBox="0 0 11 17"><path d="M6.200 3.600C7 2.900 7 1.800 6.300.7l1.200-.5c1 1.400 1 2.700.4 3.700 1.600.6 2.500 2 2.300 4.100C9.900 12 6.600 15.600 1 16.800c2.600-2.500 2.500-5 2-7.900-.4-2.600.6-4.700 3.200-5.300z"/></svg><svg viewBox="0 0 11 17"><path d="M6.200 3.600C7 2.900 7 1.800 6.300.7l1.200-.5c1 1.400 1 2.700.4 3.700 1.600.6 2.500 2 2.300 4.100C9.900 12 6.600 15.600 1 16.800c2.600-2.500 2.500-5 2-7.900-.4-2.600.6-4.700 3.200-5.300z"/></svg></span></button></div></div><div><header><h3>Extras</h3><p id="h2">Je CHF 2.00, Mais CHF 1.50</p></header><div class="felder" role="group" aria-label="Extras"><button type="button" aria-pressed="false" data-n="Cheddar" data-p="200"><span>Cheddar</span></button><button type="button" aria-pressed="false" data-n="Raclette" data-p="200"><span>Raclette</span></button><button type="button" aria-pressed="false" data-n="Mozzarella" data-p="200"><span>Mozzarella</span></button><button type="button" aria-pressed="false" data-n="Guacamole" data-p="200"><span>Guacamole</span></button><button type="button" aria-pressed="false" data-n="Jalapeño" data-p="200"><span>Jalapeño</span></button><button type="button" aria-pressed="false" data-n="Röstzwiebeln" data-p="200"><span>Röstzwiebeln</span></button><button type="button" aria-pressed="false" data-n="Grillgemüse" data-p="200"><span>Grillgemüse</span></button><button type="button" aria-pressed="false" data-n="Frisches Gemüse" data-p="200"><span>Frisches Gemüse</span></button><button type="button" aria-pressed="false" data-n="Tortilla Chips" data-p="200"><span>Tortilla Chips</span></button><button type="button" aria-pressed="false" data-n="Chicken Tenders" data-p="200"><span>Chicken Tenders</span></button><button type="button" aria-pressed="false" data-n="Mais" data-p="150"><span>Mais</span></button></div></div><div class="mini" aria-hidden="true"><img src="img/taco_m.webp" alt="" width="1180" height="1069"><span>M Taco</span><b>CHF 14.90</b></div></div>
+<div class="karte zettel" aria-live="polite"><div class="kopfzeile"><div><h3 id="zname">M Taco</h3><p class="summe" id="zsumme">CHF 14.90</p></div><img id="zbild" src="img/taco_m.webp" alt="" width="1180" height="1069"></div>
+<dl><div><dt>Protein</dt><dd id="z0"></dd></div><div><dt>Sauce</dt><dd id="z1"></dd></div><div><dt>Extras</dt><dd id="z2"></dd></div></dl>
+<a class="kn voll" href="tel:+41712526775"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.600 4.400-2.300 1.700a12 12 0 0 0 5.600 5.600l1.700-2.300L20 15v4a1.600 1.600 0 0 1-1.700 1.600C10.600 20.100 3.900 13.400 3.400 5.700A1.600 1.600 0 0 1 5 4z"/></svg>Anrufen und bestellen</a><p class="klein">Lieferung über <a href="https://www.ubereats.com/ch/store/njoy-tacos/o5XjUvoZVDi50jExlIYWKw" target="_blank" rel="noopener">Uber Eats</a> oder <a href="https://www.just-eat.ch/speisekarte/njoy-tacos" target="_blank" rel="noopener">Just Eat</a></p><button class="leer" type="button" hidden>Neu wählen</button></div></div></section>
+<section id="karte"><h2>Dazu oder stattdessen</h2><ul class="fuenf">
+<li class="karte speise"><span class="bild"><img src="img/bowl.webp" alt="N’joy Bowl im Karton" width="640" height="498" loading="lazy"></span><h3>N’joy Bowl</h3><p>Zwei Proteine, Sauce und Extras wie beim Taco</p><b>CHF 15.90</b></li>
+<li class="karte speise"><span class="bild"><img src="img/sweet.webp" alt="Süsser Taco, aufgeschnitten" width="640" height="394" loading="lazy"></span><h3>Taco Sweet</h3><p>Nutella, Ovomaltine, Bueno oder Biscoff Creme</p><b>CHF 11.90</b></li>
+<li class="karte speise"><span class="bild"><img src="img/pommes.webp" alt="Pommes frites" width="515" height="640" loading="lazy"></span><h3>Pommes frites</h3><p>Klassisch</p><b>CHF 6.90</b></li>
+<li class="karte speise"><span class="bild"><img src="img/suess_fries.webp" alt="Süsskartoffel-Pommes" width="423" height="640" loading="lazy"></span><h3>Sweet Potato Fries</h3><p>Aus Süsskartoffeln</p><b>CHF 7.90</b></li>
+<li class="karte speise"><span class="bild"><img src="img/potatoes.webp" alt="N’joy Potatoes" width="478" height="640" loading="lazy"></span><h3>N’joy Potatoes</h3><p>Im Gittermuster</p><b>CHF 7.90</b></li></ul>
+<ul class="drei liste"><li class="karte"><h3>Menüs mit Pommes</h3><ul><li>M Taco, 1 Dose <b>21.90</b></li><li>L Taco, 1 Dose <b>26.90</b></li><li>XL Taco, 2 Dosen <b>38.90</b></li></ul></li>
+<li class="karte"><h3>Knuspriges Poulet</h3><ul><li>Nuggets, 6 Stück <b>6.90</b></li><li>Tenders, 3 / 6 Stück <b>6.90 / 10.90</b></li><li>Wings, 3 / 6 Stück <b>6.90 / 10.90</b></li></ul></li>
+<li class="karte"><h3>Getränke</h3><ul><li>Softdrinks und Valser <b>5.00</b></li><li>Red Bull <b>6.00</b></li><li>Capri Sun <b>4.00</b></li></ul></li></ul>
+<p class="fuss">Alle Preise in CHF, wie online</p></section>
+<section id="stimmen"><h2>Das sagen unsere Gäste</h2><ul class="drei stimmen"><li class="karte stimme"><span class="sterne" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg></span><p>«Sehr lecker und absolut empfehlenswert! Das Essen war frisch, geschmacklich top und wurde schnell serviert. Auch der Service war super – die Mitarbeiter waren freundlich, aufmerksam und sehr sympathisch. Insgesamt eine tolle Atmosphäre und ein richtig gutes Erlebnis. Ich komme gerne wieder!»</p><b>younes benabdallah</b></li><li class="karte stimme"><span class="sterne" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg></span><p>«Wir waren bei Njoy Tacos und waren sehr zufrieden. Das Essen hat richtig gut geschmeckt und wurde schnell serviert. Besonders positiv ist uns der freundliche und aufmerksame Service aufgefallen. Die Mitarbeiter waren sehr nett und haben für eine angenehme Atmosphäre gesorgt. Insgesamt ein super Laden – gerne wieder!»</p><b>Muad Tedjani</b></li><li class="karte stimme"><span class="sterne" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700 5.900 21.100l1.400-6.800L2.200 9.600l6.900-.8z"/></svg></span><p>«Sehr empfehlend s wert und Mitarbeiter sehr nett und grosszügig das Essen ist auch grossartig und der Cheff sehr barmherzig»</p><b>Aman Amir</b></li></ul><p class="fuss"><a class="link" href="https://www.google.com/maps/place/Njoy+Tacos/@47.4242874,9.3804732,17z/data=!4m8!3m7!1s0x479b1fc6136a0881:0x352a858d7265d2ee!8m2!3d47.4242874!4d9.3804732!9m1!1b1!16s%2Fg%2F11ysg_4h82?hl=de" target="_blank" rel="noopener">Alle 256 Bewertungen bei Google</a></p></section>
+<section id="besuch"><div class="besuch"><div class="foto"><img src="img/laden.webp" alt="Schaufenster mit der Aufschrift N’Joy French Tacos" loading="lazy" width="1400" height="1044"></div>
+<div class="karte zeit"><h2 style="margin:0">Kommen Sie vorbei</h2><p class="status"><i class="punkt"></i><span></span></p><ul class="tage"></ul><address>Linsebühlstrasse 10, 9000 St. Gallen<br>071 252 67 75</address><div class="paar"><a class="kn voll" href="https://www.google.com/maps/dir/?api=1&amp;destination=Njoy%20Tacos%2C%20Linseb%C3%BChlstrasse%2010%2C%209000%20St.%20Gallen" target="_blank" rel="noopener">Route planen</a><a class="kn rahmen" href="tel:+41712526775">Anrufen</a></div></div></div></section>
+</main>
+<footer><span><button type="button" data-recht="impressum">Impressum</button> · <button type="button" data-recht="datenschutz">Datenschutz</button></span><span><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Website von Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur zur Ansicht</span></footer>
+<dialog id="impressum" aria-label="Impressum"><div class="blatt"><h2>Impressum</h2><p>Njoy Tacos GmbH<br>Linsebühlstrasse 10<br>9000 St. Gallen</p><p>Telefon <a href="tel:+41712526775">071 252 67 75</a></p><p>Geschäftsführer: Deliar Taher<br>UID: CHE-470.435.291</p></div><button class="zu" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<dialog id="datenschutz" aria-label="Datenschutz"><div class="blatt"><h2>Datenschutz</h2><p>Diese Website setzt keine Cookies und hat kein Formular. Schriften und Bilder liegen auf demselben Server wie die Seite.</p><p>Beim Aufruf verarbeitet der Betreiber des Servers technische Daten wie Ihre IP-Adresse, damit die Seite angezeigt werden kann.</p><p>Für Google Maps, Instagram, Uber Eats und Just Eat gelten deren eigene Bestimmungen.</p></div><button class="zu" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<script>(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],GEO={"s": {"w": 1180, "h": 1054, "q": [[0.5342, 0.0099], [0.9912, 0.3274], [0.4805, 0.99], [0.0088, 0.6075]]}, "m": {"w": 1180, "h": 1069, "q": [[0.5008, 0.0082], [0.9926, 0.2782], [0.4908, 0.9916], [0.008, 0.6715]]}, "l": {"w": 1180, "h": 977, "q": [[0.6643, 0.0074], [0.9936, 0.2603], [0.3028, 0.992], [0.0066, 0.6828]]}, "xl": {"w": 1180, "h": 1001, "q": [[0.5865, 0.0077], [0.9932, 0.3481], [0.3717, 0.9919], [0.0068, 0.4975]]}},NAMEN=['s','m','l','xl'],PREIS=[1090,1490,1890,2990];
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- Taco: vier Fotos, Ecken wandern von Grösse zu Grösse ---------- */
+const bu=$('#buehne'),cv=bu.querySelector('canvas'),bild=bu.querySelector('img'),griff=bu.querySelector('.griff');
+const MASS=[.51,.67,.91,1];
+const Q=NAMEN.map((n,i)=>{const g=GEO[n],p=g.q.map(([x,y])=>[x*g.w,y*g.h]),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),f=MASS[i]*2/(d(p[1],p[2])+d(p[3],p[0]));
+ return{p:p.map(([x,y])=>[(x-g.w/2)*f,(y-g.h/2)*f]),uv:g.q,w:g.w*f,h:g.h*f}});
+let v=1,ziel=1,B=0,H=0,U=1,cx=0,cy=0,gl=null,pr,ort={},tex=[],bereit=false,lauf=0,zuletzt=0,zieht=null,front=1.4,hub=0,hubZiel=0,ganz=1,raster=1;
+const N=40,feld=new Float32Array(N*N),bytes=new Uint8Array(N*N);let heiss=false,maus=null;
+function masse(){B=bu.clientWidth;H=bu.clientHeight;const mw=Math.max(...Q.map(q=>q.w)),mh=Math.max(...Q.map(q=>q.h));
+ U=Math.min((B-(B<520?30:58))/mw,(H-46)/mh);cx=(B-(B<520?8:24))/2;cy=(H-(H<330?22:30))/2+4;
+ raster=Math.min(devicePixelRatio||1,B*H>350000?1.5:2);const w=Math.round(B*raster),h=Math.round(H*raster);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
+ ersatz();stelle();wecke()}
+function ersatz(){if(bereit)return;const q=Q[ziel],n=`img/taco_${NAMEN[ziel]}.webp`;if(bild.getAttribute('src')!=n)bild.src=n;{Object.assign(bild.style,{left:cx-q.w*U/2+'px',top:cy-q.h*U/2+'px',width:q.w*U+'px',height:'auto'})}}
+const ecken=()=>{const a=Math.max(0,Math.min(3,v)),i=Math.min(2,Math.floor(a)),t=a-i,e=v-a;return Q[i].p.map((p,k)=>{const r=Q[i+1].p[k];return[cx+(p[0]+(r[0]-p[0])*t)*U*(1+e*.35),cy+(p[1]+(r[1]-p[1])*t)*U*(1+e*.35)]})};
+function stelle(){const e=ecken(),r=e[1],d=Math.hypot(r[0]-cx,r[1]-cy)||1;griff.style.transform=`translate(${(r[0]+(r[0]-cx)/d*(B<520?-12:12)).toFixed(1)}px,${(r[1]+(r[1]-cy)/d*(B<520?-12:12)).toFixed(1)}px)`}
+/* Abbildung Einheitsquadrat auf vier Ecken */
+function auf(p){const[[a,b],[c,d],[e,f],[g,h]]=p,x1=c-e,x2=g-e,x3=a-c+e-g,y1=d-f,y2=h-f,y3=b-d+f-h,n=x1*y2-x2*y1,i=(x3*y2-x2*y3)/n,j=(x1*y3-x3*y1)/n;return[c-a+i*c,g-a+j*g,a,d-b+i*d,h-b+j*h,b,i,j,1]}
+const mal=(m,n)=>[0,3,6].flatMap(r=>[0,1,2].map(c=>m[r]*n[c]+m[r+1]*n[c+3]+m[r+2]*n[c+6]));
+const um=m=>{const[a,b,c,d,e,f,g,h,i]=m;return[e*i-f*h,c*h-b*i,b*f-c*e,f*g-d*i,a*i-c*g,c*d-a*f,d*h-e*g,b*g-a*h,a*e-b*d]};
+const spalten=m=>new Float32Array([m[0],m[3],m[6],m[1],m[4],m[7],m[2],m[5],m[8]]);
+const VS='attribute vec2 a;varying vec2 p;uniform vec2 g;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5)*g;gl_Position=vec4(a,0.,1.);}';
+const FS=`precision highp float;varying vec2 p;uniform vec2 g;uniform mat3 A,C,E;uniform sampler2D f0,f1,r0,r1,wärme;uniform float t,pal,front,hub,fertig;
+const vec3 L=vec3(.3,.59,.11);
+vec2 h(mat3 m,vec2 q){vec3 z=m*vec3(q,1.);return z.xy/z.z;}
+float innen(vec2 u){vec2 s=step(vec2(0.),u)*step(u,vec2(1.));return s.x*s.y;}
+vec4 foto(sampler2D s,vec2 u){return texture2D(s,clamp(u,0.,1.))*innen(u);}
+vec3 roh(sampler2D s,vec2 u){return texture2D(s,vec2(clamp(u.x,.004,.996)*.5,clamp(u.y,0.,1.))).rgb;}
+float schatten(sampler2D s,vec2 u){u=(u+.15)/1.3;return texture2D(s,vec2(.5+clamp(u.x,.004,.996)*.5,clamp(u.y,0.,1.))).r*innen(u);}
+void main(){vec2 a=h(A,p),b=h(C,p),e=h(E,p);float w=smoothstep(.36,.64,t);
+vec4 x=foto(f0,a),y=foto(f1,b);vec3 rx=roh(r0,a),ry=roh(r1,b);
+float al=mix(x.a,y.a,w);al=mix(al,smoothstep(.28,.72,al),pal);
+vec3 fx=x.rgb+rx*(1.-x.a),fy=y.rgb+ry*(1.-y.a);
+vec3 f=mix(fx,fy,w),r=mix(rx,ry,w);
+float m=smoothstep(.045,.2,dot(r-f,L));
+float s=1.-e.y;float da=max(fertig,smoothstep(s-.02,s+.16,front))*(1.-pal);
+vec3 c=mix(r,f,da);
+float glut=exp(-pow((front-s-.05)/.10,2.))*step(front,1.38);
+float w2=clamp(texture2D(wärme,p/g).r+glut*.95,0.,1.);
+c+=vec3(.10,.035,-.03)*w2*(1.-m);
+vec3 g1=mix(vec3(.80,.24,.03),vec3(1.,.70,.24),w2*w2);
+c=mix(c,g1,m*smoothstep(.04,.75,w2)*.92*max(da,glut));
+vec2 v=vec2(7.,13.)*(1.+hub*.9)*g.x/760.+vec2(3.,5.);
+float sh=mix(schatten(r0,h(A,p-v)),schatten(r1,h(C,p-v)),w)*(.62-hub*.12);
+gl_FragColor=vec4(c*al,al+sh*(1.-al));}`.replace(/wärme/g,'waerme');
+function start(){gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'low-power'});if(!gl)return false;
+ const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+ try{pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,VS));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error('link')}catch(e){gl=null;return false}
+ gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
+ ['g','A','C','E','f0','f1','r0','r1','waerme','t','pal','front','hub','fertig'].forEach(n=>ort[n]=gl.getUniformLocation(pr,n));
+ ['f0','f1','r0','r1','waerme'].forEach((n,i)=>gl.uniform1i(ort[n],i));gl.disable(gl.BLEND);
+ tex.w=neu();gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);return true}
+function neu(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t}
+const lade=u=>new Promise((j,n)=>{const i=new Image;i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>j(i));i.onerror=n;i.src=u});
+function textur(i,max){const t=neu();gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);let q=i;const g=Math.max(i.naturalWidth,i.naturalHeight);
+ const soll=max?Math.min(1024,Math.max(512,Math.ceil(Math.max(B,H)*raster))):0;const s=soll&&soll<g?soll/g:1;
+ const c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*s);c.height=Math.round(i.naturalHeight*s);const k=c.getContext('2d');k.imageSmoothingQuality='high';k.drawImage(i,0,0,c.width,c.height);q=c;
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,q);return t}
+async function hole(){if(!start())return;
+ const paar=async i=>{const[a,b]=await Promise.all([lade(`img/taco_${NAMEN[i]}.webp`),lade(`img/roh_${NAMEN[i]}.webp`)]);tex[i]={f:textur(a,1),r:textur(b,0)}};
+ try{await paar(1);const rest=Promise.all([paar(2),paar(0),paar(3)]);tex.nurM=true;bereit=true;if(!ruhig)front=-.1;wecke();await rest;tex.nurM=false;if(ziel!=v)wecke();wecke()}catch(e){bereit=false;bild.style.opacity=1}}
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();bereit=false;gl=null;tex=[];bild.style.opacity=1;masse()});cv.addEventListener('webglcontextrestored',()=>hole());
+function male(){if(!bereit||!gl)return;const a=Math.max(0,Math.min(3,v)),i=tex.nurM?1:Math.min(2,Math.floor(a)),j=tex.nurM?1:i+1,t=tex.nurM?0:a-i,e=ecken(),inv=um(auf(e));
+ gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(ort.g,B,H);gl.uniformMatrix3fv(ort.A,false,spalten(mal(auf(Q[i].uv),inv)));gl.uniformMatrix3fv(ort.C,false,spalten(mal(auf(Q[j].uv),inv)));gl.uniformMatrix3fv(ort.E,false,spalten(inv));
+ const n=Math.min(t,1-t),z=Math.max(0,Math.min(1,(n-.02)/.28));gl.uniform1f(ort.t,t);gl.uniform1f(ort.pal,z*z*(3-2*z));gl.uniform1f(ort.front,front);gl.uniform1f(ort.hub,hub);gl.uniform1f(ort.fertig,ganz);
+ [tex[i].f,tex[j].f,tex[i].r,tex[j].r].forEach((x,k)=>{gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,x)});
+ for(let k=0;k<N*N;k++)bytes[k]=Math.min(255,feld[k]*255);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,tex.w);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,N,N,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,bytes);
+ gl.drawArrays(gl.TRIANGLES,0,3);if(bild.style.opacity!=='0')requestAnimationFrame(()=>{if(bereit)bild.style.opacity='0'})}
+function waerme(x,y,s){const r=Math.max(34,U*.113),u=x/B*N-.5,w=y/H*N-.5,rx=r/B*N,ry=r/H*N;for(let j=Math.max(0,Math.floor(w-3*ry));j<=Math.min(N-1,w+3*ry);j++)for(let i=Math.max(0,Math.floor(u-3*rx));i<=Math.min(N-1,u+3*rx);i++){const k=j*N+i;feld[k]=Math.min(1,Math.max(feld[k],s*Math.exp(-(((i-u)/rx)**2+((j-w)/ry)**2)/1.6)))}heiss=true}
+function bild1(z){lauf=0;const d=Math.min(.04,(z-zuletzt)/1000||.016);zuletzt=z;let weiter=false;
+ if(!zieht&&!tex.nurM){const u=ziel-v;if(Math.abs(u)>.003){v+=ruhig?u:u*(1-Math.exp(-d*8.5));weiter=true}else v=ziel}
+ const n=Math.abs(v-Math.round(v));if(n>.31){front=-.1;ganz=0}else if(front<1.4&&(!zieht||n<.1)&&n<.12){front=ruhig?1.4:Math.min(1.4,front+d*1.55);weiter=true}
+ hub+=(hubZiel-hub)*(1-Math.exp(-d*10));if(Math.abs(hubZiel-hub)>.01)weiter=true;else hub=hubZiel;
+ if(heiss){let m=0;const f=Math.exp(-d*1.7);for(let k=0;k<N*N;k++){feld[k]*=f;if(feld[k]>m)m=feld[k]}if(m<.012){feld.fill(0);heiss=false}weiter=true}
+ if(maus&&maus.neu){maus.neu=false;waerme(maus.x,maus.y,.8)}
+ stelle();male();bu.classList.toggle('lauft',Math.abs(v-ziel)>.02);if(weiter)wecke()}
+function wecke(){if(!lauf){if(!heiss&&performance.now()-zuletzt>60)zuletzt=performance.now();lauf=requestAnimationFrame(bild1)}}
+const punkt=e=>{const r=bu.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+bu.addEventListener('pointerdown',e=>{if(e.button||zieht)return;const[x,y]=punkt(e);zieht={id:e.pointerId,x:e.clientX,y:e.clientY,v,weg:0,griff:griff.contains(e.target),frei:e.pointerType!='touch'||griff.contains(e.target),t:e.timeStamp,dv:0};try{bu.setPointerCapture(e.pointerId)}catch(_){}
+ hubZiel=1;waerme(x,y,1);if(zieht.griff)e.preventDefault();wecke()});
+bu.addEventListener('pointermove',e=>{const[x,y]=punkt(e);if(!zieht){if(e.pointerType=='mouse'){maus={x,y,neu:true};wecke()}return}if(e.pointerId!=zieht.id)return;
+ const dx=e.clientX-zieht.x,dy=e.clientY-zieht.y;zieht.weg=Math.max(zieht.weg,Math.hypot(dx,dy));if(zieht.weg>5){bu.classList.add('zieht');
+ let n=zieht.v+(dx*.9-(zieht.frei?dy*.55:0))/Math.max(58,U*.295);n=n<0?-.12*(1-Math.exp(n*2)):n>3?3+.12*(1-Math.exp((3-n)*2)):n;const dt=Math.max(8,e.timeStamp-zieht.t);zieht.dv=zieht.dv*.6+(n-v)/dt*1000*.4;zieht.t=e.timeStamp;if(!tex.nurM)v=n;zeige(Math.max(0,Math.min(3,Math.round(n))),true)}
+ waerme(x,y,.9);wecke()});
+function los(e){if(!zieht||e.pointerId!=zieht.id)return;const z=zieht;zieht=null;hubZiel=0;bu.classList.remove('zieht');
+ if(e.type=='pointerup'&&z.weg<=5&&z.griff)waehle((ziel+1)%4);else if(z.weg>5)waehle(Math.max(0,Math.min(3,Math.round(v+Math.max(-.4,Math.min(.4,z.dv*.08))))));else wecke()}
+bu.addEventListener('pointerup',los);bu.addEventListener('pointercancel',los);bu.addEventListener('lostpointercapture',los);bu.addEventListener('contextmenu',e=>e.preventDefault());bu.addEventListener('dragstart',e=>e.preventDefault());
+bu.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();waehle(Math.max(0,Math.min(3,ziel+d)))}});
+/* ---------- Auswahl ---------- */
+const kn=$$('.groessen button'),felder=$$('.felder'),gew=[[],[],[]];let grund=1,gezeigt=-1;
+const text=i=>`${NAMEN[i].toUpperCase()}, ${i?i+1+' Proteine':'1 Protein'}`,chf=r=>(r/100).toFixed(2);
+function zeige(i,nurOben){kn.forEach((b,k)=>b.setAttribute('aria-pressed',k==i));bu.setAttribute('aria-valuenow',i+1);bu.setAttribute('aria-valuetext',text(i));if(!nurOben)zettel()}
+function waehle(i,ausFeld){ziel=i;if(!ausFeld){grund=i;while(gew[0].length>i+1)druck(gew[0].pop(),false)}zeige(i);ersatz();wecke()}
+const druck=(b,an)=>b.setAttribute('aria-pressed',an);
+function zettel(){const i=ziel,s=PREIS[i]+gew[2].reduce((a,b)=>a+ +b.dataset.p,0);$('#zname').textContent=NAMEN[i].toUpperCase()+' Taco';$('#zsumme').textContent=$('.mini b').textContent='CHF '+chf(s);$('.mini span').textContent=NAMEN[i].toUpperCase()+' Taco';
+ if(gezeigt!=i){gezeigt=i;$('#zbild').src=$('.mini img').src=`img/taco_${NAMEN[i]}.webp`;$('#zbild').style.transform=$('.mini img').style.transform=`scale(${(Q[i].w/Q[3].w).toFixed(3)})`}
+ const l=k=>gew[k].map(b=>b.dataset.n).join(', ');$('#z0').textContent=l(0)||(i?`${i+1} nach Wahl`:'1 nach Wahl');$('#z1').textContent=l(1)||'Bis zu 3 nach Wahl';$('#z2').textContent=l(2)||'Keine';
+ const r=i+1-gew[0].length;$('#h0').textContent=gew[0].length?(r?`Noch ${r} frei im ${NAMEN[i].toUpperCase()} Taco`:i<3?'Eines mehr macht ihn grösser':'Vier sind das Maximum'):'Mehr Protein, grösserer Taco';
+ $('.leer').hidden=!gew.some(g=>g.length)}
+let warn=0;function voll(p){p.classList.add('voll-hin');clearTimeout(warn);warn=setTimeout(()=>$$('.voll-hin').forEach(x=>x.classList.remove('voll-hin')),1400)}
+felder.forEach((f,k)=>f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=gew[k],at=g.indexOf(b),max=[4,3,10][k];
+ if(at>=0){g.splice(at,1);druck(b,false)}else if(g.length>=max){voll(f.parentNode.querySelector('header p'));return}else{g.push(b);druck(b,true);b.classList.add('heiss');setTimeout(()=>b.classList.remove('heiss'),180)}
+ if(!k){const n=Math.max(grund,g.length-1);if(n!=ziel){waehle(n,true);return}}zettel()}));
+$('.leer').addEventListener('click',()=>{gew.forEach(g=>{g.forEach(b=>druck(b,false));g.length=0});grund=1;waehle(1)});
+kn.forEach((b,i)=>b.addEventListener('click',()=>waehle(i)));
+/* ---------- Zeiten ---------- */
+const Z=[[12,22],[11,22],[11,22],[11,22],[11,22],[11,23],[11,23]],TG=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],MO=['Jan.','Feb.','März','April','Mai','Juni','Juli','Aug.','Sept.','Okt.','Nov.','Dez.'],FREI=['12-25','12-26','1-1','1-2'];
+function zeiten(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date).map(x=>[x.type,+x.value])),min=p.hour*60+p.minute;
+ const tag=n=>{const d=new Date(Date.UTC(p.year,p.month-1,p.day+n));return{w:d.getUTCDay(),t:d.getUTCDate(),m:d.getUTCMonth(),frei:FREI.includes(d.getUTCMonth()+1+'-'+d.getUTCDate())}};
+ const h=tag(0),m=tag(1),[a,b]=Z[h.w],auf=!h.frei&&min>=a*60&&min<b*60;
+ const s=h.frei?'Heute: Zeiten auf Anfrage':auf?`Jetzt geöffnet bis ${b}:00`:min<a*60?`Öffnet heute um ${a}:00`:m.frei?'Morgen: Zeiten auf Anfrage':`Öffnet morgen um ${Z[m.w][0]}:00`;
+ $$('.status').forEach(e=>{e.classList.toggle('auf',auf);e.querySelector('span').textContent=s});
+ const R=[];for(let n=0;n<7;n++){const d=tag(n);R[(d.w+6)%7]=`<li${n?'':' class="heute"'}><span>${TG[d.w]}${d.frei?`, ${d.t}. ${MO[d.m]}`:''}</span><span>${d.frei?'Zeiten auf Anfrage':Z[d.w].map(x=>x+':00').join('–')}</span></li>`}$('.tage').innerHTML=R.join('')}
+zeiten();setInterval(zeiten,30000);
+/* ---------- Kopf und Dialoge ---------- */
+let y0=scrollY;addEventListener('scroll',()=>{const y=Math.max(0,scrollY),k=$('.kopf');k.classList.toggle('fest',y>30);if(Math.abs(y-y0)>6){k.classList.toggle('weg',y>y0&&y>160);y0=y}},{passive:true});
+$$('[data-recht]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.recht).showModal()));$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target==d||e.target.closest('.zu'))d.close()}));
+document.addEventListener('touchstart',()=>{},{passive:true});
+new ResizeObserver(masse).observe(bu);masse();zeige(1);hole();
+})();
+</script>
+<script id="bild-nachladen-js">/* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
+   wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
+   Sucht alles selbst: alle <img> (auch lazy und spaeter eingefuegte) und alle url(...) in den Stilen der Seite.
+   Aendert nichts am Aussehen. Fasst keine data:-Bilder, keine #-Verweise und keine <img> ohne src an. */
+(function(){
+"use strict";
+if(window.__bildNachladen)return;window.__bildNachladen=1;
+var WARTE=[1500,4000,10000],MAX=WARTE.length,doc=document;
+
+function mitR(u,n){/* ?r=N setzen, vorhandene Parameter und #Anker bleiben */
+  try{var x=new URL(u,doc.baseURI);if(x.protocol!=="http:"&&x.protocol!=="https:")return u;x.searchParams.set("r",n);return x.href}catch(e){return u}}
+function ohneR(u){try{var x=new URL(u,doc.baseURI);x.searchParams.delete("r");return x.href}catch(e){return u}}
+function brauchbar(u){return !!u&&!/^\s*(data:|blob:|#|about:)/i.test(u)}
+function wennOnline(f){if(navigator.onLine!==false)return f();addEventListener("online",function g(){removeEventListener("online",g);f()})}
+function srcsetMitR(s,n){return s.split(",").map(function(t){t=t.trim();var i=t.search(/\s/),u=i<0?t:t.slice(0,i),r=i<0?"":t.slice(i);return brauchbar(u)?mitR(u,n)+r:t}).join(", ")}
+
+/* ---------- Fotos <img> ---------- */
+var kaputtImg=[];
+function imgNeu(img,n){
+  var p=img.parentNode;
+  if(p&&p.tagName==="PICTURE")[].forEach.call(p.querySelectorAll("source[srcset]"),function(s){s.srcset=srcsetMitR(s.getAttribute("srcset"),n)});
+  if(img.getAttribute("srcset"))img.srcset=srcsetMitR(img.getAttribute("srcset"),n);
+  img.src=mitR(img.getAttribute("src"),n)}
+function imgFehler(img){
+  var s=img.getAttribute("src");if(!brauchbar(s))return;
+  /* v3: nur ein echter, abgeschlossener Fehler zaehlt. Ein Versuch wartet schon: nichts tun.
+     Laedt das Bild gerade neu (z. B. abgebrochener Abruf nach srcset+src): nicht fertig, nichts tun. */
+  if(img.__nlWartet||!img.complete||img.naturalWidth>0)return;
+  var n=+(img.getAttribute("data-nachladen")||0);
+  if(kaputtImg.indexOf(img)<0)kaputtImg.push(img);
+  if(n>=MAX)return;/* aufgeben, nur "online" versucht es noch einmal */
+  img.setAttribute("data-nachladen",n+1);img.__nlWartet=1;
+  setTimeout(function(){wennOnline(function(){img.__nlWartet=0;imgNeu(img,n+1)})},WARTE[n])}
+function imgOk(img){var i=kaputtImg.indexOf(img);if(i>=0)kaputtImg.splice(i,1)}
+doc.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgFehler(t)},true);
+doc.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")imgOk(t)},true);
+function imgPruefen(){[].forEach.call(doc.images,function(img){
+  /* schon vor diesem Skript kaputt: fertig, aber ohne Breite (SVG ohne Groesse auslassen) */
+  if(img.complete&&img.naturalWidth===0&&brauchbar(img.getAttribute("src"))&&!/\.svg(\?|#|$)/i.test(img.getAttribute("src"))&&!img.hasAttribute("data-nachladen"))imgFehler(img)})}
+
+/* ---------- Hintergruende aus CSS ---------- */
+var URLRE=/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,karte={},stand={},fremd={},maske={},bild={};/* karte: absolute Adresse -> [[Stil, Basisadresse]] */
+/* v3: Kurzschreibweisen mit var() zerlegt der Browser nicht, die Einzelwerte sind dann leer: diese auch lesen */
+var KURZ=["background","background-image","mask","-webkit-mask","mask-image","-webkit-mask-image","border-image","list-style","content","cursor"];
+function namen(st){var n=[].slice.call(st);KURZ.forEach(function(k){if(n.indexOf(k)<0&&st.getPropertyValue(k))n.push(k)});return n}
+function sammle(st,basis){if(!st)return;var N=namen(st);for(var i=0;i<N.length;i++){var v=st.getPropertyValue(N[i]);if(v.indexOf("url(")<0)continue;
+  v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;var a;try{a=ohneR(new URL(u,basis).href)}catch(e){return m}
+    var l=karte[a]=karte[a]||[];if(!l.some(function(x){return x[0]===st}))l.push([st,basis]);if(/mask/i.test(N[i]))maske[a]=1;else bild[a]=1;return m})}}
+function regeln(rs,basis){if(!rs)return;for(var i=0;i<rs.length;i++){var r=rs[i];
+  if(r.type===5)continue;/* @font-face: Schriften nicht */
+  if(r.style)sammle(r.style,basis);
+  if(r.cssRules)regeln(r.cssRules,basis)}}
+function scanne(){karte={};
+  [].forEach.call(doc.styleSheets,function(sh){var rs;try{rs=sh.cssRules}catch(e){return}regeln(rs,sh.href||doc.baseURI)});
+  [].forEach.call(doc.querySelectorAll("[style*='url(']"),function(el){sammle(el.style,doc.baseURI)})}
+function ersetze(a,n){var neu=mitR(a,n);(karte[a]||[]).forEach(function(x){var st=x[0],basis=x[1],N=namen(st);
+  /* erst die Einzelwerte; was danach noch die alte Adresse hat (Kurzschreibweise mit var()), dort ersetzen */
+  for(var i=0;i<N.length;i++){var p=N[i],v=st.getPropertyValue(p);if(v.indexOf("url(")<0)continue;
+    var w=v.replace(URLRE,function(m,q,u){if(!brauchbar(u))return m;try{return ohneR(new URL(u,basis).href)===a?'url("'+neu+'")':m}catch(e){return m}});
+    if(w!==v)st.setProperty(p,w,st.getPropertyPriority(p))}})}
+function bgVersuch(a){var s=stand[a];if(s.ok||s.n>=MAX)return;var n=++s.n;
+  setTimeout(function(){wennOnline(function(){var im=new Image();if(maske[a]&&!bild[a])im.crossOrigin="anonymous";
+    im.onload=function(){s.ok=1;ersetze(a,n)};
+    im.onerror=function(){bgVersuch(a)};
+    im.src=mitR(a,n)})},WARTE[n-1])}
+function bgFehler(a){if(!karte[a])return;var s=stand[a]=stand[a]||{n:0,ok:0};if(s.ok||s.lauf)return;s.lauf=1;bgVersuch(a)}
+function bgPruefen(a,status){
+  if(!karte[a]&&!fremd[a]){scanne();if(!karte[a])fremd[a]=1}if(!karte[a]||stand[a])return;
+  if(status>=400){bgFehler(a);return}
+  if(status>=200)return;/* Browser meldet Erfolg */
+  /* Kein Status (Safari, Netzfehler): mit einem Probebild im Speicher nachsehen.
+     v2: Masken laedt der Browser im CORS-Modus, deshalb das Probebild fuer Masken auch so (crossOrigin),
+     sonst findet Safari sie nicht im Speicher und holt sie neu (Fehler v1: Logo doppelt, Eleganz).
+     Nicht sofort im Speicher: nie sofort als kaputt werten. Kaputt nur, wenn das Probebild nicht laedt,
+     oder wenn es laedt, aber dafuer neu aus dem Netz geholt wurde (der erste Abruf kam also nicht an). */
+  var im=new Image(),vor=abrufe(a);if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.src=a;if(im.complete&&im.naturalWidth>0)return;
+  im.onerror=function(){bgFehler(a)};
+  im.onload=function(){setTimeout(function(){if(abrufe(a)>vor)bgFehler(a)},60)}}
+function abrufe(a){try{return performance.getEntriesByName(a).length}catch(e){return 0}}
+function eintrag(e){if(/^(img|image)$/.test(e.initiatorType))return;/* <img> laeuft ueber error */
+  var a=ohneR(e.name);if(!/^https?:/.test(a))return;
+  if(!karte[a]&&!/\.(webp|png|jpe?g|gif|avif|svg)(\?|#|$)/i.test(a))return;
+  bgPruefen(a,typeof e.responseStatus==="number"?e.responseStatus:0)}
+
+function start(){scanne();imgPruefen();
+  if(window.PerformanceObserver){try{new PerformanceObserver(function(l){l.getEntries().forEach(eintrag)}).observe({type:"resource",buffered:true})}catch(e){performance.getEntriesByType("resource").forEach(eintrag)}}}
+addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einmal */
+  kaputtImg.slice().forEach(function(img){imgNeu(img,"o"+Date.now()%1e4)});
+  Object.keys(stand).forEach(function(a){var s=stand[a];if(s.ok)return;var im=new Image(),k="o"+Date.now()%1e4;if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.onload=function(){s.ok=1;ersetze(a,k)};im.src=mitR(a,k)})});
+if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
+</body></html>
