@@ -1,130 +1,175 @@
 <!DOCTYPE html>
-<html lang="de-CH">
+<html data-farbe="gruen" lang="de-CH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Webstudio Mirku, Websites für kleine Betriebe</title>
+<title data-t="title">Webstudio Mirku, Websites für kleine Betriebe</title>
 <meta name="description" content="Julia und Robin Mirku gestalten Websites für kleine Betriebe. Gratis-Entwurf innert 1 bis 3 Arbeitstagen, Website ab CHF 900.">
 <meta name="theme-color" content="#174a35">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%23FFC81A'/%3E%3Ctext x='22' y='29' text-anchor='middle' font-family='Arial' font-weight='900' font-size='17' fill='%230d2419'%3EJR%3C/text%3E%3C/svg%3E">
-<script>/* Bühne an, Vorhang zu, bis Schrift und erstes Bild da sind */
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect x='1.5' y='1.5' width='41' height='41' rx='13' fill='%23FFC81A' stroke='%231F2328' stroke-width='2.5'/%3E%3Ctext x='22' y='28.5' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='15' fill='%231F2328'%3EJ%3Ctspan fill='%231E5E3F' font-size='12'%3E%26%3C/tspan%3ER%3C/text%3E%3C/svg%3E">
+<script>
+(function(){var Z={entwurf:"leistungen.html#entwurf","ki-assistent":"ki-assistent.html",branchen:"leistungen.html#branchen",ueber:"warum-wir.html#ueber"};function los(){var z=Z[location.hash.slice(1)];if(z)location.replace(z)}los();addEventListener("hashchange",los)})()</script>
+<script>
 (function(d){d.className='mit warte';setTimeout(function(){d.classList.remove('warte')},9000)})(document.documentElement);
 function ohneSzene(){var c=document.documentElement.classList;c.remove('mit','warte');c.add('ohne')}</script>
-<link rel="preload" href="img/archivo_v2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="szene_v2.js" as="script">
-<link rel="stylesheet" href="stil_v2.css">
+<link rel="preload" href="img/archivo_v3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="szene_v3.js" as="script">
+<script src="farben.js"></script>
+<link rel="stylesheet" href="stil_v3.css">
+<script type="application/ld+json" id="schema-04-12">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Webstudio Mirku", "alternateName": "Julia & Robin Mirku", "url": "https://webstudio-mirku.ch/", "email": "info@webstudio-mirku.ch", "telephone": "+41799325514", "address": {"@type": "PostalAddress", "streetAddress": "Krankenhausstrasse 10", "postalCode": "9230", "addressLocality": "Flawil", "addressCountry": "CH"}, "founder": [{"@type": "Person", "name": "Julia Mirku"}, {"@type": "Person", "name": "Robin Mirku"}]}</script>
 </head>
-<body>
-<a class="skip" href="#start">Zum Inhalt</a>
+<body data-seite="start">
+<script src="rahmen.js"></script>
 <canvas id="buehne" aria-hidden="true"></canvas>
-
-<header id="kopf">
-  <a class="marke" href="#start"><b>J&amp;R</b><span>Webstudio Mirku</span></a>
-  <nav aria-label="Hauptmenü">
-    <a href="#muster">Muster</a><a href="#leistungen">Leistungen</a><a href="#preise">Preise</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a>
-  </nav>
-</header>
-
-<main><div id="stapel">
-<section id="start" class="s s-start"><div class="pin">
+<main id="inhalt"><div id="stapel">
+<section id="start" data-form="schleife" class="s s-start"><div class="pin">
   <div class="slot"></div>
   <div class="txt">
-    <h1>Websites für kleine Betriebe</h1>
+    <h1 data-t="s_h">Websites für kleine Betriebe</h1>
     <div class="neben">
-      <p>Öffnungszeiten, Preise, Adresse und ein Knopf zum Buchen: Ihre Kundschaft sieht auf dem Handy alles Wichtige auf einen Blick.</p>
-      <div class="knoepfe"><a class="k voll" href="#kontakt">Gratis-Entwurf bestellen</a><a class="k" href="#muster">Muster ansehen</a></div>
-      <p class="klein">Unverbindlich, innert 1 bis 3 Arbeitstagen</p>
+      <p data-t="s_p">Öffnungszeiten, Preise, Adresse und ein Knopf zum Buchen: Ihre Kundschaft sieht auf dem Handy alles Wichtige auf einen Blick.</p>
+      <div class="knoepfe"><a class="k voll" href="#kontakt" data-t="r_bestellen">Gratis-Entwurf bestellen</a><a class="k" href="#muster" data-t="s_mu">Muster ansehen</a></div>
+      <p class="klein"><span data-t="s_kl">Unverbindlich, innert 1 bis 3 Arbeitstagen</span> <a class="textl" href="#kontakt" data-antwort data-t="s_antw">Auf unseren Entwurf antworten</a></p>
     </div>
   </div>
 </div></section>
-
-<section id="handy" class="s s-handy"><div class="pin">
+<section id="handy" data-form="handy" class="s s-handy"><div class="pin">
   <div class="slot"></div>
   <div class="txt">
-    <h2>Alles, was Ihre Kundschaft sucht</h2>
+    <h2 data-t="h_h">Alles, was Ihre Kundschaft sucht</h2>
     <ul class="finden">
-      <li><button type="button">Öffnungszeiten</button></li>
-      <li><button type="button">Adresse und Telefon</button></li>
-      <li><button type="button">Preise</button></li>
-      <li><button type="button">Ein Knopf zum Bestellen</button></li>
+      <li><button type="button" data-t="h_1">Öffnungszeiten</button></li>
+      <li><button type="button" data-t="h_2">Adresse und Telefon</button></li>
+      <li><button type="button" data-t="h_3">Preise</button></li>
+      <li><button type="button" data-t="h_4">Ein Knopf zum Bestellen</button></li>
     </ul>
+    <div class="branche"><label for="br" data-t="br_h">Für Ihre Branche</label>
+      <div class="wahl"><button type="button" class="pf" data-br="-1" aria-label="Zurück" data-ta="aria-label:j_zur"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><select id="br"><option value="" data-t="br_0">Branche wählen</option><option value="1" data-t="t1h">Coiffeur, Barber, Styling</option><option value="2" data-t="t2h">Café, Bäckerei, Tea-Room</option><option value="3" data-t="t3h">Handwerk: Sanitär, Elektro, Maler, Garten</option><option value="4" data-t="t4h">Nagelstudio, Kosmetik, Wimpern</option><option value="5" data-t="t5h">Garage, Carrosserie, Autohandel</option><option value="6" data-t="t6h">Physio, Massage, Therapie</option><option value="7" data-t="t7h">Restaurant, Sushi, Take-away</option><option value="8" data-t="t8h">Bar, Lounge, Club</option><option value="9" data-t="t9h">Hofladen, Direktverkauf</option><option value="10" data-t="t10h">Schreinerei, Holzbau, Innenausbau</option><option value="11" data-t="t11h">Fitness, Yoga, Kurse</option><option value="12" data-t="t12h">Blumen, Floristik, Gärtnerei</option><option value="13" data-t="t13h">Hotel, B&amp;B, Ferienwohnung</option></select><button type="button" class="pf" data-br="1" aria-label="Weiter" data-ta="aria-label:j_wei"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <p id="br-t" aria-live="polite">Das Handy zeigt, wie Ihre Website aussehen kann</p></div>
   </div>
 </div></section>
-
-<section id="muster" class="s s-muster"><div class="pin">
-  <div class="txt"><h2>Muster unserer Arbeit</h2>
-  <p>Zum Schutz der Privatsphäre mit geänderten Namen, Fotos, Bewertungen und Kontaktdaten</p></div>
+<section id="muster" data-form="band" class="s s-muster"><div class="pin">
+  <div class="txt"><h2 data-t="m_h">Muster unserer Arbeit</h2>
+  <p><span data-t="m_p">Zum Schutz der Privatsphäre mit geänderten Namen, Fotos, Bewertungen und Kontaktdaten.</span> <a href="muster.html" data-t="m_alle">Alle 15 Muster</a></p></div>
   <div class="slot"></div>
   <ul class="namen">
-    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/backstube-sonnenberg/"><img src="img/m_sonnenberg.webp" alt="" width="480" height="1038" loading="lazy"><strong>Backstube Sonnenberg</strong><span>Bäckerei</span><em>Website ansehen</em></a></li>
-    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/velin-folierung/"><img src="img/m_velin.webp" alt="" width="480" height="1038" loading="lazy"><strong>Velin Folierung</strong><span>Fahrzeugfolierung</span><em>Website ansehen</em></a></li>
-    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/goldschmiede-aurin/"><img src="img/m_aurin.webp" alt="" width="480" height="1038" loading="lazy"><strong>Goldschmiede Aurin</strong><span>Goldschmiede</span><em>Website ansehen</em></a></li>
-    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/kalvaro-automobile/"><img src="img/m_kalvaro.webp" alt="" width="480" height="1038" loading="lazy"><strong>Kalvaro Automobile</strong><span>Garage</span><em>Website ansehen</em></a></li>
-    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/seeglas-nails/"><img src="img/m_seeglas.webp" alt="" width="480" height="1038" loading="lazy"><strong>Seeglas</strong><span>Nagelstudio</span><em>Website ansehen</em></a></li>
-    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/chaesi-lindenrain/"><img src="img/m_chaesi.webp" alt="" width="480" height="1038" loading="lazy"><strong>Chäsi Lindenrain</strong><span>Käserei</span><em>Website ansehen</em></a></li>
-    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/kumo-sushi-momo/"><img src="img/m_kumo.webp" alt="" width="480" height="1038" loading="lazy"><strong>Kumo</strong><span>Sushi und Momo</span><em>Website ansehen</em></a></li>
-    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/barber-linea9/"><img src="img/m_linea9.webp" alt="" width="480" height="1038" loading="lazy"><strong>Linea 9</strong><span>Barber</span><em>Website ansehen</em></a></li>
-    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/confiserie-lindengarten/"><img src="img/m_lindengarten.webp" alt="" width="480" height="1038" loading="lazy"><strong>Confiserie Lindengarten</strong><span>Confiserie</span><em>Website ansehen</em></a></li>
-    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/haarwerk-granat/"><img src="img/m_bubblecut.webp" alt="" width="480" height="1038" loading="lazy"><strong>Bubble Cut</strong><span>Coiffeur</span><em>Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/backstube-sonnenberg/"><img src="img/m_sonnenberg.webp" alt="" width="480" height="1038" loading="lazy"><strong>Backstube Sonnenberg</strong><span data-t="m_b">Bäckerei</span><em data-t="m_an">Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/uferlicht-lounge/"><img src="img/m_uferlicht.webp" alt="" width="480" height="1038" loading="lazy"><strong>Uferlicht</strong><span data-t="m_r">Restaurant und Lounge</span><em data-t="m_an">Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/velin-folierung/"><img src="img/m_velin.webp" alt="" width="480" height="1038" loading="lazy"><strong>Velin Folierung</strong><span data-t="m_f">Fahrzeugfolierung</span><em data-t="m_an">Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/goldschmiede-aurin/"><img src="img/m_aurin.webp" alt="" width="480" height="1038" loading="lazy"><strong>Goldschmiede Aurin</strong><span data-t="m_g">Goldschmiede</span><em data-t="m_an">Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/bun-stube/"><img src="img/m_bunstube.webp" alt="" width="480" height="1038" loading="lazy"><strong>Bun Stube</strong><span data-t="m_re">Restaurant</span><em data-t="m_an">Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/kalvaro-automobile/"><img src="img/m_kalvaro.webp" alt="" width="480" height="1038" loading="lazy"><strong>Kalvaro Automobile</strong><span data-t="m_ga">Garage</span><em data-t="m_an">Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/seeglas-nails/"><img src="img/m_seeglas.webp" alt="" width="480" height="1038" loading="lazy"><strong>Seeglas</strong><span data-t="m_n">Nagelstudio</span><em data-t="m_an">Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/kiku-sushi/"><img src="img/m_kiku.webp" alt="" width="480" height="1038" loading="lazy"><strong>Kiku</strong><span data-t="m_s">Sushi-Bar</span><em data-t="m_an">Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/chaesi-lindenrain/"><img src="img/m_chaesi.webp" alt="" width="480" height="1038" loading="lazy"><strong>Chäsi Lindenrain</strong><span data-t="m_k">Käserei</span><em data-t="m_an">Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/cafe-kardelen/kardelen_hell.html"><img src="img/m_kardelen.webp" alt="" width="480" height="1038" loading="lazy"><strong>Café Kardelen</strong><span data-t="m_c">Café</span><em data-t="m_an">Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/barber-linea9/"><img src="img/m_linea9.webp" alt="" width="480" height="1038" loading="lazy"><strong>Linea 9</strong><span data-t="m_ba">Barber</span><em data-t="m_an">Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/kumo-sushi-momo/"><img src="img/m_kumo.webp" alt="" width="480" height="1038" loading="lazy"><strong>Kumo</strong><span data-t="m_sm">Sushi und Momo</span><em data-t="m_an">Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/confiserie-lindengarten/"><img src="img/m_lindengarten.webp" alt="" width="480" height="1038" loading="lazy"><strong>Confiserie Lindengarten</strong><span data-t="m_co">Confiserie</span><em data-t="m_an">Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/narhof/"><img src="img/m_narhof.webp" alt="" width="480" height="1038" loading="lazy"><strong>Narhof</strong><span data-t="m_ke">Kebab</span><em data-t="m_an">Website ansehen</em></a></li>
+    <li><a target="_blank" rel="noopener" href="https://webstudio-mirku.ch/haarwerk-granat/"><img src="img/m_bubblecut.webp" alt="" width="480" height="1038" loading="lazy"><strong>Bubble Cut</strong><span data-t="m_fr">Coiffeur</span><em data-t="m_an">Website ansehen</em></a></li>
   </ul>
 </div></section>
-
-<section id="leistungen" class="s s-leist"><div class="pin">
-  <div class="txt"><h2>Unsere Leistungen</h2></div>
-  <div class="slot"></div>
-  <ul class="auf" data-teile="6">
-    <li><a href="https://webstudio-mirku.ch/preise.html"><strong>Website</strong><span>Eine Seite oder mehrere, gebaut für Ihren Betrieb</span></a></li>
-    <li><a href="https://webstudio-mirku.ch/preise.html"><strong>Google-Profil</strong><span>Öffnungszeiten, Fotos und Link, damit man Sie findet</span></a></li>
-    <li><a href="https://webstudio-mirku.ch/preise.html"><strong>Social Media</strong><span>Regelmässig neue Beiträge, auf Wunsch</span></a></li>
-    <li><a href="https://webstudio-mirku.ch/preise.html"><strong>KI-Assistent</strong><span>Beantwortet Fragen und nimmt Reservationen an</span></a></li>
-    <li><a href="https://webstudio-mirku.ch/preise.html"><strong>Online bestellen</strong><span>Bestellungen und Zahlungen direkt auf Ihrer Website</span></a></li>
-    <li><a href="https://webstudio-mirku.ch/preise.html"><strong>Betreuung</strong><span>Auf Wunsch kümmern wir uns nach dem Start weiter</span></a></li>
-  </ul>
-</div></section>
-
-<section id="preise" class="s s-preise"><div class="pin">
-  <div class="txt"><h2>Preise</h2><p>Den genauen Betrag nennen wir Ihnen vor dem Auftrag. <a href="https://webstudio-mirku.ch/preise.html">Alle Preise</a></p></div>
+<section id="ablauf" data-form="stufen" class="s s-ablauf"><div class="pin">
+  <div class="txt"><h2 data-t="a_h">So geht es weiter</h2>
+    <p data-t="a_p">Passt der Entwurf nicht? Dann löschen wir ihn nach 30 Tagen. Sie schulden uns nichts.</p>
+    <div class="knoepfe"><a class="k voll" href="#kontakt" data-antwort data-t="a_b1">Auf Entwurf antworten</a><a class="k" href="https://wa.me/41774705928" target="_blank" rel="noopener" data-intent="reply" data-t="a_b2">Per WhatsApp fragen</a></div></div>
   <div class="slot"></div>
   <ul class="auf" data-teile="3">
-    <li><a href="#kontakt"><small>Heute</small><strong>CHF 0</strong><span>Ihr Entwurf, innert 1 bis 3 Arbeitstagen</span></a></li>
-    <li><a href="https://webstudio-mirku.ch/preise.html"><small>Nach Ihrem Ja</small><strong>ab CHF 900</strong><span>Ihre Website, online 5 Tage bis 3 Wochen nach Auftrag</span></a></li>
-    <li><a href="https://webstudio-mirku.ch/preise.html"><small>Nach dem Start</small><strong>ab CHF 30</strong><span>pro Monat für die Betreuung, wenn Sie möchten</span></a></li>
+    <li><a href="warum-wir.html#ablauf"><b>1</b><span><strong data-t="a_1h">Der Entwurf steht</strong><small data-t="a_1t">Gratis, innert 1 bis 3 Arbeitstagen. Das Gerüst steht schon, darum sind Sie viel schneller online als bei einem Neustart.</small></span></a></li>
+    <li><a href="warum-wir.html#ablauf"><b>2</b><span><strong data-t="a_2h">Wie gefällt Ihnen der Entwurf?</strong><small data-t="a_2t">Farben, Bilder, Texte: Wir ändern, bis es passt. Vor dem Auftrag nennen wir Ihnen den genauen Preis.</small></span></a></li>
+    <li><a href="warum-wir.html#ablauf"><b>3</b><span><strong data-t="a_3h">Wir stellen die Website fertig und schalten sie auf</strong><small data-t="a_3t">Online 5 Tage bis 3 Wochen nach Auftrag. Hosting inklusive.</small></span></a></li>
   </ul>
 </div></section>
-
-<section id="fragen" class="s s-fragen"><div class="pin">
-  <div class="txt"><h2>Häufige Fragen</h2><p>Sie haben schon eine Website? <a href="https://webstudio-mirku.ch/check/">Gratis Website-Check</a></p></div>
+<section id="leistungen" data-form="lamellen" class="s s-leist"><div class="pin">
+  <div class="txt"><h2 data-t="l_h">Unsere Leistungen</h2>
+    <p><span data-t="l_p">Eine eigene Idee?</span> <a href="mailto:info@webstudio-mirku.ch" data-intent="idea" data-t="l_i">Schreiben Sie uns</a></p>
+    <a class="k nur-breit" href="leistungen.html" data-t="l_b">Alle Leistungen</a></div>
   <div class="slot"></div>
-  <ul class="auf" data-teile="4">
-    <li><div><h3>Wie viel Arbeit habe ich damit?</h3><p>Wenig. Wir brauchen Ihre Preise und Öffnungszeiten, Fotos vom Handy und die Angaben fürs Impressum.</p></div></li>
-    <li><div><h3>Was passiert mit meiner bisherigen Website?</h3><p>Die Umstellung übernehmen wir, Texte und Fotos nehmen wir mit. Ihre Domain bleibt bei Ihrem Anbieter.</p></div></li>
-    <li><div><h3>Kann ich Preise oder Öffnungszeiten selbst ändern?</h3><p>Ja. Die Website gehört Ihnen, Sie können alles selbst bearbeiten. Oder wir ändern es für Sie.</p></div></li>
-    <li><div><h3>Bekomme ich eine Rechnung?</h3><p>Ja, mit QR-Code. Die Hälfte bei Auftrag, die Hälfte vor der Veröffentlichung.</p></div></li>
+  <ul class="auf" data-teile="8">
+    <li><a href="preise.html#website"><strong data-t="sv1h">Website</strong><span data-t="sv1t">Eine Seite oder mehrere<i class="lz">, gebaut für Ihren Betrieb und fürs Handy gemacht</i></span></a></li>
+    <li><a href="preise.html#extras"><strong data-t="sv2h">Google-Profil</strong><span data-t="sv2t">Öffnungszeiten, Fotos<i class="lz">, Link und die richtigen Suchbegriffe</i>, damit man Sie findet</span></a></li>
+    <li><a href="preise.html#social"><strong data-t="sv3h">Social Media</strong><span data-t="sv3t">Regelmässig neue Beiträge, auf Wunsch</span></a></li>
+    <li><a href="ki-assistent.html"><strong data-t="sv4h">KI‑Assistent im Chat</strong><span data-t="sv4t">Beantwortet Fragen<i class="lz"> und nimmt Reservationen an</i>, rund um die Uhr</span></a></li>
+    <li><a href="preise.html#ki-telefon"><strong data-t="sv5h">KI‑Telefonassistent</strong><span data-t="sv5t">Nimmt ab, wenn Sie beschäftigt sind</span></a></li>
+    <li><a href="preise.html#extras"><strong data-t="sv6h">Online bestellen und bezahlen</strong><span data-t="sv6t">Bestellungen, Reservationen und Zahlungen<i class="lz"> direkt auf Ihrer Website</i></span></a></li>
+    <li><a href="preise.html#extras"><strong data-t="sv7h">Spezial-Blöcke</strong><span data-t="sv7t">Animationen, Speisekarte zum Blättern, Rechner</span></a></li>
+    <li><a href="preise.html#preise"><strong data-t="sv8h">Betreuung nach dem Start</strong><span data-t="sv8t">Auf Wunsch kümmern wir uns weiter<i class="lz">: sicher, aktuell, alles läuft</i></span></a></li>
   </ul>
 </div></section>
-
-<section id="wir" class="s s-wir"><div class="pin">
+<section id="jerry" data-form="blase" class="s s-jerry"><div class="pin">
+  <div class="txt"><h2 data-t="j_h">Lernen Sie Jerry kennen, unseren KI‑Assistenten</h2>
+    <p data-t="j_p">Sprechen Sie mit ihm und fragen Sie ihn alles, was Sie über uns wissen möchten. Genau so einen Assistenten können Sie auch auf Ihrer Website haben, trainiert auf Ihr Angebot und Ihre Abläufe.</p>
+    <div class="knoepfe"><button type="button" class="k voll" data-jerry data-t="j_b">Assistenten starten</button><a class="k" href="ki-assistent.html" data-t="j_m">Was er kann</a></div></div>
   <div class="slot"></div>
-  <div class="txt"><h2>Wir sind Julia und Robin Mirku</h2>
-  <p>Bevor wir etwas gestalten, wollen wir verstehen, was Ihren Betrieb ausmacht und was Ihre Kundschaft daran schätzt.</p>
-  <p>Passt der Entwurf nicht, löschen wir ihn nach 30 Tagen. Sie schulden uns nichts.</p></div>
+  <ul class="auf" data-teile="1"><li><div><span class="jkopf"><svg class="jr" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#FFF0C4" stroke="#1F2328" stroke-width="4"/><line x1="60" y1="30" x2="60" y2="17" stroke="#1F2328" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="14" r="8" fill="#FFC81A" stroke="#1F2328" stroke-width="4.5"/><rect x="11" y="56" width="13" height="24" rx="6" fill="#1E5E3F" stroke="#1F2328" stroke-width="4.5"/><rect x="96" y="56" width="13" height="24" rx="6" fill="#1E5E3F" stroke="#1F2328" stroke-width="4.5"/><rect x="20" y="30" width="80" height="72" rx="26" fill="#FFC81A" stroke="#1F2328" stroke-width="5"/><circle cx="46" cy="62" r="7.5" fill="#1F2328"/><circle cx="74" cy="62" r="7.5" fill="#1F2328"/><circle cx="48.6" cy="59.4" r="2.4" fill="#fff"/><circle cx="76.6" cy="59.4" r="2.4" fill="#fff"/><path d="M51 76 Q60 85 69 76" fill="none" stroke="#1F2328" stroke-width="4.2" stroke-linecap="round"/></svg><span data-t="j_k">Live ausprobieren</span></span>
+    <p data-t="j_hi">Grüezi! Ich bin Jerry, der KI‑Assistent von Julia &amp; Robin. Fragen Sie mich, was Sie möchten.</p>
+    <form class="jfrage" data-jfrage><input aria-label="Ihre Nachricht" placeholder="Ihre Nachricht …" data-ta="aria-label:j_l;placeholder:j_ph" maxlength="1000" autocomplete="off"><button aria-label="Senden" data-ta="aria-label:j_s"><svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10l14-7-5 15-2.5-6z" fill="currentColor"/></svg></button></form></div></li></ul>
 </div></section>
-
-<section id="kontakt" class="s s-kontakt"><div class="pin">
+<section id="preise" data-form="tafel" class="s s-preise"><div class="pin">
+  <div class="txt"><h2 data-t="p_h">Preise</h2><p><span data-t="p_p">Den genauen Betrag nennen wir Ihnen vor dem Auftrag.</span> <a href="preise.html" data-t="p_a">Alle Preise</a></p></div>
   <div class="slot"></div>
-  <form class="txt" id="anfrage" novalidate>
-    <h2>Erzählen Sie uns von Ihrem Betrieb</h2>
-    <label for="betrieb">Name Ihres Betriebs</label>
-    <input id="betrieb" name="betrieb" autocomplete="organization" maxlength="80">
-    <p class="fehler" role="alert" hidden>Bitte tragen Sie den Namen Ihres Betriebs ein.</p>
-    <div class="knoepfe"><button class="k voll" value="wa">Per WhatsApp senden</button><button class="k" value="mail">Per E-Mail senden</button></div>
-    <p class="wege"><a href="mailto:info@webstudio-mirku.ch">info@webstudio-mirku.ch</a><a href="tel:+41799325514">Robin, +41 79 932 55 14</a><a href="https://wa.me/41774705928" target="_blank" rel="noopener">WhatsApp, +41 77 470 59 28</a><span>Mo–Fr, 10–20 Uhr</span></p>
+  <ul class="auf" data-teile="3">
+    <li><a href="#kontakt"><small data-t="p_1k">Heute</small><strong>CHF 0</strong><span data-t="p_1t">Ihr Entwurf, innert 1 bis 3 Arbeitstagen</span></a></li>
+    <li><a href="preise.html#website"><small data-t="p_2k">Nach Ihrem Ja</small><strong data-t="p_2v">ab CHF 900</strong><span data-t="p_2t">Ihre Website, online 5 Tage bis 3 Wochen nach Auftrag</span></a></li>
+    <li><a href="preise.html#preise"><small data-t="p_3k">Nach dem Start</small><strong data-t="p_3v">ab CHF 30</strong><span data-t="p_3t">pro Monat für die Betreuung, wenn Sie möchten</span></a></li>
+  </ul>
+</div></section>
+<section id="fragen" data-form="streifen" class="s s-fragen"><div class="pin">
+  <div class="txt"><h2 data-t="f_h">Häufige Fragen</h2><p><span data-t="f_p">Sie haben schon eine Website?</span> <a href="check/" data-t="f_c">Gratis Website-Check</a></p>
+    <a class="k nur-breit" href="mailto:info@webstudio-mirku.ch" data-intent="ask" data-t="f_b">Frage stellen</a></div>
+  <div class="slot"></div>
+  <ul class="auf" data-teile="7">
+    <li><div><h3 data-t="q1">Bringt mir die Website wirklich Kunden?</h3><p><span data-t="q1a">Wir bauen ein, wonach Kunden suchen: dass man Sie auf Google findet, Preise und Öffnungszeiten sofort sieht und direkt buchen, bestellen oder anfragen kann.</span> <a href="warum-wir.html#google" data-t="q1l">Mehr zu Google</a></p></div></li>
+    <li><div><h3 data-t="q2">Passt das zu meinem Betrieb?</h3><p><span data-t="q2a">Ja, wenn Sie einen lokalen Betrieb haben: Restaurant, Café, Salon, Werkstatt, Laden, Praxis oder Handwerk. Online-Bestellung und Zahlung bauen wir auf Wunsch ein. Nicht geeignet sind wir für grosse Online-Shops und Portale mit Kundenkonten.</span> <a href="muster.html" data-t="q2l">Alle Muster</a></p></div></li>
+    <li><div><h3 data-t="q3">Wie viel Arbeit habe ich damit?</h3><p><span data-t="q3a">Wenig. Wir brauchen Ihre Preise und Öffnungszeiten, Fotos vom Handy und die Angaben fürs Impressum.</span> <a href="warum-wir.html#ablauf" data-t="q3l">Mehr zum Ablauf</a></p></div></li>
+    <li><div><h3 data-t="q4">Woher haben Sie die Angaben für meinen Entwurf?</h3><p><span data-t="q4a">Wir bauen Gratis-Entwürfe aus dem, was über einen Betrieb öffentlich zu finden ist, etwa auf Google oder auf der bisherigen Website. So können wir Ihnen zeigen, was wir machen würden, statt es nur zu versprechen. Den Entwurf sieht nur, wer den Link hat. Nach 30 Tagen löschen wir ihn. Möchten Sie das früher, schreiben Sie uns kurz.</span> <a href="datenschutz.html" data-t="q4l">Datenschutz</a></p></div></li>
+    <li><div><h3 data-t="q5">Brauche ich eine Domain, und was passiert mit meiner bisherigen Website?</h3><p><span data-t="q5a">Haben Sie schon eine Domain, bleibt sie bei Ihrem Anbieter. Die Umstellung auf die neue Website übernehmen wir, Texte und Fotos nehmen wir mit. Haben Sie noch keine, suchen wir mit Ihnen eine passende aus. Registriert wird sie auf Sie, nicht auf uns.</span> <a href="warum-wir.html#ihre-website" data-t="q5l">Mehr zu Ihrer Website</a></p></div></li>
+    <li><div><h3 data-t="q6">Bekomme ich eine Rechnung?</h3><p><span data-t="q6a">Per Rechnung mit QR-Code. Die Hälfte bei Auftrag, die Hälfte vor der Veröffentlichung.</span> <a href="preise.html#ablauf-zahlung" data-t="q6l">Mehr zur Zahlung</a></p></div></li>
+    <li><div><h3 data-t="q7">Kann ich Öffnungszeiten oder Preise selbst ändern?</h3><p><span data-t="q7a">Ja. Die Website gehört Ihnen, Sie können alles selbst bearbeiten. Oder wir ändern es für Sie.</span> <a href="preise.html#preise" data-t="q7l">Preise der Betreuung</a></p></div></li>
+  </ul>
+</div></section>
+<section id="wir" data-form="foto" class="s s-wir"><div class="pin">
+  <div class="slot"></div>
+  <div class="txt"><h2 data-t="w_h">Wir sind Julia und Robin Mirku</h2>
+  <p data-t="w_p">Bevor wir etwas gestalten, wollen wir verstehen, was Ihren Betrieb ausmacht und was Ihre Kundschaft daran schätzt.</p>
+  <ul class="werte"><li data-t="w_1">Persönlich betreut</li><li data-t="w_2">Faire Preise</li><li data-t="w_3">Liebe zum Detail</li></ul>
+  <div class="knoepfe"><a class="k voll" href="warum-wir.html" data-t="r_warum">Warum wir</a><a class="k" href="warum-wir.html#ueber" data-t="w_b">Mehr über uns</a></div></div>
+</div></section>
+<section id="kontakt" data-form="brief" class="s s-kontakt"><div class="pin">
+  <form class="txt" id="gform" novalidate>
+    <h2 class="nur-best" data-t="k_h">Erzählen Sie uns von Ihrem Betrieb</h2>
+    <h2 class="nur-antw" data-t="k_ha">Ihre Antwort auf unseren Entwurf</h2>
+    <div class="felder">
+      <label><span data-t="k_1">Name des Betriebs</span><input name="b" autocomplete="organization" maxlength="80" required aria-describedby="gf-e"></label>
+      <label class="nur-best"><span data-t="k_2">Ort <i>(freiwillig)</i></span><input name="o" autocomplete="address-level2" maxlength="80"></label>
+      <label class="nur-best"><span data-t="k_3">Google oder Instagram <i>(freiwillig)</i></span><input name="l" autocomplete="url" maxlength="300"></label>
+      <label><span data-t="k_4">Telefon oder WhatsApp <i>(freiwillig)</i></span><input name="t" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label class="ganz nur-antw"><span data-t="k_5">Ihre Rückmeldung</span><textarea name="fa" rows="3" maxlength="2000" aria-describedby="gf-f"></textarea></label>
+    </div>
+    <p class="fehler" id="gf-e" role="alert" data-t="k_e" hidden>Bitte den Namen Ihres Betriebs eintragen.</p>
+    <p class="fehler" id="gf-f" role="alert" data-t="k_f" hidden>Bitte schreiben Sie uns kurz Ihre Rückmeldung.</p>
+    <div class="knoepfe"><button class="k voll" value="wa" data-t="k_w">Per WhatsApp senden</button><button class="k" value="mail" data-t="k_m">Per E‑Mail senden</button></div>
+    <p class="hinweis" data-t="k_n">Der Text öffnet sich fertig in Ihrem E‑Mail-Programm oder in WhatsApp.</p>
   </form>
-  <footer>Webstudio Mirku, Krankenhausstrasse 10, 9230 Flawil <span><a href="https://webstudio-mirku.ch/impressum.html">Impressum</a><a href="https://webstudio-mirku.ch/datenschutz.html">Datenschutz</a><a href="https://webstudio-mirku.ch/agb.html">AGB</a></span></footer>
+  <div class="kreis"><div class="slot"></div>
+    <div class="wege txt">
+      <div class="weg"><a href="mailto:info@webstudio-mirku.ch" data-intent="general"><small data-t="k_c1">E‑Mail</small> info@webstudio-mirku.ch</a><button type="button" class="kop" data-kopie="info@webstudio-mirku.ch"><span data-t="r_kop">Kopieren</span></button></div>
+      <div class="weg"><a href="tel:+41799325514"><small data-t="k_c2">Anruf Robin</small> +41 79 932 55 14</a><button type="button" class="kop" data-kopie="+41 79 932 55 14"><span data-t="r_kop">Kopieren</span></button></div>
+      <div class="weg"><a href="https://wa.me/41774705928" target="_blank" rel="noopener" data-intent="general"><small>WhatsApp Julia</small> +41 77 470 59 28</a><button type="button" class="kop" data-kopie="+41 77 470 59 28"><span data-t="r_kop">Kopieren</span></button></div>
+      <p class="hz"><span data-t="k_z">Mo–Fr, 10–20 Uhr</span><span class="hz-now"></span></p>
+      <p class="alt" data-t="k_alt">Nachrichten können auch von <b>hallo@webstudio-mirku.ch</b> oder unseren persönlichen Adressen kommen, von Robin (<b>mirkurobin@gmail.com</b>) oder Julia (<b>mirkujulia@gmail.com</b>). Sie können an jede davon schreiben, wir sehen alles sofort.</p>
+    </div></div>
+  <footer data-fuss></footer>
 </div></section>
 </div></main>
-<script src="szene_v2.js" onerror="ohneSzene()"></script>
-<style id="wahl-css">.wahl123{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;gap:4px;padding:4px;border-radius:14px;background:#0d2a1e;box-shadow:0 0 0 2px #ffc91f,0 6px 18px #0006}.wahl123 a{display:grid!important;place-items:center;width:40px;height:40px;border-radius:10px;font:700 18px/1 system-ui,sans-serif;color:#ffc91f;text-decoration:none;-webkit-tap-highlight-color:transparent}.wahl123 a:active{background:#1f5a40}.wahl123 a[aria-current]{background:#ffc91f;color:#0d2a1e}@media(hover:hover){.wahl123 a:not([aria-current]):hover{background:#1f5a40}}@media(max-width:767px){body:has(.j612bar.on) .wahl123{bottom:calc(64px + env(safe-area-inset-bottom,0px))}body.aip-open .wahl123{display:none}}@media(min-width:768px){body:has(#chatw) .wahl123{bottom:88px}body:has(#chatw.open) .wahl123,body.aip-open .wahl123{display:none}}</style><div class="wahl123" role="navigation" aria-label="Varianten"><a href="../" aria-label="Variante 1">1</a><a href="../neu-3/" aria-current=page aria-label="Variante 3">3</a></div>
+<script src="start_texte.js"></script>
+<script src="jerry.js"></script>
+<script src="szene_v3.js" onerror="ohneSzene()"></script>
+<script src="start.js"></script>
+<style>.wahl134{position:fixed;right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--tief);box-shadow:0 0 0 1.5px var(--akz)}.wahl134 a{display:grid;place-items:center;width:36px;height:40px;border-radius:9px;font-weight:700;font-size:17px;line-height:1;color:var(--akz);text-decoration:none;transition:background-color .2s,color .2s;-webkit-tap-highlight-color:transparent}.wahl134 a[aria-current]{background:var(--gelb);color:var(--tinte)}.wahl134 a:not([aria-current]):active{background:var(--grund-o)}@media (hover:hover){.wahl134 a:not([aria-current]):hover{background:var(--grund-o)}.wahl134 a[aria-current]:hover{background:var(--blass)}}#jerry-fenster:not([hidden])~.wahl134,body:has(#jerry-fenster:not([hidden])) .wahl134,body:has(#kopf.offen) .wahl134{display:none}.wahl134.ende{visibility:hidden}@media (min-width:901px){.s-start .klein{display:block!important}.s-start .klein>span{display:block}.wahl134{right:6px;bottom:6px}.wahl134 a{width:30px;height:36px;font-size:16px}}@media (max-width:900px){body.mit-leiste .wahl134{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}</style>
+<div class="wahl134" role="navigation" aria-label="Varianten"><a href="../" aria-label="Variante 1">1</a><a href="./" aria-current="page" aria-label="Variante 3">3</a><a href="../neu-4/" aria-label="Variante 4">4</a></div>
+<script>(function(){var w=document.querySelector('.wahl134');function s(){w.classList.toggle('ende',innerWidth<=1100&&document.documentElement.scrollHeight-innerHeight-scrollY<innerHeight*.9)}addEventListener('scroll',s,{passive:true});addEventListener('resize',s);s()})()</script>
 </body>
 </html>
