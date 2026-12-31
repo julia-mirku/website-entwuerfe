@@ -158,7 +158,7 @@ ha.addEventListener('pointermove',strich);['pointerup','pointercancel','pointerl
 kb.addEventListener('click',function(){var r=zustand=='fertig';if(!bereit){D.fill(r?0:1);H.fill(0);schild();return}auto={r:r,f:still?1:0,d:r?1.15:1.7};los()});
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(dreh,120)});cv.addEventListener('webglcontextlost',function(e){e.preventDefault();bereit=false;document.body.classList.remove('gl')});
 schild();function da(){document.body.classList.add('da')}if(foto.complete&&foto.naturalWidth)da();else foto.addEventListener('load',da);
-var z=klein?'-m':'';Promise.all(['cuite','pate','forme'].map(function(n){return new Promise(function(ok,no){var b=new Image();b.onload=function(){(b.decode?b.decode():Promise.resolve()).then(function(){ok(b)},function(){ok(b)})};b.onerror=no;b.fetchPriority='high';b.src='img/'+n+z+'.webp'})})).then(start).catch(function(){bereit=false})})();
+var z=klein?'-m':'';Promise.all(['cuite','pate','forme'].map(function(n){return new Promise(function(ok,no){var b=new Image();b.onload=function(){(b.decode?b.decode():Promise.resolve()).then(function(){ok(b)},function(){ok(b)})};var k=0,u='img/'+n+z+'.webp';b.onerror=function(){if(++k>4)no();else setTimeout(function(){b.src=u+'?'+k},700*k)};b.fetchPriority='high';b.src=u})})).then(start).catch(function(){bereit=false})})();
 })();
 </script><script id="bild-nachladen-js">/* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
    wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
