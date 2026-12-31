@@ -7,14 +7,14 @@
 :root{--grund:#f3dcdc;--blatt:#fdf3f0;--tinte:#1f2a5c;--leise:#4d5379;--rosa:#c22c62;--tief:#8f1a47;--linie:#dcb6bd;--rand:max(24px,calc((100vw - 1240px)/2))}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;background:var(--grund)}
-body{font:400 18px/1.55 Albert,system-ui,sans-serif;color:var(--tinte);background:var(--grund);overflow-x:hidden;visibility:hidden;-webkit-tap-highlight-color:transparent}
+body{font:400 18px/1.55 Albert,system-ui,sans-serif;color:var(--tinte);overflow-x:hidden;visibility:hidden;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:Rufina,Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.005em}
 h2{font-size:clamp(34px,3.7vw,50px);text-wrap:balance}
 ul{list-style:none;padding:0}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 img,svg,canvas{display:block}:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
 .kopf{position:fixed;inset:0 0 auto;z-index:5;height:72px;padding:0 var(--rand);display:flex;align-items:center;justify-content:space-between;gap:24px;transition:transform .4s ease,background-color .3s}
 .kopf.fest{background:#f7e6e5}.kopf.weg{transform:translateY(-100%)}
-.marke{display:flex;align-items:baseline;gap:9px;text-decoration:none;font-weight:600;white-space:nowrap}.marke b{font:700 31px/1 Rufina,serif;color:var(--rosa)}
+.marke{display:flex;align-items:baseline;gap:9px;text-decoration:none;font-weight:600;white-space:nowrap}.marke b{font:700 31px/1 Rufina,serif;color:#a81e50}
 .kopf nav{display:flex;align-items:center;gap:26px;font-weight:600;font-size:17px}.kopf nav a{text-decoration:none;white-space:nowrap;transition:color .25s}
 .insta{display:grid;place-items:center;width:44px;height:44px;margin:0 -10px}.insta svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.9}
 .kn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:26px;font-weight:600;font-size:18px;text-decoration:none;white-space:nowrap;transition:background-color .25s,color .25s,border-color .25s}
@@ -43,7 +43,7 @@ main>section{padding:56px var(--rand)}main>section:first-of-type{padding-top:44p
 .neben .preis,.preis{font-weight:700;color:var(--tief)}
 /* Atelier */
 .atelier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:stretch}.atelier .foto{min-height:100%;aspect-ratio:1.02}
-.liste{display:flex;flex-direction:column;justify-content:space-between;gap:22px}.liste h3{font-size:25px;margin-bottom:6px;color:var(--rosa)}
+.liste{display:flex;flex-direction:column;justify-content:space-between;gap:22px}.liste h3{font-size:25px;margin-bottom:6px;color:#a81e50}
 .liste li{border-bottom:1px solid var(--linie);padding:9px 0;font-size:19px;font-weight:500;transition:border-color .25s,color .25s}.liste li:last-child{border:0}
 .zwei{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
 .liste .pf{display:flex;flex-wrap:wrap;gap:0 40px;justify-content:space-between}.liste .pf li{border:0}
@@ -70,10 +70,10 @@ dialog{border:0;padding:0;margin:auto;border-radius:6px;color:var(--tinte);backg
 #gross{max-width:min(94vw,1500px);background:none}#gross img{max-width:min(94vw,1500px);max-height:88vh;max-height:88svh;width:auto;height:auto;border-radius:6px}
 .zu{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:50%;background:var(--tinte);color:#fff5f2;display:grid;place-items:center;transition:background-color .25s}.zu svg{width:22px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 @media(hover:hover){
-.kopf nav a:not(.kn):hover,.marke:hover,.note:hover,.link:hover,footer a:hover,footer button:hover{color:var(--rosa)}
+.kopf nav a:not(.kn):hover,.marke:hover,.note:hover,.link:hover,footer a:hover,footer button:hover{color:#a81e50}
 .voll:hover,.zu:hover{background:var(--rosa)}.leer:hover{background:var(--tinte);color:#fff5f2}
-.foto:hover img{transform:scale(1.045)}.liste li:hover{color:var(--rosa);border-color:var(--rosa)}.stimme:hover,.probe:hover{background:#fffaf8}.tage li:hover{background:#f0d2d5}}
-.voll:active,.zu:active{background:var(--rosa)}.leer:active{background:var(--tinte);color:#fff5f2}.foto:active img{filter:brightness(1.1)}.liste li:active{color:var(--rosa);border-color:var(--rosa)}.stimme:active,.probe:active{background:#fffaf8}.tage li:active{background:#f0d2d5}.kopf nav a:not(.kn):active,.marke:active,.note:active,.link:active,footer a:active,footer button:active{color:var(--rosa)}
+.foto:hover img{transform:scale(1.045)}.liste li:hover{color:#a81e50;border-color:var(--rosa)}.stimme:hover,.probe:hover{background:#fffaf8}.tage li:hover{background:#f0d2d5}}
+.voll:active,.zu:active{background:var(--rosa)}.leer:active{background:var(--tinte);color:#fff5f2}.foto:active img{filter:brightness(1.1)}.liste li:active{color:#a81e50;border-color:var(--rosa)}.stimme:active,.probe:active{background:#fffaf8}.tage li:active{background:#f0d2d5}.kopf nav a:not(.kn):active,.marke:active,.note:active,.link:active,footer a:active,footer button:active{color:#a81e50}
 @media(max-width:1180px){.kopf nav a:not(.kn):not(.insta){display:none}.atelier{gap:36px}.zwei{gap:0 24px}.ort{padding:32px 30px}.wo{padding:0 30px 30px}.wo .kn{padding:0 18px}}
 @media(max-width:1000px){
 .kleider{gap:24px}.gr{aspect-ratio:auto;height:100%}footer{display:block;line-height:1.8}footer span{display:block}.neben p{font-size:18px}.drei{gap:14px}.unter{font-size:16px}
@@ -96,7 +96,7 @@ main>section{padding:34px 20px}main>section:first-of-type{padding-top:30px}
 footer{display:block;font-size:13.5px;line-height:1.75;padding:14px 20px 18px}footer span{display:block}}
 @media(max-width:370px){.wo .kn svg{display:none}.marke span{display:none}.kn{font-size:17px}.wink{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
-</style></head><body>
+body{position:relative}body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--fk) 50% 0/var(--fg) auto;opacity:0;transition:opacity .5s}html[data-fk] body::before{opacity:1}</style><script>(function(){var H=document.documentElement,k=innerWidth<700,u=k?'img/faktur-m.webp':devicePixelRatio>1.25?'img/faktur-2x.webp':'img/faktur.webp',n=0;(function hol(){var i=new Image();i.fetchPriority='high';i.onload=function(){function da(){H.style.setProperty('--fk','url('+i.src+')');H.style.setProperty('--fg',k?'640px':'1200px');requestAnimationFrame(function(){H.dataset.fk=1})}i.decode?i.decode().then(da,da):da()};i.onerror=function(){if(n++<3)setTimeout(hol,1500*n)};i.src=u+(n?'?r='+n:'')})()})()</script><noscript><style>html{--fk:url(img/faktur.webp);--fg:1200px}body::before{opacity:1}</style></noscript></head><body>
 <header class="kopf"><a class="marke" href="#oben" aria-label="Rosa Änderungsschneiderei, nach oben"><b>Rosa</b><span>Änderungsschneiderei</span></a>
 <nav aria-label="Hauptmenü"><a href="#kleider">Festkleider</a><a href="#atelier">Leistungen</a><a href="#unikate">Unikate</a><a href="#stimmen">Bewertungen</a><a href="#kontakt">Kontakt</a><a class="insta" href="https://www.instagram.com/rosa_schneiderin/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 6.900v.1" stroke-linecap="round" stroke-width="2.400"/></svg></a><a class="kn voll" href="tel:+41762064282" aria-label="Anrufen, 076 206 42 82"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.600 4.400-2.300 1.700a12 12 0 0 0 5.600 5.600l1.700-2.300L20 15v4a1.600 1.600 0 0 1-1.700 1.600C10.600 20.100 3.900 13.400 3.400 5.700A1.600 1.600 0 0 1 5 4z"/></svg><span>076 206 42 82</span></a></nav></header>
 <main id="oben">
