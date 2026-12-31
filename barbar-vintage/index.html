@@ -128,7 +128,7 @@ var D={"kleid":{"b":780,"h":928,"vor":"UklGRpQBAABXRUJQVlA4WAoAAAAQAAAAHQAAIwAAQ
 var H=$('#haufen'),A=$('#ablage'),N=$('#name'),R=$('.rechts'),W=0,Hh=0,teile=[],weg=[],griff=null,nah=null,beruehrt=false,raf=0,zuletzt=0;
 L.forEach(function(l,i){var d=D[l[0]],b=document.createElement('button'),k=document.createElement('button');
  b.type=k.type='button';b.className='st';b.setAttribute('aria-label',l[1]+', zur Seite legen');b.style.zIndex=i+1;b.style.backgroundImage='url(data:image/webp;base64,'+d.vor+')';
- b.innerHTML='<img class="hell" alt="" draggable="false" decoding="async"'+(i>L.length-4?' fetchpriority="high"':'')+'>';var im=b.firstChild,weg=function(){b.style.backgroundImage='none'},fertig=function(){im.decode?im.decode().then(weg,weg):weg()};
+ b.innerHTML='<img class="hell" style="visibility:hidden" alt="" draggable="false" decoding="async"'+(i>L.length-4?' fetchpriority="high"':'')+'>';var im=b.firstChild,weg=function(){im.style.visibility='';b.style.backgroundImage='none'},fertig=function(){im.decode?im.decode().then(weg,weg):weg()};
  im.addEventListener('load',fertig);
  k.className='klein';k.setAttribute('aria-label',l[1]+', zurück auf den Haufen');k.tabIndex=-1;k.innerHTML='<img alt="" draggable="false" loading="lazy" src="img/'+l[0]+'_k.webp">';
  H.appendChild(b);A.appendChild(k);
